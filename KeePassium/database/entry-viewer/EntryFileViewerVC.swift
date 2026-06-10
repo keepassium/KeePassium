@@ -115,6 +115,7 @@ final class EntryFileViewerVC: TableViewControllerWithContextActions, Refreshabl
     }
 
     func refresh(animated: Bool) {
+        attachments.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         editButtonItem.isEnabled = canEditFiles
         if animated {
             tableView.reloadSections([0], with: .automatic)
