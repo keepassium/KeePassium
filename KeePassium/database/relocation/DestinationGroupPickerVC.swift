@@ -58,6 +58,14 @@ class DestinationGroupPickerCell: UITableViewCell {
         arrowImageView.contentMode = .center
         arrowImageView.preferredSymbolConfiguration = .init(textStyle: .body)
         self.accessoryView = arrowImageView
+        automaticallyUpdatesBackgroundConfiguration = false
+    }
+
+    override func updateConfiguration(using state: UICellConfigurationState) {
+        super.updateConfiguration(using: state)
+        var bgConfig = defaultBackgroundConfiguration().updated(for: state)
+        bgConfig.backgroundColorTransformer = .selectionAware(state)
+        self.backgroundConfiguration = bgConfig
     }
 
     func refresh() {

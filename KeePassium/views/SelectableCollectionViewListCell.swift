@@ -23,17 +23,7 @@ class SelectableCollectionViewListCell: UICollectionViewListCell {
     override func updateConfiguration(using state: UICellConfigurationState) {
         super.updateConfiguration(using: state)
         var bgConfig = defaultBackgroundConfiguration().updated(for: state)
-        bgConfig.backgroundColorTransformer = .init { color in
-            if state.isFocused || state.cellDropState == .targeted {
-                return .focusTint
-            } else if state.isSelected {
-                return .selectionTint
-            } else if state.isHighlighted {
-                return .systemFill
-            } else {
-                return color
-            }
-        }
+        bgConfig.backgroundColorTransformer = .selectionAware(state)
         self.backgroundConfiguration = bgConfig
     }
 }

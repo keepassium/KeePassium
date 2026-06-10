@@ -81,3 +81,21 @@ extension UIColor {
     static let systemPurple = UIColor(red: 88 / 255, green: 86 / 255, blue: 214 / 255, alpha: 1)
     static let systemPink = UIColor(red: 255 / 255, green: 45 / 255, blue: 85 / 255, alpha: 1)
 }
+
+extension UIConfigurationColorTransformer {
+    static func selectionAware(
+        _ state: UICellConfigurationState
+    ) -> UIConfigurationColorTransformer {
+        return .init { color in
+            if state.isFocused || state.cellDropState == .targeted {
+                return .focusTint
+            } else if state.isSelected {
+                return .selectionTint
+            } else if state.isHighlighted {
+                return .systemFill
+            } else {
+                return color
+            }
+        }
+    }
+}
