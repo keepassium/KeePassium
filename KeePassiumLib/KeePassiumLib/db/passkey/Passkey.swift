@@ -204,10 +204,14 @@ extension Passkey {
         do {
             privateKey = try P256.Signing.PrivateKey(pemRepresentation: privateKeyPEM)
         } catch {
-            let message = (error as NSError).debugDescription
-            log.debug("Failed to parse as ES256 private key: \(message, privacy: .public)")
-            Diag.debug("Failed to parse as ES256 private key [message: \(message)]")
-            return nil
+            do {
+                privateKey = try P256.Signing.PrivateKey(barebonesPEMRepresentation: privateKeyPEM)
+            } catch {
+                let message = (error as NSError).debugDescription
+                log.debug("Failed to parse as ES256 private key: \(message, privacy: .public)")
+                Diag.debug("Failed to parse as ES256 private key [message: \(message)]")
+                return nil
+            }
         }
 
         do {
