@@ -858,7 +858,10 @@ extension PasswordGeneratorVC {
             self?.setWordSeparator(text)
         }
         alert.addAction(title: LString.actionCancel, style: .cancel, handler: nil)
-        present(alert, animated: true)
+        present(alert, animated: true) {
+            guard let textField = alert.textFields?.first else { return }
+            textField.selectAll(nil)
+        }
     }
 
     private func setWordSeparator(_ separator: String) {
