@@ -144,15 +144,11 @@ final class AutoFillSettingsVC: BaseSettingsViewController<AutoFillSettingsVC.Se
 
         snapshot.appendSections([.contextSaving])
         snapshot.appendItems([
-            .toggle(.init(
+            .picker(.init(
                 title: LString.autoFillRememberContextTitle,
                 isEnabled: isAutoFillActive,
-                isOn: contextSavingMode != .inactive,
-                handler: { [unowned self] itemConfig in
-                    self.contextSavingMode = itemConfig.isOn ? .hostnameAndPath : .inactive
-                    refresh()
-                    delegate?.didChangeContextSavingMode(contextSavingMode, in: self)
-                }
+                value: contextSavingMode.title,
+                menu: makeContextSavingModeMenu()
             ))
         ])
 
@@ -225,5 +221,21 @@ final class AutoFillSettingsVC: BaseSettingsViewController<AutoFillSettingsVC.Se
         ], toSection: .searchScope)
 
         _dataSource.apply(snapshot, animatingDifferences: true)
+    }
+
+    private func makeContextSavingModeMenu() -> UIMenu {
+        let children = AutoFillContextSavingMode.allCases.map { mode in
+            UIAction(
+                title: mode.title,
+                subtitle: mode.subtitle,
+                state: mode == self.contextSavingMode ? .on : .off,
+                handler: { [unowned self] _ in
+                    self.contextSavingMode = mode
+                    refresh()
+                    delegate?.didChangeContextSavingMode(mode, in: self)
+                }
+            )
+        }
+        return UIMenu(inlineChildren: children)
     }
 }

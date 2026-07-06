@@ -36,6 +36,8 @@ public final class SettingsMigrator {
         case 5:
             upgradeVersion5toVersion6(settings)
         case 6:
+            upgradeVersion6toVersion7(settings)
+        case 7:
             break
         default:
             break
@@ -63,5 +65,12 @@ public final class SettingsMigrator {
             settings.appLockTimeout = .after10seconds
         }
         settings.settingsVersion = 6
+    }
+
+    private static func upgradeVersion6toVersion7(_ settings: Settings) {
+        if settings.autoFillContextSavingMode == .hostnameAndPath {
+            settings.autoFillContextSavingMode = .hostname
+        }
+        settings.settingsVersion = 7
     }
 }

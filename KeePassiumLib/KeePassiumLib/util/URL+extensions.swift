@@ -158,6 +158,20 @@ public extension URL {
         }
         return urlComponents.url
     }
+
+    func isLongerPathVariation(of anotherURL: URL) -> Bool {
+        guard self.scheme == anotherURL.scheme,
+              self.host?.localizedLowercase == anotherURL.host?.localizedLowercase,
+              self.port == anotherURL.port
+        else {
+            return false
+        }
+        let anotherURLPath = anotherURL.path(percentEncoded: true)
+        let selfPath = self.path(percentEncoded: true)
+        return anotherURLPath.isEmpty
+            || anotherURLPath == selfPath
+            || selfPath.hasPrefix(anotherURLPath)
+    }
 }
 
 internal let urlSchemePrefixSeparator: Character = "+"

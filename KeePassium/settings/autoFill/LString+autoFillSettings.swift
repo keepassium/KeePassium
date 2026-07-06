@@ -9,6 +9,7 @@
 import KeePassiumLib
 
 extension LString {
+    // swiftlint:disable line_length
     public static let activateAutoFillAction = NSLocalizedString(
         "[Settings/AutoFill/Activate/action]",
         value: "Activate AutoFill",
@@ -60,11 +61,23 @@ extension LString {
     public static let autoFillRememberContextTitle = NSLocalizedString(
         "[Settings/AutoFill/RememberContext/title]",
         value: "Remember Selected Entries",
-        comment: "Title of a yes/no setting: remember which entry was used for AutoFill on which website.")
+        comment: "Title of a setting: remember which entry was used for AutoFill on which website.")
     public static let autoFillRememberContextDescription = NSLocalizedString(
         "[Settings/AutoFill/RememberContext/description]",
         value: "KeePassium will remember which entry you select for each website and then suggest it automatically.",
         comment: "Description of the 'Remember Selected Entries' setting.")
+    public static let autoFillRememberContextDisabledTitle = NSLocalizedString(
+        "[Settings/AutoFill/RememberContext/disabled]",
+        value: "Off",
+        comment: "Selectable value for 'Remember Selected Entries' setting: disabled.")
+    public static let autoFillRememberContextByHostnameTitle = NSLocalizedString(
+        "[Settings/AutoFill/RememberContext/byHostname]",
+        value: "By Hostname",
+        comment: "Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`).")
+    public static let autoFillRememberContextByHostnameAndPathTitle = NSLocalizedString(
+        "[Settings/AutoFill/RememberContext/byHostnameAndPath]",
+        value: "By Hostname and Path",
+        comment: "Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`).")
 
     public static let autoFillSearchScopeTitle = NSLocalizedString(
         "[Settings/AutoFill/SearchScope/title]",
@@ -82,4 +95,5 @@ extension LString {
         "[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]",
         value: "Groups with AutoFill Disabled",
         comment: "Title of a yes/no setting: whether to process groups with AutoFill disabled")
+    // swiftlint:enable line_length 
 }

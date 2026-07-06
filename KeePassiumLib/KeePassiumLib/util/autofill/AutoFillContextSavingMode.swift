@@ -10,5 +10,6 @@ import Foundation
 
 public enum AutoFillContextSavingMode: String, CaseIterable, Codable {
     case inactive = "off"
+    case hostname = "hostname"
     case hostnameAndPath = "hostnameAndPath"
 }

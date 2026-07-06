@@ -18,7 +18,7 @@ extension EntryFinderCoordinator {
 
     internal func _withContextURL(
         of searchContext: AutoFillSearchContext,
-        presenter: UIViewController,
+        for entry: Entry,
         completion: @escaping (_ contextURL: URL?) -> Void
     ) {
         guard _canAddExtraURLs else {
@@ -32,8 +32,16 @@ extension EntryFinderCoordinator {
             return
         }
         let mode = Settings.current.autoFillContextSavingMode
-        let contextURL = _searchContext.getRepresentativeURL(mode: mode)
-        completion(contextURL)
+        guard let contextURL = _searchContext.getRepresentativeURL(mode: mode) else {
+            completion(nil)
+            return
+        }
+
+        if _isEntryContainsMoreGeneralVariation(of: contextURL, entry: entry) {
+            completion(nil)
+        } else {
+            completion(contextURL)
+        }
     }
 
     internal func _makeRememberContextMenu(target entry: Entry) -> UIMenu? {
@@ -54,5 +62,18 @@ extension EntryFinderCoordinator {
             _notifyEntrySelected(entry, rememberURL: contextURL)
         }
         return UIMenu(options: .displayInline, children: [addExtraURLAction])
+    }
+
+    internal func _isEntryContainsMoreGeneralVariation(of testURL: URL?, entry: Entry) -> Bool {
+        guard let testURL else { return false }
+
+        let entryURLStrings: [String] = [entry.resolvedURL]
+            + entry.fields.filter { $0.isExtraURL }.map { $0.resolvedValue }
+
+        let result = entryURLStrings.contains { urlString in
+            guard let anEntryURL = URL.from(malformedString: urlString) else { return false }
+            return testURL.isLongerPathVariation(of: anEntryURL)
+        }
+        return result
     }
 }
