@@ -202,7 +202,7 @@ extension DatabaseViewerCoordinator {
 
     internal func _canOpenCurrentEntryURL() -> Bool {
         if let _currentEntry,
-           let _ = URL.from(malformedString: _currentEntry.resolvedURL)
+           let _ = URL.normalized(from: _currentEntry.resolvedURL, for: .opening)
         {
             return true
         }
@@ -211,7 +211,7 @@ extension DatabaseViewerCoordinator {
 
     internal func _openCurrentEntryURL() {
         guard let _currentEntry else { return }
-        guard let url = URL.from(malformedString: _currentEntry.resolvedURL) else {
+        guard let url = URL.normalized(from: _currentEntry.resolvedURL, for: .opening) else {
             Diag.debug("Unexpected URL format, skipping")
             return
         }

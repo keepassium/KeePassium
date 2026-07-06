@@ -197,7 +197,7 @@ extension Entry {
         }
 
         var result = SearchableData()
-        if let mainURL = URL.from(malformedString: resolvedURL) {
+        if let mainURL = URL.normalized(from: resolvedURL, for: .matching) {
             result.add(url: mainURL)
         }
 
@@ -207,7 +207,7 @@ extension Entry {
 
         let customFields = entry2.fields.filter { !$0.isStandardField }
         let customURLs = customFields.compactMap {
-            URL.from(malformedString: $0.resolvedValue)
+            URL.normalized(from: $0.resolvedValue, for: .matching)
         }
         result.addAll(urls: customURLs)
 

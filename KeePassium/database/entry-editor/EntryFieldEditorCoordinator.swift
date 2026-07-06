@@ -164,7 +164,7 @@ final class EntryFieldEditorCoordinator: BaseCoordinator {
                 && Settings.current.isAutoDownloadFaviconsEnabled
                 && Settings.current.isNetworkAccessAllowed
         if shouldDownloadFavicon,
-           let websiteURL = URL.from(malformedString: entry.resolvedURL)
+           let websiteURL = URL.normalized(from: entry.resolvedURL, for: .opening)
         {
             Diag.debug("Auto-downloading favicon")
             fieldEditorVC.isDownloadingFavicon = true
@@ -334,7 +334,7 @@ final class EntryFieldEditorCoordinator: BaseCoordinator {
         let iconPickerCoordinator = ItemIconPickerCoordinator(
             router: _router,
             databaseFile: databaseFile,
-            customFaviconUrl: URL.from(malformedString: entry.resolvedURL)
+            customFaviconUrl: URL.normalized(from: entry.resolvedURL, for: .opening)
         )
         iconPickerCoordinator.item = entry
         iconPickerCoordinator.delegate = self
@@ -489,7 +489,7 @@ extension EntryFieldEditorCoordinator: EntryFieldEditorDelegate {
 
     func didPressDownloadFavicon(for field: EditableField, in viewController: EntryFieldEditorVC) {
         guard let value = field.resolvedValue,
-              let url = URL.from(malformedString: value)
+              let url = URL.normalized(from: value, for: .opening)
         else {
             return
         }

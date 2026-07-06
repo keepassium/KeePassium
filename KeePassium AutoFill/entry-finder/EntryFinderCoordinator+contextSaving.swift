@@ -71,7 +71,9 @@ extension EntryFinderCoordinator {
             + entry.fields.filter { $0.isExtraURL }.map { $0.resolvedValue }
 
         let result = entryURLStrings.contains { urlString in
-            guard let anEntryURL = URL.from(malformedString: urlString) else { return false }
+            guard let anEntryURL = URL.normalized(from: urlString, for: .matching) else {
+                return false
+            }
             return testURL.isLongerPathVariation(of: anEntryURL)
         }
         return result

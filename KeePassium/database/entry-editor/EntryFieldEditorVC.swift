@@ -689,7 +689,7 @@ extension EntryFieldEditorVC: EditableFieldCellDelegate {
         }
 
         if let urlField = fields.first(where: { $0.internalName == EntryField.url }),
-           URL.from(malformedString: urlField.resolvedValue ?? "") != nil
+           URL.normalized(from: urlField.resolvedValue ?? "", for: .opening) != nil
         {
         } else {
             faviconDownloadAttributes.insert(.disabled)

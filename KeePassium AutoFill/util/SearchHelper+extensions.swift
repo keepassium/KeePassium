@@ -50,7 +50,7 @@ extension SearchHelper {
 extension SearchHelper {
 
     private func performSearch(in database: Database, url: String) -> [ScoredItem] {
-        guard let url = URL.from(malformedString: url) else { return [] }
+        guard let url = URL.normalized(from: url, for: .matching) else { return [] }
         let parsedHost = DomainNameHelper.shared.parse(url: url)
 
         var allEntries = [Entry]()
@@ -129,14 +129,16 @@ extension SearchHelper {
     }
 
     private func getSimilarity(domain: String, entry: Entry, options: String.CompareOptions) -> Double {
-        let urlScore = howSimilar(domain: domain, with: URL.from(malformedString: entry.resolvedURL))
+        let urlScore = howSimilar(
+            domain: domain,
+            with: URL.normalized(from: entry.resolvedURL, for: .matching))
         let titleScore = entry.resolvedTitle.localizedContains(domain, options: options) ? 0.8 : 0.0
         let notesScore = entry.resolvedNotes.localizedContains(domain, options: options) ? 0.5 : 0.0
 
         if let entry2 = entry as? Entry2 {
             let altURLScore = howSimilar(
                 domain: domain,
-                with: URL.from(malformedString: entry2.overrideURL))
+                with: URL.normalized(from: entry2.overrideURL, for: .matching))
             let maxScoreSoFar = max(urlScore, titleScore, notesScore, altURLScore)
             if maxScoreSoFar >= 0.5 {
                 return maxScoreSoFar
@@ -210,7 +212,7 @@ extension SearchHelper {
         let urlScore = howSimilar(
             url,
             parsedHost: parsedHost,
-            with: URL.from(malformedString: entry.resolvedURL)
+            with: URL.normalized(from: entry.resolvedURL, for: .matching)
         )
 
         var titleScore = 0.0
@@ -242,7 +244,7 @@ extension SearchHelper {
         let altURLScore = howSimilar(
             url,
             parsedHost: parsedHost,
-            with: URL.from(malformedString: entry2.overrideURL))
+            with: URL.normalized(from: entry2.overrideURL, for: .matching))
         let maxScoreSoFar = max(urlScore, titleScore, notesScore, altURLScore)
 
         let customFieldValues = entry2.fields

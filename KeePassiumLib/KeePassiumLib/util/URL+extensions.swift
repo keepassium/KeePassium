@@ -141,22 +141,60 @@ public extension URL {
     private static let commonSchemePrefixes = ["https://", "http://", "otpauth://"]
     private static let assumedSchemePrefix = "https://"
 
-    static func from(malformedString input: String) -> URL? {
-        let hasScheme = URL.commonSchemePrefixes.contains(where: { input.starts(with: $0) })
-        let inputString = hasScheme ? input : URL.assumedSchemePrefix + input
+    enum NormalizationMode: CaseIterable {
+        case opening
+        case matching
+    }
 
-        guard let urlComponents = URLComponents(string: inputString),
-              let urlHost = urlComponents.host,
-              urlHost.isNotEmpty
+    static func normalized(from input: String, for mode: NormalizationMode) -> URL? {
+        let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+
+        if trimmed.hasPrefix("otpauth:") || trimmed.hasPrefix("mailto:") {
+            switch mode {
+            case .matching:
+                return nil
+            case .opening:
+                return URL(string: trimmed)
+            }
+        }
+
+        let schemePattern = "^[A-Za-z][A-Za-z0-9+.\\-]*://"
+        let hasScheme = trimmed.range(of: schemePattern, options: .regularExpression) != nil
+        let candidate = hasScheme ? trimmed : Self.assumedSchemePrefix + trimmed
+
+        guard var components = URLComponents(string: candidate),
+              let host = components.host,
+              !host.isEmpty
         else {
             return nil
         }
 
-        let urlScheme = urlComponents.scheme
-        if urlScheme == "otpauth" || urlScheme == "mailto" {
-            return nil
+        let scheme = (components.scheme ?? Self.assumedSchemePrefix).lowercased()
+        components.scheme = scheme
+        components.host = host.lowercased()
+
+        if let port = components.port,
+           (scheme == "http" && port == 80) || (scheme == "https" && port == 443)
+        {
+            components.port = nil
         }
-        return urlComponents.url
+
+        if components.path == "/" {
+            components.path = ""
+        }
+
+        switch mode {
+        case .matching:
+            components.query = nil
+            components.fragment = nil
+            components.user = nil
+            components.password = nil
+        case .opening:
+            break
+        }
+
+        return components.url
     }
 
     func isLongerPathVariation(of anotherURL: URL) -> Bool {

@@ -127,7 +127,7 @@ final class FaviconDownloader {
         progress.localizedDescription = LString.statusDownloadingFavicons
 
         let entriesWithUrls = entries.compactMap { entry -> (Entry, URL)? in
-            guard let url = URL.from(malformedString: entry.resolvedURL) else {
+            guard let url = URL.normalized(from: entry.resolvedURL, for: .opening) else {
                 return nil
             }
             return (entry, url)

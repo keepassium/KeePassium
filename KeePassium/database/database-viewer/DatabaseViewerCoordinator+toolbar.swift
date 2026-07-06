@@ -392,7 +392,7 @@ extension DatabaseViewerCoordinator.ToolbarDecorator {
             )
             bulkFaviconDownloadButton.isEnabled = selectedItems.contains(where: {
                 guard let urlString = ($0 as? Entry2)?.resolvedURL else { return false }
-                return URL.from(malformedString: urlString) != nil
+                return URL.normalized(from: urlString, for: .opening) != nil
             })
             toolbarItems.append(bulkFaviconDownloadButton)
         }
