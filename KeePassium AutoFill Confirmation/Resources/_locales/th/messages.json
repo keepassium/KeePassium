@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "ยืนยันการป้อนรหัสอัตโนมัติ",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "ขอการยืนยันจากคุณก่อนส่งแบบฟอร์มเข้าสู่ระบบ",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "ส่งข้อมูลรับรองหรือไม่?",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

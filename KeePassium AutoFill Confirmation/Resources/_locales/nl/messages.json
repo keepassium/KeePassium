@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "Bevestiging voor automatisch invullen",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "Vraagt om uw bevestiging voordat aanmeldformulieren worden verzonden.",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "Inloggegevens verzenden?",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

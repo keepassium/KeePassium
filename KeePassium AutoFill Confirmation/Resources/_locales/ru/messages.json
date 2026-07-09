@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "Подтверждение автозаполнения",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "Запрашивает подтверждение перед отправкой форм входа.",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "Отправить учётные данные?",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "Otomatik Doldurma Onayı",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "Giriş formlarını göndermeden önce onayınızı ister.",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "Kimlik bilgileri gönderilsin mi?",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

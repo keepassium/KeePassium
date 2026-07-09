@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "자동 완성 확인",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "로그인 양식을 제출하기 전에 확인을 요청합니다.",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "자격 증명을 제출하시겠습니까?",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

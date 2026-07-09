@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "自动填充确认",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "在提交登录表单前请求您的确认。",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "提交登录凭据？",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

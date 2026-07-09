@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "自動入力の確認",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "ログインフォームを送信する前に確認を求めます。",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "認証情報を送信しますか？",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

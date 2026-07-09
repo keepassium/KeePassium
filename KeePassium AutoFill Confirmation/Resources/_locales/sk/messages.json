@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "Potvrdenie automatického vypĺňania",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "Pred odoslaním prihlasovacích formulárov si vyžiada vaše potvrdenie.",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "Odoslať prihlasovacie údaje?",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

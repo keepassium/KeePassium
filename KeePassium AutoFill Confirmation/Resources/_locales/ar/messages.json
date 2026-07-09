@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "تأكيد التعبئة التلقائية",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "يطلب تأكيدك قبل إرسال نماذج تسجيل الدخول.",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "هل تريد إرسال بيانات الاعتماد؟",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}

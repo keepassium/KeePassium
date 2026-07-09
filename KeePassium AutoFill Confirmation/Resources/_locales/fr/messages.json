@@ -1,0 +1,14 @@
+{
+    "autoFillConfirmationName": {
+        "message": "Confirmation du remplissage automatique",
+        "description": "Name of a browser extension which asks confirmation before submitting AutoFilled credentials."
+    },
+    "autoFillConfirmationDescription": {
+        "message": "Demande votre confirmation avant d'envoyer les formulaires de connexion.",
+        "description": "Description of the AutoFill Confirmation extension."
+    },
+    "autoFillConfirmationQuestion": {
+        "message": "Envoyer les identifiants ?",
+        "description": "Confirmation dialog shown before submitting a login form"
+    }
+}
