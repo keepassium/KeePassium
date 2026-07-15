@@ -20,7 +20,9 @@ extension SearchHelper {
         var relevantEntries = [ScoredItem]()
         if let passkeyRelyingParty {
             relevantEntries = performSearch(in: database, relyingParty: passkeyRelyingParty)
-        } else {
+        }
+
+        if relevantEntries.isEmpty {
             for si in serviceIdentifiers {
                 switch si.type {
                 case .domain:
