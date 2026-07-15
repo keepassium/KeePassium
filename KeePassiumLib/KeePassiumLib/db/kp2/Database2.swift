@@ -735,9 +735,25 @@ public class Database2: Database {
     }
 
     private func checkCustomFieldsIntegrity(allEntries: [Entry], warnings: DatabaseLoadingWarnings) {
+        func makeUniqueNonameFieldName(_ fields: [EntryField]) -> String {
+            var counter = 1
+            var candidate: String
+            repeat {
+                candidate = "__noname\(counter)__"
+                counter += 1
+            } while fields.contains(where: { $0.name == candidate })
+            return candidate
+        }
+
         let problematicEntries = allEntries.filter { entry in
-            let isProblematicEntry = entry.fields.contains { $0.name.isEmpty }
-            return isProblematicEntry
+            var hasProblematicFields = false
+            entry.fields.forEach { field in
+                if field.name.isEmpty {
+                    hasProblematicFields = true
+                    field.name = makeUniqueNonameFieldName(entry.fields)
+                }
+            }
+            return hasProblematicFields
         }
         guard problematicEntries.count > 0 else { return }
 
