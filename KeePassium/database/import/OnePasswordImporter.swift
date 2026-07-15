@@ -48,6 +48,7 @@ public class OnePasswordImporter {
         let notesPlain: String?
         let sections: [OnePasswordSection]?
         let passwordHistory: [OnePasswordHistoryEntry]?
+        let password: String?
         let documentAttributes: OnePasswordDocumentAttributes?
     }
 
@@ -342,6 +343,14 @@ public class OnePasswordImporter {
                 } else if field.designation == "password" {
                     entry.rawPassword = field.value ?? ""
                 }
+            }
+        }
+
+        if let password = item.details?.password {
+            if entry.rawPassword.isEmpty {
+                entry.rawPassword = password
+            } else {
+                entry.setField(name: "Category005 Password", value: password, isProtected: true)
             }
         }
 
