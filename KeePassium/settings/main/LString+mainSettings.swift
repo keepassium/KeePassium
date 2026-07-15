@@ -52,6 +52,10 @@ extension LString {
         "[Premium/Status/licensedVersion]",
         value: "Licensed version: %@",
         comment: "Status: licensed premium version of the app. For example: `Licensed version: 1.23`. [version: String]")
+    public static let premiumStatusPerpetualLicenseVersionTemplate = NSLocalizedString(
+        "[Premium/Status/perpetualLicenseVersion]",
+        value: "Perpetual license for version %@",
+        comment: "Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String]")
     public static let premiumStatusCurrentVersionTemplate = NSLocalizedString(
         "[Premium/Status/currentVersion]",
         value: "Current version: %@",

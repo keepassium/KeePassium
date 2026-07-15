@@ -27,7 +27,8 @@ final class AppHistoryViewerVC: UITableViewController {
         static let itemCell = "ItemCell"
     }
 
-    private let fallbackDate = PremiumManager.shared.fallbackDate
+    private let premiumStatus: PremiumManager.Status
+    private let fallbackDate: Date?
     private var sections = [TableSection]()
 
     private let dateFormatter: DateFormatter = {
@@ -56,6 +57,16 @@ final class AppHistoryViewerVC: UITableViewController {
         return configuration
     }()
 
+    init(premiumStatus: PremiumManager.Status, fallbackDate: Date?) {
+        self.premiumStatus = premiumStatus
+        self.fallbackDate = fallbackDate
+        super.init(style: .plain)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         title = LString.titleAppHistory
@@ -71,8 +82,8 @@ final class AppHistoryViewerVC: UITableViewController {
         guard let appHistory else { return }
 
         sections = appHistory.sections.map { return TableSection.historySection(section: $0) }
-        if let perpetualFallbackDate = fallbackDate {
-            sections.insert(TableSection.fallbackSeparator(date: perpetualFallbackDate), at: 0)
+        if let fallbackDate {
+            sections.insert(TableSection.fallbackSeparator(date: fallbackDate), at: 0)
         }
     }
 }
@@ -122,31 +133,40 @@ extension AppHistoryViewerVC {
         switch sections[indexPath.section] {
         case .fallbackSeparator(date: let fallbackDate):
             let cell = tableView.dequeueReusableCell(withIdentifier: CellID.fallbackCell, for: indexPath)
-            configure(cell: cell, fallbackDate: fallbackDate)
+            configurePremiumStatusCell(cell, fallbackDate: fallbackDate)
             return cell
         case .historySection(section: let releaseInfo):
             let item = releaseInfo.items[indexPath.row]
             let isOwned = (fallbackDate != nil) && (releaseInfo.releaseDate < fallbackDate!)
             let cell = tableView.dequeueReusableCell(withIdentifier: CellID.itemCell, for: indexPath)
-            configure(cell: cell, item: item, isOwned: isOwned)
+            configureHistoryItemCell(cell, item: item, isOwned: isOwned)
             return cell
         }
     }
 
-    private func configure(cell: UITableViewCell, fallbackDate: Date) {
-        var configuration = fallbackCellConfiguration
-        configuration.text = fallbackDate == .distantFuture
-            ? LString.perpetualLicense
-            : appHistory?.versionOnDate(fallbackDate).flatMap {
-                String.localizedStringWithFormat(
-                    LString.premiumStatusLicensedVersionTemplate,
-                    $0)
+    private func configurePremiumStatusCell(_ cell: UITableViewCell, fallbackDate: Date) {
+        var descriptionLines = [String]()
+        if fallbackDate == .distantFuture {
+            descriptionLines.append(LString.perpetualLicense)
+        } else {
+            if premiumStatus == .subscribed {
+                descriptionLines.append(LString.premiumVersion)
             }
+            if let fallbackVersion = appHistory?.versionOnDate(fallbackDate) {
+                descriptionLines.append(String.localizedStringWithFormat(
+                    LString.premiumStatusPerpetualLicenseVersionTemplate,
+                    fallbackVersion
+               ))
+            }
+        }
+
+        var configuration = fallbackCellConfiguration
+        configuration.text = descriptionLines.joined(separator: "\n")
         cell.contentConfiguration = configuration
         cell.accessoryType = fallbackDate == .distantFuture ? .none : .disclosureIndicator
     }
 
-    private func configure(cell: UITableViewCell, item: AppHistory.Item, isOwned: Bool) {
+    private func configureHistoryItemCell(_ cell: UITableViewCell, item: AppHistory.Item, isOwned: Bool) {
         var configuration = itemCellConfiguration
         configuration.text = item.title
         configuration.image = .symbol(item.change.symbolName)

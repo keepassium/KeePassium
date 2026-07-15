@@ -12,7 +12,8 @@ final class AppHistoryCoordinator: BaseCoordinator {
     private let viewer: AppHistoryViewerVC
 
     override init(router: NavigationRouter) {
-        viewer = AppHistoryViewerVC()
+        let pm = PremiumManager.shared
+        viewer = AppHistoryViewerVC(premiumStatus: pm.status, fallbackDate: pm.fallbackDate)
         super.init(router: router)
     }
 
