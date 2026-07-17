@@ -1378,6 +1378,18 @@ extension LString {
         value: "Add Custom Icon",
         comment: "Action: add/import an image as a custom icon"
     )
+    public static let statusLoadingImage = NSLocalizedString(
+        "[Database/CustomIcon/Import/status]",
+        bundle: Bundle.framework,
+        value: "Loading…",
+        comment: "Status message: loading an image from a file"
+    )
+    public static let incomingFileIsNotAnImage = NSLocalizedString(
+        "[Database/CustomIcon/Import/notAnImage]",
+        bundle: Bundle.framework,
+        value: "Not an image file or unsupported image format.",
+        comment: "Error message: selected file is not an image"
+    )
     public static let actionDownloadFavicon = NSLocalizedString(
         "[Database/CustomIcon/DownloadFavicon/action]",
         bundle: Bundle.framework,

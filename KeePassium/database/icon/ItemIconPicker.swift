@@ -13,7 +13,8 @@ protocol ItemIconPickerDelegate: AnyObject {
     func didPressCancel(in viewController: ItemIconPicker)
     func didSelect(standardIcon iconID: IconID, in viewController: ItemIconPicker)
     func didSelect(customIcon uuid: UUID, in viewController: ItemIconPicker)
-    func didPressImportIcon(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor)
+    func didPressImportFromFile(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor)
+    func didPressImportFromPhoto(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor)
     func didDelete(customIcon uuid: UUID, in viewController: ItemIconPicker)
     func didPressDownloadIcon(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor)
     func didPressDeleteUnusedIcons(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor)
@@ -52,16 +53,19 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
         case custom = 1
     }
 
+    struct AllowedActions: OptionSet {
+        let rawValue: Int
+        static let photoImport   = AllowedActions(rawValue: 1 << 0)
+        static let fileImport    = AllowedActions(rawValue: 1 << 1)
+        static let download      = AllowedActions(rawValue: 1 << 2)
+        static let delete        = AllowedActions(rawValue: 1 << 3)
+        static let deleteUnused  = AllowedActions(rawValue: 1 << 4)
+    }
+
     var delegate: ItemIconPickerDelegate?
     var customIcons = [CustomIcon2]()
 
-    var isImportAllowed = true
-
-    var isDownloadAllowed = true
-
-    var isDeleteUnusedAllowed = true
-
-    var isDeleteAllowed = true
+    var allowedActions: AllowedActions = []
 
     private let standardIconSet: DatabaseIconSet = Settings.current.databaseIconSet
     private var selectedPath: IndexPath?
@@ -71,22 +75,43 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
         clearsSelectionOnViewWillAppear = false
         collectionView.allowsSelection = true
 
-        if isImportAllowed {
-            let importIconButton = UIBarButtonItem(
-                image: .symbol(.plus),
-                style: .plain,
-                target: self,
-                action: #selector(didPressImportIcon))
-            importIconButton.accessibilityLabel = LString.actionAddCustomIcon
-            navigationItem.setRightBarButton(importIconButton, animated: false)
+        setupToolbar()
+    }
+
+    private func setupImportIconButton() {
+        guard allowedActions.contains(.photoImport) || allowedActions.contains(.fileImport) else {
+            navigationItem.setRightBarButton(nil, animated: false)
+            return
         }
 
-        setupToolbar()
+        let importIconButton = UIBarButtonItem(systemItem: .add, primaryAction: nil, menu: nil)
+        importIconButton.accessibilityLabel = LString.actionAddCustomIcon
+
+        let importPhotoAction = UIAction(
+            title: LString.actionChoosePhoto,
+            image: .symbol(.photo),
+            attributes: allowedActions.contains(.photoImport) ? [] : [.disabled],
+        ) {
+            [weak self, weak importIconButton] _ in
+            guard let self, let importIconButton else { return }
+            delegate?.didPressImportFromPhoto(in: self, at: importIconButton.asPopoverAnchor)
+        }
+        let importImageFileAction = UIAction(
+            title: LString.actionChooseFile,
+            image: .symbol(.folder),
+            attributes: allowedActions.contains(.fileImport) ? [] : [.disabled],
+        ) {
+            [weak self, weak importIconButton] _ in
+            guard let self, let importIconButton else { return }
+            delegate?.didPressImportFromFile(in: self, at: importIconButton.asPopoverAnchor)
+        }
+        importIconButton.menu = UIMenu.make(children: [importImageFileAction, importPhotoAction])
+        navigationItem.setRightBarButton(importIconButton, animated: false)
     }
 
     private func setupToolbar() {
         var items: [UIBarButtonItem] = []
-        if isDownloadAllowed {
+        if allowedActions.contains(.download) {
             let downloadButton = UIBarButtonItem(
                 title: LString.actionDownloadFavicon,
                 style: .plain,
@@ -96,14 +121,14 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
             items.append(downloadButton)
             items.append(.flexibleSpace())
         }
-        if isDeleteUnusedAllowed || isDeleteAllowed {
+        if allowedActions.contains(.deleteUnused) || allowedActions.contains(.delete) {
             let moreButton = UIBarButtonItem(title: LString.titleMoreActions, image: .symbol(.ellipsisCircle))
             let deleteUnusedAction = UIAction(
                 title: LString.actionDeleteUnusedIcons,
                 image: .symbol(.trash),
                 attributes: customIcons.isEmpty ? [.destructive, .disabled] : [.destructive],
-                handler: { [weak self] _ in
-                    guard let self else { return }
+                handler: { [weak self, weak moreButton] _ in
+                    guard let self, let moreButton else { return }
                     delegate?.didPressDeleteUnusedIcons(in: self, at: moreButton.asPopoverAnchor)
                 }
             )
@@ -111,8 +136,8 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
                 title: LString.actionDeleteAllCustomIcons,
                 image: .symbol(.trash),
                 attributes: customIcons.isEmpty ? [.destructive, .disabled] : [.destructive],
-                handler: { [weak self] _ in
-                    guard let self else { return }
+                handler: { [weak self, weak moreButton] _ in
+                    guard let self, let moreButton else { return }
                     delegate?.didPressDeleteAllIcons(in: self, at: moreButton.asPopoverAnchor)
                 }
             )
@@ -128,9 +153,9 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
                 }
             )
             moreButton.menu = UIMenu.make(children: [
-                isDeleteUnusedAllowed ? deleteUnusedAction : nil,
-                isDeleteAllowed ? deleteAllAction : nil,
-                isDeleteAllowed ? selectAction : nil,
+                allowedActions.contains(.deleteUnused) ? deleteUnusedAction : nil,
+                allowedActions.contains(.delete) ? deleteAllAction : nil,
+                allowedActions.contains(.delete) ? selectAction : nil,
             ])
 
             if !items.isEmpty {
@@ -142,6 +167,7 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
         }
 
         setToolbarItems(items.isEmpty ? nil : items, animated: true)
+        setupImportIconButton()
     }
 
     private func updateToolbar() {
@@ -182,14 +208,11 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
     func refresh() {
         collectionView.allowsMultipleSelection = false
         collectionView.reloadData()
+        updateToolbar()
     }
 
     @IBAction private func didPressCancel(_ sender: UIBarButtonItem) {
         delegate?.didPressCancel(in: self)
-    }
-
-    @objc private func didPressImportIcon(_ sender: UIBarButtonItem) {
-        delegate?.didPressImportIcon(in: self, at: sender.asPopoverAnchor)
     }
 
     @objc private func didPressDownloadIcon(_ sender: UIBarButtonItem) {

@@ -7,6 +7,7 @@
 //  For commercial licensing, please contact the author.
 
 import KeePassiumLib
+import UniformTypeIdentifiers
 
 protocol ItemIconPickerCoordinatorDelegate: AnyObject {
     func didSelectIcon(standardIcon: IconID, in coordinator: ItemIconPickerCoordinator)
@@ -53,19 +54,30 @@ class ItemIconPickerCoordinator: BaseCoordinator {
         super.refresh()
         let supportsCustomIcons = database is Database2
         let unusedCustomIcons = findUnusedCustomIcons()
-        iconPicker.isImportAllowed = supportsCustomIcons
-        iconPicker.isDownloadAllowed = supportsCustomIcons
-            && customFaviconUrl != nil
-            && ManagedAppConfig.shared.isFaviconDownloadAllowed
-        iconPicker.isDeleteUnusedAllowed = supportsCustomIcons
-            && unusedCustomIcons.count > 0
 
+        guard supportsCustomIcons else {
+            iconPicker.allowedActions = []
+            iconPicker.refresh()
+            return
+        }
+
+        var allowedActions: ItemIconPicker.AllowedActions = [.photoImport]
+        if ManagedAppConfig.shared.areSystemFileProvidersAllowed {
+            allowedActions.insert(.fileImport)
+        }
+        if customFaviconUrl != nil && ManagedAppConfig.shared.isFaviconDownloadAllowed {
+            allowedActions.insert(.download)
+        }
+        if unusedCustomIcons.count > 0 {
+            allowedActions.insert(.deleteUnused)
+        }
         if let db2 = database as? Database2 {
             iconPicker.customIcons = db2.customIcons
-            iconPicker.isDeleteAllowed = !db2.customIcons.isEmpty
-        } else {
-            iconPicker.isDeleteAllowed = false
+            if db2.customIcons.count > 0 {
+                allowedActions.insert(.delete)
+            }
         }
+        iconPicker.allowedActions = allowedActions
         iconPicker.refresh()
     }
 
@@ -217,10 +229,8 @@ extension ItemIconPickerCoordinator: ItemIconPickerDelegate {
         deleteCustomIcon(uuid: uuid)
     }
 
-    func didPressImportIcon(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor) {
-        if photoPicker == nil {
-            photoPicker = GalleryPhotoPicker()
-        }
+    func didPressImportFromPhoto(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor) {
+        photoPicker = photoPicker ?? GalleryPhotoPicker()
         photoPicker?.pickImage(from: iconPicker) { [weak self] result in
             guard let self else { return }
             switch result {
@@ -232,6 +242,17 @@ extension ItemIconPickerCoordinator: ItemIconPickerDelegate {
                 viewController.showErrorAlert(error, title: LString.titleError)
             }
         }
+    }
+
+    func didPressImportFromFile(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor) {
+        let picker = UIDocumentPickerViewController(
+            forOpeningContentTypes: [UTType.image],
+            asCopy: true
+        )
+        picker.allowsMultipleSelection = false
+        picker.modalPresentationStyle = .formSheet
+        picker.delegate = self
+        viewController.present(picker, animated: true, completion: nil)
     }
 
     func didPressDownloadIcon(in viewController: ItemIconPicker, at popoverAnchor: PopoverAnchor) {
@@ -285,4 +306,32 @@ extension ItemIconPickerCoordinator: DatabaseSaving {
 
 extension ItemIconPickerCoordinator: FaviconDownloading {
     var faviconDownloadingProgressHost: ProgressViewHost? { return _router }
+}
+
+extension ItemIconPickerCoordinator: UIDocumentPickerDelegate {
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let url = urls.first else { return }
+
+        iconPicker.showNotification(LString.statusLoadingImage)
+        FileDataProvider.read(
+            url,
+            fileProvider: .find(for: url),
+            timeout: Timeout(duration: FileDataProvider.defaultTimeoutDuration),
+            completionQueue: .main,
+        ){ [weak self] result in
+            switch result {
+            case .success(let imageData):
+                assert(Thread.isMainThread)
+                guard let image = UIImage(data: imageData.asData) else {
+                    controller.showErrorAlert(
+                        LString.incomingFileIsNotAnImage,
+                        title: LString.titleFileImportError)
+                    return
+                }
+                self?.addCustomIcon(image)
+            case .failure(let fileAccessError):
+                Diag.error("Failed to read icon. [message: \(fileAccessError)]")
+            }
+        }
+    }
 }
