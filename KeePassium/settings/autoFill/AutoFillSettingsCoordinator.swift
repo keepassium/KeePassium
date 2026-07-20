@@ -7,6 +7,7 @@
 //  For commercial licensing, please contact the author.
 
 import KeePassiumLib
+import AuthenticationServices
 
 final class AutoFillSettingsCoordinator: BaseCoordinator {
     private let autoFillSettingsVC: AutoFillSettingsVC
@@ -69,18 +70,16 @@ extension AutoFillSettingsCoordinator {
     }
 
     private func openSystemAutoFillSettings() {
-        URLOpener(AppGroup.applicationShared).open(
-            url: URL.Prefs.autoFillPreferences,
-            completionHandler: { [weak self] success in
-                guard let self else { return }
-                if !success {
-                    Diag.error("Failed to open AutoFill setup page")
-                    HapticFeedback.play(.error)
-                    autoFillSettingsVC.setupState = .activationFailed
-                    refresh()
-                }
+        ASSettingsHelper.openCredentialProviderAppSettings { [weak self] error in
+            guard let self else { return }
+            if let error {
+                let message = (error as NSError).description
+                Diag.error("Failed to open system AutoFill settings [message: \(message)]")
+                HapticFeedback.play(.error)
+                autoFillSettingsVC.setupState = .activationFailed
+                refresh()
             }
-        )
+        }
     }
 
     private func showAutoFillSetupGuide() {

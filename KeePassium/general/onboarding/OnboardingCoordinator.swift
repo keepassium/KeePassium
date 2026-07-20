@@ -9,6 +9,7 @@
 import KeePassiumLib
 import LocalAuthentication
 import UIKit
+import AuthenticationServices
 
 protocol OnboardingCoordinatorDelegate: AnyObject {
     func didPressCreateDatabase(in coordinator: OnboardingCoordinator)
@@ -153,13 +154,14 @@ final class OnboardingCoordinator: BaseCoordinator {
 
 extension OnboardingCoordinator {
     private func startAutoFillSetup() {
-        let urlOpener = URLOpener(AppGroup.applicationShared)
-        urlOpener.open(url: URL.Prefs.autoFillPreferences) { [weak self, weak urlOpener] success in
-            if success {
-                self?.startAutoFillCheckTimer()
+        ASSettingsHelper.openCredentialProviderAppSettings { [weak self] error in
+            guard let self else { return }
+            if let error {
+                let message = (error as NSError).description
+                Diag.error("Failed to open system AutoFill settings [message: \(message)]")
+                _presenterForModals.showErrorAlert(error)
             } else {
-                Diag.error("Failed to open system AutoFill settings, falling back to online guide")
-                urlOpener?.open(url: URL.AppHelp.autoFillSetupGuide)
+                startAutoFillCheckTimer()
             }
         }
     }
