@@ -42,12 +42,13 @@ extension DatabaseViewerCoordinator {
             switch action {
             case #selector(kpmReloadDatabase),
                 #selector(kpmLockDatabase),
-                #selector(kpmExportDatabaseToCSV),
-                #selector(kmpImportDatabaseFromApplePasswordsCSV),
+                #selector(kpmExportDatabaseToCSV):
+                return true
+            case #selector(kmpImportDatabaseFromApplePasswordsCSV),
                 #selector(kmpImportDatabaseFromBitwardenJSON),
                 #selector(kmpImportDatabaseFromEnpassJSON),
                 #selector(kmpImportDatabaseFromOnePassword1PUX):
-                return true
+                return permissions.contains(.importCredentials)
             case #selector(kpmShowPasswordAudit):
                 return permissions.contains(.auditPasswords)
             case #selector(kpmDownloadFavicons):

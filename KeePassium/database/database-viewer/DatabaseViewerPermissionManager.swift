@@ -24,6 +24,7 @@ enum DatabaseViewerPermissionManager {
         case reorderItems
         case printDatabase
         case auditPasswords
+        case importCredentials
         case downloadFavicons
         case changeMasterKey
         case changeEncryptionSettings
@@ -61,6 +62,9 @@ enum DatabaseViewerPermissionManager {
         permissions.remove(
             .reorderItems,
             if: group.isSmartGroup || isGroupEmpty || isGroupSorted || !permissions.contains(.editItem))
+        permissions.remove(
+            .importCredentials,
+            if: !permissions.contains(.createGroup) || !permissions.contains(.createEntry))
         trimManagedPermissions(&permissions)
     }
 
@@ -108,6 +112,8 @@ enum DatabaseViewerPermissionManager {
 
         result.insert(.moveItem, if: !group.isRoot)
         result.remove(.moveItem, if: (group is Group1) && isRecycleBin)
+
+        result.insert(.importCredentials, if: (group is Group2))
 
         result.insert(.selectItems)
         result.insert(.reorderItems)
