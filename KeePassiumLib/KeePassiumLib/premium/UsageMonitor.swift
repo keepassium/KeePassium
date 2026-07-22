@@ -55,8 +55,7 @@ public class UsageMonitor {
              .subscribed:
             return false
         case .lapsed,
-             .freeLightUse,
-             .freeHeavyUse,
+             .free,
              .fallback:
             return true
         }

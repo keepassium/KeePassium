@@ -21,11 +21,9 @@ extension MainSettingsCoordinator {
         let fallbackStatus = getFallbackStatus(purchaseHistory)
 
         switch premiumManager.status {
-        case .initialGracePeriod, .freeHeavyUse:
-            let appUsageDescription = getAppUsageDescription()
-            return fallbackStatus ?? .free(description: appUsageDescription)
-        case .freeLightUse:
-            return fallbackStatus ?? .free(description: nil)
+        case .initialGracePeriod,
+             .free:
+            return fallbackStatus ?? SettingsPremiumState.free
         case .subscribed:
             guard let product = purchaseHistory.latestPremiumProduct else {
                 assertionFailure("Subscribed, but no product info")
@@ -46,40 +44,6 @@ extension MainSettingsCoordinator {
             }
             return fallbackStatus
         }
-    }
-
-    private func getAppUsageDescription() -> String? {
-        let usageMonitor = PremiumManager.shared.usageMonitor
-        guard usageMonitor.isEnabled else {
-            return nil
-        }
-
-        let monthlyUseDuration = usageMonitor.getAppUsageDuration(.perMonth)
-        let annualUseDuration = 12 * monthlyUseDuration
-        guard monthlyUseDuration > 5 * TimeInterval.minute else {
-            return nil
-        }
-        let formatter = getUsageTimeFormatter()
-        guard let monthlyUsage = formatter.string(from: monthlyUseDuration),
-              let annualUsage = formatter.string(from: annualUseDuration)
-        else {
-            return nil
-        }
-        let appUsageDescription = String.localizedStringWithFormat(
-            LString.appBeingUsefulTemplate,
-            monthlyUsage,
-            annualUsage)
-        return appUsageDescription
-    }
-
-    private func getUsageTimeFormatter() -> DateComponentsFormatter {
-        let timeFormatter = DateComponentsFormatter()
-        timeFormatter.allowedUnits = [.hour, .minute]
-        timeFormatter.collapsesLargestUnit = true
-        timeFormatter.includesTimeRemainingPhrase = false
-        timeFormatter.maximumUnitCount = 1
-        timeFormatter.unitsStyle = .full
-        return timeFormatter
     }
 
     private func getActiveSubscriptionDescription(product: InAppProduct, expiryDate: Date?) -> String {

@@ -8,6 +8,7 @@
 
 import Foundation
 import StoreKit
+import UIKit
 
 public enum InAppProduct: String, Codable {
     public enum Kind {
@@ -183,13 +184,10 @@ public class PremiumManager: NSObject {
 #if DEBUG
     private let gracePeriod: TimeInterval = 1 * .minute
 
-    private let lapsePeriod: TimeInterval = 2 * .minute
-
-    private let heavyUseThreshold: TimeInterval = 5 * .minute
+    private static let lapsePeriod: TimeInterval = 2 * .minute
 #else
     private let gracePeriod: TimeInterval = 2 * .day
-    private let lapsePeriod: TimeInterval = 2 * .day
-    private let heavyUseThreshold: TimeInterval = 8 * .hour / 12
+    private static let lapsePeriod: TimeInterval = 2 * .day
 #endif
 
     private var purchaseHistory = PurchaseHistory.empty
@@ -203,8 +201,7 @@ public class PremiumManager: NSObject {
         case subscribed
         case lapsed
         case fallback
-        case freeLightUse
-        case freeHeavyUse
+        case free
     }
 
     public var status: Status = .initialGracePeriod
@@ -220,8 +217,19 @@ public class PremiumManager: NSObject {
 
     private override init() {
         super.init()
-        reloadReceipt()
-        updateStatus(allowSubscriptionExpiration: true)
+        reloadReceipt(allowSubscriptionExpiration: true)
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(protectedDataDidBecomeAvailable),
+            name: UIApplication.protectedDataDidBecomeAvailableNotification,
+            object: nil
+        )
+    }
+
+    @objc private func protectedDataDidBecomeAvailable() {
+        Diag.debug("Reloading purchase history")
+        reloadReceipt(allowSubscriptionExpiration: false)
     }
 
     public func updateStatus() {
@@ -234,32 +242,7 @@ public class PremiumManager: NSObject {
         }
 
         let previousStatus = status
-        var wasStatusSet = false
-        if let expiryDate = purchaseHistory.latestPremiumExpiryDate {
-            if expiryDate.timeIntervalSinceNow > 0 {
-                status = .subscribed
-                wasStatusSet = true
-            } else if Date.now.timeIntervalSince(expiryDate) < lapsePeriod {
-                status = .lapsed
-                wasStatusSet = true
-            } else if purchaseHistory.premiumFallbackDate != nil {
-                status = .fallback
-                wasStatusSet = true
-            }
-        } else {
-            if gracePeriodRemaining > 0 {
-                status = .initialGracePeriod
-                wasStatusSet = true
-            }
-        }
-        if !wasStatusSet {
-            let appUsage = usageMonitor.getAppUsageDuration(.perMonth)
-            if appUsage < heavyUseThreshold {
-                status = .freeLightUse
-            } else {
-                status = .freeHeavyUse
-            }
-        }
+        status = Self._getStatus(purchaseHistory, on: Date.now, remainingGracePeriod: gracePeriodRemaining)
 
         if status != previousStatus {
             Diag.info("Premium status has changed [was: \(previousStatus), now: \(status)]")
@@ -267,11 +250,34 @@ public class PremiumManager: NSObject {
         }
     }
 
+    internal static func _getStatus(
+        _ purchaseHistory: PurchaseHistory,
+        on date: Date,
+        remainingGracePeriod: TimeInterval = 0
+    ) -> Status {
+        if let expiryDate = purchaseHistory.latestPremiumExpiryDate {
+            if expiryDate > date {
+                return .subscribed
+            }
+            if date.timeIntervalSince(expiryDate) < lapsePeriod {
+                return .lapsed
+            }
+            if purchaseHistory.premiumFallbackDate != nil {
+                return .fallback
+            }
+        } else {
+            if remainingGracePeriod > 0 {
+                return .initialGracePeriod
+            }
+        }
+        return .free
+    }
+
     public func getPurchaseHistory() -> PurchaseHistory {
         return purchaseHistory
     }
 
-    public func reloadReceipt() {
+    public func reloadReceipt(allowSubscriptionExpiration: Bool = false) {
         let oldPurchaseHistory = purchaseHistory
         if AppGroup.isMainApp {
             let receiptAnalyzer = ReceiptAnalyzer()
@@ -292,7 +298,7 @@ public class PremiumManager: NSObject {
 
         if purchaseHistory != oldPurchaseHistory {
             Diag.info("Purchase history updated")
-            notifyStatusChanged()
+            updateStatus(allowSubscriptionExpiration: allowSubscriptionExpiration)
         }
     }
 
@@ -355,7 +361,7 @@ public class PremiumManager: NSObject {
     }
 
     public func startObservingTransactions() {
-        reloadReceipt()
+        reloadReceipt(allowSubscriptionExpiration: false)
         SKPaymentQueue.default().add(self)
     }
 
@@ -407,7 +413,7 @@ extension PremiumManager: SKPaymentTransactionObserver {
         _ queue: SKPaymentQueue,
         updatedTransactions transactions: [SKPaymentTransaction]
     ) {
-        reloadReceipt()
+        reloadReceipt(allowSubscriptionExpiration: false)
         for transaction in transactions {
             switch transaction.transactionState {
             case .purchased:
@@ -438,8 +444,7 @@ extension PremiumManager: SKPaymentTransactionObserver {
     public func paymentQueueRestoreCompletedTransactionsFinished(_ queue: SKPaymentQueue) {
         ReceiptAnalyzer.logPurchaseHistory()
         Diag.debug("Finished restoring purchases")
-        reloadReceipt()
-        updateStatus(allowSubscriptionExpiration: false)
+        reloadReceipt(allowSubscriptionExpiration: false)
         delegate?.purchaseRestoringFinished(in: self)
     }
 
@@ -470,8 +475,7 @@ extension PremiumManager: SKPaymentTransactionObserver {
         Diag.info("IAP purchase update [date: \(transactionDate), product: \(productID)]")
         queue.finishTransaction(transaction)
 
-        reloadReceipt()
-        updateStatus(allowSubscriptionExpiration: false)
+        reloadReceipt(allowSubscriptionExpiration: false)
         delegate?.purchaseSucceeded(product, skProduct: skProduct, in: self)
     }
 

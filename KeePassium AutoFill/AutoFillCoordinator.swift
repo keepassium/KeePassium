@@ -118,10 +118,26 @@ class AutoFillCoordinator: BaseCoordinator {
 
         log.trace("Coordinator is preparing")
         let premiumManager = PremiumManager.shared
-        premiumManager.reloadReceipt()
-        premiumManager.usageMonitor.startInterval()
+        whenProtectedDataBecomesAvailable { [weak self] in
+            guard let self else { return }
+            PremiumManager.shared.reloadReceipt()
+            premiumManager.usageMonitor.startInterval()
+            _databasePickerCoordinator.refresh(animated: true, reloadInfo: true)
+        }
         watchdog.didBecomeActive()
         isServicesInitialized = true
+    }
+
+    private func whenProtectedDataBecomesAvailable(_ callback: @escaping () -> Void) {
+        if Keychain.shared.isDataAvailable() {
+            log.debug("Protected data is available")
+            DispatchQueue.main.async(execute: callback)
+        } else {
+            log.debug("Protected data is locked; polling for availability")
+            DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                self?.whenProtectedDataBecomesAvailable(callback)
+            }
+        }
     }
 
     override func start() {

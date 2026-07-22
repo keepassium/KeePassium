@@ -8,6 +8,7 @@
 
 import CryptoKit
 import LocalAuthentication
+import OSLog
 
 public enum KeychainError: LocalizedError {
     case generic(code: Int)
@@ -37,6 +38,7 @@ public enum KeychainError: LocalizedError {
 }
 
 public class Keychain {
+    let log = Logger(subsystem: "com.keepassium", category: "Keychain")
     public static let shared = Keychain()
 
     private static let accessGroup: String? = nil
@@ -56,6 +58,7 @@ public class Keychain {
     private let premiumPurchaseHistory = "premiumPurchaseHistory"
     private let deviceBootTimestamp = "deviceBootTimestamp"
     private let userActivityTimestamp = "userActivityTimestamp"
+    private let dataLockedFlag = "dataLockedFlag"
 
     private let premiumExpiryDateAccount = "premiumExpiryDate"
     private let premiumProductAccount = "premiumProductID"
@@ -66,6 +69,7 @@ public class Keychain {
     private var hasWarnedAboutMissingMemoryProtectionKey = false
 
     private init() {
+        log.debug("initializing keychain")
         maybeUpgradeKeychainFormat()
 
         let hasMemoryProtectionKeyDisappeared =
@@ -701,6 +705,18 @@ public extension Keychain {
 
     func removeRecentAutoFillEntry() throws {
         try remove(service: .recentAutoFillEntry, account: Self.recentAutoFillEntryAccount)
+    }
+}
+
+extension Keychain {
+    public func isDataAvailable() -> Bool {
+        var query = makeQuery(service: .general, account: dataLockedFlag)
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
+        let context = LAContext()
+        context.interactionNotAllowed = true
+        query[kSecUseAuthenticationContext as String] = context
+        let code = SecItemCopyMatching(query as CFDictionary, nil)
+        return code != errSecInteractionNotAllowed
     }
 }
 

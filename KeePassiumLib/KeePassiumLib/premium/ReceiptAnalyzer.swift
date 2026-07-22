@@ -15,6 +15,31 @@ private let dateFormatter: DateFormatter = {
     return dateFormatter
 }()
 
+public protocol PurchaseInfo {
+    var productIdentifier: String { get }
+    var purchaseDate: Date { get }
+    var subscriptionExpirationDate: Date? { get }
+    var cancellationDate: Date? { get }
+    var subscriptionTrialPeriod: Bool { get }
+    var subscriptionIntroductoryPricePeriod: Bool { get }
+    var isRenewableSubscription: Bool { get }
+}
+
+public protocol PurchaseReceipt {
+    associatedtype Purchase: PurchaseInfo
+    var purchases: [Purchase] { get }
+    var autoRenewablePurchases: [Purchase] { get }
+    func filterPurchases(withProductIdentifier productIdentifier: String) -> [Purchase]
+}
+
+extension InAppPurchase: PurchaseInfo {}
+
+extension InAppReceipt: PurchaseReceipt {
+    public func filterPurchases(withProductIdentifier productIdentifier: String) -> [InAppPurchase] {
+        return purchases(ofProductIdentifier: productIdentifier)
+    }
+}
+
 public struct PurchaseHistory: Codable, Equatable {
     enum CodingKeys: String, CodingKey {
         case containsTrial
@@ -128,7 +153,7 @@ class ReceiptAnalyzer {
             return to.timeIntervalSince(from)
         }
 
-        init?(fromSubscription subscription: InAppPurchase) {
+        init?(fromSubscription subscription: some PurchaseInfo) {
             assert(subscription.isRenewableSubscription)
             guard let expiryDate = subscription.subscriptionExpirationDate else {
                 assertionFailure()
@@ -200,15 +225,7 @@ class ReceiptAnalyzer {
 
         do {
             let receipt = try InAppReceipt.localReceipt()
-            guard receipt.hasPurchases else {
-                return PurchaseHistory.empty
-            }
-
-            var purchaseHistory = PurchaseHistory.empty
-            processSubscriptionPurchases(receipt, &purchaseHistory)
-            processVersionPurchases(receipt, &purchaseHistory)
-            processLifetimePurchases(receipt, &purchaseHistory)
-            return purchaseHistory
+            return processPurchaseHistory(from: receipt)
         } catch {
             if ProcessInfo.isCatalystApp {
                 Diag.info("Catalyst app without App Store receipt, assuming beta version")
@@ -219,12 +236,27 @@ class ReceiptAnalyzer {
         }
     }
 
-    private func processLifetimePurchases(
-        _ receipt: InAppReceipt,
+    func processPurchaseHistory<R: PurchaseReceipt>(
+        from receipt: R,
+        currentDate: Date = .now
+    ) -> PurchaseHistory {
+        guard !receipt.purchases.isEmpty else {
+            return PurchaseHistory.empty
+        }
+
+        var purchaseHistory = PurchaseHistory.empty
+        processSubscriptionPurchases(receipt, &purchaseHistory)
+        processVersionPurchases(receipt, currentDate: currentDate, &purchaseHistory)
+        processLifetimePurchases(receipt, &purchaseHistory)
+        return purchaseHistory
+    }
+
+    private func processLifetimePurchases<R: PurchaseReceipt>(
+        _ receipt: R,
         _ purchaseHistory: inout PurchaseHistory
     ) {
         for lifetimeProduct in InAppProduct.allForever {
-            let productPurchases = receipt.purchases(ofProductIdentifier: lifetimeProduct.rawValue)
+            let productPurchases = receipt.filterPurchases(withProductIdentifier: lifetimeProduct.rawValue)
             for purchase in productPurchases {
                 guard purchase.cancellationDate == nil else {
                     continue
@@ -241,8 +273,9 @@ class ReceiptAnalyzer {
         }
     }
 
-    private func processVersionPurchases(
-        _ receipt: InAppReceipt,
+    private func processVersionPurchases<R: PurchaseReceipt>(
+        _ receipt: R,
+        currentDate: Date,
         _ purchaseHistory: inout PurchaseHistory
     ) {
         guard let purchasedVersion = getLatestPurchasedVersion(receipt) else {
@@ -266,7 +299,7 @@ class ReceiptAnalyzer {
             return
         }
 
-        let isSubscriptionActive = (subscriptionExpiryDate.timeIntervalSinceNow > 0)
+        let isSubscriptionActive = (subscriptionExpiryDate > currentDate)
         if isSubscriptionActive {
             purchaseHistory.premiumFallbackDate = Date.max(
                 purchaseHistory.premiumFallbackDate,
@@ -289,7 +322,7 @@ class ReceiptAnalyzer {
         }
     }
 
-    private func getLatestPurchasedVersion(_ receipt: InAppReceipt) -> InAppPurchase? {
+    private func getLatestPurchasedVersion<R: PurchaseReceipt>(_ receipt: R) -> R.Purchase? {
         let versionPurchases = receipt.purchases.filter { purchase in
             guard purchase.cancellationDate == nil else { return false }
             guard let product = InAppProduct(rawValue: purchase.productIdentifier) else {
@@ -304,8 +337,8 @@ class ReceiptAnalyzer {
         return latestPurchasedVersion
     }
 
-    private func processSubscriptionPurchases(
-        _ receipt: InAppReceipt,
+    private func processSubscriptionPurchases<R: PurchaseReceipt>(
+        _ receipt: R,
         _ purchaseHistory: inout PurchaseHistory
     ) {
         purchaseHistory.containsTrial = receipt.autoRenewablePurchases.contains {
@@ -331,14 +364,14 @@ class ReceiptAnalyzer {
         }
     }
 
-    private func getLatestExpiringSubscription(_ validSubscriptions: [InAppPurchase]) -> InAppPurchase? {
+    private func getLatestExpiringSubscription<P: PurchaseInfo>(_ validSubscriptions: [P]) -> P? {
         let subscriptionsRecentToOld = validSubscriptions
             .filter { $0.subscriptionExpirationDate != nil }
             .sorted { $0.subscriptionExpirationDate! > $1.subscriptionExpirationDate! }
         return subscriptionsRecentToOld.first
     }
 
-    private func getSubscriptionFallbackDate(_ validSubscriptions: [InAppPurchase]) -> Date? {
+    private func getSubscriptionFallbackDate<P: PurchaseInfo>(_ validSubscriptions: [P]) -> Date? {
         let sortedSubscriptions = validSubscriptions
             .sorted { $0.purchaseDate > $1.purchaseDate }
         var subscriptionIterator = sortedSubscriptions.makeIterator()

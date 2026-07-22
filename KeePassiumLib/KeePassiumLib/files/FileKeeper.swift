@@ -7,6 +7,7 @@
 //  For commercial licensing, please contact the author.
 
 import UIKit
+import OSLog
 
 public enum FileKeeperError: LocalizedError {
     case openError(reason: String)
@@ -38,6 +39,7 @@ public protocol FileKeeperDelegate: AnyObject {
 }
 
 public class FileKeeper {
+    let log = Logger(subsystem: "com.keepassium", category: "FileKeeper")
     public static let shared = FileKeeper()
 
     public weak var delegate: FileKeeperDelegate?
@@ -100,6 +102,19 @@ public class FileKeeper {
 
         deleteExpiredBackupFiles(completion: nil)
         deleteTemporaryFiles()
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(protectedDataDidBecomeAvailable),
+            name: UIApplication.protectedDataDidBecomeAvailableNotification,
+            object: nil
+        )
+    }
+
+    @objc private func protectedDataDidBecomeAvailable() {
+        Diag.debug("Refreshing file list")
+        log.debug("Protected data did become available")
+        FileKeeperNotifier.notifyFileListUpdated()
     }
 
     private static func getDocumentsDirectoryURL() -> URL {

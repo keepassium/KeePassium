@@ -9,7 +9,7 @@
 import Foundation
 
 enum SettingsPremiumState {
-    case free(description: String?)
+    case free
     case fallback(description: String)
     case active(description: String, isSubscription: Bool)
     case prepaid
