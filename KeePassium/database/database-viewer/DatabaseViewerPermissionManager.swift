@@ -80,6 +80,7 @@ enum DatabaseViewerPermissionManager {
         permissions.remove(.downloadFavicons, if: !ManagedAppConfig.shared.isFaviconDownloadAllowed)
         permissions.remove(.changeEncryptionSettings, if: !ManagedAppConfig.shared.isDatabaseEncryptionSettingsAllowed)
         permissions.remove(.printDatabase, if: !ManagedAppConfig.shared.isDatabasePrintAllowed)
+        permissions.remove(.importCredentials, if: !ManagedAppConfig.shared.isCredentialImportAllowed)
     }
 
     private static func gatherPermissions(

@@ -45,6 +45,7 @@ public final class ManagedAppConfig: NSObject {
         case minimumDatabasePasswordLength
         case requireAppPasscodeSet
         case allowPasswordAudit
+        case allowCredentialImport
         case allowFaviconDownload
         case allowDatabaseEncryptionSettings
         case allowDatabasePrint
@@ -168,6 +169,7 @@ extension ManagedAppConfig {
              .hideAppLockSetupReminder,
              .requireAppPasscodeSet,
              .allowPasswordAudit,
+             .allowCredentialImport,
              .allowFaviconDownload,
              .allowDatabaseEncryptionSettings,
              .allowDatabasePrint,
@@ -245,6 +247,7 @@ extension ManagedAppConfig {
              .hideAppLockSetupReminder,
              .requireAppPasscodeSet,
              .allowPasswordAudit,
+             .allowCredentialImport,
              .allowFaviconDownload,
              .allowDatabaseEncryptionSettings,
              .allowDatabasePrint,

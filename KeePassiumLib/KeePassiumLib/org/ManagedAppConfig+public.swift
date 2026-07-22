@@ -33,6 +33,10 @@ extension ManagedAppConfig {
         return getBoolIfLicensed(.allowPasswordAudit) ?? true
     }
 
+    public var isCredentialImportAllowed: Bool {
+        return getBoolIfLicensed(.allowCredentialImport) ?? true
+    }
+
     public var isFaviconDownloadAllowed: Bool {
         return getBoolIfLicensed(.allowFaviconDownload) ?? true
     }
