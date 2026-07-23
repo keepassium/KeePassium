@@ -32,6 +32,16 @@ extension LString {
         value: "1Password (.1pux)",
         comment: "Name of 1Password's 1PUX file format"
     )
+    public static let importBitwardenAdditionalPasskeyTitleTemplate = NSLocalizedString(
+        "[Import/Bitwarden/AdditionalPasskey/title]",
+        value: "%@ (passkey)",
+        comment: "Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String]"
+    )
+    public static let importBitwardenAdditionalPasskeyNotesTemplate = NSLocalizedString(
+        "[Import/Bitwarden/AdditionalPasskey/notes]",
+        value: "This is an additional passkey for \"%@\", imported from Bitwarden.",
+        comment: "Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String]"
+    )
 }
 
 extension LString.Error {

@@ -43,6 +43,16 @@ public class BitwardenImporter {
         let username: String?
         let password: String?
         let totp: String?
+        let fido2Credentials: [BitwardenFIDO2Credential]?
+    }
+
+    private struct BitwardenFIDO2Credential: Decodable {
+        let credentialId: String?
+        let keyValue: String?
+        let rpId: String?
+        let userHandle: String?
+        let userName: String?
+        let userDisplayName: String?
     }
 
     private struct BitwardenURI: Decodable {
@@ -129,6 +139,8 @@ public class BitwardenImporter {
     }
 
     private static let dateFormatter = ISO8601DateFormatter()
+    private static let privateKeyPEMHeader = "-----BEGIN PRIVATE KEY-----"
+    private static let privateKeyPEMFooter = "-----END PRIVATE KEY-----"
 
     public init() {}
 
@@ -194,9 +206,15 @@ public class BitwardenImporter {
                     continue
                 }
 
+                var additionalEntries: [Entry] = []
                 switch itemType {
                 case .login:
-                    processLoginItem(item: item, entry: entry)
+                    additionalEntries = processLoginItem(
+                        item: item,
+                        entry: entry,
+                        parentGroup: parentGroup,
+                        hasFolder: hasFolder
+                    )
 
                 case .secureNote:
                     break
@@ -260,6 +278,7 @@ public class BitwardenImporter {
 
                 if !hasFolder {
                     entries.append(entry)
+                    entries.append(contentsOf: additionalEntries)
                 }
             }
 
@@ -273,8 +292,13 @@ public class BitwardenImporter {
         }
     }
 
-    private func processLoginItem(item: BitwardenItem, entry: Entry) {
-        guard let login = item.login else { return }
+    private func processLoginItem(
+        item: BitwardenItem,
+        entry: Entry,
+        parentGroup: Group,
+        hasFolder: Bool
+    ) -> [Entry] {
+        guard let login = item.login else { return [] }
 
         entry.rawUserName = login.username ?? ""
         entry.rawPassword = login.password ?? ""
@@ -296,6 +320,140 @@ public class BitwardenImporter {
                 entry.setField(name: "TOTP", value: totp, isProtected: true)
             }
         }
+
+        return processPasskeys(
+            login: login,
+            item: item,
+            mainEntry: entry,
+            parentGroup: parentGroup,
+            hasFolder: hasFolder
+        )
+    }
+
+    private func processPasskeys(
+        login: BitwardenLogin,
+        item: BitwardenItem,
+        mainEntry: Entry,
+        parentGroup: Group,
+        hasFolder: Bool
+    ) -> [Entry] {
+        guard let passkeys = login.fido2Credentials, !passkeys.isEmpty else { return [] }
+
+        let validatedPasskeys = passkeys.compactMap { validatedPasskeyFields(from: $0, login: login, item: item) }
+        guard let firstPasskey = validatedPasskeys.first else { return [] }
+        apply(firstPasskey, to: mainEntry)
+        guard validatedPasskeys.count > 1 else { return [] }
+
+        let titleReference = fieldReference(EntryField.title, in: mainEntry)
+        let userNameReference = fieldReference(EntryField.userName, in: mainEntry)
+        let urlReference = fieldReference(EntryField.url, in: mainEntry)
+        return validatedPasskeys.dropFirst().map { passkeyFields in
+            let passkeyEntry = parentGroup.createEntry(detached: !hasFolder)
+            passkeyEntry.rawTitle = String.localizedStringWithFormat(
+                LString.importBitwardenAdditionalPasskeyTitleTemplate,
+                titleReference
+            )
+            passkeyEntry.rawUserName = userNameReference
+            passkeyEntry.rawURL = urlReference
+            passkeyEntry.rawNotes = String.localizedStringWithFormat(
+                LString.importBitwardenAdditionalPasskeyNotesTemplate,
+                titleReference
+            )
+            apply(passkeyFields, to: passkeyEntry)
+            passkeyEntry.touch(.modified)
+            return passkeyEntry
+        }
+    }
+
+    private struct PasskeyFields {
+        let credentialID: String
+        let privateKeyPEM: String
+        let relyingParty: String
+        let userHandle: String
+        let username: String
+    }
+
+    private func validatedPasskeyFields(
+        from passkey: BitwardenFIDO2Credential,
+        login: BitwardenLogin,
+        item: BitwardenItem
+    ) -> PasskeyFields? {
+        guard let credentialID = passkeyCredentialID(from: passkey.credentialId),
+              let privateKeyPEM = passkeyPrivateKeyPEM(from: passkey.keyValue),
+              let relyingParty = passkey.rpId, !relyingParty.isEmpty,
+              let userHandle = passkey.userHandle, !userHandle.isEmpty,
+              let username = passkeyUsername(from: passkey, login: login, item: item), !username.isEmpty
+        else {
+            Diag.warning("Skipping incomplete Bitwarden passkey")
+            return nil
+        }
+        return PasskeyFields(
+            credentialID: credentialID,
+            privateKeyPEM: privateKeyPEM,
+            relyingParty: relyingParty,
+            userHandle: userHandle,
+            username: username
+        )
+    }
+
+    private func apply(_ fields: PasskeyFields, to entry: Entry) {
+        entry.setField(name: EntryField.passkeyCredentialID, value: fields.credentialID, isProtected: true)
+        entry.setField(name: EntryField.passkeyPrivateKeyPEM, value: fields.privateKeyPEM, isProtected: true)
+        entry.setField(name: EntryField.passkeyRelyingParty, value: fields.relyingParty, isProtected: false)
+        entry.setField(name: EntryField.passkeyUserHandle, value: fields.userHandle, isProtected: true)
+        entry.setField(name: EntryField.passkeyUsername, value: fields.username, isProtected: false)
+    }
+
+    private func passkeyCredentialID(from credentialID: String?) -> String? {
+        guard let credentialID, !credentialID.isEmpty else { return nil }
+
+        if credentialID.hasPrefix("b64.") {
+            let encodedCredentialID = String(credentialID.dropFirst(4))
+            guard let credentialData = Data(base64URLEncoded: encodedCredentialID), !credentialData.isEmpty else {
+                return nil
+            }
+            return credentialData.base64URLEncodedString()
+        }
+
+        let normalizedCredentialID = credentialID.filter { !$0.isWhitespace && $0 != "-" }
+        guard !normalizedCredentialID.isEmpty,
+              let credentialData = ByteArray(hexString: normalizedCredentialID)?.asData
+        else {
+            return nil
+        }
+        return credentialData.base64URLEncodedString()
+    }
+
+    private func passkeyPrivateKeyPEM(from keyValue: String?) -> String? {
+        guard let keyValue, !keyValue.isEmpty,
+              let privateKeyData = Data(base64URLEncoded: keyValue)
+        else {
+            return nil
+        }
+        let base64Body = privateKeyData.base64EncodedString(
+            options: [.lineLength64Characters, .endLineWithLineFeed]
+        )
+        return [Self.privateKeyPEMHeader, base64Body, Self.privateKeyPEMFooter].joined(separator: "\n")
+    }
+
+    private func passkeyUsername(
+        from passkey: BitwardenFIDO2Credential,
+        login: BitwardenLogin,
+        item: BitwardenItem
+    ) -> String? {
+        return [passkey.userName, login.username, passkey.userDisplayName, item.name]
+            .compactMap { $0 }
+            .first { !$0.isEmpty }
+    }
+
+    private func fieldReference(_ fieldName: String, in entry: Entry) -> String {
+        guard let field = entry.getField(fieldName),
+              let fieldReference = EntryFieldReference.make(for: field, in: entry)
+        else {
+            assertionFailure("Failed to create field reference")
+            return ""
+        }
+        return fieldReference
     }
 
     private func processCardItem(item: BitwardenItem, entry: Entry) {
