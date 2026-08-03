@@ -461,6 +461,7 @@ extension EntryFileViewerVC: UITableViewDragDelegate {
 
         let attachment = attachments[indexPath.row]
         let type = UTType(filenameExtension: (attachment.name as NSString).pathExtension)
+            ?? UTType.data
         do {
             let data: ByteArray
             if attachment.isCompressed {
@@ -468,7 +469,7 @@ extension EntryFileViewerVC: UITableViewDragDelegate {
             } else {
                 data = attachment.data
             }
-            let itemProvider = NSItemProvider(item: data.asData as NSData, typeIdentifier: type?.identifier)
+            let itemProvider = NSItemProvider(item: data.asData as NSData, typeIdentifier: type.identifier)
             itemProvider.suggestedName = attachment.name
             return [UIDragItem(itemProvider: itemProvider)]
         } catch {
