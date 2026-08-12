@@ -173,23 +173,45 @@ public class BitwardenImporter {
                 }
             }
 
-            var groups: [String: Group] = [:]
+            var topLevelGroups: [Group] = []
+            var groupsByPath: [String: Group] = [:]
             var entries: [Entry] = []
+
+            func getOrCreateGroup(for folderPath: String) -> Group? {
+                let pathComponents = folderPath.split(separator: "/").map(String.init)
+                guard !pathComponents.isEmpty else { return nil }
+
+                var parentGroup = group
+                var currentPath = ""
+
+                for component in pathComponents {
+                    currentPath = currentPath.isEmpty ? component : currentPath + "/" + component
+
+                    if let existingGroup = groupsByPath[currentPath] {
+                        parentGroup = existingGroup
+                        continue
+                    }
+
+                    let isTopLevel = parentGroup === group
+                    let newGroup = parentGroup.createGroup(detached: isTopLevel)
+                    newGroup.name = component
+                    groupsByPath[currentPath] = newGroup
+                    if isTopLevel {
+                        topLevelGroups.append(newGroup)
+                    }
+                    parentGroup = newGroup
+                }
+
+                return parentGroup
+            }
 
             for item in vault.items {
                 let parentGroup: Group
                 let hasFolder: Bool
                 if let folderId = item.folderId,
                    let folderName = folders[folderId],
-                   !folderName.isEmpty {
-                    if let existingGroup = groups[folderName] {
-                        parentGroup = existingGroup
-                    } else {
-                        let subgroup = group.createGroup(detached: true)
-                        subgroup.name = folderName
-                        groups[folderName] = subgroup
-                        parentGroup = subgroup
-                    }
+                   let folderGroup = getOrCreateGroup(for: folderName) {
+                    parentGroup = folderGroup
                     hasFolder = true
                 } else {
                     parentGroup = group
@@ -282,7 +304,7 @@ public class BitwardenImporter {
                 }
             }
 
-            return (entries, Array(groups.values))
+            return (entries, topLevelGroups)
         } catch let decodingError as DecodingError {
             Diag.error("Failed to decode Bitwarden JSON: \(decodingError)")
             throw ImportError.parsingFailed(decodingError.localizedDescription)

@@ -61,11 +61,18 @@ extension DatabaseViewerCoordinator {
             do {
                 let (entries, groups) = try provider(fileURL, currentGroup)
 
+                var incomingEntryCount = entries.count
+                groups.forEach { group in
+                    group.applyToAllChildren(groupHandler: nil, entryHandler: { _ in
+                        incomingEntryCount += 1
+                    })
+                }
+
                 let alert = UIAlertController(
                     title: fileURL.lastPathComponent,
                     message: String.localizedStringWithFormat(
                         LString.importEntriesCountTemplate,
-                        entries.count + groups.map({ $0.entries.count }).reduce(0, +)
+                        incomingEntryCount
                     ),
                     preferredStyle: .alert
                 )
