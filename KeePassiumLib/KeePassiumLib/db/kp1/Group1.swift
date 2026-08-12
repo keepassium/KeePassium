@@ -66,6 +66,13 @@ public class Group1: Group {
         canExpire = false
     }
 
+    override public var estimatedByteCount: Int {
+        return super.estimatedByteCount
+            + MemoryLayout<Group1ID>.size
+            + MemoryLayout<Int16>.size
+            + MemoryLayout<Int32>.size
+    }
+
     override public func isNameReserved(name: String) -> Bool {
         return name == Group1.backupGroupName
     }

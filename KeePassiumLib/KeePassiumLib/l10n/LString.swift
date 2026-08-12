@@ -36,6 +36,11 @@ public enum LString {
             bundle: Bundle.framework,
             value: "Cannot open database file",
             comment: "Error message")
+        public static let failedToCreateDatabaseBackup = NSLocalizedString(
+            "[Database/Backup/Error] Failed to create a backup copy",
+            bundle: Bundle.framework,
+            value: "Failed to create a backup copy",
+            comment: "Error message shown when a required database backup cannot be created")
         public static let cannotOpenKeyFile = NSLocalizedString(
             "[Database/Load/Error] Cannot open key file",
             bundle: Bundle.framework,

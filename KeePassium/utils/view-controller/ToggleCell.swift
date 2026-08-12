@@ -1,5 +1,5 @@
 //  KeePassium Password Manager
-//  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
+//  Copyright © 2018-2026 KeePassium Labs <info@keepassium.com>
 //
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
@@ -14,10 +14,9 @@ final class ToggleCell: UICollectionViewListCell {
     private var itemConfig: Config!
     private weak var toggleSwitch: UISwitch?
 
-    static func makeRegistration() -> UICollectionView.CellRegistration<ToggleCell, SettingsItem> {
-        return UICollectionView.CellRegistration<ToggleCell, SettingsItem> {
-            cell, indexPath, item in
-            guard case let .toggle(itemConfig) = item else { assertionFailure(); return }
+    static func makeRegistration() -> UICollectionView.CellRegistration<ToggleCell, Config> {
+        return UICollectionView.CellRegistration<ToggleCell, Config> {
+            cell, _, itemConfig in
             cell.configure(with: itemConfig)
         }
     }
@@ -26,7 +25,10 @@ final class ToggleCell: UICollectionViewListCell {
         self.itemConfig = itemConfig
         var contentConfig = UIListContentConfiguration.cell()
         contentConfig.text = itemConfig.title
+        contentConfig.textProperties.font = .preferredFont(forTextStyle: .body)
         contentConfig.secondaryText = itemConfig.subtitle
+        contentConfig.secondaryTextProperties.font = .preferredFont(forTextStyle: .footnote)
+        contentConfig.secondaryTextProperties.color = .secondaryLabel
         contentConfig.image = itemConfig.image
         self.contentConfiguration = contentConfig
 
@@ -75,7 +77,7 @@ extension ToggleCell {
 }
 
 extension ToggleCell {
-    final class Config: SettingsItemConfig {
+    final class Config: ListItemConfig {
         var isOn: Bool
         var handler: Handler?
 
@@ -99,7 +101,7 @@ extension ToggleCell {
             )
         }
 
-        override func isEqual(_ another: SettingsItemConfig?) -> Bool {
+        override func isEqual(_ another: ListItemConfig?) -> Bool {
             guard let another = another as? Self else { return false }
             return super.isEqual(another)
                 && self.isOn == another.isOn

@@ -28,6 +28,7 @@ enum DatabaseViewerPermissionManager {
         case downloadFavicons
         case changeMasterKey
         case changeEncryptionSettings
+        case cleanupDatabase
     }
     typealias Permissions = Set<PermissionElement>
 
@@ -122,7 +123,8 @@ enum DatabaseViewerPermissionManager {
         result.insert(.auditPasswords)
         result.insert(.downloadFavicons)
         result.insert(.changeMasterKey)
-        result.insert(.changeEncryptionSettings)
+        result.insert(.changeEncryptionSettings, if: databaseFile.database is Database2)
+        result.insert(.cleanupDatabase)
         return result
     }
 

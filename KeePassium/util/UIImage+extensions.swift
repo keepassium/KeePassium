@@ -30,6 +30,7 @@ public enum SymbolName: String, Equatable {
     public static let appPasscode = Self.entryLeverKeypad
     public static let autoFill = Self.return
     public static let databaseBackup = Self.clockArrowCirclepath
+    public static let databaseCleanup = Self.arrowDownAndLineHorizontalAndArrowUp
     public static let fieldReference = Self.arrowRightCircle
     public static let largeType = Self.characterMagnify
     public static let managedParameter = Self.person2BadgeGearshape
@@ -62,6 +63,7 @@ public enum SymbolName: String, Equatable {
     case onboardingOpticID = "onboarding-opticid"
     case onboardingAutoFill = "onboarding-autofill"
 
+    case arrowDownAndLineHorizontalAndArrowUp = "arrow.down.and.line.horizontal.and.arrow.up"
     case arrowLeftAndRight = "arrow.left.and.right"
     case arrowRightCircle = "arrow.right.circle"
     case arrowshapeTurnUpForward = "arrowshape.turn.up.forward"

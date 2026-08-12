@@ -242,7 +242,7 @@ public class Entry1: Entry {
                     throw Database1.FormatError.prematureDataEnd
                 }
                 if binaryDesc.isNotEmpty {
-                    let att = Attachment(
+                    let att = Attachment1(
                         name: binaryDesc,
                         isCompressed: false,
                         data: binaryData)
@@ -299,7 +299,7 @@ public class Entry1: Entry {
         database?.delete(entry: copy)
     }
 
-    internal func getAttachment() -> Attachment? {
-        return attachments.first
+    internal func getAttachment() -> Attachment1? {
+        return attachments.first as? Attachment1
     }
 }

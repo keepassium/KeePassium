@@ -455,14 +455,14 @@ public class Database1: Database {
         }
     }
 
-    override public func delete(group: Group) {
+    override public func delete(group: Group, permanently: Bool = false) {
         guard let group = group as? Group1 else { fatalError() }
         guard let parentGroup = group.parent else {
             Diag.warning("Cannot delete group: no parent group")
             return
         }
 
-        if group === self.backupGroup {
+        if group === self.backupGroup || permanently {
             parentGroup.remove(group: group)
             self.backupGroup = nil
             Diag.info("Deleted Backup group")
@@ -486,8 +486,8 @@ public class Database1: Database {
         Diag.debug("Delete group OK")
     }
 
-    override public func delete(entry: Entry) {
-        if entry.isDeleted {
+    override public func delete(entry: Entry, permanently: Bool = false) {
+        if entry.isDeleted || permanently {
             entry.parent?.remove(entry: entry)
             return
         }
@@ -503,6 +503,6 @@ public class Database1: Database {
     }
 
     override public func makeAttachment(name: String, data: ByteArray) -> Attachment {
-        return Attachment(name: name, isCompressed: false, data: data)
+        return Attachment1(name: name, isCompressed: false, data: data)
     }
 }

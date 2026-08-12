@@ -59,6 +59,17 @@ public class CustomData2: Eraseable {
     }
 }
 
+extension CustomData2: SizeEstimating {
+    public var estimatedByteCount: Int {
+        return reduce(0) { result, item in
+            result
+            + item.key.utf8.count
+            + item.value.value.utf8.count
+            + (item.value.lastModificationTime != nil ? MemoryLayout<Date>.size : 0)
+        }
+    }
+}
+
 extension CustomData2 {
     func load(
         xml: AEXMLElement,

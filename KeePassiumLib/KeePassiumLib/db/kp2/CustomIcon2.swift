@@ -8,7 +8,7 @@
 
 import Foundation
 
-public class CustomIcon2: Eraseable {
+public class CustomIcon2: Eraseable, SizeEstimating {
     public static let maxSidePixels = CGFloat(120)
 
     public private(set) var uuid: UUID
@@ -17,6 +17,13 @@ public class CustomIcon2: Eraseable {
     public private(set) var lastModificationTime: Date?
     public var description: String {
         return "CustomIcon(UUID: \(uuid.uuidString), Data: \(data.count) bytes"
+    }
+
+    public var estimatedByteCount: Int {
+        return data.count
+            + (name?.utf8.count ?? 0)
+            + MemoryLayout.size(ofValue: uuid)
+            + (lastModificationTime != nil ? MemoryLayout.size(ofValue: lastModificationTime!) : 0)
     }
 
     init() {

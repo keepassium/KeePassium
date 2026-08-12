@@ -6,7 +6,7 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
-open class DatabaseItem: Taggable {
+open class DatabaseItem: Taggable, SizeEstimating {
     public enum TouchMode {
         case accessed
         case modified
@@ -22,6 +22,12 @@ open class DatabaseItem: Taggable {
 
     internal init(uuid: UUID) {
         self.uuid = uuid
+    }
+
+    public var estimatedByteCount: Int {
+        var size = MemoryLayout.size(ofValue: uuid)
+        size += tags.reduce(0) { $0 + $1.utf8.count }
+        return size
     }
 
     public func resolvingTags() -> [String] {

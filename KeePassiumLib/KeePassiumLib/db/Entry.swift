@@ -104,6 +104,22 @@ public class Entry: DatabaseItem, Eraseable {
 
     public var attachments: [Attachment]
 
+    override public var estimatedByteCount: Int {
+        var size = super.estimatedByteCount
+            + MemoryLayout<IconID>.size
+            + MemoryLayout<Date>.size
+            + MemoryLayout<Date>.size
+            + MemoryLayout<Date>.size
+            + MemoryLayout<Date>.size
+            + MemoryLayout<Bool>.size
+            + MemoryLayout<Bool>.size
+
+        fields.forEach {
+            size += $0.estimatedByteCount
+        }
+        return size
+    }
+
     public var description: String { return "Entry[\(rawTitle)]" }
 
     init(database: Database?, creationDate: Date = Date()) {
@@ -130,7 +146,8 @@ public class Entry: DatabaseItem, Eraseable {
     }
 
     public func erase() {
-        attachments.erase()
+        attachments.forEach { $0.erase() }
+        attachments.removeAll()
         fields.erase()
         populateStandardFields()
 

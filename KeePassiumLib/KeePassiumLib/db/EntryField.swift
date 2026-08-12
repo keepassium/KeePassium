@@ -8,7 +8,7 @@
 
 import Foundation
 
-public class EntryField: Eraseable, Codable {
+public class EntryField: Eraseable, SizeEstimating, Codable {
     public static let title    = "Title"
     public static let userName = "UserName"
     public static let password = "Password"
@@ -54,6 +54,9 @@ public class EntryField: Eraseable, Codable {
     }
     public var isProtected: Bool
 
+    public var estimatedByteCount: Int {
+        return name.utf8.count + value.utf8.count + MemoryLayout<Bool>.size
+    }
     public var visibleName: String {
         return Self.getVisibleName(for: name)
     }

@@ -1,5 +1,5 @@
 //  KeePassium Password Manager
-//  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
+//  Copyright © 2018-2026 KeePassium Labs <info@keepassium.com>
 //
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
@@ -11,10 +11,9 @@ import KeePassiumLib
 final class PickerCell: UICollectionViewListCell {
     private var itemConfig: Config!
 
-    static func makeRegistration() -> UICollectionView.CellRegistration<PickerCell, SettingsItem> {
-        return UICollectionView.CellRegistration<PickerCell, SettingsItem> {
-            cell, indexPath, item in
-            guard case let .picker(itemConfig) = item else { assertionFailure(); return }
+    static func makeRegistration() -> UICollectionView.CellRegistration<PickerCell, Config> {
+        return UICollectionView.CellRegistration<PickerCell, Config> {
+            cell, _, itemConfig in
             cell.configure(with: itemConfig)
         }
     }
@@ -53,7 +52,7 @@ extension PickerCell {
 }
 
 extension PickerCell {
-    final class Config: SettingsItemConfig {
+    final class Config: ListItemConfig {
         var value: String?
         var menu: UIMenu
 
@@ -70,7 +69,7 @@ extension PickerCell {
             super.init(title: title, subtitle: subtitle, image: image, isEnabled: isEnabled)
         }
 
-        override func isEqual(_ another: SettingsItemConfig?) -> Bool {
+        override func isEqual(_ another: ListItemConfig?) -> Bool {
             guard let another = another as? Self else { return false }
             return super.isEqual(another)
                 && self.value == another.value

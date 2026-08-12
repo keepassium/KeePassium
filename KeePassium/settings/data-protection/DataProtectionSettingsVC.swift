@@ -58,7 +58,7 @@ final class DataProtectionSettingsVC: BaseSettingsViewController<DataProtectionS
         fatalError("Not implemented")
     }
 
-    enum Section: SettingsSection {
+    enum Section: ListSection {
         case masterKeys
         case timeout
         case lockConditions

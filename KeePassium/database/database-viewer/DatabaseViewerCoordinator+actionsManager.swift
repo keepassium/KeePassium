@@ -59,6 +59,8 @@ extension DatabaseViewerCoordinator {
                 return permissions.contains(.changeMasterKey)
             case #selector(kpmShowEncryptionSettings):
                 return permissions.contains(.changeEncryptionSettings)
+            case #selector(kpmShowDatabaseCleanupTool):
+                return permissions.contains(.cleanupDatabase)
             case #selector(kpmCreateEntry):
                 return permissions.contains(.createEntry)
             case #selector(kpmCreateGroup):
@@ -240,11 +242,15 @@ extension DatabaseViewerCoordinator {
                 title: LString.titlePasswordAudit,
                 action: #selector(kpmShowPasswordAudit),
                 hotkey: .passwordAudit)
+            let databaseCleanupAction = UICommand(
+                title: LString.databaseCleanupTitle,
+                action: #selector(kpmShowDatabaseCleanupTool))
             let downloadFaviconsAction = UICommand(
                 title: LString.actionDownloadFavicons,
                 action: #selector(kpmDownloadFavicons))
             return UIMenu(inlineChildren: [
                 passwordAuditAction,
+                databaseCleanupAction,
                 downloadFaviconsAction,
             ])
         }
@@ -380,6 +386,9 @@ extension DatabaseViewerCoordinator {
         }
         @objc func kpmShowEncryptionSettings() {
             coordinator?._showEncryptionSettings()
+        }
+        @objc func kpmShowDatabaseCleanupTool() {
+            coordinator?._showDatabaseCleanupTool()
         }
         @objc func kpmCreateEntry() {
             coordinator?._showEntryCreator()

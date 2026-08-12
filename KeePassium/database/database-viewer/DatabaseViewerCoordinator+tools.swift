@@ -52,6 +52,23 @@ extension DatabaseViewerCoordinator: EncryptionSettingsCoordinatorDelegate {
     }
 }
 
+extension DatabaseViewerCoordinator: DatabaseCleanupCoordinatorDelegate {
+    internal func _showDatabaseCleanupTool(in viewController: UIViewController? = nil) {
+        let presenter = viewController ?? _presenterForModals
+        let modalRouter = NavigationRouter.createModal(style: .formSheet)
+        let cleanupCoordinator = DatabaseCleanupCoordinator(
+            databaseFile: _databaseFile,
+            router: modalRouter
+        )
+        cleanupCoordinator.delegate = self
+        cleanupCoordinator.start()
+        presenter.present(modalRouter, animated: true, completion: nil)
+        addChildCoordinator(cleanupCoordinator, onDismiss: { [weak self] _ in
+            self?.refresh()
+        })
+    }
+}
+
 extension DatabaseViewerCoordinator: PasswordAuditCoordinatorDelegate {
     internal func _showPasswordAudit(in viewController: UIViewController? = nil) {
         let presenter = viewController ?? _presenterForModals

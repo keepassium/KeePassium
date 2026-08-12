@@ -1136,14 +1136,14 @@ public class Database2: Database {
         )
     }
 
-    override public func delete(group: Group) {
+    override public func delete(group: Group, permanently: Bool = false) {
         guard let group = group as? Group2 else { fatalError() }
         guard let parentGroup = group.parent else {
             Diag.warning("Cannot delete group: no parent group")
             return
         }
 
-        let moveOnly = !group.isDeleted && meta.isRecycleBinEnabled
+        let moveOnly = (!group.isDeleted && meta.isRecycleBinEnabled) && !permanently
         if moveOnly,
            let backupGroup = getBackupGroup(createIfMissing: meta.isRecycleBinEnabled)
         {
@@ -1166,17 +1166,20 @@ public class Database2: Database {
                 entryHandler: { self.addDeletedObject(uuid: $0.uuid) })
             parentGroup.remove(group: group)
         }
-        Diag.debug("Delete group OK")
     }
 
-    override public func delete(entry: Entry) {
+    override public func delete(entry: Entry, permanently: Bool = false) {
         guard let parentGroup = entry.parent else {
             Diag.warning("Cannot delete entry: no parent group")
             return
         }
 
-        if entry.isDeleted {
-            Diag.debug("Already in Backup, removing permanently")
+        if entry.isDeleted || permanently {
+            if permanently {
+                Diag.debug("Removing the entry permanently")
+            } else {
+                Diag.debug("Already in Recycle Bin, removing permanently")
+            }
             addDeletedObject(uuid: entry.uuid)
             parentGroup.remove(entry: entry)
             return
@@ -1185,14 +1188,14 @@ public class Database2: Database {
         if meta.isRecycleBinEnabled,
            let backupGroup = getBackupGroup(createIfMissing: meta.isRecycleBinEnabled)
         {
+            Diag.debug("Moving entry to Recycle Bin")
             entry.move(to: backupGroup)
             entry.touch(.accessed)
         } else {
-            Diag.debug("Backup disabled, removing permanently.")
+            Diag.debug("Recycle Bin disabled, removing permanently.")
             addDeletedObject(uuid: entry.uuid)
             parentGroup.remove(entry: entry)
         }
-        Diag.debug("Delete entry OK")
     }
 
     override public func makeAttachment(name: String, data: ByteArray) -> Attachment {
@@ -1289,6 +1292,10 @@ public class Database2: Database {
                 (entry as! Entry2).enforceCustomIconUUID(isValid: knownIconUUIDs)
             }
         )
+    }
+
+    func eraseCustomData() {
+        meta.customData.erase()
     }
 }
 

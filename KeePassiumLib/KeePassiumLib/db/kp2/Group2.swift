@@ -57,6 +57,21 @@ public class Group2: Group {
         customData.erase()
     }
 
+    override public var estimatedByteCount: Int {
+        var size = super.estimatedByteCount
+        size += MemoryLayout.size(ofValue: isExpanded )
+        if customIconUUID != .ZERO { size += MemoryLayout<UUID>.size }
+        size += defaultAutoTypeSequence.utf8.count
+        if isSearchingEnabled != nil { size += MemoryLayout<Bool>.size }
+        if isAutoTypeEnabled != nil { size += MemoryLayout<Bool>.size }
+        size += MemoryLayout<UUID>.size
+        size += MemoryLayout.size(ofValue: usageCount)
+        size += MemoryLayout.size(ofValue: locationChangedTime)
+        if previousParentGroupUUID != .ZERO { size += MemoryLayout<UUID>.size }
+        size += customData.estimatedByteCount
+        return size
+    }
+
     override public func clone(makeNewUUID: Bool) -> Group {
         let copy = Group2(database: database)
         apply(to: copy, makeNewUUID: makeNewUUID)

@@ -49,7 +49,7 @@ final class AutoFillSettingsVC: BaseSettingsViewController<AutoFillSettingsVC.Se
         fatalError("Not implemented")
     }
 
-    enum Section: SettingsSection {
+    enum Section: ListSection {
         case setup(state: AutoFillState)
         case quickAutoFill
         case contextSaving

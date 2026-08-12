@@ -186,7 +186,7 @@ extension HardwareKeyPickerVC {
                 cell.accessibilityTraits.insert(.selected)
                 _focusTargetCell = cell
             }
-            cell.indentationWidth = ProcessInfo.isRunningOnMac ? 44 : 24
+            cell.applyStandardIndentation()
             cell.indentsAccessories = true
 
             cell.isUserInteractionEnabled = isEnabled

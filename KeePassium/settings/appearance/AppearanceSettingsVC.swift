@@ -37,7 +37,7 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
     }
 
     typealias Snapshot = NSDiffableDataSourceSnapshot<Section, SettingsItem>
-    enum Section: SettingsSection {
+    enum Section: ListSection {
         case icons
         case entryViewer
         case protectedFields

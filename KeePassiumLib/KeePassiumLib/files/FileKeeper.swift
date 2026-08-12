@@ -871,10 +871,11 @@ public class FileKeeper {
     let backupLatestSuffix = ".latest"
     let lastTimestampedSHA256Attribute = "lastTimestampedSHA256"
 
-    func makeBackup(nameTemplate: String, mode: BackupMode, contents: ByteArray) {
+    @discardableResult
+    func makeBackup(nameTemplate: String, mode: BackupMode, contents: ByteArray) -> Bool {
         guard !contents.isEmpty else {
             Diag.info("No data to backup.")
-            return
+            return false
         }
 
         var newlyTimestampedSHA256: ByteArray?
@@ -897,7 +898,7 @@ public class FileKeeper {
             mode: mode,
             timestamp: timestamp)
         else {
-            return
+            return false
         }
 
         let fileManager = FileManager.default
@@ -933,8 +934,10 @@ public class FileKeeper {
             case .timestamped:
                 Diag.info("Backup copy created OK")
             }
+            return true
         } catch {
             Diag.warning("Failed to make backup copy [error: \(error.localizedDescription)]")
+            return false
         }
     }
 

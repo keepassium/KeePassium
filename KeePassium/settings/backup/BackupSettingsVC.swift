@@ -36,7 +36,7 @@ final class BackupSettingsVC: BaseSettingsViewController<BackupSettingsVC.Sectio
         fatalError("Not implemented")
     }
 
-    enum Section: SettingsSection {
+    enum Section: ListSection {
         case general
         case view
         case systemBackup

@@ -31,7 +31,7 @@ final class SearchSettingsVC: BaseSettingsViewController<SearchSettingsVC.Sectio
         fatalError("Not implemented")
     }
 
-    enum Section: SettingsSection {
+    enum Section: ListSection {
         case start
         case scope
 

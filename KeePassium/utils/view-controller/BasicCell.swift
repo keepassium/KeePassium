@@ -1,5 +1,5 @@
 //  KeePassium Password Manager
-//  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
+//  Copyright © 2018-2026 KeePassium Labs <info@keepassium.com>
 //
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
@@ -13,11 +13,10 @@ class BasicCell: UICollectionViewListCell {
     private var handler: Handler?
 
     class func makeRegistration<CellType: BasicCell>()
-        -> UICollectionView.CellRegistration<CellType, SettingsItem>
+        -> UICollectionView.CellRegistration<CellType, Config>
     {
-        return  UICollectionView.CellRegistration<CellType, SettingsItem> {
-            cell, indexPath, item in
-            guard case let .basic(itemConfig) = item else { assertionFailure(); return }
+        return UICollectionView.CellRegistration<CellType, Config> {
+            cell, _, itemConfig in
             cell.configure(with: itemConfig)
         }
     }
@@ -75,7 +74,6 @@ class BasicCell: UICollectionViewListCell {
         if itemConfig.handler != nil {
             self.accessibilityTraits.insert(.button)
         }
-
     }
 }
 
@@ -98,7 +96,7 @@ extension BasicCell {
         case value
     }
 
-    final class Config: SettingsItemConfig {
+    final class Config: ListItemConfig {
         var handler: Handler?
         var decorators: Set<Decorator> = []
 
@@ -119,7 +117,7 @@ extension BasicCell {
             super.init(title: title, subtitle: subtitle, image: image, isEnabled: isEnabled)
         }
 
-        override func isEqual(_ another: SettingsItemConfig?) -> Bool {
+        override func isEqual(_ another: ListItemConfig?) -> Bool {
             guard let another = another as? Self else { return false }
             return super.isEqual(another)
                 && self.decorators == another.decorators

@@ -9,7 +9,7 @@
 import Foundation
 
 extension Entry2 {
-    public class AutoType: Eraseable {
+    public class AutoType: Eraseable, SizeEstimating {
         public struct Association {
             var window: String
             var keystrokeSequence: String
@@ -18,6 +18,17 @@ extension Entry2 {
         var obfuscationType: UInt32
         var defaultSequence: String
         var associations: [Association]
+
+        public var estimatedByteCount: Int {
+            var size = MemoryLayout<Bool>.size
+            size += MemoryLayout<UInt32>.size
+            size += defaultSequence.utf8.count
+            associations.forEach {
+                size += $0.window.utf8.count
+                size += $0.keystrokeSequence.utf8.count
+            }
+            return size
+        }
 
         init(from original: AutoType) {
             isEnabled = original.isEnabled

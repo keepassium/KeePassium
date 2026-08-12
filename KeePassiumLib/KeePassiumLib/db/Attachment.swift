@@ -1,6 +1,6 @@
 //  KeePassium Password Manager
 //  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
-// 
+//
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
@@ -8,50 +8,12 @@
 
 import Foundation
 
-public class Attachment: Eraseable {
-    public var name: String
-    public internal(set) var isCompressed: Bool
-    public internal(set) var data: ByteArray {
-        didSet {
-            uncompressedSize = -1
-        }
-    }
-    public internal(set) var uncompressedSize: Int
+public protocol Attachment: AnyObject, Eraseable, SizeEstimating {
+    var name: String { get set }
+    var isCompressed: Bool { get }
+    var data: ByteArray { get }
 
-    public var size: Int {
-        if uncompressedSize < 0 {
-            if isCompressed {
-                let uncompressedData = try? data.gunzipped()
-                uncompressedSize = uncompressedData?.count ?? 0
-            } else {
-                uncompressedSize = data.count
-            }
-        }
-        return uncompressedSize
-    }
+    var size: Int { get }
 
-    public init(name: String, isCompressed: Bool, data: ByteArray) {
-        self.name = name
-        self.isCompressed = isCompressed
-        self.data = data.clone()
-        self.uncompressedSize = -1
-    }
-    deinit {
-        erase()
-    }
-
-    public func clone() -> Attachment {
-        return Attachment(
-            name: self.name,
-            isCompressed: self.isCompressed,
-            data: self.data
-        )
-    }
-
-    public func erase() {
-        name.erase()
-        isCompressed = false
-        data.erase()
-        uncompressedSize = -1
-    }
+    func clone() -> Attachment
 }

@@ -49,7 +49,7 @@ final class MainSettingsVC: BaseSettingsViewController<MainSettingsVC.Section> {
     }
 
     typealias Snapshot = NSDiffableDataSourceSnapshot<Section, SettingsItem>
-    enum Section: SettingsSection {
+    enum Section: ListSection {
         case appHistory
         case premium(footer: String?)
         case start

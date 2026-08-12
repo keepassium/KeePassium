@@ -96,11 +96,11 @@ public class Database: Eraseable, AttachmentMaking {
         return foundEntries.count + foundGroups.count
     }
 
-    public func delete(group: Group) {
+    public func delete(group: Group, permanently: Bool = false) {
         fatalError("Pure virtual method")
     }
 
-    public func delete(entry: Entry) {
+    public func delete(entry: Entry, permanently: Bool = false) {
         fatalError("Pure virtual method")
     }
 

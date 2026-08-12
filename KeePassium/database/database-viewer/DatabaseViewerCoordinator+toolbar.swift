@@ -346,6 +346,14 @@ extension DatabaseViewerCoordinator.ToolbarDecorator {
                 coordinator?._showEncryptionSettings()
             }
         )
+        let databaseCleanupAction = UIAction(
+            title: LString.databaseCleanupTitle,
+            image: .symbol(.databaseCleanup),
+            attributes: permissions.contains(.cleanupDatabase) ? [] : [.disabled],
+            handler: { [weak coordinator] _ in
+                coordinator?._showDatabaseCleanupTool()
+            }
+        )
 
         let frequentMenu = UIMenu.make(
             options: [.displayInline],
@@ -361,6 +369,7 @@ extension DatabaseViewerCoordinator.ToolbarDecorator {
             children: [
                 changeMasterKeyAction,
                 permissions.contains(.changeEncryptionSettings) ? encryptionSettingsAction : nil,
+                permissions.contains(.cleanupDatabase) ? databaseCleanupAction : nil,
             ]
         )
         let lockMenu = UIMenu(options: [.displayInline], children: [lockDatabaseAction])

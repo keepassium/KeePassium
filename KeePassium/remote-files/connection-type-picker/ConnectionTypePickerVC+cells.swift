@@ -148,7 +148,7 @@ extension ConnectionTypePickerVC {
             cell.accessibilityTraits.insert(.notEnabled)
         }
         cell.contentConfiguration = content
-        cell.indentationWidth = ProcessInfo.isRunningOnMac ? 44 : 20
+        cell.applyStandardIndentation()
 
         var accessories: [UICellAccessory] = []
         if status.needsPremium {

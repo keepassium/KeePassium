@@ -17,6 +17,7 @@ protocol DatabaseSaving: DatabaseSaverDelegate {
 
     func saveDatabase(
         _ databaseFile: DatabaseFile,
+        backupPolicy: DatabaseSaver.BackupPolicy,
         onSuccess: (() -> Void)?)
 
     func willStartSaving(databaseFile: DatabaseFile)
@@ -34,6 +35,7 @@ protocol DatabaseSaving: DatabaseSaverDelegate {
 extension DatabaseSaving {
     func saveDatabase(
         _ databaseFile: DatabaseFile,
+        backupPolicy: DatabaseSaver.BackupPolicy = .automatic,
         onSuccess: (() -> Void)? = nil
     ) {
         guard databaseSaver == nil else {
@@ -55,6 +57,7 @@ extension DatabaseSaving {
         databaseSaver = DatabaseSaver(
             databaseFile: databaseFile,
             timeoutDuration: timeoutDuration,
+            backupPolicy: backupPolicy,
             delegate: self)
         databaseSaver!.save()
     }

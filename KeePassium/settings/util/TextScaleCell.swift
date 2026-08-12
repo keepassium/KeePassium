@@ -14,10 +14,9 @@ final class TextScaleCell: UICollectionViewListCell {
     private var itemConfig: Config!
     private var rescaleTimer: Timer?
 
-    static func makeRegistration() -> UICollectionView.CellRegistration<TextScaleCell, SettingsItem> {
-        return UICollectionView.CellRegistration<TextScaleCell, SettingsItem> {
-            cell, indexPath, item in
-            guard case let .textScale(itemConfig) = item else { assertionFailure(); return }
+    static func makeRegistration() -> UICollectionView.CellRegistration<TextScaleCell, Config> {
+        return UICollectionView.CellRegistration<TextScaleCell, Config> {
+            cell, _, itemConfig in
             cell.configure(with: itemConfig)
         }
     }
@@ -136,7 +135,7 @@ final class TextScaleCell: UICollectionViewListCell {
 }
 
 extension TextScaleCell {
-    final class Config: SettingsItemConfig {
+    final class Config: ListItemConfig {
         var value: Float
         var font: UIFont
         var handler: Handler?
@@ -159,7 +158,7 @@ extension TextScaleCell {
             )
         }
 
-        override func isEqual(_ another: SettingsItemConfig?) -> Bool {
+        override func isEqual(_ another: ListItemConfig?) -> Bool {
             guard let another = another as? Self else { return false }
             return super.isEqual(another)
                 && self.value == another.value

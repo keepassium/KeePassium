@@ -99,6 +99,21 @@ public class Entry2: Entry {
         super.erase()
     }
 
+    override public var estimatedByteCount: Int {
+        var size = super.estimatedByteCount
+        if customIconUUID != .ZERO { size += MemoryLayout<UUID>.size }
+        size += autoType.estimatedByteCount
+        size += MemoryLayout<UInt32>.size
+        size += MemoryLayout<Date>.size
+        size += foregroundColor.utf8.count
+        size += backgroundColor.utf8.count
+        size += overrideURL.utf8.count
+        if previousParentGroupUUID != .ZERO { size += MemoryLayout<UUID>.size }
+        size += MemoryLayout<Bool>.size
+        size += customData.estimatedByteCount
+        return size
+    }
+
     override public func clone(makeNewUUID: Bool) -> Entry {
         let newEntry = Entry2(database: self.database)
         self.apply(to: newEntry, makeNewUUID: makeNewUUID)

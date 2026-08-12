@@ -40,6 +40,20 @@ public class Group: DatabaseItem, Eraseable {
         return entries.isEmpty && groups.isEmpty && !notes.isEmpty
     }
 
+    override public var estimatedByteCount: Int {
+        var size = super.estimatedByteCount
+        size += MemoryLayout.size(ofValue: iconID)
+        size += name.utf8.count
+        size += notes.utf8.count
+        size += MemoryLayout.size(ofValue: creationTime)
+        size += MemoryLayout.size(ofValue: lastModificationTime)
+        size += MemoryLayout.size(ofValue: lastAccessTime)
+        size += MemoryLayout.size(ofValue: expiryTime)
+        size += MemoryLayout<Bool>.size
+        size += MemoryLayout<Bool>.size
+        return size
+    }
+
     public var smartGroupQuery: String {
         guard let query = notes.split(maxSplits: 1, whereSeparator: \.isNewline).first else {
             return ""

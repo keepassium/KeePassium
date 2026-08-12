@@ -1,5 +1,5 @@
 //  KeePassium Password Manager
-//  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
+//  Copyright © 2018-2026 KeePassium Labs <info@keepassium.com>
 //
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
@@ -8,7 +8,7 @@
 
 import UIKit
 
-class SettingsItemConfig: Hashable {
+class ListItemConfig: Hashable {
     var title: String
     var subtitle: String?
     var image: UIImage?
@@ -29,11 +29,11 @@ class SettingsItemConfig: Hashable {
         self.needsPremium = needsPremium
     }
 
-    static func == (lhs: SettingsItemConfig, rhs: SettingsItemConfig) -> Bool {
+    static func == (lhs: ListItemConfig, rhs: ListItemConfig) -> Bool {
         return type(of: lhs) == type(of: rhs) && lhs.isEqual(rhs)
     }
 
-    func isEqual(_ another: SettingsItemConfig?) -> Bool {
+    func isEqual(_ another: ListItemConfig?) -> Bool {
         return self.title == another?.title
             && self.subtitle == another?.subtitle
             && self.image == another?.image

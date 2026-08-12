@@ -45,7 +45,7 @@ final class AppProtectionSettingsVC: BaseSettingsViewController<AppProtectionSet
         fatalError("Not implemented")
     }
 
-    enum Section: SettingsSection {
+    enum Section: ListSection {
         case general
         case biometric
         case timeout
