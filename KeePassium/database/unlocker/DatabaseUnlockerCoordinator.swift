@@ -250,7 +250,11 @@ extension DatabaseUnlockerCoordinator {
     }
 
     private func retryToUnlockDatabase() {
-        assert(databaseLoader == nil)
+        guard databaseLoader == nil else {
+            assertionFailure()
+            Diag.warning("Parallel unlocking attempt detected, dismissed")
+            return
+        }
 
         let challengeHandler = ChallengeResponseManager.makeHandler(
             for: selectedHardwareKey,
