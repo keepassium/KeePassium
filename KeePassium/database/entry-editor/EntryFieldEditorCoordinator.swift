@@ -159,7 +159,8 @@ final class EntryFieldEditorCoordinator: BaseCoordinator {
 
         let isURLChanged = originalEntry == nil || originalEntry?.resolvedURL != entry.resolvedURL
         let shouldDownloadFavicon =
-                isURLChanged
+                database is Database2
+                && isURLChanged
                 && !isIconModified()
                 && Settings.current.isAutoDownloadFaviconsEnabled
                 && Settings.current.isNetworkAccessAllowed
