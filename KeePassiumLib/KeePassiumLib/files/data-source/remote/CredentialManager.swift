@@ -69,40 +69,63 @@ public struct OAuthToken: Codable {
 }
 
 public final class NetworkCredential: Codable {
-    public enum CredentialType: Int, Codable {
-        case usernamePassword = 0
-        case oauthToken = 1
-        case anonymous = 2
+    public enum Kind {
+        case anonymous(allowUntrustedCertificate: Bool)
+        case usernamePassword(
+            username: String,
+            password: String,
+            allowUntrustedCertificate: Bool
+        )
+        case oauthToken(OAuthToken)
+        case s3(S3Credential)
     }
 
-    private let type: CredentialType
-    public let username: String
-    public let password: String
-    public let allowUntrustedCertificate: Bool
-    public let oauthToken: OAuthToken?
+    public let kind: Kind
 
-    public init(allowUntrustedCertificate: Bool) {
-        self.type = .anonymous
-        self.username = ""
-        self.password = ""
-        self.allowUntrustedCertificate = allowUntrustedCertificate
-        self.oauthToken = nil
+    public init(kind: Kind) {
+        self.kind = kind
     }
 
-    public init(username: String, password: String, allowUntrustedCertificate: Bool) {
-        self.type = .usernamePassword
-        self.username = username
-        self.password = password
-        self.allowUntrustedCertificate = allowUntrustedCertificate
-        self.oauthToken = nil
+    public convenience init(allowUntrustedCertificate: Bool) {
+        self.init(kind: .anonymous(allowUntrustedCertificate: allowUntrustedCertificate))
     }
 
-    public init(oauthToken: OAuthToken) {
-        self.type = .oauthToken
-        self.username = ""
-        self.password = ""
-        self.allowUntrustedCertificate = false
-        self.oauthToken = oauthToken
+    public convenience init(username: String, password: String, allowUntrustedCertificate: Bool) {
+        self.init(kind: .usernamePassword(
+            username: username,
+            password: password,
+            allowUntrustedCertificate: allowUntrustedCertificate
+        ))
+    }
+
+    public convenience init(oauthToken: OAuthToken) {
+        self.init(kind: .oauthToken(oauthToken))
+    }
+
+    public convenience init(s3Credential: S3Credential) {
+        self.init(kind: .s3(s3Credential))
+    }
+
+    public var allowUntrustedCertificate: Bool {
+        switch kind {
+        case .anonymous(let allow),
+             .usernamePassword(_, _, let allow):
+            return allow
+        case .oauthToken:
+            return false
+        case .s3(let s3Credential):
+            return s3Credential.allowUntrustedCertificate
+        }
+    }
+
+    public var oauthToken: OAuthToken? {
+        if case .oauthToken(let token) = kind { return token }
+        return nil
+    }
+
+    public var s3Credential: S3Credential? {
+        if case .s3(let s3Credential) = kind { return s3Credential }
+        return nil
     }
 
     internal func serialize() -> Data {
@@ -113,17 +136,25 @@ public final class NetworkCredential: Codable {
         return try? JSONDecoder().decode(NetworkCredential.self, from: data)
     }
 
+    private enum StoredType: Int, Codable {
+        case usernamePassword = 0
+        case oauthToken = 1
+        case anonymous = 2
+        case s3 = 3
+    }
+
     private enum CodingKeys: String, CodingKey {
         case type
         case username
         case password
         case allowUntrustedCertificate
         case oauthToken
+        case s3Credential
     }
 
     public convenience init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let type = try container.decodeIfPresent(CredentialType.self, forKey: .type)
+        let type = try container.decodeIfPresent(StoredType.self, forKey: .type)
             ?? .usernamePassword
         switch type {
         case .usernamePassword:
@@ -144,30 +175,41 @@ public final class NetworkCredential: Codable {
                     forKey: .allowUntrustedCertificate
                 )
             )
+        case .s3:
+            self.init(s3Credential: try container.decode(S3Credential.self, forKey: .s3Credential))
         }
     }
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(type, forKey: .type)
-        switch type {
-        case .usernamePassword:
+        switch kind {
+        case .anonymous(let allowUntrustedCertificate):
+            try container.encode(StoredType.anonymous, forKey: .type)
+            try container.encode(allowUntrustedCertificate, forKey: .allowUntrustedCertificate)
+        case .usernamePassword(let username, let password, let allowUntrustedCertificate):
+            try container.encode(StoredType.usernamePassword, forKey: .type)
             try container.encode(username, forKey: .username)
             try container.encode(password, forKey: .password)
             try container.encode(allowUntrustedCertificate, forKey: .allowUntrustedCertificate)
-        case .oauthToken:
-            try container.encode(oauthToken, forKey: .oauthToken)
-        case .anonymous:
-            try container.encode(allowUntrustedCertificate, forKey: .allowUntrustedCertificate)
+        case .oauthToken(let token):
+            try container.encode(StoredType.oauthToken, forKey: .type)
+            try container.encode(token, forKey: .oauthToken)
+        case .s3(let s3Credential):
+            try container.encode(StoredType.s3, forKey: .type)
+            try container.encode(s3Credential, forKey: .s3Credential)
         }
     }
 
     public func toURLCredential() -> URLCredential {
-        return URLCredential(
-            user: username,
-            password: password,
-            persistence: .none
-        )
+        switch kind {
+        case let .usernamePassword(username, password, _):
+            return URLCredential(user: username, password: password, persistence: .none)
+        case .anonymous:
+            return URLCredential(user: "", password: "", persistence: .none)
+        case .oauthToken, .s3:
+            assertionFailure("toURLCredential() is not applicable to \(kind)")
+            return URLCredential(user: "", password: "", persistence: .none)
+        }
     }
 }
 

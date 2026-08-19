@@ -46,6 +46,8 @@ extension ConnectionTypePickerVC {
                     service: service,
                     status: status
                 )
+            case let .s3Provider(provider, status):
+                configureS3ProviderCell(cell, provider: provider, status: status)
             case let .remoteConnection(connectionType, status):
                 configureConnectionTypeCell(
                     cell,
@@ -116,6 +118,29 @@ extension ConnectionTypePickerVC {
             accessories.append(.premiumFeatureIndicator())
         }
         cell.accessories = accessories
+    }
+
+    private func configureS3ProviderCell(
+        _ cell: SelectableCollectionViewListCell,
+        provider: S3Provider,
+        status: Item.Status
+    ) {
+        var content = UIListContentConfiguration.cell()
+        content.text = provider.displayName
+        content.textProperties.font = .preferredFont(forTextStyle: .body)
+        content.image = .symbol(provider.iconSymbol)
+        let isEnabled = status.isAllowed && !status.isBusy
+        if isEnabled {
+            content.textProperties.color = .label
+            content.imageProperties.tintColor = .systemTint
+        } else {
+            content.textProperties.color = .disabledText
+            content.imageProperties.tintColor = .disabledText
+            cell.accessibilityTraits.insert(.notEnabled)
+        }
+        cell.contentConfiguration = content
+        cell.indentationWidth = ProcessInfo.isRunningOnMac ? 44 : 20
+        cell.accessories = [.disclosureIndicator()]
     }
 
     private func configureConnectionTypeCell(

@@ -29,6 +29,7 @@ public enum RemoteConnectionType: Hashable {
         .nextcloud,
         .owncloud,
         .qnap,
+        .s3Compatible,
         .synology,
         .genericWebDAV,
         .woelkli,
@@ -50,6 +51,7 @@ public enum RemoteConnectionType: Hashable {
     case nextcloud
     case owncloud
     case qnap
+    case s3Compatible
     case synology
     case woelkli
 }
@@ -119,6 +121,8 @@ extension RemoteConnectionType: CustomStringConvertible {
             return LString.connectionTypeOwnCloud
         case .qnap:
             return LString.connectionTypeQNAP
+        case .s3Compatible:
+            return LString.connectionTypeS3Compatible
         case .synology:
             return LString.connectionTypeSynology
         case .woelkli:
@@ -177,6 +181,8 @@ extension RemoteConnectionType: CustomStringConvertible {
             case .appFolder:
                 return .keepassiumGoogleDriveAppFolder
             }
+        case .s3Compatible:
+            return .keepassiumS3
         case .genericWebDAV,
              .genericHTTP,
              .hetzner,
@@ -210,6 +216,7 @@ extension RemoteConnectionType {
              .nextcloud,
              .owncloud,
              .qnap,
+             .s3Compatible,
              .synology,
              .woelkli:
             return false

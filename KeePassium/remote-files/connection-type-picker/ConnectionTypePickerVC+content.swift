@@ -21,6 +21,8 @@ extension ConnectionTypePickerVC {
         switch _dataSource.itemIdentifier(for: indexPath) {
         case let .service(_, status):
             return status.isAllowed && !status.isBusy
+        case let .s3Provider(_, status):
+            return status.isAllowed && !status.isBusy
         case let .remoteConnection(_, status):
             return status.isAllowed && !status.isBusy
         case let .systemPicker(status):
@@ -93,6 +95,11 @@ extension ConnectionTypePickerVC {
     }
 
     private func append(service: RemoteConnectionType.Service, to sectionSnapshot: inout SectionSnapshot) {
+        if service == .s3 {
+            appendS3Providers(to: &sectionSnapshot)
+            return
+        }
+
         let serviceConnections = RemoteConnectionType.allValues
             .filter { service.contains(connectionType: $0) }
             .filter { _isConnectionAllowed($0) }
@@ -140,6 +147,23 @@ extension ConnectionTypePickerVC {
             }
         })
         if isExpanded {
+            sectionSnapshot.expand([serviceItem])
+        }
+    }
+
+    private func appendS3Providers(to sectionSnapshot: inout SectionSnapshot) {
+        guard _isConnectionAllowed(.s3Compatible) else { return }
+        let status = Item.Status(isAllowed: true, isBusy: _isBusy, needsPremium: false)
+        let serviceItem = Item.service(service: .s3, status: status)
+        sectionSnapshot.append([serviceItem])
+        sectionSnapshot.append(S3Provider.allCases.map { .s3Provider($0, status: status) }, to: serviceItem)
+
+        if _expandedItems.contains(where: {
+            if case let .service(service, _) = $0 {
+                return service == .s3
+            }
+            return false
+        }) {
             sectionSnapshot.expand([serviceItem])
         }
     }

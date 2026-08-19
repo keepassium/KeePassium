@@ -40,17 +40,17 @@ class BasicCell: UICollectionViewListCell {
         }
 
         content.textProperties.font = .preferredFont(forTextStyle: .body)
+        if itemConfig.decorators.contains(.secondary) {
+            content.textProperties.color = .secondaryLabel
+        }
         if itemConfig.decorators.contains(.action) {
             content.textProperties.color = .actionTint
-            content.textProperties.colorTransformer = .init { color in
-                return itemConfig.isEnabled ? color : .disabledText
-            }
         }
         if itemConfig.decorators.contains(.destructive) {
             content.textProperties.color = .destructiveTint
-            content.textProperties.colorTransformer = .init { color in
-                return itemConfig.isEnabled ? color : .disabledText
-            }
+        }
+        content.textProperties.colorTransformer = .init { color in
+            return itemConfig.isEnabled ? color : .disabledText
         }
         content.secondaryTextProperties.color = .secondaryLabel
         self.contentConfiguration = content
@@ -94,6 +94,7 @@ extension BasicCell {
         case action
         case destructive
         case value
+        case secondary
     }
 
     final class Config: ListItemConfig {

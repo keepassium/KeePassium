@@ -14,6 +14,7 @@ extension RemoteConnectionType {
         case dropbox
         case googleDrive
         case oneDrive
+        case s3
         case other
 
         var description: String {
@@ -24,6 +25,8 @@ extension RemoteConnectionType {
                 return LString.connectionTypeGoogleDrive
             case .oneDrive:
                 return LString.connectionTypeOneDrive
+            case .s3:
+                return LString.connectionTypeS3Compatible
             case .other:
                 return LString.connectionTypeOtherLocations
             }
@@ -37,6 +40,8 @@ extension RemoteConnectionType {
                 return self == .oneDrive
             case .googleDrive, .googleWorkspace:
                 return self == .googleDrive
+            case .s3Compatible:
+                return self == .s3
             case .genericHTTP,
                  .genericWebDAV,
                  .hetzner,
@@ -61,6 +66,8 @@ extension RemoteConnectionType {
                 return FileProvider.keepassiumGoogleDrive.iconSymbol
             case .oneDrive:
                 return FileProvider.keepassiumOneDrivePersonal.iconSymbol
+            case .s3:
+                return .fileProviderS3
             case .other:
                 return .network
             }

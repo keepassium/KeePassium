@@ -26,6 +26,8 @@ extension FileProvider {
             return .iCloud
         case .keepassiumWebDAV:
             return .fileProviderWebDAV
+        case .keepassiumS3:
+            return .fileProviderS3
         case .keepassiumOneDrivePersonal,
              .keepassiumOneDrivePersonalAppFolder,
              .keepassiumOneDriveBusiness,

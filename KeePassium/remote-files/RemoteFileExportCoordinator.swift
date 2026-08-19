@@ -7,6 +7,7 @@
 //  For commercial licensing, please contact us.
 
 import KeePassiumLib
+import UIKit
 
 protocol RemoteFileExportCoordinatorDelegate: AnyObject {
     func didFinishExport(
@@ -106,6 +107,141 @@ final class RemoteFileExportCoordinator: BaseCoordinator {
                 alertPresenter.showErrorAlert(error)
             }
         }
+    }
+
+    private func upload(
+        folder: S3Item,
+        credential: NetworkCredential,
+        timeout: Timeout,
+        stateIndicator: BusyStateIndicating?,
+        alertPresenter: RemoteConnectionSetupAlertPresenting
+    ) {
+        Diag.debug("Will upload new file to S3")
+        performS3Upload(
+            to: folder,
+            credential: credential,
+            timeout: timeout,
+            onlyIfAbsent: true,
+            stateIndicator: stateIndicator,
+            alertPresenter: alertPresenter
+        )
+    }
+
+    private func performS3Upload(
+        to folder: S3Item,
+        credential: NetworkCredential,
+        timeout: Timeout,
+        onlyIfAbsent: Bool,
+        stateIndicator: BusyStateIndicating?,
+        alertPresenter: RemoteConnectionSetupAlertPresenting
+    ) {
+        stateIndicator?.indicateState(isBusy: true)
+        S3Manager.shared.uploadFile(
+            data: data,
+            to: folder,
+            fileName: fileName,
+            credential: credential,
+            timeout: timeout,
+            onlyIfAbsent: onlyIfAbsent,
+            completionQueue: .main
+        ) { [weak self, weak stateIndicator, weak alertPresenter] result in
+            guard let self, let alertPresenter else { return }
+            stateIndicator?.indicateState(isBusy: false)
+            switch result {
+            case .success(let newFileItem):
+                Diag.debug("File created successfully on S3")
+                self.delegate?.didFinishExport(
+                    to: newFileItem.toPrefixedURL(),
+                    credential: credential,
+                    in: self
+                )
+            case .failure(let error):
+                Diag.debug("Failed to upload to S3 [message: \(error.localizedDescription)]")
+                if onlyIfAbsent, case .targetAlreadyExists = error {
+                    alertPresenter.showOverwriteConfirmation(fileName: self.fileName) { [weak self] _ in
+                        self?.performS3Upload(
+                            to: folder,
+                            credential: credential,
+                            timeout: timeout,
+                            onlyIfAbsent: false,
+                            stateIndicator: stateIndicator,
+                            alertPresenter: alertPresenter
+                        )
+                    }
+                } else {
+                    alertPresenter.showErrorAlert(error)
+                }
+            }
+        }
+    }
+
+    private func uploadDirectS3File(
+        url: URL,
+        credential: NetworkCredential,
+        timeout: Timeout,
+        stateIndicator: BusyStateIndicating?,
+        alertPresenter: RemoteConnectionSetupAlertPresenting
+    ) {
+        performDirectS3Upload(
+            url: url,
+            credential: credential,
+            timeout: timeout,
+            onlyIfAbsent: true,
+            stateIndicator: stateIndicator,
+            alertPresenter: alertPresenter
+        )
+    }
+
+    private func performDirectS3Upload(
+        url: URL,
+        credential: NetworkCredential,
+        timeout: Timeout,
+        onlyIfAbsent: Bool,
+        stateIndicator: BusyStateIndicating?,
+        alertPresenter: RemoteConnectionSetupAlertPresenting
+    ) {
+        stateIndicator?.indicateState(isBusy: true)
+        S3Manager.shared.uploadFile(
+            data: data,
+            url: url,
+            credential: credential,
+            timeout: timeout,
+            onlyIfAbsent: onlyIfAbsent,
+            completionQueue: .main
+        ) { [weak self, weak stateIndicator, weak alertPresenter] result in
+            guard let self, let alertPresenter else { return }
+            stateIndicator?.indicateState(isBusy: false)
+            switch result {
+            case .success:
+                Diag.debug("File created successfully on S3")
+                self.delegate?.didFinishExport(to: url, credential: credential, in: self)
+            case .failure(let error):
+                if onlyIfAbsent, case .targetAlreadyExists = error {
+                    let objectName = Self.s3OverwriteDisplayName(for: url, fallback: self.fileName)
+                    alertPresenter.showOverwriteConfirmation(fileName: objectName) { [weak self] _ in
+                        self?.performDirectS3Upload(
+                            url: url,
+                            credential: credential,
+                            timeout: timeout,
+                            onlyIfAbsent: false,
+                            stateIndicator: stateIndicator,
+                            alertPresenter: alertPresenter
+                        )
+                    }
+                } else {
+                    alertPresenter.showErrorAlert(error)
+                }
+            }
+        }
+    }
+
+    static func s3OverwriteDisplayName(for url: URL, fallback: String) -> String {
+        guard let key = url.s3ConnectionConfig?.key, key.isNotEmpty else { return fallback }
+        let objectName = key.split(separator: "/", omittingEmptySubsequences: false).last.map(String.init)
+        if let objectName, !objectName.isEmpty {
+            return objectName
+        }
+        return key
     }
 
     private func handleExistingWebDAVItemsAndUpload(
@@ -248,6 +384,8 @@ extension RemoteFileExportCoordinator: ConnectionTypePickerDelegate {
         viewController.ensuringNetworkAccessPermitted { [weak self] in
             guard let self else { return }
             switch connectionType {
+            case .s3Compatible:
+                startS3Setup(provider: .aws, stateIndicator: viewController)
             case .genericWebDAV,
                  .genericHTTP,
                  .hetzner,
@@ -271,8 +409,57 @@ extension RemoteFileExportCoordinator: ConnectionTypePickerDelegate {
         }
     }
 
+    func didSelect(s3Provider: S3Provider, in viewController: ConnectionTypePickerVC) {
+        viewController.ensuringNetworkAccessPermitted { [weak self] in
+            self?.startS3Setup(provider: s3Provider, stateIndicator: viewController)
+        }
+    }
+
     func didSelectOtherLocations(in viewController: ConnectionTypePickerVC) {
         assertionFailure("Not implemented, this option is supposed to be hidden")
+    }
+}
+
+extension RemoteFileExportCoordinator: S3ConnectionSetupCoordinatorDelegate {
+    private func startS3Setup(provider: S3Provider, stateIndicator: BusyStateIndicating) {
+        let setupCoordinator = S3ConnectionSetupCoordinator(
+            mode: .pick(.folder),
+            provider: provider,
+            router: _router
+        )
+        setupCoordinator.delegate = self
+        setupCoordinator.start()
+        addChildCoordinator(setupCoordinator, onDismiss: nil)
+    }
+
+    func didPickRemoteFile(
+        url: URL,
+        credential: NetworkCredential,
+        stateIndicator: BusyStateIndicating?,
+        in coordinator: S3ConnectionSetupCoordinator
+    ) {
+        uploadDirectS3File(
+            url: url,
+            credential: credential,
+            timeout: Timeout(duration: FileDataProvider.defaultTimeoutDuration),
+            stateIndicator: stateIndicator,
+            alertPresenter: coordinator
+        )
+    }
+
+    func didPickRemoteFolder(
+        _ folder: S3Item,
+        credential: NetworkCredential,
+        stateIndicator: BusyStateIndicating?,
+        in coordinator: S3ConnectionSetupCoordinator
+    ) {
+        upload(
+            folder: folder,
+            credential: credential,
+            timeout: Timeout(duration: FileDataProvider.defaultTimeoutDuration),
+            stateIndicator: stateIndicator,
+            alertPresenter: coordinator
+        )
     }
 }
 

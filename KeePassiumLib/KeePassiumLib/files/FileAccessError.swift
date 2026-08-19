@@ -27,6 +27,10 @@ public enum FileAccessError: LocalizedError {
 
     case authorizationRequired(message: String, recoveryAction: String)
 
+    case fileDoesNotExist
+
+    case targetAlreadyExists
+
     case serverSideError(message: String)
 
     case networkError(message: String)
@@ -147,6 +151,18 @@ extension FileAccessError {
             return LString.Error.storageAccessDeniedByOrg
         case .authorizationRequired(let message, _):
             return message
+        case .fileDoesNotExist:
+            return NSLocalizedString(
+                "[FileAccessError/fileDoesNotExist]",
+                bundle: Bundle.framework,
+                value: "File not found on the storage.",
+                comment: "Error message: the requested file does not exist on the remote storage.")
+        case .targetAlreadyExists:
+            return NSLocalizedString(
+                "[FileAccessError/targetAlreadyExists]",
+                bundle: Bundle.framework,
+                value: "A file with this name already exists.",
+                comment: "Error message: a safe-create operation would overwrite an existing file.")
         case .serverSideError(let message):
             return message
         case .networkError(let message):
@@ -221,7 +237,7 @@ extension FileAccessError {
             )
             return .authorizationRequired(
                 message: message,
-                recoveryAction: LString.Error.actionReAddFileToAllowAccess
+                recoveryAction: LString.Error.callToActionReAddFileToAllowAccess
             )
         case (NSURLErrorDomain, _):
             return .networkError(message: nsError.localizedDescription)
@@ -269,6 +285,12 @@ extension LString.Error {
         bundle: Bundle.framework,
         value: "Select the file again to allow access",
         comment: "Action/button for error recovery"
+    )
+    fileprivate static let callToActionReAddFileToAllowAccess = NSLocalizedString(
+        "[FileAccessError/PermissionRequired/recoveryAction]",
+        bundle: Bundle.framework,
+        value: "Select the file again to allow access.",
+        comment: "Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there."
     )
     public static let storageAccessDeniedByOrg = NSLocalizedString(
         "[FileAccessError/ManagedAccessDenied/title]",

@@ -62,6 +62,8 @@ final class RemoteFilePickerCoordinator: BaseCoordinator {
         switch fileProvider {
         case .keepassiumWebDAV:
             return .genericWebDAV
+        case .keepassiumS3:
+            return .s3Compatible
         case .keepassiumDropboxPersonal:
             return .dropboxPersonal(scope: .fullAccess)
         case .keepassiumDropboxPersonalAppFolder:
@@ -102,6 +104,8 @@ extension RemoteFilePickerCoordinator: ConnectionTypePickerDelegate {
 
     func didSelect(connectionType: RemoteConnectionType, in viewController: ConnectionTypePickerVC) {
         switch connectionType {
+        case .s3Compatible:
+            startS3Setup(provider: .aws, stateIndicator: viewController)
         case .genericWebDAV,
              .genericHTTP,
              .hetzner,
@@ -122,6 +126,10 @@ extension RemoteFilePickerCoordinator: ConnectionTypePickerDelegate {
         case .googleDrive(let scope), .googleWorkspace(let scope):
             startGoogleDriveSetup(scope: scope, stateIndicator: viewController)
         }
+    }
+
+    func didSelect(s3Provider: S3Provider, in viewController: ConnectionTypePickerVC) {
+        startS3Setup(provider: s3Provider, stateIndicator: viewController)
     }
 
     func didSelectOtherLocations(in viewController: ConnectionTypePickerVC) {
@@ -159,6 +167,38 @@ extension RemoteFilePickerCoordinator: WebDAVConnectionSetupCoordinatorDelegate 
         in coordinator: WebDAVConnectionSetupCoordinator
     ) {
         assertionFailure("Expected didPickRemoteItem instead")
+    }
+}
+
+extension RemoteFilePickerCoordinator: S3ConnectionSetupCoordinatorDelegate {
+    private func startS3Setup(provider: S3Provider, stateIndicator: BusyStateIndicating) {
+        let setupCoordinator = S3ConnectionSetupCoordinator(
+            mode: mode,
+            provider: provider,
+            router: _router
+        )
+        setupCoordinator.delegate = self
+        setupCoordinator.start()
+        addChildCoordinator(setupCoordinator, onDismiss: nil)
+    }
+
+    func didPickRemoteFile(
+        url: URL,
+        credential: NetworkCredential,
+        stateIndicator: BusyStateIndicating?,
+        in coordinator: S3ConnectionSetupCoordinator
+    ) {
+        delegate?.didPickRemoteFile(url: url, credential: credential, in: self)
+        dismiss()
+    }
+
+    func didPickRemoteFolder(
+        _ folder: S3Item,
+        credential: NetworkCredential,
+        stateIndicator: BusyStateIndicating?,
+        in coordinator: S3ConnectionSetupCoordinator
+    ) {
+        assertionFailure("Expected didPickRemoteFile instead")
     }
 }
 

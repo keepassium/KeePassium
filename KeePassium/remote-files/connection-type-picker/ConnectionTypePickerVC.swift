@@ -12,6 +12,7 @@ protocol ConnectionTypePickerDelegate: AnyObject {
     func shouldSelect(connectionType: RemoteConnectionType, in viewController: ConnectionTypePickerVC) -> Bool
 
     func didSelect(connectionType: RemoteConnectionType, in viewController: ConnectionTypePickerVC)
+    func didSelect(s3Provider: S3Provider, in viewController: ConnectionTypePickerVC)
     func didSelectOtherLocations(in viewController: ConnectionTypePickerVC)
 }
 
@@ -27,6 +28,7 @@ final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndi
 
     internal enum Item: Hashable {
         case service(service: RemoteConnectionType.Service, status: Status)
+        case s3Provider(S3Provider, status: Status)
         case remoteConnection(RemoteConnectionType, status: Status)
         case systemPicker(status: Status)
 
@@ -119,6 +121,12 @@ extension ConnectionTypePickerVC {
                 return
             }
             _toggleExpanded(selectedItem, section: section)
+        case let .s3Provider(provider, status):
+            if !status.isAllowed {
+                showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
+                return
+            }
+            delegate?.didSelect(s3Provider: provider, in: self)
         case let .remoteConnection(connectionType, status):
             if !status.isAllowed {
                 showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)

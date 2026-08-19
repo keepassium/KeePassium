@@ -34,6 +34,13 @@ extension LString {
         comment: "Error message: user credentials rejected by the server"
     )
 
+    public static let callToActionCheckConnectionSettings = NSLocalizedString(
+        "[RemoteConnection/ErrorRecovery/callToAction]",
+        bundle: Bundle.framework,
+        value: "Check connection settings.",
+        comment: "Call to action in a remote-connection error message."
+    )
+
     public static let connectionTypeHetzner = "Hetzner Storage Box"
     public static let connectionTypeHiDriveIonos = "HiDrive (Ionos)"
     public static let connectionTypeHiDriveStrato = "HiDrive (Strato)"
@@ -45,6 +52,11 @@ extension LString {
     public static let connectionTypeQNAP = "QNAP"
     public static let connectionTypeSynology = "Synology"
     public static let connectionTypeWebDAV = "WebDAV"
+    public static let connectionTypeS3Compatible = NSLocalizedString(
+        "[StorageService/S3Compatible/title]",
+        bundle: Bundle.framework,
+        value: "S3-compatible storage",
+        comment: "Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is.")
     public static let connectionTypeWoelkli = "Woelkli"
 
     public static let connectionTypeOneDrive = "OneDrive"

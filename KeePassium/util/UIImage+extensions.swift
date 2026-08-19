@@ -194,6 +194,7 @@ public enum SymbolName: String, Equatable {
     case fileProviderOneDrive = "fp.onedrive"
     case fileProviderOwnCloud = "fp.owncloud"
     case fileProviderPCloud = "fp.pcloud"
+    case fileProviderS3 = "fp.s3"
     case fileProviderSMB = "fp.smb"
     case fileProviderSynologyDrive = "fp.synologydrive"
     case fileProviderUSB = "fp.usb"

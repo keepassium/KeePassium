@@ -10,6 +10,7 @@ fastlane/Preview.html
 
 # User settings
 xcuserdata/
+.s3-integration.env
 
 # Xcode stuff
 *.xcodeproj/*

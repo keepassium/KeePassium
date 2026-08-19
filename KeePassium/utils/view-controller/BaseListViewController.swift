@@ -54,7 +54,7 @@ class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
             _collectionView.topAnchor.constraint(equalTo: view.topAnchor),
             _collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             _collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            _collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            _collectionView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
         ])
         _collectionView.alwaysBounceVertical = false
         _collectionView.allowsFocus = true

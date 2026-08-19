@@ -121,7 +121,9 @@ extension DatabaseViewerCoordinator {
              .internalError:
             recoveryAction = nil
         case .networkError,
-             .serverSideError:
+             .serverSideError,
+             .fileDoesNotExist,
+             .targetAlreadyExists:
             recoveryAction = nil
         case .timeout,
              .fileProviderDoesNotRespond,

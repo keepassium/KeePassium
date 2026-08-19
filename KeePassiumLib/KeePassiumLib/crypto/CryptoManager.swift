@@ -74,6 +74,10 @@ public final class CryptoManager {
             Diag.warning("Unexpected key length: \(key.count) bytes, will likely fail. Duplicate warnings suppressed until relaunch.")
             warnedAboutHMACSHA256KeySize = true
         }
+        return hmacSHA256AnyKey(data: data, key: key)
+    }
+
+    public static func hmacSHA256AnyKey(data: ByteArray, key: ByteArray) -> ByteArray {
         let out = ByteArray(count: Int(CC_SHA256_DIGEST_LENGTH))
         hmacSHA(algorithm: CCHmacAlgorithm(kCCHmacAlgSHA256), data: data, key: key, out: out)
         return out
