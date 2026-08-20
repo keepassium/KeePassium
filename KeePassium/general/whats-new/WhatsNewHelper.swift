@@ -54,6 +54,7 @@ final class WhatsNewHelper {
     }
 
     private static func getWhatsNew() -> WhatsNew? {
+        return nil
         if versionStore.hasPresented(version) {
             return nil
         }
