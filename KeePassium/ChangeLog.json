@@ -2,20 +2,27 @@
     "sections": [
         {
             "version": "2.6",
-            "releaseDate": "2026-05-23T00:00:00Z",
+            "releaseDate": "2026-08-20T00:00:00Z",
             "items": [
                 {
-                    "title": "Added: macOS: Import from 1Password (1PUX format)",
-                    "os": "macos"
+                    "title": "Added: Direct in-app support for S3-compatible storage",
+                    "github": "#500",
+                    "credits": "everyone"
                 },
                 {
-                    "title": "Added: macOS: Import from Bitwarden (plaintext JSON)",
+                    "title": "Added: Database cleanup tool"
+                },
+                {
+                    "title": "Added: macOS: Import from 1Password (1PUX) and Bitwarden (plaintext JSON)",
                     "os": "macos"
                 },
                 {
                     "title": "Added: macOS: Internet access policy for Little Snitch firewall",
                     "github": "#416",
                     "os": "macos"
+                },
+                {
+                    "title": "Improved: Online documentation opens in your language whenever possible"
                 },
                 {
                     "title": "Improved: Updated app icons to iOS/macOS 26 style",
@@ -32,6 +39,15 @@
                 {
                     "title": "Improved: Added wildcards support in tag search (e.g. `tag:m*`)",
                     "credits": "M.C."
+                },
+                {
+                    "title": "Improved: Added Safari extension to prevent auto-submission after AutoFill",
+                    "credits": "u/xxx_h3man_xxx and u/notthobal",
+                    "edition": "free,pro"
+                },
+                {
+                    "title": "Improved: Custom icons can be imported from Files/Finder",
+                    "credits": "c3r34lk1ll3r"
                 },
                 {
                     "title": "Improved: Hold Option to reveal protected fields in entry viewer",
@@ -51,7 +67,15 @@
                     "os": "macos"
                 },
                 {
-                    "title": "Improved: Parse and import Enpass custom icons",
+                    "title": "Improved: Entry attachments get sorted alphabetically",
+                    "credits": "Shawn"
+                },
+                {
+                    "title": "Improved: Parse and import Enpass custom icons"
+                },
+                {
+                    "title": "Improved: Org: Added `allowCredentialImport` to managed AppConfig",
+                    "edition": "org"
                 },
                 {
                     "title": "Fixed: Re-added accessibility actions to copy entry fields from database viewer (regression in v2.4)",
@@ -74,9 +98,39 @@
                     "title": "Fixed: Direct HTTP/S connections: make credentials optional",
                     "credits": "Otto"
                 },
-                                {
+                {
                     "title": "Fixed: Direct connections: sporadic network loss errors (code -1005) on iOS 26.3+",
                     "credits": "everyone"
+                },
+                {
+                    "title": "Fixed: AutoFill: Sometimes did not recognize premium status",
+                    "credits": "everyone",
+                    "edition": "pro,free"
+                },
+                {
+                    "title": "Fixed: Loading of DBs with nameless custom fields [thanks, everyone]",
+                    "credits": "everyone"
+                },
+                {
+                    "title": "Fixed: AutoFill: Automatching on sites that expect passkeys by default",
+                    "credits": "Matt",
+                    "edition": "pro,free"
+                },
+                {
+                    "title": "Fixed: AutoFill: Add URL normalization",
+                    "github": "#495",
+                    "credits": "BenK885",
+                    "edition": "pro,free"
+                },
+                {
+                    "title": "Fixed: AutoFill: Avoid remembering redundant context URLs",
+                    "credits": "u/logical_matrix",
+                    "edition": "pro,free"
+                },
+                {
+                    "title": "Fixed: Parsing of P-256 private keys imported from Bitwarden",
+                    "github": "#523",
+                    "credits": "daaku and KyleDSwarner"
                 },
                 {
                     "title": "Fixed: Speculative fix for excessive app locks",
@@ -92,12 +146,25 @@
                     "credits": "Wolfgang"
                 },
                 {
+                    "title": "Fixed: Exporting of attachments without file extension",
+                    "credits": "Stefan"
+                },
+                {
+                    "title": "Fixed: AutoFill: Opening system AutoFill settings",
+                    "edition": "pro,free"
+                },
+                {
+                    "title": "Fixed: macOS: Group selection in move/copy dialog on macOS",
+                    "os": "macos",
+                    "credits": "Dirk"
+                },
+                {
                     "title": "Fixed: Import of duplicate fields from Enpass [thanks, Laurent]",
                     "credits": "Laurent"
                 },
                 {
                     "title": "Fixed: Downloaded favicons appeared too small in KeePassXC",
-                    "credits": "Chad",
+                    "credits": "Chad"
                 },
                 {
                     "title": "Fixed: macOS: Fixed Pro app icon",

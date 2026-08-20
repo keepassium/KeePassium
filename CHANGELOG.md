@@ -1,6 +1,43 @@
 #CHANGELOG
 
-## [2.6.173] - 2025-05-23
+## [2.6.174] - 2026-08-20
+
+### Added
+
+- Direct in-app support for S3-compatible storage (#500) [thanks, everyone]
+- Database cleanup tool 
+- AutoFill: Safari extension to prevent auto-submission after AutoFill [thanks, u/xxx_h3man_xxx and u/notthobal]
+
+### Improved
+
+- Online docs open in the app's language, when available
+- macOS: Import from Bitwarden includes passkeys now
+- Custom icons can be imported from Files/Finder [thanks, c3r34lk1ll3r]
+- Entry attachments get sorted alphabetically [thanks, Shawn]
+- Org: Added `allowCredentialImport` to managed AppConfig
+
+### Fixed
+
+- AutoFill: Sometimes did not recognize premium status [thanks, everyone]
+- Loading of DBs with nameless custom fields [thanks, everyone]
+- AutoFill: Automatching on sites that expect passkeys by default [thanks, Matt]
+- AutoFill: Add URL normalization (#495) [thanks, BenK885]
+- AutoFill: Avoid remembering redundant context URLs [thanks, u/logical_matrix]
+- Parsing of P-256 private keys imported from Bitwarden (#523) [thanks, daaku and KyleDSwarner]
+- Exporting of attachments without file extension [thanks, Stefan]
+- AutoFill: Opening system AutoFill settings
+- macOS: Import of nested Bitwarden folders
+- Prevented possible DB unlock racing
+- macOS: Disabled import into read-only groups and KDB files
+- Disabled favicon auto-download for KDB format
+- Code cleanup in photo picker [thanks, stakeswky]
+- App history differentiates the currently active and fallback license
+- macOS: Import of password-only items from 1PUX files
+- macOS: Group selection in move/copy dialog on macOS [thanks, Dirk]
+- Visibility of space in custom passphrase separator [thanks, Matthias]
+
+
+## [2.6.173] - 2026-05-23
 
 ### Improved
 
