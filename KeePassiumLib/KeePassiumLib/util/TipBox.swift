@@ -54,8 +54,8 @@ final public class TipBox {
         }
     }
 
-    public static func registerPurchase(amount: NSDecimalNumber, locale: Locale) {
-        totalAmount = totalAmount + amount.doubleValue
+    public static func registerPurchase(amount: Decimal, locale: Locale) {
+        totalAmount = totalAmount + (amount as NSDecimalNumber).doubleValue
         lastPurchaseDate = Date.now
         lastSeenDate = Date.now
         currencyCode = locale.currency?.identifier

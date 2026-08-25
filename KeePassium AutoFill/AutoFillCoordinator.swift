@@ -120,7 +120,9 @@ class AutoFillCoordinator: BaseCoordinator {
         let premiumManager = PremiumManager.shared
         whenProtectedDataBecomesAvailable { [weak self] in
             guard let self else { return }
-            PremiumManager.shared.reloadReceipt()
+            NotificationCenter.default.post(
+                name: UIApplication.protectedDataDidBecomeAvailableNotification,
+                object: nil)
             premiumManager.usageMonitor.startInterval()
             _databasePickerCoordinator?.refresh(animated: true, reloadInfo: true)
         }

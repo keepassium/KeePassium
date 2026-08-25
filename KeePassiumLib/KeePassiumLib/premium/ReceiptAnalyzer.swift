@@ -6,7 +6,7 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
-import TPInAppReceipt
+import Foundation
 
 private let dateFormatter: DateFormatter = {
     let dateFormatter = DateFormatter()
@@ -30,14 +30,6 @@ public protocol PurchaseReceipt {
     var purchases: [Purchase] { get }
     var autoRenewablePurchases: [Purchase] { get }
     func filterPurchases(withProductIdentifier productIdentifier: String) -> [Purchase]
-}
-
-extension InAppPurchase: PurchaseInfo {}
-
-extension InAppReceipt: PurchaseReceipt {
-    public func filterPurchases(withProductIdentifier productIdentifier: String) -> [InAppPurchase] {
-        return purchases(ofProductIdentifier: productIdentifier)
-    }
 }
 
 public struct PurchaseHistory: Codable, Equatable {
@@ -140,6 +132,18 @@ public struct PurchaseHistory: Codable, Equatable {
         try container.encode(premiumSupportExpiryDate, forKey: .premiumSupportExpiryDate)
         try container.encode(premiumFallbackDate, forKey: .premiumFallbackDate)
     }
+
+    func merged(withStored storedHistory: PurchaseHistory?) -> PurchaseHistory {
+        guard let storedHistory else {
+            return self
+        }
+        var result = self
+        result.premiumFallbackDate = Date.max(
+            premiumFallbackDate,
+            storedHistory.premiumFallbackDate
+        )
+        return result
+    }
 }
 
 class ReceiptAnalyzer {
@@ -179,38 +183,34 @@ class ReceiptAnalyzer {
         }
     }
 
-    static func logPurchaseHistory() {
-        do {
-            let receipt = try InAppReceipt.localReceipt()
-            guard receipt.hasPurchases else {
-                Diag.debug("No previous purchases found.")
-                return
-            }
+    static func logPurchaseHistory() async {
+        let transactionHistory = await TransactionHistory.fetchAll()
+        guard transactionHistory.purchases.count > 0 else {
+            Diag.debug("No previous purchases found.")
+            return
+        }
 
-            Diag.debug("Purchase history:")
-            let sortedPurchases = receipt.purchases.sorted(by: { $0.purchaseDate > $1.purchaseDate })
-            sortedPurchases.forEach { purchase in
-                var flags = [String]()
-                if let cancellationDate = purchase.cancellationDate {
-                    flags.append("- cancelled on \(cancellationDate.iso8601String())")
-                }
-                if purchase.subscriptionTrialPeriod || purchase.subscriptionIntroductoryPricePeriod {
-                    flags.append("- trial")
-                }
-                Diag.debug(
-                    """
-                    \(purchase.productIdentifier): purchased on \(purchase.purchaseDate.iso8601String()) \
-                    until \(purchase.subscriptionExpirationDate?.iso8601String() ?? "(no date)") \
-                    \(flags.joined(separator: " "))
-                    """
-                )
+        Diag.debug("Purchase history:")
+        let sortedPurchases = transactionHistory.purchases.sorted(by: { $0.purchaseDate > $1.purchaseDate })
+        sortedPurchases.forEach { purchase in
+            var flags = [String]()
+            if let cancellationDate = purchase.cancellationDate {
+                flags.append("- cancelled on \(cancellationDate.iso8601String())")
             }
-        } catch {
-            Diag.error(error.localizedDescription)
+            if purchase.subscriptionTrialPeriod || purchase.subscriptionIntroductoryPricePeriod {
+                flags.append("- trial")
+            }
+            Diag.debug(
+                """
+                \(purchase.productIdentifier): purchased on \(purchase.purchaseDate.iso8601String()) \
+                until \(purchase.subscriptionExpirationDate?.iso8601String() ?? "(no date)") \
+                \(flags.joined(separator: " "))
+                """
+            )
         }
     }
 
-    func loadReceipt() -> PurchaseHistory {
+    func loadPurchaseHistory() async -> PurchaseHistory? {
         if BusinessModel.type == .prepaid {
             return PurchaseHistory.prepaidProVersion
         }
@@ -218,22 +218,17 @@ class ReceiptAnalyzer {
             Diag.info("Using business license")
             return PurchaseHistory.businessLicense
         }
-        if Settings.current.isTestEnvironment {
-            Diag.info("Enabling premium for test environment")
-            return PurchaseHistory.betaTesting
-        }
 
-        do {
-            let receipt = try InAppReceipt.localReceipt()
-            return processPurchaseHistory(from: receipt)
-        } catch {
-            if ProcessInfo.isCatalystApp {
-                Diag.info("Catalyst app without App Store receipt, assuming beta version")
+        let transactionHistory = await TransactionHistory.fetchAll()
+        guard transactionHistory.purchases.count > 0 else {
+            if await TransactionHistory.isTestEnvironment() {
+                Diag.info("Test environment, assuming beta version")
                 return PurchaseHistory.betaTesting
             }
-            Diag.warning(error.localizedDescription)
-            return PurchaseHistory.empty
+            Diag.debug("App Store returned no transactions")
+            return nil
         }
+        return processPurchaseHistory(from: transactionHistory)
     }
 
     func processPurchaseHistory<R: PurchaseReceipt>(

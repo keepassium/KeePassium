@@ -6,6 +6,8 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
+import KeePassiumLib
+import StoreKit
 import UIKit
 
 class AppStoreHelper {
@@ -40,6 +42,25 @@ class AppStoreHelper {
 
     #if MAIN_APP
     static func openSubscriptionManagement() {
+        Task { @MainActor in
+            guard let windowScene = UIApplication.shared.currentActiveScene else {
+                openSubscriptionManagementInAppStore()
+                return
+            }
+
+            do {
+                try await AppStore.showManageSubscriptions(in: windowScene)
+            } catch {
+                Diag.warning(
+                    "Failed to show subscription management sheet, falling back to App Store " +
+                    "[message: \(error.localizedDescription)]"
+                )
+                openSubscriptionManagementInAppStore()
+            }
+        }
+    }
+
+    private static func openSubscriptionManagementInAppStore() {
         guard let url = URL(string: "itms-apps://apps.apple.com/account/subscriptions") else {
             assertionFailure()
             return

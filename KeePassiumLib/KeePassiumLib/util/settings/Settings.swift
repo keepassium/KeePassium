@@ -149,17 +149,30 @@ public class Settings {
         #if DEBUG
         isTestEnvironment = true
         #else
+        let cachedIsTestEnvironment = UserDefaults.appGroupShared
+            .object(forKey: Keys.testEnvironment.rawValue) as? Bool
         if AppGroup.isMainApp {
-            isTestEnvironment = ProcessInfo.isTestFlightApp
-            UserDefaults.appGroupShared.set(isTestEnvironment, forKey: Keys.testEnvironment.rawValue)
+            isTestEnvironment = cachedIsTestEnvironment ?? ProcessInfo.isTestFlightApp
         } else {
-            isTestEnvironment = UserDefaults.appGroupShared
-                .object(forKey: Keys.testEnvironment.rawValue) as? Bool
-                ?? false
+            isTestEnvironment = cachedIsTestEnvironment ?? false
         }
         #endif
 
         isFirstLaunch = Settings.maybeHandleFirstLaunch()
+
+        #if !DEBUG
+        if AppGroup.isMainApp {
+            Task { [weak self] in
+                await self?.updateTestEnvironment()
+            }
+        }
+        #endif
+    }
+
+    private func updateTestEnvironment() async {
+        let isTest = await TransactionHistory.isTestEnvironment()
+        isTestEnvironment = isTest
+        UserDefaults.appGroupShared.set(isTest, forKey: Keys.testEnvironment.rawValue)
     }
 
     private static func maybeHandleFirstLaunch() -> Bool {

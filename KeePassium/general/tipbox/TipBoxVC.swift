@@ -11,7 +11,7 @@ import StoreKit
 
 protocol TipBoxDelegate: AnyObject {
     func didFinishLoading(_ viewController: TipBoxVC)
-    func didPressPurchase(product: SKProduct, in viewController: TipBoxVC)
+    func didPressPurchase(product: Product, in viewController: TipBoxVC)
 }
 
 final class TipBoxVC: UIViewController {
@@ -24,7 +24,7 @@ final class TipBoxVC: UIViewController {
 
     public weak var delegate: TipBoxDelegate?
 
-    private var products = [SKProduct]()
+    private var products = [Product]()
     private var purchaseButtons = [UIButton]()
 
     override func viewDidLoad() {
@@ -88,7 +88,7 @@ final class TipBoxVC: UIViewController {
         )
     }
 
-    public func setProducts(_ products: [SKProduct]) {
+    public func setProducts(_ products: [Product]) {
         self.products = products
         if isViewLoaded {
             updatePurchaseButtons()
@@ -102,7 +102,7 @@ final class TipBoxVC: UIViewController {
         }
         purchaseButtons.removeAll()
 
-        let buttonTitles = products.map { $0.localizedPrice }
+        let buttonTitles = products.map { $0.displayPrice }
         for buttonTitle in buttonTitles {
             let button = makePurchaseButton(buttonTitle)
             buttonsStackView.addArrangedSubview(button)

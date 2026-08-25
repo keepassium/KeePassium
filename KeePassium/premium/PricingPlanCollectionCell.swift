@@ -311,15 +311,13 @@ extension PricingPlanCollectionCell: UITableViewDataSource {
 
     private func getSubpriceText(for pricingPlan: PricingPlan) -> String? {
         guard let pricingPlan = pricingPlan as? RealPricingPlan,
-            let iapProduct = InAppProduct(rawValue: pricingPlan.product.productIdentifier),
+            let iapProduct = InAppProduct(rawValue: pricingPlan.product.id),
             iapProduct.period == .yearly
             else { return nil }
 
         let yearlyPrice = pricingPlan.product.price
-        let monthlyPrice = yearlyPrice.dividing(by: 12)
-        let localizedMonthlyPrice = SKProduct.localizePrice(
-            price: monthlyPrice,
-            locale: pricingPlan.product.priceLocale)
+        let monthlyPrice = yearlyPrice / 12
+        let localizedMonthlyPrice = monthlyPrice.formatted(pricingPlan.product.priceFormatStyle)
         let result = String.localizedStringWithFormat(
             LString.priceTemplateEquivalentMonthly,
             localizedMonthlyPrice)

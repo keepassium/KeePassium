@@ -142,7 +142,9 @@ final public class StoreReviewSuggester {
         withParams {
             $0.lastReviewedVersion = appVersion
         }
-        SKStoreReviewController.requestReview(in: presenter)
+        Task { @MainActor in
+            AppStore.requestReview(in: presenter)
+        }
     }
 
     private static func isGoodTimeForReview(appVersion: String) -> Bool {

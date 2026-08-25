@@ -12,7 +12,7 @@ import StoreKit
 final class TipBoxCoordinator: BaseCoordinator {
     private let premiumManager: PremiumManager
     private let tipBoxVC: TipBoxVC
-    private var availableProducts = [SKProduct]()
+    private var availableProducts = [Product]()
 
     override init(router: NavigationRouter) {
         self.premiumManager = PremiumManager.shared
@@ -21,14 +21,9 @@ final class TipBoxCoordinator: BaseCoordinator {
         tipBoxVC.delegate = self
     }
 
-    deinit {
-        premiumManager.delegate = nil
-    }
-
     override func start() {
         super.start()
         _pushInitialViewController(tipBoxVC, dismissButtonStyle: .close, animated: true)
-        premiumManager.delegate = self
 
         Diag.info(TipBox.getStatus())
         TipBox.registerTipBoxSeen()
@@ -36,26 +31,66 @@ final class TipBoxCoordinator: BaseCoordinator {
 
     private func refreshAvailableProducts() {
         tipBoxVC.setStatus(busy: true, text: LString.statusContactingAppStore, animated: true)
-        premiumManager.requestAvailableProducts(ofKind: .donation) { [weak self] products, error in
-            self?.showReceivedProducts(products, error)
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                let products = try await premiumManager.getAvailableProducts(ofKind: .donation)
+                showReceivedProducts(products)
+            } catch {
+                tipBoxVC.setStatus(busy: false, text: error.localizedDescription, animated: true)
+            }
         }
     }
 
-    private func showReceivedProducts(_ products: [SKProduct]?, _ error: Error?) {
-        guard error == nil else {
-            tipBoxVC.setStatus(busy: false, text: error!.localizedDescription, animated: true)
-            return
-        }
-        guard let products, products.count > 0 else {
+    private func showReceivedProducts(_ products: [Product]) {
+        guard products.count > 0 else {
             tipBoxVC.setStatus(busy: false, text: LString.errorNoPurchasesAvailable, animated: true)
             return
         }
-        let sortedProducts = products.sorted {
-            $0.price.compare($1.price) == .orderedAscending
-        }
+        let sortedProducts = products.sorted { $0.price < $1.price }
         tipBoxVC.setStatus(busy: false, text: nil, animated: true)
         tipBoxVC.setProducts(sortedProducts)
         availableProducts = sortedProducts
+    }
+
+    private func startPurchase(_ product: Product) {
+        tipBoxVC.setStatus(busy: true, text: LString.statusContactingAppStore, animated: true)
+        tipBoxVC.setThankYou(visible: false)
+
+        Watchdog.shared.ignoreMinimizationOnce()
+
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                let outcome = try await premiumManager.purchase(product)
+                switch outcome {
+                case .success:
+                    purchaseSucceeded(product)
+                case .pending:
+                    Diag.info("Purchase deferred")
+                    tipBoxVC.setStatus(busy: false, text: LString.statusDeferredPurchase, animated: true)
+                case .cancelled:
+                    tipBoxVC.setStatus(busy: false, text: nil, animated: true)
+                }
+            } catch {
+                Diag.error("Purchase failed [message: \(error.localizedDescription)]")
+                tipBoxVC.showErrorAlert(error)
+                tipBoxVC.setStatus(busy: false, text: nil, animated: true)
+            }
+        }
+    }
+
+    private func purchaseSucceeded(_ product: Product) {
+        tipBoxVC.setStatus(busy: false, text: nil, animated: false)
+        tipBoxVC.setThankYou(visible: true)
+
+        Watchdog.shared.ignoreMinimizationOnce()
+
+        TipBox.registerPurchase(
+            amount: product.price,
+            locale: product.priceFormatStyle.locale
+        )
+        Diag.info(TipBox.getStatus())
     }
 }
 
@@ -64,55 +99,7 @@ extension TipBoxCoordinator: TipBoxDelegate {
         refreshAvailableProducts()
     }
 
-    func didPressPurchase(product: SKProduct, in viewController: TipBoxVC) {
-        viewController.setStatus(busy: true, text: LString.statusContactingAppStore, animated: true)
-        tipBoxVC.setThankYou(visible: false)
-        premiumManager.purchase(product)
-    }
-}
-
-extension TipBoxCoordinator: PremiumManagerDelegate {
-    func purchaseStarted(in premiumManager: PremiumManager) {
-        tipBoxVC.setStatus(busy: true, text: LString.statusContactingAppStore, animated: true)
-
-        Watchdog.shared.ignoreMinimizationOnce()
-    }
-
-    func purchaseSucceeded(
-        _ product: InAppProduct,
-        skProduct: SKProduct?,
-        in premiumManager: PremiumManager
-    ) {
-        tipBoxVC.setStatus(busy: false, text: nil, animated: false)
-        tipBoxVC.setThankYou(visible: true)
-
-        Watchdog.shared.ignoreMinimizationOnce()
-
-        guard let skProduct else {
-            Diag.warning("SKProduct is unexpectedly nil")
-            assertionFailure()
-            return
-        }
-        TipBox.registerPurchase(amount: skProduct.price, locale: skProduct.priceLocale)
-        Diag.info(TipBox.getStatus())
-    }
-
-    func purchaseDeferred(in premiumManager: PremiumManager) {
-        Diag.info("Purchase deferred")
-        tipBoxVC.setStatus(busy: false, text: LString.statusDeferredPurchase, animated: true)
-    }
-
-    func purchaseFailed(with error: Error, in premiumManager: PremiumManager) {
-        Diag.error("Purchase failed [message: \(error.localizedDescription)]")
-        tipBoxVC.showErrorAlert(error)
-        tipBoxVC.setStatus(busy: false, text: nil, animated: true)
-    }
-
-    func purchaseCancelledByUser(in premiumManager: PremiumManager) {
-        tipBoxVC.setStatus(busy: false, text: nil, animated: true)
-    }
-
-    func purchaseRestoringFinished(in premiumManager: PremiumManager) {
-        assertionFailure("Consumable purchases cannot be restored")
+    func didPressPurchase(product: Product, in viewController: TipBoxVC) {
+        startPurchase(product)
     }
 }

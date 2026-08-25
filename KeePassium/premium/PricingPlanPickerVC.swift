@@ -13,7 +13,7 @@ protocol PricingPlanPickerDelegate: AnyObject {
     func getAvailablePlans() -> [PricingPlan]
     func didPressCancel(in viewController: PricingPlanPickerVC)
     func didPressRestorePurchases(in viewController: PricingPlanPickerVC)
-    func didPressBuy(product: SKProduct, in viewController: PricingPlanPickerVC)
+    func didPressBuy(product: Product, in viewController: PricingPlanPickerVC)
     func didPressHelpLink(
         url: URL,
         at popoverAnchor: PopoverAnchor,
@@ -71,7 +71,7 @@ class PricingPlanPickerVC: UIViewController {
 
         if let unsortedPlans = delegate?.getAvailablePlans(), unsortedPlans.count > 0 {
             let sortedPlans = unsortedPlans.sorted { plan1, plan2 -> Bool in
-                let isP1BeforeP2 = plan1.price.doubleValue < plan2.price.doubleValue
+                let isP1BeforeP2 = plan1.price < plan2.price
                 return isP1BeforeP2
             }
             self.pricingPlans = sortedPlans

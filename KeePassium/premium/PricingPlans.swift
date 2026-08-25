@@ -102,10 +102,10 @@ struct PricingPlanBenefit {
 }
 
 class PricingPlanFactory {
-    static func make(for product: SKProduct) -> PricingPlan? {
-        guard let iapProduct = InAppProduct(rawValue: product.productIdentifier) else {
+    static func make(for product: Product) -> PricingPlan? {
+        guard let iapProduct = InAppProduct(rawValue: product.id) else {
             assertionFailure()
-            Diag.error("IAP with unrecognized product ID [id: \(product.productIdentifier)]")
+            Diag.error("IAP with unrecognized product ID [id: \(product.id)]")
             return nil
         }
         assert(iapProduct.kind == .premium, "Wrong IAP product kind encountered")
@@ -141,7 +141,7 @@ class PricingPlan {
     fileprivate(set) var isFree: Bool
 
     fileprivate(set) var isDefault: Bool
-    fileprivate(set) var price: NSDecimalNumber
+    fileprivate(set) var price: Decimal
     fileprivate(set) var localizedPrice: String
     fileprivate(set) var localizedPriceWithPeriod: String?
 
@@ -196,15 +196,15 @@ class FreePricingPlan: PricingPlan {
 }
 
 class RealPricingPlan: PricingPlan {
-    fileprivate(set) var product: SKProduct
+    fileprivate(set) var product: Product
 
-    init(_ product: SKProduct) {
+    init(_ product: Product) {
         self.product = product
         super.init()
-        self.title = product.localizedTitle
+        self.title = product.displayName
         self.isFree = (product.price == 0)
         self.price = product.price
-        self.localizedPrice = product.localizedPrice
+        self.localizedPrice = product.displayPrice
         self.localizedPriceWithPeriod = nil
     }
 
@@ -228,7 +228,7 @@ class RealPricingPlan: PricingPlan {
 }
 
 class PricingPlanPremiumMonthly: RealPricingPlan {
-    override init(_ product: SKProduct) {
+    override init(_ product: Product) {
         super.init(product)
 
         self.localizedPriceWithPeriod =
@@ -257,7 +257,7 @@ class PricingPlanPremiumMonthly: RealPricingPlan {
 }
 
 class PricingPlanPremiumYearly: RealPricingPlan {
-    override init(_ product: SKProduct) {
+    override init(_ product: Product) {
         super.init(product)
 
         isDefault = true
@@ -287,7 +287,7 @@ class PricingPlanPremiumYearly: RealPricingPlan {
 }
 
 class PricingPlanVersionPurchase: RealPricingPlan {
-    override init(_ product: SKProduct) {
+    override init(_ product: Product) {
         super.init(product)
 
         self.localizedPriceWithPeriod = localizedPrice
@@ -314,7 +314,7 @@ class PricingPlanVersionPurchase: RealPricingPlan {
 }
 
 class PricingPlanPremiumForever: RealPricingPlan {
-    override init(_ product: SKProduct) {
+    override init(_ product: Product) {
         super.init(product)
 
         self.localizedPriceWithPeriod = localizedPrice

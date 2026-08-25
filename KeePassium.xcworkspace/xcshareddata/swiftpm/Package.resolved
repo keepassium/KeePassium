@@ -1,15 +1,6 @@
 {
-  "originHash" : "e0bc3f52139c667af883664f421eab6d8da2b6cf398605bbcd3364261f7f3d33",
+  "originHash" : "5c747523ea7ddf84a039b469916d875fef54ce36191b5f79008da4e52b24572c",
   "pins" : [
-    {
-      "identity" : "asn1swift",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/ASN1Swift",
-      "state" : {
-        "revision" : "b53bee03a942623db25afc5bfb80227b2cb3b425",
-        "version" : "1.2.4"
-      }
-    },
     {
       "identity" : "microsoft-authentication-library-for-objc",
       "kind" : "remoteSourceControl",
@@ -44,15 +35,6 @@
       "state" : {
         "branch" : "keepassium",
         "revision" : "17642aa186caca61ab008dc5a4ebda770d93033a"
-      }
-    },
-    {
-      "identity" : "tpinappreceipt",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/TPInAppReceipt",
-      "state" : {
-        "branch" : "keepassium",
-        "revision" : "2f8a1cae6b578423d9941b89a0f07c6cce1e1c22"
       }
     },
     {
