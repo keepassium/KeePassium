@@ -141,6 +141,8 @@ extension Binary2 {
                 Diag.verbose("Decrypting binary")
                 let streamCipher = xml.documentContext.streamCipher
                 self.data = try streamCipher.decrypt(data: data, progress: nil)
+            } else {
+                self.data = data
             }
             try context.onLoadCallback(self)
 
