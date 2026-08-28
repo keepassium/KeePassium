@@ -148,7 +148,7 @@ extension Attachment2 {
             self.id = binary.id
             self.name = context.name ?? ""
             self.isCompressed = binary.isCompressed
-            self.data = binary.data
+            self.data = binary.data.clone()
             if name.isEmpty {
                 Diag.error("Missing Entry/Binary/Name, ignoring")
             }
