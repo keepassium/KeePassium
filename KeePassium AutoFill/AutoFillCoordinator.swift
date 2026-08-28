@@ -122,7 +122,7 @@ class AutoFillCoordinator: BaseCoordinator {
             guard let self else { return }
             PremiumManager.shared.reloadReceipt()
             premiumManager.usageMonitor.startInterval()
-            _databasePickerCoordinator.refresh(animated: true, reloadInfo: true)
+            _databasePickerCoordinator?.refresh(animated: true, reloadInfo: true)
         }
         watchdog.didBecomeActive()
         isServicesInitialized = true
