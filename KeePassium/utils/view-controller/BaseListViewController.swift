@@ -50,6 +50,7 @@ class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
         view.addSubview(_collectionView)
 
         _collectionView.translatesAutoresizingMaskIntoConstraints = false
+        view.keyboardLayoutGuide.usesBottomSafeArea = false
         NSLayoutConstraint.activate([
             _collectionView.topAnchor.constraint(equalTo: view.topAnchor),
             _collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
