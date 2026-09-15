@@ -279,6 +279,9 @@ public class Group: DatabaseItem, Eraseable {
         }
 
         guard isIncludeChildrenInSearch else {
+            groups.forEach { subgroup in
+                subgroup.filter(query: query, foundEntries: &foundEntries, foundGroups: &foundGroups)
+            }
             return
         }
 
@@ -313,13 +316,13 @@ public class Group: DatabaseItem, Eraseable {
     }
 
     private func findAllEntries(deep: Bool, to foundEntries: inout [Entry]) {
-        guard !isDeleted,
-              isIncludeChildrenInSearch
-        else {
+        guard !isDeleted else {
             return
         }
 
-        foundEntries.append(contentsOf: entries)
+        if isIncludeChildrenInSearch {
+            foundEntries.append(contentsOf: entries)
+        }
 
         if deep {
             groups.forEach { subgroup in
