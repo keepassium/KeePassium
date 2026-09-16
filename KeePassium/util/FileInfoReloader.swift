@@ -6,51 +6,44 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
-import Foundation
 import KeePassiumLib
 
-class FileInfoReloader: Synchronizable {
-    public var isRefreshing: Bool {
-        return synchronized { [self] in
-            self.refreshingRefsCount > 0
-        }
-    }
+protocol FileInfoReloaderDelegate: AnyObject {
+    func fileInfoDidChange(in reloader: FileInfoReloader, allFinished: Bool)
+}
 
-    private var refreshingRefsCount = 0
+final class FileInfoReloader {
+    weak var delegate: FileInfoReloaderDelegate?
 
-    typealias UpdateHandler = (_ ref: URLReference) -> Void
+    private var trackedRefs = [URLReference]()
 
-    public func getInfo(
-        for refs: [URLReference],
-        update updateHandler: @escaping UpdateHandler,
-        completion: @escaping () -> Void
-    ) {
-        guard refs.count > 0 else {
-            completion()
-            return
-        }
-
-        for ref in refs {
-            guard !ref.isRefreshingInfo else {
+    func start(_ refs: [URLReference]) {
+        trackedRefs = refs
+        for ref in trackedRefs {
+            ref.addObserver(self)
+            if ref.isRefreshingInfo {
                 continue
             }
-            synchronized { refreshingRefsCount += 1 }
-            ref.refreshInfo { [weak self] result in
-                guard let self else { return }
-                self.synchronized {
-                    self.refreshingRefsCount -= 1
-                }
+            ref.refreshInfo(completionQueue: .main) { result in
                 switch result {
                 case .success:
-                    updateHandler(ref)
-                case .failure(let error):
-                    Diag.warning("Failed to get file info [reason: \(error.localizedDescription)]")
-                    updateHandler(ref)
-                }
-                if !self.isRefreshing {
-                    completion()
+                    break
+                case .failure(let fileAccessError):
+                    Diag.warning("Failed to get file info [reason: \(fileAccessError.localizedDescription)]")
                 }
             }
         }
+    }
+}
+
+extension FileInfoReloader: URLReferenceObserver {
+    func urlReferenceDidChangeState(_ ref: URLReference, isRefreshing: Bool) {
+        assert(Thread.isMainThread)
+        guard !isRefreshing,
+              trackedRefs.contains(where: { $0.runtimeUUID == ref.runtimeUUID })
+        else { return }
+
+        let allFinished = !trackedRefs.contains { $0.isRefreshingInfo }
+        delegate?.fileInfoDidChange(in: self, allFinished: allFinished)
     }
 }

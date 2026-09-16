@@ -8,6 +8,10 @@
 
 import UIKit
 
+public protocol URLReferenceObserver: AnyObject {
+    func urlReferenceDidChangeState(_ ref: URLReference, isRefreshing: Bool)
+}
+
 final public class URLReference:
     Equatable,
     Hashable,
@@ -145,6 +149,20 @@ final public class URLReference:
     }
 
     private var infoRefreshRequestCount = 0
+
+    private let observers = NSHashTable<AnyObject>.weakObjects()
+
+    public func addObserver(_ observer: URLReferenceObserver) {
+        synchronized { [self] in
+            observers.add(observer)
+        }
+    }
+
+    public func removeObserver(_ observer: URLReferenceObserver) {
+        synchronized { [self] in
+            observers.remove(observer)
+        }
+    }
 
     private var cachedInfo: FileInfo?
 
@@ -380,12 +398,31 @@ final public class URLReference:
     }
 
     private func registerInfoRefreshRequest(_ state: InfoRefreshRequestState) {
+        var observersToNotify = [URLReferenceObserver]()
         synchronized { [self] in
             switch state {
             case .added:
                 self.infoRefreshRequestCount += 1
+                guard self.infoRefreshRequestCount == 1 else { return }
             case .completed:
                 self.infoRefreshRequestCount -= 1
+                guard self.infoRefreshRequestCount == 0 else { return }
+            }
+            observersToNotify = self.observers.allObjects.compactMap { $0 as? URLReferenceObserver }
+        }
+        guard observersToNotify.count > 0 else { return }
+        let isRefreshing: Bool
+        switch state {
+        case .added:
+            isRefreshing = true
+        case .completed:
+            isRefreshing = false
+        }
+
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            observersToNotify.forEach {
+                $0.urlReferenceDidChangeState(self, isRefreshing: isRefreshing)
             }
         }
     }
@@ -429,8 +466,8 @@ final public class URLReference:
                     completion: completion
                 )
             case .failure(let fileAccessError):
-                self.registerInfoRefreshRequest(.completed)
                 self.error = fileAccessError
+                self.registerInfoRefreshRequest(.completed)
                 completion(.failure(fileAccessError))
             }
         }
@@ -451,7 +488,6 @@ final public class URLReference:
             completionQueue: completionQueue,
             completion: { [weak self] result in
                 guard let self else { return }
-                self.registerInfoRefreshRequest(.completed)
                 switch result {
                 case .success(let fileInfo):
                     self.cachedInfo = fileInfo
@@ -459,6 +495,7 @@ final public class URLReference:
                 case .failure(let fileAccessError):
                     self.error = fileAccessError
                 }
+                self.registerInfoRefreshRequest(.completed)
                 completion(result)
             }
         )

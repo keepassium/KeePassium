@@ -56,6 +56,7 @@ class FilePickerCoordinator: BaseCoordinator, FilePickerVC.Delegate {
         super.init(router: router)
         _filePickerVC.allowedDropUTIs = _allowedDropUTIs
         _filePickerVC.delegate = self
+        fileInfoReloader.delegate = self
         fileKeeperNotifications = FileKeeperNotifications(observer: self)
     }
 
@@ -94,18 +95,7 @@ class FilePickerCoordinator: BaseCoordinator, FilePickerVC.Delegate {
 
         showFileRefs(_fileReferences)
         if reloadInfo {
-            fileInfoReloader.getInfo(
-                for: _fileReferences,
-                update: { [weak self] _ in
-                    guard let self else { return }
-                    showFileRefs(self._fileReferences)
-                },
-                completion: { [weak self] in
-                    guard let self else { return }
-                    _fileReferences.sort { sortOrder.compare($0, $1) }
-                    showFileRefs(self._fileReferences)
-                }
-            )
+            fileInfoReloader.start(_fileReferences)
         }
         _updateAnnouncements()
         _filePickerVC.refresh(animated: animated)
@@ -283,5 +273,15 @@ class FilePickerCoordinator: BaseCoordinator, FilePickerVC.Delegate {
 extension FilePickerCoordinator: FileKeeperObserver {
     func fileKeeperDidUpdate() {
         refresh(animated: true, reloadInfo: true)
+    }
+}
+
+extension FilePickerCoordinator: FileInfoReloaderDelegate {
+    func fileInfoDidChange(in reloader: FileInfoReloader, allFinished: Bool) {
+        if allFinished {
+            let sortOrder = Settings.current.filesSortOrder
+            _fileReferences.sort { sortOrder.compare($0, $1) }
+        }
+        showFileRefs(_fileReferences)
     }
 }
