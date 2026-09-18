@@ -60,8 +60,8 @@ extension DatabasePickerCoordinator {
         func getAccessories(for fileItem: FilePickerItem.FileInfo) -> [UICellAccessory]? {
             var result = [UICellAccessory]()
 
-            if let dbRef = fileItem.source,
-               DatabaseTransactionManager.hasPendingTransaction(for: dbRef)
+            if let hasPendingTransaction = hasPendingTransaction(for: fileItem.source),
+               hasPendingTransaction
             {
                 let unsavedChangesImage = UIImageView(image: .symbol(
                     .unsavedChanges,
@@ -88,6 +88,19 @@ extension DatabasePickerCoordinator {
 
         func getContextMenu(for item: FilePickerItem.FileInfo, at popoverAnchor: PopoverAnchor) -> UIMenu? {
             return makeFileMenu(for: item, at: popoverAnchor)
+        }
+
+        func getDecoratorDisplayState(for fileItem: FilePickerItem.FileInfo) -> AnyHashable? {
+            return hasPendingTransaction(for: fileItem.source)
+        }
+
+        private func hasPendingTransaction(for dbRef: URLReference?) -> Bool? {
+            guard let dbRefDescriptor = dbRef?.getDescriptor(),
+                  let coordinator
+            else { return nil }
+
+            let hasTransaction = coordinator._pendingTransactionDescriptors.contains(dbRefDescriptor)
+            return hasTransaction
         }
 
         private func makeFileMenuButton(for fileItem: FilePickerItem.FileInfo) -> UIButton {

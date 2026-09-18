@@ -50,6 +50,10 @@ extension KeyFilePickerCoordinator {
             return makeFileMenu(for: item, at: popoverAnchor)
         }
 
+        func getDecoratorDisplayState(for fileItem: FilePickerItem.FileInfo) -> AnyHashable? {
+            return nil
+        }
+
         private func makeFileMenuButton(for fileItem: FilePickerItem.FileInfo) -> UIButton {
             var buttonConfig = UIButton.Configuration.borderless()
             buttonConfig.image = .symbol(.ellipsis)

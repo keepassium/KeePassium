@@ -25,7 +25,7 @@ extension DatabasePickerCoordinator {
             break
         }
 
-        if _hasPendingTransactions {
+        if _pendingTransactionDescriptors.count > 0 {
             announcements.append(makePendingTransactionsAnnouncement(for: _filePickerVC))
         }
 

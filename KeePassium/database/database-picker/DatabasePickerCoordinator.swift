@@ -50,7 +50,9 @@ class DatabasePickerCoordinator: FilePickerCoordinator {
     let mode: DatabasePickerMode
 
     internal var _selectedDatabase: URLReference?
-    internal var _hasPendingTransactions = false
+
+    internal var _pendingTransactionDescriptors = Set<URLReference.Descriptor>()
+
     internal var _databaseBeingEdited: URLReference?
     override var _allowedDropUTIs: [UTType] { FileType.databaseUTIs }
     internal var _hasIncomingOTPAuthURL = false
@@ -103,12 +105,16 @@ class DatabasePickerCoordinator: FilePickerCoordinator {
 
     override func _didUpdateFileReferences() {
         super._didUpdateFileReferences()
-        let hadTransactions = _hasPendingTransactions
-        _hasPendingTransactions = _fileReferences.contains(where: {
-            DatabaseTransactionManager.hasPendingTransaction(for: $0)
-        })
+        let previousDescriptors = _pendingTransactionDescriptors
 
-        if _hasPendingTransactions != hadTransactions {
+        _pendingTransactionDescriptors.removeAll(keepingCapacity: true)
+        for fileRef in _fileReferences {
+            guard DatabaseTransactionManager.hasPendingTransaction(for: fileRef),
+                  let descriptor = fileRef.getDescriptor()
+            else { continue }
+            _pendingTransactionDescriptors.insert(descriptor)
+        }
+        if _pendingTransactionDescriptors.isEmpty != previousDescriptors.isEmpty {
             _updateAnnouncements()
         }
     }

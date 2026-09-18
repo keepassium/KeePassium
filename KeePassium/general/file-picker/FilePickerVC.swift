@@ -25,6 +25,8 @@ protocol FilePickerItemDecorator: AnyObject {
     func getTrailingSwipeActions(forFile item: FilePickerItem.FileInfo) -> [UIContextualAction]?
     func getAccessories(for fileItem: FilePickerItem.FileInfo) -> [UICellAccessory]?
     func getContextMenu(for item: FilePickerItem.FileInfo, at popoverAnchor: PopoverAnchor) -> UIMenu?
+
+    func getDecoratorDisplayState(for fileItem: FilePickerItem.FileInfo) -> AnyHashable?
 }
 
 typealias FilePickerAppearance = UICollectionLayoutListConfiguration.Appearance
@@ -68,6 +70,15 @@ class FilePickerVC: UIViewController {
     private var announcementItems = [FilePickerItem]()
     private var noFileItem: FilePickerItem?
     private var fileItems = [FilePickerItem]()
+
+    private var isApplySnapshotScheduled = false
+    private var isScheduledSnapshotAnimated = true
+
+    private struct DisplayedFileState: Equatable {
+        var fileInfo: FilePickerItem.FileInfo
+        var decoratorState: AnyHashable?
+    }
+    private var displayedFileStates = [UUID: DisplayedFileState]()
 
     private var collectionView: UICollectionView!
     private var refreshControl = UIRefreshControl()
@@ -243,7 +254,7 @@ class FilePickerVC: UIViewController {
     }
 
     func refresh(animated: Bool) {
-        applySnapshot(animated: animated)
+        setNeedsApplySnapshot(animated: animated)
         updateToolbars(animated: animated)
     }
 
@@ -272,14 +283,14 @@ class FilePickerVC: UIViewController {
             let fileInfo = FilePickerItem.FileInfo(source: $0, fileType: fileType)
             return FilePickerItem.file(fileInfo)
         }
-        applySnapshot()
+        setNeedsApplySnapshot(animated: true)
     }
 
     public func setAnnouncements(_ announcements: [AnnouncementItem]) {
         self.announcementItems = announcements.map {
             FilePickerItem.announcement($0)
         }
-        applySnapshot()
+        setNeedsApplySnapshot(animated: true)
     }
 
     public func setNoSelectionItem(_ item: FilePickerItem.TitleImage?) {
@@ -288,7 +299,7 @@ class FilePickerVC: UIViewController {
         } else {
             self.noFileItem = nil
         }
-        applySnapshot()
+        setNeedsApplySnapshot(animated: true)
     }
 
     public func setEnabled(_ enabled: Bool) {
@@ -310,6 +321,7 @@ class FilePickerVC: UIViewController {
     }
 
     public func selectFile(_ fileRef: URLReference?, animated: Bool) {
+        applySnapshotIfNeeded()
         collectionView.selectItem(at: nil, animated: false, scrollPosition: [])
 
         if ProcessInfo.isRunningOnMac && fileRef != nil {
@@ -334,7 +346,28 @@ class FilePickerVC: UIViewController {
         }
     }
 
-    private func applySnapshot(animated: Bool = true) {
+    private func setNeedsApplySnapshot(animated: Bool) {
+        isScheduledSnapshotAnimated = isScheduledSnapshotAnimated && animated
+        if isApplySnapshotScheduled {
+            return
+        }
+        isApplySnapshotScheduled = true
+        DispatchQueue.main.async { [weak self] in
+            self?.applySnapshotIfNeeded()
+        }
+    }
+
+    private func applySnapshotIfNeeded() {
+        guard isApplySnapshotScheduled else {
+            return
+        }
+        let animated = isScheduledSnapshotAnimated
+        isApplySnapshotScheduled = false
+        isScheduledSnapshotAnimated = true
+        applySnapshot(animated: animated)
+    }
+
+    private func applySnapshot(animated: Bool) {
         var snapshot = NSDiffableDataSourceSnapshot<Section, FilePickerItem>()
         if !announcementItems.isEmpty {
             snapshot.appendSections([.announcements])
@@ -351,9 +384,31 @@ class FilePickerVC: UIViewController {
         }
         snapshot.appendItems(fileItems, toSection: .files)
 
-        snapshot.reconfigureItems(fileItems)
+        snapshot.reconfigureItems(getFileItemsToReconfigure())
         dataSource.apply(snapshot, animatingDifferences: animated)
+    }
 
+    private func getFileItemsToReconfigure() -> [FilePickerItem] {
+        var changedItems = [FilePickerItem]()
+        var newDisplayedStates = [UUID: DisplayedFileState]()
+        for item in fileItems {
+            guard case .file(let fileInfo) = item else {
+                assertionFailure("fileItems must contain only .file items")
+                continue
+            }
+            let newState = DisplayedFileState(
+                fileInfo: fileInfo,
+                decoratorState: itemDecorator?.getDecoratorDisplayState(for: fileInfo)
+            )
+            newDisplayedStates[fileInfo.uuid] = newState
+            if let displayedState = displayedFileStates[fileInfo.uuid],
+               displayedState != newState
+            {
+                changedItems.append(item)
+            }
+        }
+        displayedFileStates = newDisplayedStates
+        return changedItems
     }
 
     private func animateSelectionDenied(at indexPath: IndexPath) {

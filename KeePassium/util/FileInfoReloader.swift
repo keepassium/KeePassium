@@ -17,6 +17,8 @@ final class FileInfoReloader {
 
     private var trackedRefs = [URLReference]()
 
+    private var isNotificationScheduled = false
+
     func start(_ refs: [URLReference]) {
         trackedRefs = refs
         for ref in trackedRefs {
@@ -24,7 +26,7 @@ final class FileInfoReloader {
             if ref.isRefreshingInfo {
                 continue
             }
-            ref.refreshInfo(completionQueue: .main) { result in
+            ref.refreshInfo { result in
                 switch result {
                 case .success:
                     break
@@ -39,11 +41,17 @@ final class FileInfoReloader {
 extension FileInfoReloader: URLReferenceObserver {
     func urlReferenceDidChangeState(_ ref: URLReference, isRefreshing: Bool) {
         assert(Thread.isMainThread)
-        guard !isRefreshing,
+        guard !isNotificationScheduled,
+              !isRefreshing,
               trackedRefs.contains(where: { $0.runtimeUUID == ref.runtimeUUID })
         else { return }
 
-        let allFinished = !trackedRefs.contains { $0.isRefreshingInfo }
-        delegate?.fileInfoDidChange(in: self, allFinished: allFinished)
+        isNotificationScheduled = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            isNotificationScheduled = false
+            let allFinished = !trackedRefs.contains { $0.isRefreshingInfo }
+            delegate?.fileInfoDidChange(in: self, allFinished: allFinished)
+        }
     }
 }
