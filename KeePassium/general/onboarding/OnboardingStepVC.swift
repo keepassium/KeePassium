@@ -10,18 +10,36 @@ import Foundation
 import UIKit
 
 final class OnboardingStepVC: UIViewController {
-    var step: OnboardingStep!
+    private let step: OnboardingStep
 
-    @IBOutlet private weak var illustrationImageView: UIImageView!
-    @IBOutlet private weak var messageLabel: UILabel!
-    @IBOutlet private weak var contentScrollView: UIScrollView!
-    @IBOutlet private weak var buttonsStackView: UIStackView!
-    @IBOutlet private weak var buttonsBorderView: UIView!
+    private let imageView = UIImageView()
+    private let messageLabel = UILabel()
+    private let scrollView = UIScrollView()
+    private let buttonsStackView = UIStackView()
+    private let buttonsBorderView = UIView()
+    private var imgHeightConstraint: NSLayoutConstraint?
+
+    private var illustrationHeight: CGFloat {
+        traitCollection.verticalSizeClass == .compact ? 80 : 100
+    }
+
+    init(step: OnboardingStep) {
+        self.step = step
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func loadView() {
+        view = UIView()
+        configureViews()
+        configureLayout()
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        view.backgroundColor = ImageAsset.backgroundPattern.asColor()
 
         step.actions
             .filter { !$0.attributes.contains(.hidden) }
@@ -38,7 +56,7 @@ final class OnboardingStepVC: UIViewController {
         messageLabel.accessibilityLabel = [step.title, step.text]
             .compactMap { $0 }
             .joined(separator: ". ")
-        illustrationImageView.image = step.illustration
+        imageView.image = step.illustration
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -46,14 +64,109 @@ final class OnboardingStepVC: UIViewController {
         UIAccessibility.post(notification: .screenChanged, argument: messageLabel)
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        refreshButtonsBackground()
+    }
+
+    private func configureViews() {
+        registerForTraitChanges([
+            UITraitHorizontalSizeClass.self,
+            UITraitVerticalSizeClass.self,
+        ]) { (self: Self, _) in
+            self.imgHeightConstraint?.constant = self.illustrationHeight
+        }
+
+        imageView.contentMode = .scaleAspectFit
+        imageView.tintColor = .tintColor
+
+        messageLabel.numberOfLines = 0
+        messageLabel.adjustsFontForContentSizeCategory = true
+
+        buttonsBorderView.backgroundColor = .opaqueSeparator
+
+        buttonsStackView.axis = .vertical
+        buttonsStackView.spacing = 8
+
+        [
+            scrollView,
+            buttonsBorderView,
+            buttonsStackView,
+            imageView,
+            messageLabel,
+        ].forEach {
+            $0.translatesAutoresizingMaskIntoConstraints = false
+        }
+
+        view.addSubview(scrollView)
+        view.addSubview(buttonsBorderView)
+        view.addSubview(buttonsStackView)
+        scrollView.addSubview(imageView)
+        scrollView.addSubview(messageLabel)
+    }
+
+    private func configureLayout() {
+        let imgHeightConstraint = imageView.heightAnchor.constraint(
+            equalToConstant: illustrationHeight
+        )
+        self.imgHeightConstraint = imgHeightConstraint
+
+        let safeArea = view.safeAreaLayoutGuide
+        let scrollContent = scrollView.contentLayoutGuide
+        let imagePositioningGuide = UILayoutGuide()
+        view.addLayoutGuide(imagePositioningGuide)
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: safeArea.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
+
+            imageView.widthAnchor.constraint(equalTo: messageLabel.widthAnchor),
+            imageView.centerXAnchor.constraint(equalTo: messageLabel.centerXAnchor),
+            imgHeightConstraint,
+
+            imagePositioningGuide.topAnchor.constraint(equalTo: safeArea.topAnchor),
+            imagePositioningGuide.bottomAnchor.constraint(equalTo: messageLabel.topAnchor),
+            imageView.centerYAnchor
+                .constraint(equalTo: imagePositioningGuide.centerYAnchor)
+                .setPriority(.defaultLow),
+
+            messageLabel.topAnchor.constraint(greaterThanOrEqualTo: imageView.bottomAnchor, constant: 16),
+            messageLabel.bottomAnchor.constraint(equalTo: scrollContent.bottomAnchor),
+            messageLabel.centerXAnchor.constraint(equalTo: scrollView.frameLayoutGuide.centerXAnchor),
+            messageLabel.leadingAnchor
+                .constraint(greaterThanOrEqualTo: scrollContent.leadingAnchor, constant: 16),
+            messageLabel.trailingAnchor
+                .constraint(lessThanOrEqualTo: scrollContent.trailingAnchor, constant: -16),
+            messageLabel.firstBaselineAnchor
+                .constraint(equalTo: safeArea.centerYAnchor, constant: -32)
+                .setPriority(.defaultHigh),
+            messageLabel.widthAnchor.constraint(lessThanOrEqualTo: view.readableContentGuide.widthAnchor),
+
+            buttonsBorderView.topAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            buttonsBorderView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            buttonsBorderView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            buttonsBorderView.heightAnchor.constraint(equalToConstant: 1),
+
+            buttonsStackView.topAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: 16),
+            buttonsStackView.centerXAnchor.constraint(equalTo: safeArea.centerXAnchor),
+            buttonsStackView.leadingAnchor
+                .constraint(greaterThanOrEqualTo: safeArea.leadingAnchor, constant: 16),
+            buttonsStackView.trailingAnchor
+                .constraint(lessThanOrEqualTo: safeArea.trailingAnchor, constant: -16),
+            buttonsStackView.widthAnchor.constraint(equalToConstant: 414),
+            buttonsStackView.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor, constant: -16),
+        ])
+    }
+
     private func createButton(forAction action: UIAction, primary: Bool) -> UIButton {
         var buttonConfig: UIButton.Configuration = primary ? .filled() : .borderless()
-        buttonConfig.cornerStyle = .large
+        buttonConfig.cornerStyle = .dynamic
         buttonConfig.buttonSize = .large
         buttonConfig.title = action.title
         buttonConfig.titleAlignment = .center
         buttonConfig.titleLineBreakMode = .byWordWrapping
         let button = UIButton(configuration: buttonConfig, primaryAction: action)
+        button.role = primary ? .primary : .normal
         return button
     }
 
@@ -87,7 +200,7 @@ final class OnboardingStepVC: UIViewController {
             paragraphStyle.paragraphSpacing = 12.0
             paragraphStyle.paragraphSpacingBefore = 0.0
 
-            let attributedBody = NSMutableAttributedString(
+            let attributedBody = NSAttributedString(
                 string: text,
                 attributes: [
                     .font: UIFont.preferredFont(forTextStyle: .body),
@@ -99,17 +212,9 @@ final class OnboardingStepVC: UIViewController {
         }
         return result
     }
-}
 
-extension OnboardingStepVC {
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        DispatchQueue.main.async {
-            self.refreshButtonsBackground()
-        }
-    }
     private func refreshButtonsBackground() {
-        let isScrollable = contentScrollView.contentSize.height >= contentScrollView.bounds.height
+        let isScrollable = scrollView.contentSize.height >= scrollView.bounds.height
         buttonsBorderView.isHidden = !isScrollable
     }
 }

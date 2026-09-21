@@ -12,9 +12,7 @@ import UIKit
 final class OnboardingPagesVC: UIPageViewController {
 
     private lazy var pages: [UIViewController] = steps.map {
-        let vc = OnboardingStepVC.instantiateFromStoryboard()
-        vc.step = $0
-        return vc
+        OnboardingStepVC(step: $0)
     }
 
     private var currentIndex: Int? {
@@ -43,19 +41,17 @@ final class OnboardingPagesVC: UIPageViewController {
         pageControl.backgroundStyle = .minimal
         pageControl.currentPageIndicatorTintColor = .actionTint
         pageControl.pageIndicatorTintColor = .secondaryLabel
-        pageControl.translatesAutoresizingMaskIntoConstraints = false
         pageControl.isAccessibilityElement = false
         pageControl.isUserInteractionEnabled = false
         return pageControl
     }()
 
-    private lazy var closeButton: UIButton = {
-        let button = UIButton(type: .close, primaryAction: UIAction {
-            [weak self] _ in self?.dismiss(animated: true)
-        })
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    private lazy var closeButton = UIBarButtonItem(
+        systemItem: .close,
+        primaryAction: UIAction { [weak self] _ in
+            self?.dismiss(animated: true)
+        }
+    )
 
     init(steps: [OnboardingStep]) {
         self.steps = steps
@@ -70,19 +66,15 @@ final class OnboardingPagesVC: UIPageViewController {
         super.viewDidLoad()
 
         view.backgroundColor = ImageAsset.backgroundPattern.asColor()
-        navigationController?.navigationBar.isHidden = true
+
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+        navigationItem.standardAppearance = appearance
+        navigationItem.titleView = pageControl
+        navigationItem.leftBarButtonItem = closeButton
 
         dataSource = self
         delegate = self
-
-        view.addSubview(pageControl)
-        view.addSubview(closeButton)
-        NSLayoutConstraint.activate([
-            pageControl.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            pageControl.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
-            closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            closeButton.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 8),
-        ])
 
         if let firstVC = pages.first {
             setViewControllers([firstVC], direction: .forward, animated: false, completion: nil)
