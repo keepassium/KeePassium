@@ -1,5 +1,16 @@
 #CHANGELOG
 
+## [2.6.175] - 2026-09-21
+
+### Fixed
+
+- Possible attachment corruption (#482) [thanks, lajawi, makulatur, schuch]
+- Quick AutoFill crash (regression in 2.6.174) (#539) [thanks, everyone]
+- Searchable groups nested in non-searchable ones were ignored [thanks, John]
+- Some files appeared stuck refreshing [thanks, everyone]
+- Refresh performance in large file lists
+- Minor UI issues in DB Cleaner and S3 setup dialog
+
 ## [2.6.174] - 2026-08-20
 
 ### Added

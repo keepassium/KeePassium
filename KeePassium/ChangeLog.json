@@ -2,7 +2,7 @@
     "sections": [
         {
             "version": "2.6",
-            "releaseDate": "2026-08-20T00:00:00Z",
+            "releaseDate": "2026-09-21T00:00:00Z",
             "items": [
                 {
                     "title": "Added: Direct in-app support for S3-compatible storage",
@@ -78,6 +78,11 @@
                     "edition": "org"
                 },
                 {
+                    "title": "Fixed: Possible attachment corruption (#482)",
+                    "github": "#482",
+                    "credits": "lajawi, makulatur, schuch"
+                },
+                {
                     "title": "Fixed: Re-added accessibility actions to copy entry fields from database viewer (regression in v2.4)",
                     "credits": "Vsevolod"
                 },
@@ -108,7 +113,11 @@
                     "edition": "pro,free"
                 },
                 {
-                    "title": "Fixed: Loading of DBs with nameless custom fields [thanks, everyone]",
+                    "title": "Fixed: Searchable groups nested in non-searchable ones were ignored",
+                    "credits": "John"
+                },
+                {
+                    "title": "Fixed: Loading of DBs with nameless custom fields",
                     "credits": "everyone"
                 },
                 {
@@ -159,12 +168,16 @@
                     "credits": "Dirk"
                 },
                 {
-                    "title": "Fixed: Import of duplicate fields from Enpass [thanks, Laurent]",
+                    "title": "Fixed: Import of duplicate fields from Enpass",
                     "credits": "Laurent"
                 },
                 {
                     "title": "Fixed: Downloaded favicons appeared too small in KeePassXC",
                     "credits": "Chad"
+                },
+                {
+                    "title": "Fixed: Some files appeared stuck refreshing",
+                    "credits": "everyone"
                 },
                 {
                     "title": "Fixed: macOS: Fixed Pro app icon",
@@ -710,7 +723,7 @@
                     "github": "#398"
                 },
                 {
-                    "title": "Fixed: Some strings were shown untranslated [thanks, Francesco]",
+                    "title": "Fixed: Some strings were shown untranslated",
                     "credits": "Francesco"
                 }
             ]
