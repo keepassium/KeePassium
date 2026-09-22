@@ -27,7 +27,7 @@ extension AutoFillCoordinator {
     }
 
     internal func _showUncheckKeychainMessage() {
-        let setupMessageVC = AutoFillSetupMessageVC.instantiateFromStoryboard()
+        let setupMessageVC = AutoFillSetupMessageVC()
         setupMessageVC.completionHanlder = { [weak self] in
             self?.extensionContext.completeExtensionConfigurationRequest()
         }

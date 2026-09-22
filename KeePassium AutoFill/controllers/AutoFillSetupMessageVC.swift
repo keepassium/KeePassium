@@ -12,10 +12,9 @@ import UIKit
 final class AutoFillSetupMessageVC: UIViewController {
     var completionHanlder: (() -> Void)?
 
-    @IBOutlet private weak var bodyLabel: UILabel!
-    @IBOutlet private weak var tableView: UITableView!
-    @IBOutlet private weak var button: UIButton!
-    private weak var keychainSwitch: UISwitch!
+    private let bodyLabel = UILabel()
+    private let tableView = ContentSizedTableView(frame: .zero, style: .insetGrouped)
+    private let button = UIButton(type: .system)
 
     private var systemAppName: String {
         if #available(iOS 18, *) {
@@ -33,33 +32,94 @@ final class AutoFillSetupMessageVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        configureNavigation()
+        configureViews()
+        configureConstraints()
+    }
+
+    private func configureNavigation() {
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             systemItem: .close,
-            primaryAction: UIAction(handler: { [weak self] _ in
+            primaryAction: UIAction { [weak self] _ in
                 self?.completionHanlder?()
-            })
+            }
         )
-
         title = LString.callToActionUncheckKeychain
+    }
+
+    private func configureViews() {
+        view.backgroundColor = .systemBackground
+
         bodyLabel.text = String.localizedStringWithFormat(
             LString.uncheckKeychainAutoFillMessageTemplate,
-            systemAppName)
+            systemAppName
+        )
+        bodyLabel.font = .preferredFont(forTextStyle: .body)
+        bodyLabel.textColor = .primaryText
+        bodyLabel.textAlignment = .center
+        bodyLabel.numberOfLines = 0
+        bodyLabel.lineBreakStrategy = .pushOut
+        bodyLabel.adjustsFontForContentSizeCategory = true
 
         var buttonConfig = UIButton.Configuration.filled()
         buttonConfig.buttonSize = .large
-        buttonConfig.cornerStyle = .large
+        buttonConfig.cornerStyle = .dynamic
         buttonConfig.title = LString.actionContinue
-        buttonConfig.titleLineBreakMode = .byWordWrapping
+        buttonConfig.titleLineBreakMode = .byTruncatingTail
         button.configuration = buttonConfig
+        button.addAction(
+            UIAction { [weak self] _ in self?.completionHanlder?() },
+            for: .touchUpInside
+        )
 
         tableView.register(SwitchCell.self, forCellReuseIdentifier: SwitchCell.reuseIdentifier)
         tableView.dataSource = self
         tableView.delegate = self
         tableView.isUserInteractionEnabled = false
+        tableView.isScrollEnabled = false
+        tableView.backgroundColor = .systemGroupedBackground
+        tableView.layer.borderWidth = 1
+        tableView.layer.borderColor = UIColor.separator.cgColor
+        tableView.layer.cornerRadius = 10
+
+        [bodyLabel, tableView, button].forEach {
+            $0.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview($0)
+        }
     }
 
-    @IBAction private func didPressOK(_ sender: Any) {
-        completionHanlder?()
+    private func configureConstraints() {
+        let safeArea = view.safeAreaLayoutGuide
+        let tableWidthConstraint = tableView.widthAnchor.constraint(
+            equalTo: safeArea.widthAnchor,
+            constant: -32
+        )
+        tableWidthConstraint.priority = .defaultLow
+        let buttonWidthConstraint = button.widthAnchor.constraint(equalTo: view.widthAnchor)
+        buttonWidthConstraint.priority = .defaultLow
+
+        NSLayoutConstraint.activate([
+            bodyLabel.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 16),
+            bodyLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            bodyLabel.leadingAnchor.constraint(greaterThanOrEqualTo: safeArea.leadingAnchor, constant: 16),
+            bodyLabel.trailingAnchor.constraint(lessThanOrEqualTo: safeArea.trailingAnchor, constant: -16),
+            bodyLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 640),
+
+            tableView.topAnchor.constraint(equalTo: bodyLabel.bottomAnchor, constant: 16),
+            tableView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            tableView.leadingAnchor.constraint(greaterThanOrEqualTo: safeArea.leadingAnchor, constant: 16),
+            tableView.trailingAnchor.constraint(lessThanOrEqualTo: safeArea.trailingAnchor, constant: -16),
+            tableWidthConstraint,
+            tableView.widthAnchor.constraint(lessThanOrEqualToConstant: 414),
+
+            button.topAnchor.constraint(greaterThanOrEqualTo: tableView.bottomAnchor, constant: 16),
+            button.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            button.leadingAnchor.constraint(greaterThanOrEqualTo: safeArea.leadingAnchor, constant: 16),
+            button.trailingAnchor.constraint(lessThanOrEqualTo: safeArea.trailingAnchor, constant: -16),
+            buttonWidthConstraint,
+            button.widthAnchor.constraint(lessThanOrEqualToConstant: 414),
+            button.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor, constant: -16)
+        ])
     }
 }
 
