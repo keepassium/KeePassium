@@ -37,6 +37,9 @@ class Watchdog {
     private var appLockTimer: Timer?
     private var databaseLockTimer: Timer?
     private var isIgnoringMinimizationOnce = false
+
+    private var isAppActive = true
+
     public private(set) var isFirstLaunchAfterRestart = false
 
     init() {
@@ -69,27 +72,42 @@ class Watchdog {
                 object: nil)
             NotificationCenter.default.addObserver(
                 self,
-                selector: #selector(macWindowDidResignKey),
-                name: Notification.Name.nsWindowDidResignKeyNotificationName,
+                selector: #selector(macAppDidBecomeActive),
+                name: Notification.Name.nsApplicationDidBecomeActiveNotificationName,
+                object: nil)
+            NotificationCenter.default.addObserver(
+                self,
+                selector: #selector(macAppDidResignActive),
+                name: Notification.Name.nsApplicationDidResignActiveNotificationName,
                 object: nil)
         #endif
     }
 
     @objc private func sceneDidBecomeActive(_ notification: Notification) {
+        Diag.debug("UIScene did activate")
+        if ProcessInfo.isRunningOnMac {
+            return
+        }
         didBecomeActive()
     }
 
-    @objc private func macWindowDidBecomeKey(_notification: Notification) {
-        Diag.debug("Mac window did become key")
+    #if targetEnvironment(macCatalyst)
+    @objc private func macAppDidBecomeActive(_ notification: Notification) {
+        Diag.debug("NSApplication did become active")
         didBecomeActive()
+    }
+
+    @objc private func macAppDidResignActive(_ notification: Notification) {
+        Diag.debug("NSApplication did resign active")
+        willResignActive()
+    }
+    #endif
+
+    @objc private func macWindowDidBecomeKey(_notification: Notification) {
+        Diag.debug("NSWindow did become key")
         DispatchQueue.main.async {
             self.restart()
         }
-    }
-
-    @objc private func macWindowDidResignKey(_notification: Notification) {
-        Diag.debug("Mac window did resign key")
-        willResignActive()
     }
 
     @objc private func macScreenDidUnlock(_notification: Notification) {
@@ -99,6 +117,7 @@ class Watchdog {
 
     internal func didBecomeActive() {
         Diag.debug("Scene did become active")
+        isAppActive = true
         restartAppTimer()
         restartDatabaseTimer()
         if isIgnoringMinimizationOnce {
@@ -114,6 +133,10 @@ class Watchdog {
     }
 
     @objc private func sceneWillResignActive(_ notification: Notification) {
+        Diag.debug("UIScene will deactivate")
+        if ProcessInfo.isRunningOnMac {
+            return
+        }
         willResignActive()
     }
 
@@ -135,6 +158,7 @@ class Watchdog {
 
     internal func willResignActive() {
         Diag.debug("Scene will resign active")
+        isAppActive = false
         guard let delegate else { return }
         delegate.showAppCover(self)
         if delegate.isAppLocked { return }
@@ -173,8 +197,18 @@ class Watchdog {
     }
 
     open func ignoreMinimizationOnce() {
+        #if !targetEnvironment(macCatalyst)
         assert(!isIgnoringMinimizationOnce)
+        #endif
         isIgnoringMinimizationOnce = true
+    }
+
+    open func endIgnoringMinimization() {
+        guard isIgnoringMinimizationOnce,
+              isAppActive
+        else { return }
+        Diag.debug("Ignoring minimization was unused, cancelled")
+        isIgnoringMinimizationOnce = false
     }
 
     open func restart() {

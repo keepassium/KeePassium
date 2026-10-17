@@ -16,4 +16,10 @@ extension Notification.Name {
     static let nsWindowDidBecomeKeyNotificationName = Self(rawValue: "NSWindowDidBecomeKeyNotification")
 
     static let nsWindowDidResignKeyNotificationName = Self(rawValue: "NSWindowDidResignKeyNotification")
+
+    static let nsApplicationDidBecomeActiveNotificationName =
+        Self(rawValue: "NSApplicationDidBecomeActiveNotification")
+
+    static let nsApplicationDidResignActiveNotificationName =
+        Self(rawValue: "NSApplicationDidResignActiveNotification")
 }

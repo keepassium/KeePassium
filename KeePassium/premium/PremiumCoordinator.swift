@@ -64,6 +64,7 @@ class PremiumCoordinator: BaseCoordinator {
         Task { @MainActor [weak self] in
             guard let self else { return }
             planPicker.setStatus(nil)
+            defer { Watchdog.shared.endIgnoringMinimization() }
             do {
                 Watchdog.shared.ignoreMinimizationOnce()
                 try await premiumManager.restorePurchases()
@@ -126,6 +127,7 @@ extension PremiumCoordinator {
                 switch outcome {
                 case .success:
                     onPurchaseSuccess(product)
+                    return
                 case .pending:
                     planPicker.setStatus(.idle(message: LString.statusDeferredPurchase))
                 case .cancelled:
@@ -134,6 +136,7 @@ extension PremiumCoordinator {
             } catch {
                 planPicker.showErrorAlert(error)
             }
+            Watchdog.shared.endIgnoringMinimization()
         }
     }
 

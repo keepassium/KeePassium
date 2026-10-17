@@ -66,6 +66,7 @@ final class TipBoxCoordinator: BaseCoordinator {
                 switch outcome {
                 case .success:
                     purchaseSucceeded(product)
+                    return
                 case .pending:
                     Diag.info("Purchase deferred")
                     tipBoxVC.setStatus(busy: false, text: LString.statusDeferredPurchase, animated: true)
@@ -77,6 +78,7 @@ final class TipBoxCoordinator: BaseCoordinator {
                 tipBoxVC.showErrorAlert(error)
                 tipBoxVC.setStatus(busy: false, text: nil, animated: true)
             }
+            Watchdog.shared.endIgnoringMinimization()
         }
     }
 
