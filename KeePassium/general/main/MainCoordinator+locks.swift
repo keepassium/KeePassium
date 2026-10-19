@@ -109,7 +109,6 @@ extension MainCoordinator {
             fatalError("Main window has no scene")
         }
         let appCoverWindow = UIWindow(windowScene: currentScene)
-        appCoverWindow.bounds = currentScene.screen.bounds
         appCoverWindow.windowLevel = UIWindow.Level.alert
         self._appCoverWindow = appCoverWindow
 
@@ -148,7 +147,6 @@ extension MainCoordinator {
             fatalError("Main window has no scene")
         }
         let appLockWindow = UIWindow(windowScene: currentScene)
-        appLockWindow.bounds = currentScene.screen.bounds
         appLockWindow.windowLevel = UIWindow.Level.alert
         UIView.performWithoutAnimation {
             appLockWindow.rootViewController = passcodeInputVC
@@ -169,7 +167,6 @@ extension MainCoordinator {
             fatalError("Main window has no scene")
         }
         let window = UIWindow(windowScene: currentScene)
-        window.bounds = currentScene.screen.bounds
         window.windowLevel = UIWindow.Level.alert + 1
         let coverVC = AppCoverVC.make()
 

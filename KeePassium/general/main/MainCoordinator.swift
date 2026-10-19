@@ -94,13 +94,13 @@ final class MainCoordinator: UIResponder, Coordinator {
     }
 
     func windowSceneCoordinatesDidChange(_ bounds: CGRect) {
-        _appLockWindow?.bounds = bounds
+        _appLockWindow?.frame = bounds
         _appLockWindow?.layoutIfNeeded()
 
-        _appCoverWindow?.bounds = bounds
+        _appCoverWindow?.frame = bounds
         _appCoverWindow?.layoutIfNeeded()
 
-        _biometricsBackgroundWindow?.bounds = bounds
+        _biometricsBackgroundWindow?.frame = bounds
         _biometricsBackgroundWindow?.layoutIfNeeded()
     }
 }
