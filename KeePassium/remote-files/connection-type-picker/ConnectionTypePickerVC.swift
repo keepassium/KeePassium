@@ -16,15 +16,39 @@ protocol ConnectionTypePickerDelegate: AnyObject {
     func didSelectOtherLocations(in viewController: ConnectionTypePickerVC)
 }
 
-final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndicating {
+final class ConnectionTypePickerVC:
+    BaseListViewController<ConnectionTypePickerVC.Section, ConnectionTypePickerVC.Item>,
+    BusyStateIndicating
+{
 
-    internal typealias DataSource = UICollectionViewDiffableDataSource<Section, Item>
     internal typealias Snapshot = NSDiffableDataSourceSnapshot<Section, Item>
     internal typealias SectionSnapshot = NSDiffableDataSourceSectionSnapshot<Item>
-    internal enum Section: Hashable {
-        case localStorage(header: String?, footer: String?)
-        case remoteConnections(header: String?, footer: String?)
-        case otherLocations(header: String?, footer: String?)
+    internal enum Section: ListSection {
+        case localStorage
+        case remoteConnections
+        case otherLocations
+
+        var header: String? {
+            switch self {
+            case .localStorage:
+                return nil
+            case .remoteConnections:
+                return LString.directConnectionTitle
+            case .otherLocations:
+                return nil
+            }
+        }
+
+        var footer: String? {
+            switch self {
+            case .localStorage:
+                return nil
+            case .remoteConnections:
+                return LString.directConnectionDescription
+            case .otherLocations:
+                return LString.integrationViaFilesAppDescription
+            }
+        }
     }
 
     internal enum Item: Hashable {
@@ -37,6 +61,18 @@ final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndi
             var isAllowed: Bool
             var isBusy: Bool
             var needsPremium: Bool
+
+            var isEnabled: Bool { isAllowed && !isBusy }
+        }
+
+        var status: Status {
+            switch self {
+            case let .service(_, status),
+                 let .remoteConnection(_, status),
+                 let .localStorage(status),
+                 let .systemPicker(status):
+                return status
+            }
         }
     }
 
@@ -48,8 +84,7 @@ final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndi
         }
     }
 
-    internal var _dataSource: DataSource!
-    internal var _collectionView: UICollectionView!
+    internal var _cellRegistration: UICollectionView.CellRegistration<Cell, Item>!
     internal var _expandedItems = Set<Item>()
 
     internal var _isBusy = false
@@ -61,26 +96,17 @@ final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndi
         return view
     }()
 
-    init() {
-        super.init(nibName: nil, bundle: nil)
-
-        view.backgroundColor = .systemBackground
+    override init() {
+        super.init()
         navigationItem.titleView = titleView
         navigationItem.title = titleView.label.text
-        _setupCollectionView()
-        _setupDataSource()
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        refresh()
-    }
-
-    func refresh() {
+    override func refresh() {
         _applySnapshot(animated: false)
     }
 
@@ -89,84 +115,50 @@ final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndi
         self._isBusy = isBusy
         refresh()
     }
+
+    override func _setupDataSource() {
+        _cellRegistration = _makeCellRegistration()
+        super._setupDataSource()
+    }
+
+    override func _dequeueCell(
+        for item: Item,
+        at indexPath: IndexPath,
+        in collectionView: UICollectionView
+    ) -> UICollectionViewCell? {
+        return collectionView.dequeueConfiguredReusableCell(
+            using: _cellRegistration,
+            for: indexPath,
+            item: item
+        )
+    }
+
+    override func collectionView(
+        _ collectionView: UICollectionView,
+        canFocusItemAt indexPath: IndexPath
+    ) -> Bool {
+        return _dataSource.itemIdentifier(for: indexPath)?.status.isEnabled ?? false
+    }
 }
 
 extension ConnectionTypePickerVC {
-    override var keyCommands: [UIKeyCommand]? {
-        let enterKey = UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(didPressEnter))
-        return [enterKey] + (super.keyCommands ?? [])
-    }
-
-    @objc private func didPressEnter() {
-        guard let selectedIndexPath = _collectionView.indexPathsForSelectedItems?.first else {
-            return
-        }
-        _handlePrimaryAction(at: selectedIndexPath, cause: .keyPress)
-    }
-
-    internal func _handlePrimaryAction(at indexPath: IndexPath, cause: ItemActivationCause) {
-        guard let selectedItem = _dataSource.itemIdentifier(for: indexPath),
-              let section = _dataSource.sectionIdentifier(for: indexPath.section)
-        else {
-            assertionFailure()
-            return
-        }
-        if cause == .touch {
-            _collectionView.deselectItem(at: indexPath, animated: true)
-        }
-
-        switch selectedItem {
-        case let .service(_, status):
-            if !status.isAllowed {
-                showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
-                return
-            }
-            _toggleExpanded(selectedItem, section: section)
-        case let .remoteConnection(connectionType, status):
-            if !status.isAllowed {
-                showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
-                return
-            }
+    internal func _handlePrimaryAction(for item: Item) {
+        assert(item.status.isEnabled, "Disabled items must not be activatable")
+        switch item {
+        case .service:
+            _toggleExpanded(item)
+        case let .remoteConnection(connectionType, _):
             let canSelect = delegate?.shouldSelect(connectionType: connectionType, in: self) ?? false
             guard canSelect else {
                 return
             }
             delegate?.didSelect(connectionType: connectionType, in: self)
-        case let .localStorage(status):
-            if !status.isAllowed {
-                showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
-                return
-            }
+        case .localStorage:
             Diag.debug("Switching to system file picker for local storage")
             delegate?.didSelectLocalStorage(in: self)
-        case let .systemPicker(status):
-            if !status.isAllowed {
-                showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
-                return
-            }
+        case .systemPicker:
             Diag.debug("Switching to system file picker")
             delegate?.didSelectOtherLocations(in: self)
         }
-    }
-}
-
-extension ConnectionTypePickerVC: UICollectionViewDelegate {
-    func collectionView(_ collectionView: UICollectionView, canFocusItemAt indexPath: IndexPath) -> Bool {
-        return _isSelectableCell(at: indexPath)
-    }
-
-    func collectionView(_ collectionView: UICollectionView, shouldSelectItemAt indexPath: IndexPath) -> Bool {
-        return _isSelectableCell(at: indexPath)
-    }
-
-    func collectionView(
-        _ collectionView: UICollectionView,
-        canPerformPrimaryActionForItemAt indexPath: IndexPath
-    ) -> Bool {
-        return _isSelectableCell(at: indexPath)
-    }
-
-    func collectionView(_ collectionView: UICollectionView, performPrimaryActionForItemAt indexPath: IndexPath) {
-        _handlePrimaryAction(at: indexPath, cause: .touch)
     }
 }

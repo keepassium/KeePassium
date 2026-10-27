@@ -9,36 +9,41 @@
 import KeePassiumLib
 
 extension ConnectionTypePickerVC {
-    internal func _setupCollectionView() {
-        var config = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
-        config.headerMode = .supplementary
-        config.footerMode = .supplementary
-        config.showsSeparators = true
-        let layout = UICollectionViewCompositionalLayout.list(using: config)
-        _collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
-        _collectionView.backgroundColor = .clear
-        _collectionView.alwaysBounceVertical = false
-        _collectionView.allowsFocus = true
-        _collectionView.allowsSelection = true
-        _collectionView.selectionFollowsFocus = true
-        _collectionView.delegate = self
+    final class Cell: UICollectionViewListCell, InteractiveCell {
+        typealias Handler = () -> Void
+        var handler: Handler?
 
-        view.addSubview(_collectionView)
-        _collectionView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            _collectionView.topAnchor.constraint(equalTo: view.topAnchor),
-            _collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            _collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            _collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
-        ])
+        override var keyCommands: [UIKeyCommand]? {[
+            UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(didPressPrimaryAction)),
+            UIKeyCommand(input: " ", modifierFlags: [], action: #selector(didPressPrimaryAction)),
+        ]}
+
+        @objc private func didPressPrimaryAction(_ sender: Any) {
+            performPrimaryAction()
+        }
+
+        func performPrimaryAction() {
+            handler?()
+        }
+
+        var canBeHighlighted: Bool {
+            handler != nil
+        }
     }
 
-    internal func _setupDataSource() {
-        let cellReg = UICollectionView.CellRegistration<SelectableCollectionViewListCell, Item> {
-            [weak self] cell, indexPath, item in
+    internal func _makeCellRegistration() -> UICollectionView.CellRegistration<Cell, Item> {
+        return UICollectionView.CellRegistration<Cell, Item> {
+            [weak self] cell, _, item in
             guard let self else { return }
 
             cell.accessibilityTraits = [.button]
+            if item.status.isEnabled {
+                cell.handler = { [weak self] in
+                    self?._handlePrimaryAction(for: item)
+                }
+            } else {
+                cell.handler = nil
+            }
             switch item {
             case let .service(service, status):
                 configureServiceCell(
@@ -71,33 +76,12 @@ extension ConnectionTypePickerVC {
                 )
             }
         }
-
-        _dataSource = DataSource(collectionView: _collectionView) { collectionView, indexPath, item in
-            collectionView.dequeueConfiguredReusableCell(using: cellReg, for: indexPath, item: item)
-        }
-
-        let headerCellRegistration = makeHeaderCellRegistration()
-        let footerCellRegistration = makeFooterCellRegistration()
-        _dataSource.supplementaryViewProvider = { collectionView, kind, indexPath in
-            switch kind {
-            case UICollectionView.elementKindSectionHeader:
-                return collectionView.dequeueConfiguredReusableSupplementary(
-                    using: headerCellRegistration,
-                    for: indexPath)
-            case UICollectionView.elementKindSectionFooter:
-                return collectionView.dequeueConfiguredReusableSupplementary(
-                    using: footerCellRegistration,
-                    for: indexPath)
-            default:
-                return nil
-            }
-        }
     }
 }
 
 extension ConnectionTypePickerVC {
     private func configureServiceCell(
-        _ cell: SelectableCollectionViewListCell,
+        _ cell: Cell,
         service: RemoteConnectionType.Service,
         status: Item.Status
     ) {
@@ -134,7 +118,7 @@ extension ConnectionTypePickerVC {
     }
 
     private func configureConnectionTypeCell(
-        _ cell: SelectableCollectionViewListCell,
+        _ cell: Cell,
         connectionType: RemoteConnectionType,
         status: Item.Status
     ) {
@@ -175,7 +159,7 @@ extension ConnectionTypePickerVC {
     }
 
     private func configureSystemPickerCell(
-        _ cell: SelectableCollectionViewListCell,
+        _ cell: Cell,
         title: String,
         subtitle: String?,
         symbol: SymbolName?,
@@ -201,51 +185,5 @@ extension ConnectionTypePickerVC {
         }
         cell.contentConfiguration = content
         cell.accessories = [.disclosureIndicator()]
-    }
-
-    private func makeHeaderCellRegistration() ->
-        UICollectionView.SupplementaryRegistration<UICollectionViewListCell>
-    {
-        return UICollectionView.SupplementaryRegistration<UICollectionViewListCell>(
-            elementKind: UICollectionView.elementKindSectionHeader
-        ) {
-            [weak self] supplementaryView, elementKind, indexPath in
-            guard let self else { return }
-            var content = supplementaryView.defaultContentConfiguration()
-            switch _dataSource.sectionIdentifier(for: indexPath.section) {
-            case let .remoteConnections(header, _):
-                content.text = header
-            case let .localStorage(header, _):
-                content.text = header
-            case let .otherLocations(header, _):
-                content.text = header
-            case .none:
-                assertionFailure()
-            }
-            supplementaryView.contentConfiguration = content
-        }
-    }
-
-    private func makeFooterCellRegistration() ->
-        UICollectionView.SupplementaryRegistration<UICollectionViewListCell>
-    {
-        return UICollectionView.SupplementaryRegistration<UICollectionViewListCell>(
-            elementKind: UICollectionView.elementKindSectionFooter
-        ) {
-            [weak self] supplementaryView, elementKind, indexPath in
-            guard let self else { return }
-            var content = supplementaryView.defaultContentConfiguration()
-            switch _dataSource.sectionIdentifier(for: indexPath.section) {
-            case let .remoteConnections(_, footer):
-                content.text = footer
-            case let .localStorage(_, footer):
-                content.text = footer
-            case let .otherLocations(_, footer):
-                content.text = footer
-            case .none:
-                assertionFailure()
-            }
-            supplementaryView.contentConfiguration = content
-        }
     }
 }

@@ -13,27 +13,12 @@ extension ConnectionTypePickerVC {
         connectionType.fileProvider.isAllowed
     }
 
-    internal func _isConnectionEnabled(_ connectionType: RemoteConnectionType) -> Bool {
-        return !_isBusy && _isConnectionAllowed(connectionType)
-    }
-
-    internal func _isSelectableCell(at indexPath: IndexPath) -> Bool {
-        switch _dataSource.itemIdentifier(for: indexPath) {
-        case let .service(_, status):
-            return status.isAllowed && !status.isBusy
-        case let .remoteConnection(_, status):
-            return status.isAllowed && !status.isBusy
-        case let .localStorage(status):
-            return status.isAllowed && !status.isBusy
-        case let .systemPicker(status):
-            return status.isAllowed && !status.isBusy
-        case .none:
-            assertionFailure("Unexpected item type")
-            return false
+    internal func _toggleExpanded(_ item: Item) {
+        guard let indexPath = _dataSource.indexPath(for: item),
+              let section = _dataSource.sectionIdentifier(for: indexPath.section)
+        else {
+            return
         }
-    }
-
-    internal func _toggleExpanded(_ item: Item, section: Section) {
         var snapshot = _dataSource.snapshot(for: section)
         guard snapshot.contains(item) else { return }
         if snapshot.isExpanded(item) {
@@ -53,33 +38,15 @@ extension ConnectionTypePickerVC {
         var areAllSectionsEmpty = true
         if let localStorageSectionSnapshot = makeLocalStorageSection() {
             areAllSectionsEmpty = areAllSectionsEmpty && localStorageSectionSnapshot.items.isEmpty
-            _dataSource.apply(
-                localStorageSectionSnapshot,
-                to: Section.localStorage(
-                    header: nil,
-                    footer: nil
-                )
-            )
+            _dataSource.apply(localStorageSectionSnapshot, to: .localStorage)
         }
         if let remoteStorageSectionSnapshot = makeRemoteConnectionsSection() {
             areAllSectionsEmpty = areAllSectionsEmpty && remoteStorageSectionSnapshot.items.isEmpty
-            _dataSource.apply(
-                remoteStorageSectionSnapshot,
-                to: Section.remoteConnections(
-                    header: LString.directConnectionTitle,
-                    footer: LString.directConnectionDescription
-                )
-            )
+            _dataSource.apply(remoteStorageSectionSnapshot, to: .remoteConnections)
         }
         if let otherLocationsSectionSnapshot = makeOtherLocationsSection() {
             areAllSectionsEmpty = areAllSectionsEmpty && otherLocationsSectionSnapshot.items.isEmpty
-            _dataSource.apply(
-                otherLocationsSectionSnapshot,
-                to: Section.otherLocations(
-                    header: nil,
-                    footer: LString.integrationViaFilesAppDescription
-                )
-            )
+            _dataSource.apply(otherLocationsSectionSnapshot, to: .otherLocations)
         }
 
         if areAllSectionsEmpty {
