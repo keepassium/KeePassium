@@ -29,7 +29,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         self.appServices = appDelegate.appServices
 
-        let window = WatchdogAwareWindow(frame: UIScreen.main.bounds)
+        let window = UIWindow(frame: UIScreen.main.bounds)
         window.windowScene = windowScene
         let args = ProcessInfo.processInfo.arguments
         if args.contains("darkMode") {

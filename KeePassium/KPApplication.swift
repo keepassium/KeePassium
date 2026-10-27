@@ -21,6 +21,11 @@ class KPApplication: UIApplication {
             }
         case .scroll:
             Watchdog.shared.restart()
+        case .presses:
+            guard let allPresses = (event as? UIPressesEvent)?.allPresses else { return }
+            if allPresses.contains(where: { $0.phase == .began }) {
+                Watchdog.shared.restart()
+            }
         default:
             return
         }

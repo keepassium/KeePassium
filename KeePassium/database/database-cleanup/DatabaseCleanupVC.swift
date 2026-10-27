@@ -255,36 +255,6 @@ final class DatabaseCleanupVC: BaseListViewController<DatabaseCleanupVC.Section,
         applySnapshot(.allContent)
     }
 
-    override func collectionView(
-        _ collectionView: UICollectionView,
-        shouldHighlightItemAt indexPath: IndexPath
-    ) -> Bool {
-        switch _dataSource.itemIdentifier(for: indexPath) {
-        case .preview(let category):
-            return previewCount(for: category) > 0
-        case .review:
-            return (report?.selectedByteCount ?? 0) > 0
-        default:
-            return super.collectionView(collectionView, shouldHighlightItemAt: indexPath)
-        }
-    }
-
-    override func collectionView(
-        _ collectionView: UICollectionView,
-        performPrimaryActionForItemAt indexPath: IndexPath
-    ) {
-        switch _dataSource.itemIdentifier(for: indexPath) {
-        case .preview(let category):
-            guard previewCount(for: category) > 0 else { return }
-            delegate?.didPressPreviewCategory(category, in: self)
-        case .review:
-            guard (report?.selectedByteCount ?? 0) > 0 else { return }
-            delegate?.didPressReview(in: self)
-        default:
-            super.collectionView(collectionView, performPrimaryActionForItemAt: indexPath)
-        }
-    }
-
     private func applySnapshot(_ refreshStyle: RefreshStyle) {
         guard _dataSource != nil else { return }
         var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()

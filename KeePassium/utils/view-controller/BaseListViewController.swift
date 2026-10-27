@@ -157,8 +157,17 @@ class BaseListViewController<Section: ListSection, Item: Hashable>:
         _ collectionView: UICollectionView,
         performPrimaryActionForItemAt indexPath: IndexPath
     ) {
+        Watchdog.shared.restart()
         let cell = collectionView.cellForItem(at: indexPath)
         (cell as? InteractiveCell)?.performPrimaryAction()
+    }
+
+    @objc func collectionView(
+        _ collectionView: UICollectionView,
+        didUpdateFocusIn context: UICollectionViewFocusUpdateContext,
+        with coordinator: UIFocusAnimationCoordinator
+    ) {
+        Watchdog.shared.restart()
     }
 
     @discardableResult

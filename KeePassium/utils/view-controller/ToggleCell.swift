@@ -70,6 +70,7 @@ extension ToggleCell {
     }
 
     @objc private func didPressToggle(_ sender: Any) {
+        Watchdog.shared.restart()
         guard let toggleSwitch else { return }
         toggleSwitch.setOn(!toggleSwitch.isOn, animated: true)
         toggleSwitch.sendActions(for: .valueChanged)

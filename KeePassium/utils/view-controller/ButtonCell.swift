@@ -71,10 +71,12 @@ class ButtonCell: UICollectionViewListCell, InteractiveCell {
     }
 
     override var keyCommands: [UIKeyCommand]? {[
-        UIKeyCommand(input: " ", modifierFlags: [], action: #selector(didPressSpace)),
+        UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(didPressPrimaryAction)),
+        UIKeyCommand(input: " ", modifierFlags: [], action: #selector(didPressPrimaryAction)),
     ]}
 
-    @objc private func didPressSpace(_ sender: Any) {
+    @objc private func didPressPrimaryAction(_ sender: Any) {
+        Watchdog.shared.restart()
         performPrimaryAction()
     }
 

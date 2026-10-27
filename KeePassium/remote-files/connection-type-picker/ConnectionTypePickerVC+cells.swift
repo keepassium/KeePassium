@@ -19,6 +19,7 @@ extension ConnectionTypePickerVC {
         ]}
 
         @objc private func didPressPrimaryAction(_ sender: Any) {
+            Watchdog.shared.restart()
             performPrimaryAction()
         }
 

@@ -442,7 +442,6 @@
 				"views/UITableViewCell+extension.swift",
 				"views/UIView+extension.swift",
 				views/ValidatingTextField.swift,
-				views/WatchdogAwareWindow.swift,
 			);
 			target = 750CFBC621BA9ACD00E62B09 /* KeePassium AutoFill */;
 		};
@@ -661,7 +660,6 @@
 				"views/UITableViewCell+extension.swift",
 				"views/UIView+extension.swift",
 				views/ValidatingTextField.swift,
-				views/WatchdogAwareWindow.swift,
 			);
 			target = 75D7DF7A233E5E310029AD87 /* KeePassium Pro AutoFill */;
 		};
