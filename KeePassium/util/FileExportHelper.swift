@@ -126,9 +126,14 @@ extension FileExportHelper {
         parent: UIViewController,
         completion: UIActivityViewController.CompletionWithItemsHandler? = nil
     ) {
-        let exportSheet = UIActivityViewController(
-            activityItems: [url],
-            applicationActivities: nil)
+        let itemProvider = NSItemProvider(
+            contentsOf: url,
+            contentType: nil,
+            openInPlace: true,
+            coordinated: true
+        )
+        let configuration = UIActivityItemsConfiguration(itemProviders: [itemProvider])
+        let exportSheet = UIActivityViewController(activityItemsConfiguration: configuration)
         exportSheet.completionWithItemsHandler = completion
         if let popover = exportSheet.popoverPresentationController {
             popoverAnchor.apply(to: popover)
