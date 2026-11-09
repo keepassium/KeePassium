@@ -69,14 +69,10 @@ class FilePickerCoordinator: BaseCoordinator, FilePickerVC.Delegate {
         _pushInitialViewController(_filePickerVC, dismissButtonStyle: _dismissButtonStyle, animated: true)
         refresh(animated: false, reloadInfo: true)
         fileKeeperNotifications.startObserving()
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(sceneDidBecomeActive),
-            name: UIScene.didActivateNotification,
-            object: nil)
     }
 
-    @objc private func sceneDidBecomeActive(_ sender: AnyObject?) {
+    override func _didBecomeActive(_ notification: Notification) {
+        super._didBecomeActive(notification)
         refresh(animated: true, reloadInfo: true)
     }
 

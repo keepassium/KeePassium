@@ -145,11 +145,6 @@ final class DatabaseViewerCoordinator: BaseCoordinator {
             self?._processJustOpenedDatabase()
         }
 
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(sceneDidBecomeActive),
-            name: UIScene.didActivateNotification,
-            object: nil)
         refresh(animated: false)
     }
 
@@ -226,7 +221,8 @@ final class DatabaseViewerCoordinator: BaseCoordinator {
 }
 
 extension DatabaseViewerCoordinator {
-    @objc private func sceneDidBecomeActive(_ notification: Notification) {
+    override func _didBecomeActive(_ notification: Notification) {
+        super._didBecomeActive(notification)
         _lockDatabaseIfExpired()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             self?._checkAndProcessExternalChanges()

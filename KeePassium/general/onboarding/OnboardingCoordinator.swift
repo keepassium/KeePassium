@@ -123,11 +123,6 @@ final class OnboardingCoordinator: BaseCoordinator {
         onboardingStepsVC.onStateUpdate = { [weak self] onboardingStepsVC in
             self?._router.isModalInPresentation = !onboardingStepsVC.canSkipRemainingSteps
         }
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(sceneDidBecomeActive),
-            name: UIScene.didActivateNotification,
-            object: nil)
     }
 
     override func start() {
@@ -175,8 +170,8 @@ extension OnboardingCoordinator {
         }
     }
 
-    @objc
-    private func sceneDidBecomeActive(_ notification: Notification) {
+    override func _didBecomeActive(_ notification: Notification) {
+        super._didBecomeActive(notification)
         checkIfAutoFillSetupComplete()
     }
 
