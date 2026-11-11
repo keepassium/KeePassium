@@ -26,6 +26,13 @@ class FilePickerCell: SelectableCollectionViewListCell {
             config.secondaryTextProperties.color = .secondaryLabel
         }
         config.image = .symbol(item.iconSymbol)
+        config.imageProperties.reservedLayoutSize = CGSize(width: 40, height: 40)
+
+        #if targetEnvironment(macCatalyst)
+        config.directionalLayoutMargins.top = 12
+        config.directionalLayoutMargins.bottom = 12
+        config.textToSecondaryTextVerticalPadding = 2
+        #endif
         self.contentConfiguration = config
 
         var newAccessories = accessories ?? []
