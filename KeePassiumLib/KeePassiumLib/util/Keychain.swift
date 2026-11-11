@@ -12,8 +12,19 @@ import OSLog
 
 public enum KeychainError: LocalizedError {
     case generic(code: Int)
+    case keychainLocked
     case unexpectedFormat
     case serializationError
+
+    init(status: OSStatus) {
+        if status == errSecInteractionNotAllowed {
+            Diag.warning("Keychain is not accessible [code: \(Int(status))]")
+            self = .keychainLocked
+            return
+        }
+        Diag.error("Keychain error [code: \(Int(status))]")
+        self = .generic(code: Int(status))
+    }
 
     public var errorDescription: String? {
         switch self {
@@ -25,6 +36,8 @@ public enum KeychainError: LocalizedError {
                     value: "Keychain error (code %d) ",
                     comment: "Generic error message about system keychain. [errorCode: Int]"),
                 code)
+        case .keychainLocked:
+            return KeychainError.generic(code: Int(errSecInteractionNotAllowed)).errorDescription
         case .unexpectedFormat:
             return NSLocalizedString(
                 "[KeychainError/unexpectedFormat] Keychain error: unexpected data format",
@@ -115,8 +128,7 @@ public class Keychain {
             return nil
         }
         guard status == noErr else {
-            Diag.error("Keychain error [code: \(Int(status))]")
-            throw KeychainError.generic(code: Int(status))
+            throw KeychainError(status: status)
         }
 
         guard let item = queryResult as? [String: AnyObject],
@@ -141,8 +153,7 @@ public class Keychain {
             return []
         }
         guard status == noErr else {
-            Diag.error("Keychain error [code: \(status))]")
-            throw KeychainError.generic(code: Int(status))
+            throw KeychainError(status: status)
         }
         if let items = queryResult as? [[String: AnyObject]] {
             let result = items.compactMap { $0[kSecAttrAccount as String] as? String }
@@ -163,8 +174,7 @@ public class Keychain {
 
             let status = SecItemUpdate(query as CFDictionary, attrsToUpdate as CFDictionary)
             if status != noErr {
-                Diag.error("Keychain error [code: \(Int(status))]")
-                throw KeychainError.generic(code: Int(status))
+                throw KeychainError(status: status)
             }
         } else {
             var newItem = makeQuery(service: service, account: account)
@@ -173,8 +183,7 @@ public class Keychain {
             newItem[kSecValueData as String] = data as AnyObject?
             let status = SecItemAdd(newItem as CFDictionary, nil)
             if status != noErr {
-                Diag.error("Keychain error [code: \(Int(status))]")
-                throw KeychainError.generic(code: Int(status))
+                throw KeychainError(status: status)
             }
         }
     }
@@ -183,8 +192,7 @@ public class Keychain {
         let query = makeQuery(service: service, account: account)
         let status = SecItemDelete(query as CFDictionary)
         if status != noErr && status != errSecItemNotFound {
-            Diag.error("Keychain error [code: \(Int(status))]")
-            throw KeychainError.generic(code: Int(status))
+            throw KeychainError(status: status)
         }
     }
 

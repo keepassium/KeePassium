@@ -40,7 +40,8 @@ class Watchdog {
 
     private var isAppActive = true
 
-    public private(set) var isFirstLaunchAfterRestart = false
+    private var cachedBootTimestamp: Date?
+    private var needsSavingBootTimestamp = false
 
     init() {
         NotificationCenter.default.addObserver(
@@ -274,24 +275,57 @@ class Watchdog {
     private func hasRebootedSinceLastTime() -> Bool {
         guard let currentBootTimestamp = UIDevice.current.bootTime() else {
             Diag.warning("Cannot get boot time, assuming changed")
-            isFirstLaunchAfterRestart = true
             return true
         }
+
+        if let cachedBootTimestamp {
+            let bootTimeChanged = abs(currentBootTimestamp.distance(to: cachedBootTimestamp)) >= 1
+            if bootTimeChanged {
+                Diag.info("Boot time changed due to system clock change, updating")
+                needsSavingBootTimestamp = true
+            }
+            if needsSavingBootTimestamp {
+                saveBootTimestamp(currentBootTimestamp)
+            }
+            return false
+        }
+
+        let storedBootTimestamp: Date?
         do {
-            guard let storedBootTimestamp = try Keychain.shared.getDeviceBootTimestamp() else {
-                try Keychain.shared.setDeviceBootTimestamp(currentBootTimestamp)
-                return false
-            }
-            if abs(currentBootTimestamp.timeIntervalSince(storedBootTimestamp)) < 1 {
-                return false
-            }
-            try Keychain.shared.setDeviceBootTimestamp(currentBootTimestamp)
-            isFirstLaunchAfterRestart = true
-            return true
+            storedBootTimestamp = try Keychain.shared.getDeviceBootTimestamp()
+        } catch KeychainError.keychainLocked {
+            Diag.debug("Keychain is not accessible, postponing reboot check")
+            return false
         } catch {
-            Diag.error("Keychain access error, assuming boot time changed")
-            isFirstLaunchAfterRestart = true
+            Diag.error("Keychain access error, assuming reboot [message: \(error.localizedDescription)]")
+            saveBootTimestamp(currentBootTimestamp)
             return true
+        }
+
+        guard let storedBootTimestamp else {
+            Diag.debug("First run, assuming not rebooted")
+            saveBootTimestamp(currentBootTimestamp)
+            return false
+        }
+        cachedBootTimestamp = storedBootTimestamp
+        if abs(currentBootTimestamp.distance(to: storedBootTimestamp)) < 1 {
+            return false
+        }
+        saveBootTimestamp(currentBootTimestamp)
+        return true
+    }
+
+    private func saveBootTimestamp(_ timestamp: Date) {
+        cachedBootTimestamp = timestamp
+        do {
+            try Keychain.shared.setDeviceBootTimestamp(timestamp)
+            needsSavingBootTimestamp = false
+        } catch KeychainError.keychainLocked {
+            Diag.debug("Keychain is not accessible, postponing boot time saving")
+            needsSavingBootTimestamp = true
+        } catch {
+            Diag.error("Failed to save boot time [message: \(error.localizedDescription)]")
+            needsSavingBootTimestamp = true
         }
     }
 
