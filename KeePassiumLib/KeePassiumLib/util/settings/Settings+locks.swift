@@ -170,33 +170,12 @@ extension Settings {
 
     public var recentUserActivityTimestamp: Date {
         get {
-            if let _cachedUserActivityTimestamp,
-               abs(_cachedUserActivityTimestamp.timeIntervalSinceNow) < _timestampCacheValidityInterval
-            {
-                return _cachedUserActivityTimestamp
-            }
-
-            do {
-                let storedTimestamp = try Keychain.shared.getUserActivityTimestamp()
-                _cachedUserActivityTimestamp = storedTimestamp
-                return storedTimestamp ?? Date.distantPast
-            } catch {
-                Diag.error("Failed to get user activity timestamp [message: \(error.localizedDescription)]")
-                return Date.distantPast
-            }
+            return Keychain.shared.getUserActivityTimestamp() ?? Date.distantPast
         }
         set {
-            if let _cachedUserActivityTimestamp,
-               abs(_cachedUserActivityTimestamp.timeIntervalSinceNow) < _timestampCacheValidityInterval
-            {
-                return
-            }
-            do {
-                try Keychain.shared.setUserActivityTimestamp(newValue)
-                _cachedUserActivityTimestamp = newValue
+            let isUpdated = Keychain.shared.setUserActivityTimestamp(newValue)
+            if isUpdated {
                 _postChangeNotification(changedKey: Keys.recentUserActivityTimestamp)
-            } catch {
-                Diag.error("Failed to set user activity timestamp [message: \(error.localizedDescription)]")
             }
         }
     }

@@ -81,6 +81,10 @@ public class Keychain {
 
     private var hasWarnedAboutMissingMemoryProtectionKey = false
 
+    private var cachedUserActivityTimestamp: Date?
+    private let userActivityTimestampLock = NSLock()
+    private let timestampCacheValidityInterval = 1.0
+
     private init() {
         log.debug("initializing keychain")
         maybeUpgradeKeychainFormat()
@@ -541,12 +545,47 @@ extension Keychain {
         try setTimestamp(timestamp, account: deviceBootTimestamp)
     }
 
-    internal func getUserActivityTimestamp() throws -> Date? {
-        return try getTimestamp(account: userActivityTimestamp)
+    internal func getUserActivityTimestamp() -> Date? {
+        userActivityTimestampLock.withLock {
+            if isUserActivityCacheFresh {
+                return cachedUserActivityTimestamp
+            }
+
+            let storedTimestamp: Date?
+            do {
+                storedTimestamp = try getTimestamp(account: userActivityTimestamp)
+            } catch {
+                return cachedUserActivityTimestamp
+            }
+
+            guard let cachedUserActivityTimestamp,
+                  cachedUserActivityTimestamp > storedTimestamp ?? Date.distantPast
+            else {
+                self.cachedUserActivityTimestamp = storedTimestamp
+                return storedTimestamp
+            }
+            try? setTimestamp(cachedUserActivityTimestamp, account: userActivityTimestamp)
+            return cachedUserActivityTimestamp
+        }
     }
 
-    internal func setUserActivityTimestamp(_ timestamp: Date) throws {
-        try setTimestamp(timestamp, account: userActivityTimestamp)
+    @discardableResult
+    internal func setUserActivityTimestamp(_ timestamp: Date) -> Bool {
+        userActivityTimestampLock.withLock {
+            if isUserActivityCacheFresh {
+                return false
+            }
+            cachedUserActivityTimestamp = timestamp
+            try? setTimestamp(timestamp, account: userActivityTimestamp)
+            return true
+        }
+    }
+
+    private var isUserActivityCacheFresh: Bool {
+        guard let cachedUserActivityTimestamp else {
+            return false
+        }
+        return abs(cachedUserActivityTimestamp.timeIntervalSinceNow) < timestampCacheValidityInterval
     }
 
     private func getTimestamp(account: String) throws -> Date? {

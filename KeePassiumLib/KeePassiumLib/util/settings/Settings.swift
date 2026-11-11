@@ -143,9 +143,6 @@ public class Settings {
     }
 #endif
 
-    internal var _cachedUserActivityTimestamp: Date?
-    internal let _timestampCacheValidityInterval = 1.0
-
     private init() {
         #if DEBUG
         isTestEnvironment = true
