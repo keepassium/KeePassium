@@ -75,7 +75,7 @@ final class EntryViewerCoordinator: BaseCoordinator {
         fieldViewerVC = EntryFieldViewerVC.instantiateFromStoryboard()
         fileViewerVC = EntryFileViewerVC.instantiateFromStoryboard()
         historyViewerVC = EntryHistoryViewerVC.instantiateFromStoryboard()
-        pagesVC = EntryViewerPagesVC.instantiateFromStoryboard()
+        pagesVC = EntryViewerPagesVC()
         extraViewerVC = EntryExtraViewerVC()
 
         super.init(router: router)

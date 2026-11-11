@@ -21,8 +21,21 @@ protocol EntryViewerPagesVCDelegate: AnyObject {
 
 final class EntryViewerPagesVC: UIViewController, Refreshable {
 
-    @IBOutlet private weak var pageSelector: UISegmentedControl!
-    @IBOutlet private weak var containerView: UIView!
+    private lazy var pageSelector: UISegmentedControl = {
+        let segmentedControl = UISegmentedControl()
+        let segmentImages = [
+            UIImage.symbol(.key, accessibilityLabel: LString.titleEntryTabGeneral),
+            UIImage.symbol(.paperclip, accessibilityLabel: LString.titleEntryTabFiles),
+            UIImage.symbol(.clock, accessibilityLabel: LString.titleEntryTabHistory),
+            UIImage.symbol(.ellipsis, accessibilityLabel: LString.titleEntryTabMore),
+        ]
+        for (index, image) in segmentImages.enumerated() {
+            segmentedControl.insertSegment(with: image, at: index, animated: false)
+        }
+        segmentedControl.selectedSegmentIndex = 0
+        segmentedControl.addTarget(self, action: #selector(didChangePage), for: .valueChanged)
+        return segmentedControl
+    }()
 
     public weak var dataSource: EntryViewerPagesDataSource?
 
@@ -60,6 +73,7 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = .systemBackground
         navigationItem.titleView = titleView
 
         pagesViewController = UIPageViewController(
@@ -71,12 +85,8 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
             pagesViewController.dataSource = self
         }
 
-        updateSegments()
-
         addChild(pagesViewController)
-        pagesViewController.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        pagesViewController.view.frame = containerView.bounds
-        containerView.addSubview(pagesViewController.view)
+        setupLayout()
         pagesViewController.didMove(toParent: self)
 
         registerForTraitChanges([
@@ -90,6 +100,27 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
         view.addInteraction(UIDropInteraction(delegate: self))
     }
 
+    private func setupLayout() {
+        let pagesView: UIView = pagesViewController.view
+        pageSelector.translatesAutoresizingMaskIntoConstraints = false
+        pagesView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(pageSelector)
+        view.addSubview(pagesView)
+
+        let safeArea = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            pageSelector.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 8),
+            pageSelector.centerXAnchor.constraint(equalTo: safeArea.centerXAnchor),
+            pageSelector.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor, constant: 16),
+            pageSelector.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor, constant: -16),
+
+            pagesView.topAnchor.constraint(equalTo: pageSelector.bottomAnchor, constant: 8),
+            pagesView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
+            pagesView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
+            pagesView.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor),
+        ])
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         assert(dataSource != nil, "dataSource must be defined")
@@ -98,10 +129,6 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-
-        navigationItem.rightBarButtonItem =
-            pagesViewController.viewControllers?.first?.navigationItem.rightBarButtonItem
-
         if splitViewController?.isCollapsed ?? false {
             pagesViewController.viewControllers?.first?.becomeFirstResponder()
         }
@@ -114,23 +141,6 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
             navigationItem.titleView = nil
             navigationItem.titleView = titleView
         }
-    }
-
-    private func updateSegments() {
-        pageSelector.setImage(
-            UIImage.symbol(.key, accessibilityLabel: LString.titleEntryTabGeneral),
-            forSegmentAt: 0)
-        pageSelector.setImage(
-            UIImage.symbol(
-                hasAttachments ? .paperclipBadgeEllipsis : .paperclip,
-                accessibilityLabel: LString.titleEntryTabFiles),
-            forSegmentAt: 1)
-        pageSelector.setImage(
-            UIImage.symbol(.clock, accessibilityLabel: LString.titleEntryTabHistory),
-            forSegmentAt: 2)
-        pageSelector.setImage(
-            UIImage.symbol(.ellipsis, accessibilityLabel: LString.titleEntryTabMore),
-            forSegmentAt: 3)
     }
 
     public func setContents(from entry: Entry, hasAttachments: Bool, isHistoryEntry: Bool, canEditEntry: Bool) {
@@ -172,7 +182,8 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
         )
     }
 
-    @IBAction private func didChangePage(_ sender: Any) {
+    @objc
+    private func didChangePage() {
         switchTo(page: pageSelector.selectedSegmentIndex)
     }
 
@@ -202,7 +213,7 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
 
     func refresh() {
         guard isViewLoaded else { return }
-        updateSegments()
+
         titleView.titleLabel.setText(resolvedEntryTitle, strikethrough: isEntryExpired)
         titleView.iconView.image = entryIcon
         if isHistoryEntry {
@@ -221,6 +232,13 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
         } else {
             titleView.subtitleLabel.isHidden = true
         }
+
+        pageSelector.setImage(
+            .symbol(
+                hasAttachments ? .paperclipBadgeEllipsis : .paperclip,
+                accessibilityLabel: LString.titleEntryTabFiles),
+            forSegmentAt: 1
+        )
 
         if let startPageIndex {
             switchTo(page: startPageIndex)
