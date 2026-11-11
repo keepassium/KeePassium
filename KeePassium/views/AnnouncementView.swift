@@ -116,7 +116,7 @@ final class AnnouncementView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-
+        directionalLayoutMargins = NSDirectionalEdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8)
         setupSubviews()
     }
 
@@ -238,8 +238,8 @@ final class AnnouncementView: UIView {
             actionButtonSeparator.trailingAnchor
                 .constraint(equalTo: layoutMarginsGuide.trailingAnchor, constant: -8).activate()
 
-            actionButton.layoutMarginsGuide.topAnchor
-                .constraint(equalTo: actionButtonSeparator.bottomAnchor, constant: 12)
+            actionButton.topAnchor
+                .constraint(equalTo: actionButtonSeparator.bottomAnchor, constant: 4)
                 .activate()
             actionButton.leadingAnchor
                 .constraint(equalTo: imageTrailingAnchor, constant: imageTrailingAnchorConstant)
