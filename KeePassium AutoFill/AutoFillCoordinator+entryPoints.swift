@@ -80,6 +80,12 @@ extension AutoFillCoordinator {
         assert(!hasUI, "This should run in pre-UI mode only")
         Diag.debug("Identity: \(credentialIdentity.description)")
 
+        if isAppLockVisible {
+            log.info("App locked, switching to UI mode")
+            _cancelRequest(.userInteractionRequired)
+            return
+        }
+
         guard let recordIdentifier = credentialIdentity.recordIdentifier,
               let record = QuickTypeAutoFillRecord.parse(recordIdentifier)
         else {
