@@ -145,6 +145,7 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
     override var _progressStatusText: String { LString.statusUnlockingDatabase }
     override var _progressDefaultTitle: String { LString.databaseStatusLoading }
     override var _successSymbol: SymbolName { .checkmarkCircle }
+    override var _successTitle: String { LString.statusDatabaseReady }
 
     override func _didPressCancel(progress: ProgressEx) {
         delegate?.didPressCancel(in: self)

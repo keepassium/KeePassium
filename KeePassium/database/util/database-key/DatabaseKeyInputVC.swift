@@ -127,6 +127,8 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
         fatalError("Subclass must override _successSymbol")
     }
 
+    internal var _successTitle: String { LString.Progress.done }
+
     internal func _didChangePresentationMode() {}
 
     internal func _didPressCancel(progress: ProgressEx) {

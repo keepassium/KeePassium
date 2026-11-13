@@ -129,7 +129,7 @@ extension DatabaseKeyInputVC {
     internal func _makeProgressCellConfig() -> ProgressCell.Config {
         if _presentationMode.isDone {
             return ProgressCell.Config(
-                title: LString.Progress.done,
+                title: _successTitle,
                 minimumHeight: _progressPresentation.minimumHeight,
                 progress: _progressPresentation.progress,
                 successSymbol: _successSymbol

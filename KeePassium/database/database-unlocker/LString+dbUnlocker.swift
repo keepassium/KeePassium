@@ -19,6 +19,11 @@ extension LString {
         value: "Unlocking…",
         comment: "Status message: the database is being opened."
     )
+    static let statusDatabaseReady = NSLocalizedString(
+        "[DatabaseUnlocker/Ready/status]",
+        value: "Ready",
+        comment: "Notification shown when the database has been successfully opened."
+    )
     static let rememberedKeyTitle = NSLocalizedString(
         "[DatabaseUnlocker/RememberedKey/title]",
         value: "Ready to unlock",
