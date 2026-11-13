@@ -143,7 +143,7 @@ extension DatabasePickerCoordinator.ToolbarDecorator {
         let listActionsMenu = UIMenu.make(children: menuItems)
         let listActionsItem = UIBarButtonItem(
             title: LString.titleMoreActions,
-            image: .symbol(.ellipsisCircle),
+            image: .symbol(.standaloneMore),
             menu: listActionsMenu)
         return [listActionsItem]
     }

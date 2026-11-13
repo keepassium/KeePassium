@@ -43,6 +43,14 @@ public enum SymbolName: String, Equatable {
     public static let smartGroup = Self.magnifyingGlassCircle
     public static let unsavedChanges = Self.externalDriveTriangleBadgeExclamationMark
 
+    public static var standaloneMore: Self {
+        if #available(iOS 26, *) {
+            Self.ellipsis
+        } else {
+            Self.ellipsisCircle
+        }
+    }
+
     public static let premiumBenefitMultiDB = Self.shieldBadgePlus
     public static let premiumBenefitDBTimeout = Self.clockBadgeCheckmark
     public static let premiumBenefitHardwareKeys = Self.usbDongle

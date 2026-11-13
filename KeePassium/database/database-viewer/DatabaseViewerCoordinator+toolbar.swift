@@ -47,7 +47,7 @@ extension DatabaseViewerCoordinator {
             case let .normal(showsSearchResults):
                 let groupActionsButton = UIBarButtonItem(
                     title: LString.titleGroupMenu,
-                    image: .symbol(.ellipsisCircle))
+                    image: .symbol(.standaloneMore))
                 groupActionsButton.preferredMenuElementOrder = .fixed
                 groupActionsButton.menu = makeGroupActionsMenu(
                     for: group,

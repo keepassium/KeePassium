@@ -66,7 +66,7 @@ final class PasswordAuditResultsVC: UIViewController {
 
     private lazy var moreButton: UIBarButtonItem = {
         let button = UIBarButtonItem(
-            image: UIImage.symbol(.ellipsisCircle),
+            image: UIImage.symbol(.standaloneMore),
             style: .plain,
             target: self,
             action: nil)

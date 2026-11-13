@@ -122,7 +122,7 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
             items.append(.flexibleSpace())
         }
         if allowedActions.contains(.deleteUnused) || allowedActions.contains(.delete) {
-            let moreButton = UIBarButtonItem(title: LString.titleMoreActions, image: .symbol(.ellipsisCircle))
+            let moreButton = UIBarButtonItem(title: LString.titleMoreActions, image: .symbol(.standaloneMore))
             let deleteUnusedAction = UIAction(
                 title: LString.actionDeleteUnusedIcons,
                 image: .symbol(.trash),
