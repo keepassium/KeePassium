@@ -43,13 +43,7 @@ extension AutoFillCoordinator: FirstSetupDelegate {
     func didPressAddExistingDatabase(in firstSetup: FirstSetupVC) {
         watchdog.restart()
         firstSetup.dismiss(animated: true, completion: nil)
-        _databasePickerCoordinator.startExternalDatabasePicker(presenter: _router.navigationController)
-    }
-
-    func didPressAddRemoteDatabase(in firstSetup: FirstSetupVC) {
-        watchdog.restart()
-        firstSetup.dismiss(animated: true, completion: nil)
-        _databasePickerCoordinator.paywalledStartRemoteDatabasePicker(
+        _databasePickerCoordinator.paywalledStartUnifiedDatabasePicker(
             bypassPaywall: false,
             presenter: _router.navigationController
         )

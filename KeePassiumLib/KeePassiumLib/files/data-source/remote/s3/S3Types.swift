@@ -8,6 +8,16 @@
 
 import Foundation
 
+public enum S3Preset: String, CaseIterable {
+    case aws = "aws"
+    case backblazeB2 = "b2"
+    case cloudflareR2 = "r2"
+    case digitalOcean = "do"
+    case iDriveE2 = "idrive"
+    case wasabi = "wasabi"
+    case custom = "custom"
+}
+
 public enum S3AddressingStyle: String, CaseIterable {
     case virtualHosted
     case pathStyle

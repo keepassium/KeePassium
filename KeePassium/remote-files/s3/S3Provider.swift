@@ -30,8 +30,7 @@ struct S3Provider: Equatable, Hashable {
         let code: String
     }
 
-    let id: String
-    let displayName: String
+    let preset: S3Preset
     let iconSymbol: SymbolName?
     let defaultEndpoint: String?
     let defaultRegion: String
@@ -42,9 +41,14 @@ struct S3Provider: Equatable, Hashable {
     let addressingField: FieldVisibility
     let allowsUntrustedCertificate: Bool
 
+    var id: String { preset.rawValue }
+
+    var displayName: String {
+        RemoteConnectionType.s3Compatible(preset: preset).description
+    }
+
     init(
-        id: String,
-        displayName: String,
+        preset: S3Preset,
         iconSymbol: SymbolName? = .fileProviderS3,
         defaultEndpoint: String?,
         defaultRegion: String,
@@ -55,8 +59,7 @@ struct S3Provider: Equatable, Hashable {
         addressingField: FieldVisibility,
         allowsUntrustedCertificate: Bool = false
     ) {
-        self.id = id
-        self.displayName = displayName
+        self.preset = preset
         self.iconSymbol = iconSymbol
         self.defaultEndpoint = defaultEndpoint
         self.defaultRegion = defaultRegion
@@ -69,8 +72,7 @@ struct S3Provider: Equatable, Hashable {
     }
 
     static let aws = S3Provider(
-        id: "aws",
-        displayName: "Amazon S3",
+        preset: .aws,
         defaultEndpoint: "https://s3.%region%.amazonaws.com",
         defaultRegion: "us-east-1",
         regions: [
@@ -118,8 +120,7 @@ struct S3Provider: Equatable, Hashable {
     )
 
     static let backblazeB2 = S3Provider(
-        id: "b2",
-        displayName: "Backblaze B2",
+        preset: .backblazeB2,
         defaultEndpoint: "https://s3.%region%.backblazeb2.com",
         defaultRegion: "us-west-002",
         regions: [
@@ -135,8 +136,7 @@ struct S3Provider: Equatable, Hashable {
     )
 
     static let cloudflareR2 = S3Provider(
-        id: "r2",
-        displayName: "Cloudflare R2",
+        preset: .cloudflareR2,
         defaultEndpoint: "https://<accountid>.r2.cloudflarestorage.com",
         defaultRegion: "auto",
         regions: [],
@@ -147,8 +147,7 @@ struct S3Provider: Equatable, Hashable {
     )
 
     static let digitalOcean = S3Provider(
-        id: "do",
-        displayName: "DigitalOcean Spaces",
+        preset: .digitalOcean,
         defaultEndpoint: "https://%region%.digitaloceanspaces.com",
         defaultRegion: "nyc3",
         regions: [
@@ -173,8 +172,7 @@ struct S3Provider: Equatable, Hashable {
     )
 
     static let iDriveE2 = S3Provider(
-        id: "idrive",
-        displayName: "iDrive e2",
+        preset: .iDriveE2,
         defaultEndpoint: "https://s3.%region%.idrivee2.com",
         defaultRegion: "us-east-1",
         regions: [
@@ -205,8 +203,7 @@ struct S3Provider: Equatable, Hashable {
     )
 
     static let wasabi = S3Provider(
-        id: "wasabi",
-        displayName: "Wasabi",
+        preset: .wasabi,
         defaultEndpoint: "https://s3.%region%.wasabisys.com",
         defaultRegion: "us-east-1",
         regions: [
@@ -234,8 +231,7 @@ struct S3Provider: Equatable, Hashable {
     )
 
     static let custom = S3Provider(
-        id: "custom",
-        displayName: LString.connectionTypeS3Custom,
+        preset: .custom,
         defaultEndpoint: nil,
         defaultRegion: "us-east-1",
         regions: [],
@@ -253,10 +249,32 @@ struct S3Provider: Equatable, Hashable {
 
     static func find(id: String?) -> S3Provider {
         guard let id,
-              let provider = allCases.first(where: { $0.id == id })
+              let preset = S3Preset(rawValue: id)
         else {
             return .aws
         }
-        return provider
+        return S3Provider(preset: preset)
+    }
+
+    init(preset: S3Preset) {
+        switch preset {
+        case .aws: self = .aws
+        case .backblazeB2: self = .backblazeB2
+        case .cloudflareR2: self = .cloudflareR2
+        case .digitalOcean: self = .digitalOcean
+        case .iDriveE2: self = .iDriveE2
+        case .wasabi: self = .wasabi
+        case .custom: self = .custom
+        }
+    }
+
+    init(from connectionType: RemoteConnectionType) {
+        assert(connectionType.fileProvider == .keepassiumS3)
+        guard case let .s3Compatible(preset) = connectionType else {
+            assertionFailure("Unmapped S3 service: \(connectionType)")
+            self = .aws
+            return
+        }
+        self.init(preset: preset)
     }
 }

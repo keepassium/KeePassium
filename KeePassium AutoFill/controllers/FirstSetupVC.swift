@@ -11,7 +11,6 @@ import KeePassiumLib
 protocol FirstSetupDelegate: AnyObject {
     func didPressCancel(in firstSetup: FirstSetupVC)
     func didPressAddExistingDatabase(in firstSetup: FirstSetupVC)
-    func didPressAddRemoteDatabase(in firstSetup: FirstSetupVC)
     func didPressSkip(in firstSetup: FirstSetupVC)
 }
 
@@ -41,10 +40,6 @@ class FirstSetupVC: UIViewController {
 
     @IBAction private func didPressAddDatabase(_ sender: UIButton) {
         delegate?.didPressAddExistingDatabase(in: self)
-    }
-
-    @IBAction private func didPressConnectToServer(_ sender: UIButton) {
-        delegate?.didPressAddRemoteDatabase(in: self)
     }
 
     @IBAction private func didPressSkip(_ sender: UIButton) {

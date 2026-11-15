@@ -37,16 +37,7 @@ extension MainCoordinator: OnboardingCoordinatorDelegate {
     func didPressAddExistingDatabase(in coordinator: OnboardingCoordinator) {
         coordinator.dismiss { [weak self] in
             guard let self else { return }
-            _databasePickerCoordinator.startExternalDatabasePicker(presenter: _rootSplitVC)
-        }
-    }
-
-    func didPressConnectToServer(in coordinator: OnboardingCoordinator) {
-        Diag.info("Network access permission implied by user action")
-        Settings.current.isNetworkAccessAllowed = true
-        coordinator.dismiss { [weak self] in
-            guard let self else { return }
-            _databasePickerCoordinator.startRemoteDatabasePicker(
+            _databasePickerCoordinator.startUnifiedDatabasePicker(
                 mode: .pick(.file),
                 presenter: _rootSplitVC
             )

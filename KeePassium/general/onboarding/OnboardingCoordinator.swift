@@ -14,7 +14,6 @@ import UIKit
 protocol OnboardingCoordinatorDelegate: AnyObject {
     func didPressCreateDatabase(in coordinator: OnboardingCoordinator)
     func didPressAddExistingDatabase(in coordinator: OnboardingCoordinator)
-    func didPressConnectToServer(in coordinator: OnboardingCoordinator)
 }
 
 final class OnboardingCoordinator: BaseCoordinator {

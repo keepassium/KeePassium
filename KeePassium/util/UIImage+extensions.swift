@@ -129,6 +129,7 @@ public enum SymbolName: String, Equatable {
     case iCloud = "icloud"
     case iCloudSlash = "icloud.slash"
     case infoCircle = "info.circle"
+    case internalDrive = "internaldrive"
     case iPad = "ipad"
     case iPadHomeButton = "ipad.homebutton"
     case iPhone = "iphone"
@@ -202,6 +203,7 @@ public enum SymbolName: String, Equatable {
     case fileProviderGeneric = "fp.generic"
     case fileProviderGoogleDrive = "fp.googledrive"
     static let fileProviderHTTP = Self.network
+    static let fileProviderMacDrive = Self.internalDrive
     case fileProviderNAS = "fp.nas"
     case fileProviderNextCloud = "fp.nextcloud"
     case fileProviderOneDrive = "fp.onedrive"

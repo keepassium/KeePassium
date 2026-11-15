@@ -29,7 +29,7 @@ final class DropboxConnectionSetupCoordinator: RemoteDataSourceSetupCoordinator<
     weak var delegate: DropboxConnectionSetupCoordinatorDelegate?
 
     init(
-        mode: RemoteConnectionSetupMode,
+        mode: FileConnectionSetupMode,
         scope: OAuthScope,
         stateIndicator: BusyStateIndicating,
         router: NavigationRouter,

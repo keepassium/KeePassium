@@ -243,7 +243,7 @@ extension DatabasePickerCoordinator {
     ) {
         assert(fileRef.location == .remote, "Edit connection is only available for remote files")
         _databaseBeingEdited = fileRef
-        startRemoteDatabasePicker(mode: .edit(fileRef), presenter: viewController)
+        startUnifiedDatabasePicker(mode: .edit(fileRef), presenter: viewController)
     }
 
     func eliminateDatabase(

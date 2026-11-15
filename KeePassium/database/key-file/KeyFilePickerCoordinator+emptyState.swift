@@ -20,13 +20,11 @@ extension KeyFilePickerCoordinator {
             config.imageProperties.preferredSymbolConfiguration = .init(pointSize: 64, weight: .light)
             config.imageProperties.tintColor = .placeholderText
 
-            let appConfig = ManagedAppConfig.shared
-            if appConfig.areSystemFileProvidersAllowed {
-                var buttonConfig = UIButton.Configuration.plain()
-                buttonConfig.title = LString.actionAddKeyFile
-                config.button = buttonConfig
-                config.buttonProperties.menu = coordinator._makeAddKeyFileMenu()
-            }
+            var buttonConfig = UIButton.Configuration.plain()
+            buttonConfig.title = LString.actionAddKeyFile
+            config.button = buttonConfig
+            config.buttonProperties.menu = coordinator._makeAddKeyFileMenu()
+
             return config
         }
     }

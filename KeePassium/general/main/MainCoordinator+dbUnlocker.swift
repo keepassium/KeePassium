@@ -110,13 +110,13 @@ extension MainCoordinator: DatabaseUnlockerCoordinatorDelegate {
         if _rootSplitVC.isCollapsed {
             _primaryRouter.pop(animated: true) { [weak self] in
                 guard let self else { return }
-                _databasePickerCoordinator.paywalledStartRemoteDatabasePicker(
+                _databasePickerCoordinator.paywalledStartUnifiedDatabasePicker(
                     bypassPaywall: true,
                     presenter: _rootSplitVC
                 )
             }
         } else {
-            _databasePickerCoordinator.paywalledStartRemoteDatabasePicker(
+            _databasePickerCoordinator.paywalledStartUnifiedDatabasePicker(
                 bypassPaywall: true,
                 presenter: _rootSplitVC
             )

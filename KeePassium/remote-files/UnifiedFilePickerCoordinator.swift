@@ -8,24 +8,25 @@
 
 import KeePassiumLib
 
-protocol RemoteFilePickerCoordinatorDelegate: AnyObject {
+protocol UnifiedFilePickerCoordinatorDelegate: AnyObject {
     func didPickRemoteFile(
         url: URL,
         credential: NetworkCredential,
-        in coordinator: RemoteFilePickerCoordinator
+        in coordinator: UnifiedFilePickerCoordinator
     )
     func didSelectSystemFilePicker(
-        in coordinator: RemoteFilePickerCoordinator
+        forDirectory directoryURL: URL?,
+        in coordinator: UnifiedFilePickerCoordinator
     )
 }
 
-final class RemoteFilePickerCoordinator: BaseCoordinator {
-    weak var delegate: RemoteFilePickerCoordinatorDelegate?
+final class UnifiedFilePickerCoordinator: BaseCoordinator {
+    weak var delegate: UnifiedFilePickerCoordinatorDelegate?
 
-    private let mode: RemoteConnectionSetupMode
+    private let mode: FileConnectionSetupMode
     private let connectionTypePicker: ConnectionTypePickerVC
 
-    init(mode: RemoteConnectionSetupMode, router: NavigationRouter) {
+    init(mode: FileConnectionSetupMode, router: NavigationRouter) {
         self.mode = mode
         self.connectionTypePicker = ConnectionTypePickerVC()
         super.init(router: router)
@@ -63,7 +64,7 @@ final class RemoteFilePickerCoordinator: BaseCoordinator {
         case .keepassiumWebDAV:
             return .genericWebDAV
         case .keepassiumS3:
-            return .s3Compatible
+            return .s3Compatible(preset: .aws)
         case .keepassiumDropboxPersonal:
             return .dropboxPersonal(scope: .fullAccess)
         case .keepassiumDropboxPersonalAppFolder:
@@ -90,7 +91,7 @@ final class RemoteFilePickerCoordinator: BaseCoordinator {
     }
 }
 
-extension RemoteFilePickerCoordinator: ConnectionTypePickerDelegate {
+extension UnifiedFilePickerCoordinator: ConnectionTypePickerDelegate {
     func shouldSelect(
         connectionType: RemoteConnectionType,
         in viewController: ConnectionTypePickerVC
@@ -103,9 +104,53 @@ extension RemoteFilePickerCoordinator: ConnectionTypePickerDelegate {
     }
 
     func didSelect(connectionType: RemoteConnectionType, in viewController: ConnectionTypePickerVC) {
+        guard connectionType.fileProvider.isAllowed else {
+            Diag.debug("Connection type is blocked by org settings, ignoring")
+            assertionFailure()
+            return
+        }
+        viewController.ensuringNetworkAccessPermitted { [weak self, weak viewController] in
+            guard let self, let viewController else { return }
+            startRemoteConnectionSetup(connectionType: connectionType, in: viewController)
+        }
+    }
+
+    func didSelectLocalStorage(in viewController: ConnectionTypePickerVC) {
+        guard FileProvider.localStorage.isAllowed else {
+            Diag.debug("Local storage is blocked by org settings, ignoring")
+            assertionFailure()
+            return
+        }
+        dismiss { [self] in
+            let directoryURL = FileKeeper.shared.docDirURL
+            delegate?.didSelectSystemFilePicker(forDirectory: directoryURL, in: self)
+        }
+    }
+
+    func didSelectOtherLocations(in viewController: ConnectionTypePickerVC) {
+        guard ManagedAppConfig.shared.areSystemFileProvidersAllowed else {
+            Diag.debug("Other locations are blocked by org settings, ignoring")
+            assertionFailure()
+            return
+        }
+        dismiss { [self] in
+            delegate?.didSelectSystemFilePicker(forDirectory: nil, in: self)
+        }
+    }
+}
+
+extension UnifiedFilePickerCoordinator {
+    private func startRemoteConnectionSetup(
+        connectionType: RemoteConnectionType,
+        in viewController: ConnectionTypePickerVC
+    ) {
+        guard Settings.current.isNetworkAccessAllowed else {
+            assertionFailure("Network access must be permitted by now")
+            return
+        }
         switch connectionType {
         case .s3Compatible:
-            startS3Setup(provider: .aws, stateIndicator: viewController)
+            startS3Setup(provider: S3Provider(from: connectionType), stateIndicator: viewController)
         case .genericWebDAV,
              .genericHTTP,
              .hetzner,
@@ -127,19 +172,9 @@ extension RemoteFilePickerCoordinator: ConnectionTypePickerDelegate {
             startGoogleDriveSetup(scope: scope, stateIndicator: viewController)
         }
     }
-
-    func didSelect(s3Provider: S3Provider, in viewController: ConnectionTypePickerVC) {
-        startS3Setup(provider: s3Provider, stateIndicator: viewController)
-    }
-
-    func didSelectOtherLocations(in viewController: ConnectionTypePickerVC) {
-        dismiss { [self] in
-            delegate?.didSelectSystemFilePicker(in: self)
-        }
-    }
 }
 
-extension RemoteFilePickerCoordinator: WebDAVConnectionSetupCoordinatorDelegate {
+extension UnifiedFilePickerCoordinator: WebDAVConnectionSetupCoordinatorDelegate {
     private func startWebDAVSetup(connectionType: RemoteConnectionType, stateIndicator: BusyStateIndicating) {
         let setupCoordinator = WebDAVConnectionSetupCoordinator(
             mode: mode,
@@ -170,7 +205,7 @@ extension RemoteFilePickerCoordinator: WebDAVConnectionSetupCoordinatorDelegate 
     }
 }
 
-extension RemoteFilePickerCoordinator: S3ConnectionSetupCoordinatorDelegate {
+extension UnifiedFilePickerCoordinator: S3ConnectionSetupCoordinatorDelegate {
     private func startS3Setup(provider: S3Provider, stateIndicator: BusyStateIndicating) {
         let setupCoordinator = S3ConnectionSetupCoordinator(
             mode: mode,
@@ -202,7 +237,7 @@ extension RemoteFilePickerCoordinator: S3ConnectionSetupCoordinatorDelegate {
     }
 }
 
-extension RemoteFilePickerCoordinator: GoogleDriveConnectionSetupCoordinatorDelegate {
+extension UnifiedFilePickerCoordinator: GoogleDriveConnectionSetupCoordinatorDelegate {
     private func startGoogleDriveSetup(scope: OAuthScope, stateIndicator: BusyStateIndicating) {
         let setupCoordinator = GoogleDriveConnectionSetupCoordinator(
             mode: mode,
@@ -236,7 +271,7 @@ extension RemoteFilePickerCoordinator: GoogleDriveConnectionSetupCoordinatorDele
     }
 }
 
-extension RemoteFilePickerCoordinator: DropboxConnectionSetupCoordinatorDelegate {
+extension UnifiedFilePickerCoordinator: DropboxConnectionSetupCoordinatorDelegate {
     private func startDropboxSetup(scope: OAuthScope, stateIndicator: BusyStateIndicating) {
         let setupCoordinator = DropboxConnectionSetupCoordinator(
             mode: mode,
@@ -270,7 +305,7 @@ extension RemoteFilePickerCoordinator: DropboxConnectionSetupCoordinatorDelegate
     }
 }
 
-extension RemoteFilePickerCoordinator: OneDriveConnectionSetupCoordinatorDelegate {
+extension UnifiedFilePickerCoordinator: OneDriveConnectionSetupCoordinatorDelegate {
     private func startOneDriveSetup(scope: OAuthScope, stateIndicator: BusyStateIndicating) {
         let setupCoordinator = OneDriveConnectionSetupCoordinator(
             mode: mode,

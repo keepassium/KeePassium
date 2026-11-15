@@ -16,7 +16,7 @@ class RemoteDataSourceSetupCoordinator<Manager: RemoteDataSourceManager>:
     RemoteFolderViewerDelegate
 {
     let _manager: Manager
-    var _mode: RemoteConnectionSetupMode
+    var _mode: FileConnectionSetupMode
     let _scope: OAuthScope
     var _token: OAuthToken?
     var _accountInfo: Manager.AccountInfo?
@@ -28,7 +28,7 @@ class RemoteDataSourceSetupCoordinator<Manager: RemoteDataSourceManager>:
 
     init(
         manager: Manager,
-        mode: RemoteConnectionSetupMode,
+        mode: FileConnectionSetupMode,
         scope: OAuthScope,
         stateIndicator: BusyStateIndicating,
         router: NavigationRouter

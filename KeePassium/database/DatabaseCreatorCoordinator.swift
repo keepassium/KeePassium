@@ -247,14 +247,11 @@ extension DatabaseCreatorCoordinator: DatabaseCreatorDelegate {
     }
 
     func didPressSaveToServer(in databaseCreatorVC: DatabaseCreatorVC) {
-        databaseCreatorVC.ensuringNetworkAccessPermitted { [weak self, weak databaseCreatorVC] in
-            guard let self, let databaseCreatorVC else { return }
-            createDatabase(
-                fileName: databaseCreatorVC.databaseFileName,
-                destination: .remoteServer,
-                presenter: databaseCreatorVC
-            )
-        }
+        createDatabase(
+            fileName: databaseCreatorVC.databaseFileName,
+            destination: .remoteServer,
+            presenter: databaseCreatorVC
+        )
     }
 
     private func createDatabase(

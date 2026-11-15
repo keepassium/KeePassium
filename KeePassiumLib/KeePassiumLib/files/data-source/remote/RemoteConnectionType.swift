@@ -29,7 +29,13 @@ public enum RemoteConnectionType: Hashable {
         .nextcloud,
         .owncloud,
         .qnap,
-        .s3Compatible,
+        .s3Compatible(preset: .aws),
+        .s3Compatible(preset: .backblazeB2),
+        .s3Compatible(preset: .cloudflareR2),
+        .s3Compatible(preset: .digitalOcean),
+        .s3Compatible(preset: .iDriveE2),
+        .s3Compatible(preset: .wasabi),
+        .s3Compatible(preset: .custom),
         .synology,
         .genericWebDAV,
         .woelkli,
@@ -51,7 +57,7 @@ public enum RemoteConnectionType: Hashable {
     case nextcloud
     case owncloud
     case qnap
-    case s3Compatible
+    case s3Compatible(preset: S3Preset)
     case synology
     case woelkli
 }
@@ -121,8 +127,23 @@ extension RemoteConnectionType: CustomStringConvertible {
             return LString.connectionTypeOwnCloud
         case .qnap:
             return LString.connectionTypeQNAP
-        case .s3Compatible:
-            return LString.connectionTypeS3Compatible
+        case .s3Compatible(let preset):
+            switch preset {
+            case .aws:
+                return LString.connectionTypeS3AWS
+            case .backblazeB2:
+                return LString.connectionTypeS3BackblazeB2
+            case .cloudflareR2:
+                return LString.connectionTypeS3CloudflareR2
+            case .digitalOcean:
+                return LString.connectionTypeS3DigitalOcean
+            case .iDriveE2:
+                return LString.connectionTypeS3IDriveE2
+            case .wasabi:
+                return LString.connectionTypeS3Wasabi
+            case .custom:
+                return LString.connectionTypeS3Custom
+            }
         case .synology:
             return LString.connectionTypeSynology
         case .woelkli:

@@ -76,6 +76,7 @@ extension DatabasePickerCoordinator.ToolbarDecorator {
         let needPremium = coordinator.needsPremiumToAddDatabase()
         var menuItems = [UIMenuElement]()
 
+        var databaseMenuItems = [UIMenuElement]()
         #if MAIN_APP
         switch coordinator.mode {
         case .full, .light:
@@ -87,34 +88,22 @@ extension DatabasePickerCoordinator.ToolbarDecorator {
                     coordinator?.didPressCreateDatabase(at: popoverAnchor)
                 }
             )
-            menuItems.append(createDatabaseAction)
+            databaseMenuItems.append(createDatabaseAction)
         case .autoFill:
             assertionFailure("Tried to use .autoFill mode in main app")
         }
         #endif
 
-        let appConfig = ManagedAppConfig.shared
-        let addExternalDatabaseAction = UIAction(
+        let openDatabaseAction = UIAction(
             title: LString.actionOpenDatabase,
-            image: needPremium ? .premiumBadge : .symbol(.folder),
-            attributes: appConfig.areSystemFileProvidersAllowed ? [] : [.disabled],
+            image: needPremium ? UIImage.premiumBadge : UIImage.symbol(.folder),
             handler: { [weak coordinator] action in
                 let popoverAnchor = action.presentationSourceItem?.asPopoverAnchor
-                coordinator?.didPressAddExternalDatabase(at: popoverAnchor)
+                coordinator?.didPressAddDatabase(at: popoverAnchor)
             }
         )
-        menuItems.append(addExternalDatabaseAction)
-
-        let addRemoteDatabaseAction = UIAction(
-            title: LString.actionConnectToServer,
-            image: needPremium ? UIImage.premiumBadge : UIImage.symbol(.network),
-            attributes: appConfig.areInAppFileProvidersAllowed ? [] : [.disabled],
-            handler: { [weak coordinator] action in
-                let popoverAnchor = action.presentationSourceItem?.asPopoverAnchor
-                coordinator?.didPressAddRemoteDatabase(at: popoverAnchor)
-            }
-        )
-        menuItems.append(UIMenu(inlineChildren: [addRemoteDatabaseAction]))
+        databaseMenuItems.append(openDatabaseAction)
+        menuItems.append(UIMenu(inlineChildren: databaseMenuItems))
 
         let selectItemsAction = UIAction(
             title: LString.actionSelect,
@@ -252,11 +241,7 @@ extension DatabasePickerCoordinator {
     }
     #endif
 
-    private func didPressAddExternalDatabase(at popoverAnchor: PopoverAnchor?) {
-        paywalledStartExternalDatabasePicker(presenter: _filePickerVC)
-    }
-
-    private func didPressAddRemoteDatabase(at popoverAnchor: PopoverAnchor?) {
-        paywalledStartRemoteDatabasePicker(bypassPaywall: false, presenter: _filePickerVC)
+    private func didPressAddDatabase(at popoverAnchor: PopoverAnchor?) {
+        paywalledStartUnifiedDatabasePicker(bypassPaywall: false, presenter: _filePickerVC)
     }
 }

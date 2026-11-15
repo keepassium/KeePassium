@@ -24,9 +24,12 @@ extension AutoFillCoordinator {
         let presenter = _router.navigationController
         switch fileRef.location {
         case .external:
-            _databasePickerCoordinator.startExternalDatabasePicker(fileRef, presenter: presenter)
+            _databasePickerCoordinator.startExternalDatabasePicker(
+                initialDirectory: fileRef.url?.deletingLastPathComponent(),
+                presenter: presenter
+            )
         case .remote:
-            _databasePickerCoordinator.startRemoteDatabasePicker(
+            _databasePickerCoordinator.startUnifiedDatabasePicker(
                 mode: .reauth(fileRef),
                 presenter: presenter)
         case .internalInbox, .internalBackup, .internalDocuments:

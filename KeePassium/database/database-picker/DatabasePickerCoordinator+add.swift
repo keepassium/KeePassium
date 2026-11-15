@@ -9,25 +9,37 @@
 import KeePassiumLib
 
 extension DatabasePickerCoordinator {
-    public func paywalledStartExternalDatabasePicker(presenter: UIViewController) {
+    private func paywalledStartExternalDatabasePicker(
+        initialDirectory: URL? = nil,
+        presenter: UIViewController
+    ) {
         guard needsPremiumToAddDatabase() else {
-            startExternalDatabasePicker(presenter: presenter)
+            startExternalDatabasePicker(
+                initialDirectory: initialDirectory,
+                presenter: presenter
+            )
             return
         }
         performPremiumActionOrOfferUpgrade(for: .canUseMultipleDatabases, in: presenter) {
             [weak self, weak presenter] in
             guard let self, let presenter else { return }
-            startExternalDatabasePicker(presenter: presenter)
+            startExternalDatabasePicker(
+                initialDirectory: initialDirectory,
+                presenter: presenter
+            )
         }
     }
 
-    public func startExternalDatabasePicker(_ fileRef: URLReference? = nil, presenter: UIViewController) {
+    public func startExternalDatabasePicker(
+        initialDirectory: URL? = nil,
+        presenter: UIViewController
+    ) {
         let picker = UIDocumentPickerViewController(
             forOpeningContentTypes: FileType.databaseUTIs,
             asCopy: false)
         picker.delegate = self
         picker.modalPresentationStyle = .pageSheet
-        picker.directoryURL = fileRef?.url?.deletingLastPathComponent()
+        picker.directoryURL = initialDirectory
         presenter.present(picker, animated: true, completion: nil)
     }
 }
@@ -42,59 +54,40 @@ extension DatabasePickerCoordinator: UIDocumentPickerDelegate {
 }
 
 extension DatabasePickerCoordinator {
-    public func paywalledStartRemoteDatabasePicker(bypassPaywall: Bool, presenter: UIViewController) {
+    public func paywalledStartUnifiedDatabasePicker(bypassPaywall: Bool, presenter: UIViewController) {
         guard needsPremiumToAddDatabase() && !bypassPaywall else {
-            presenter.ensuringNetworkAccessPermitted { [weak self, weak presenter] in
-                guard let self, let presenter else { return }
-                startRemoteDatabasePicker(mode: .pick(.file), presenter: presenter)
-            }
+            startUnifiedDatabasePicker(mode: .pick(.file), presenter: presenter)
             return
         }
 
         performPremiumActionOrOfferUpgrade(for: .canUseMultipleDatabases, in: presenter) {
             [weak self, weak presenter] in
             guard let self, let presenter else { return }
-            startRemoteDatabasePicker(mode: .pick(.file), presenter: presenter)
+            startUnifiedDatabasePicker(mode: .pick(.file), presenter: presenter)
         }
     }
 
-    public func startRemoteDatabasePicker(mode: RemoteConnectionSetupMode, presenter: UIViewController) {
-        presenter.ensuringNetworkAccessPermitted { [weak self, weak presenter] in
-            guard let self, let presenter else { return }
-            startRemoteDatabasePickerNetworkConfirmed(mode: mode, presenter: presenter)
-        }
-    }
-
-    private func startRemoteDatabasePickerNetworkConfirmed(
-        mode: RemoteConnectionSetupMode,
-        presenter: UIViewController
-    ) {
-        guard Settings.current.isNetworkAccessAllowed else {
-            Diag.error("Network access denied")
-            assertionFailure()
-            return
-        }
-
+    public func startUnifiedDatabasePicker(mode: FileConnectionSetupMode, presenter: UIViewController) {
         let modalRouter = NavigationRouter.createModal(style: .formSheet)
-        let remoteFilePickerCoordinator = RemoteFilePickerCoordinator(
+        let unifiedFilePickerCoordinator = UnifiedFilePickerCoordinator(
             mode: mode,
             router: modalRouter
         )
-        remoteFilePickerCoordinator.delegate = self
-        remoteFilePickerCoordinator.start()
+        unifiedFilePickerCoordinator.delegate = self
+        unifiedFilePickerCoordinator.start()
 
         presenter.present(modalRouter, animated: true, completion: nil)
-        addChildCoordinator(remoteFilePickerCoordinator, onDismiss: { [weak self] _ in
+        addChildCoordinator(unifiedFilePickerCoordinator, onDismiss: { [weak self] _ in
             self?._databaseBeingEdited = nil
         })
     }
 }
 
-extension DatabasePickerCoordinator: RemoteFilePickerCoordinatorDelegate {
+extension DatabasePickerCoordinator: UnifiedFilePickerCoordinatorDelegate {
     func didPickRemoteFile(
         url: URL,
         credential: NetworkCredential,
-        in coordinator: RemoteFilePickerCoordinator
+        in coordinator: UnifiedFilePickerCoordinator
     ) {
         CredentialManager.shared.store(credential: credential, for: url)
 
@@ -106,8 +99,14 @@ extension DatabasePickerCoordinator: RemoteFilePickerCoordinatorDelegate {
         }
     }
 
-    func didSelectSystemFilePicker(in coordinator: RemoteFilePickerCoordinator) {
-        paywalledStartExternalDatabasePicker(presenter: _filePickerVC)
+    func didSelectSystemFilePicker(
+        forDirectory directoryURL: URL?,
+        in coordinator: UnifiedFilePickerCoordinator
+    ) {
+        paywalledStartExternalDatabasePicker(
+            initialDirectory: directoryURL,
+            presenter: _filePickerVC
+        )
     }
 }
 

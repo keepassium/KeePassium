@@ -86,12 +86,18 @@ extension FileProvider {
         }
     }
 
-    public static func getLocalStorageIconSymbol() -> SymbolName {
-        if ProcessInfo.isRunningOnMac {
-            return .fileProviderGeneric
-        }
+    public enum LocalStorageScope {
+        case forFile
+        case forDrive
+    }
+
+    public static func getLocalStorageIconSymbol(scope: LocalStorageScope = .forFile) -> SymbolName {
         let device = UIDevice.current
-        switch device.userInterfaceIdiom {
+        var intefaceIdiom = device.userInterfaceIdiom
+        if ProcessInfo.isRunningOnMac {
+            intefaceIdiom = .mac
+        }
+        switch intefaceIdiom {
         case .pad:
             if device.hasHomeButton() {
                 return .iPadHomeButton
@@ -105,7 +111,12 @@ extension FileProvider {
                 return .iPhone
             }
         case .mac:
-            return .fileProviderGeneric
+            switch scope {
+            case .forFile:
+                return .fileProviderGeneric
+            case .forDrive:
+                return .fileProviderMacDrive
+            }
         default:
             return .fileProviderGeneric
         }

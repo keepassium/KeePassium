@@ -27,7 +27,7 @@ final class OneDriveConnectionSetupCoordinator: RemoteDataSourceSetupCoordinator
     weak var delegate: OneDriveConnectionSetupCoordinatorDelegate?
 
     init(
-        mode: RemoteConnectionSetupMode,
+        mode: FileConnectionSetupMode,
         scope: OAuthScope,
         stateIndicator: BusyStateIndicating,
         router: NavigationRouter,

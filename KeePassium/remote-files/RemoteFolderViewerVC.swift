@@ -47,7 +47,7 @@ final class RemoteFolderViewerVC: UITableViewController, BusyStateIndicating {
 
     private lazy var titleView: SpinnerLabel = {
         let view = SpinnerLabel(frame: .zero)
-        view.label.text = LString.titleConnection
+        view.label.text = ""
         view.label.font = .preferredFont(forTextStyle: .headline)
         view.spinner.startAnimating()
         return view

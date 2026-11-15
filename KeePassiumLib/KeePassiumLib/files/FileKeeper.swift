@@ -61,7 +61,7 @@ public class FileKeeper {
         case `import`
     }
 
-    fileprivate let docDirURL: URL
+    public let docDirURL: URL
     fileprivate let backupDirURL: URL
     fileprivate let inboxDirURL: URL
 

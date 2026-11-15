@@ -11,11 +11,6 @@ import KeePassiumLib
 // swiftlint:disable line_length
 extension LString {
 
-    public static let connectionTypeS3Custom = NSLocalizedString(
-        "[StorageService/S3/Custom/title]",
-        value: "Custom S3 storage",
-        comment: "Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is.")
-
     public static let sectionS3Endpoint = NSLocalizedString(
         "[RemoteConnection/S3/Section/Endpoint/title]",
         value: "Endpoint",

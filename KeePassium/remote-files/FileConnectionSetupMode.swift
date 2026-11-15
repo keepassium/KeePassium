@@ -9,7 +9,7 @@
 import KeePassiumLib
 import UIKit
 
-enum RemoteConnectionSetupMode {
+enum FileConnectionSetupMode {
     case pick(_ itemKind: RemoteItemKind)
 
     case edit(_ oldRef: URLReference)

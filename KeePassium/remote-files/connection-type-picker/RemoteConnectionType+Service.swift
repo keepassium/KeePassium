@@ -28,7 +28,7 @@ extension RemoteConnectionType {
             case .s3:
                 return LString.connectionTypeS3Compatible
             case .other:
-                return LString.connectionTypeOtherLocations
+                return LString.connectionTypeMoreServices
             }
         }
 

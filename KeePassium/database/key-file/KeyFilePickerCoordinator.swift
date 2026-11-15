@@ -20,15 +20,15 @@ protocol KeyFilePickerCoordinatorDelegate: AnyObject {
 }
 
 class KeyFilePickerCoordinator: FilePickerCoordinator {
-    enum AddingMode {
+    enum PickerMode {
         case `import`
-        case use
+        case returnReference
     }
 
     weak var delegate: KeyFilePickerCoordinatorDelegate?
 
     internal var _selectedKeyFile: URLReference?
-    internal var _addingMode: AddingMode?
+    internal var _pickerMode: PickerMode?
     internal var _fileExportHelper: FileExportHelper?
     override var _allowedDropUTIs: [UTType] { FileType.keyFileUTIs }
 

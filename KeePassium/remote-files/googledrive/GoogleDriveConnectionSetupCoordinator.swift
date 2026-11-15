@@ -29,7 +29,7 @@ final class GoogleDriveConnectionSetupCoordinator: RemoteDataSourceSetupCoordina
     weak var delegate: GoogleDriveConnectionSetupCoordinatorDelegate?
 
     init(
-        mode: RemoteConnectionSetupMode,
+        mode: FileConnectionSetupMode,
         scope: OAuthScope = .fullAccess,
         stateIndicator: BusyStateIndicating,
         router: NavigationRouter,

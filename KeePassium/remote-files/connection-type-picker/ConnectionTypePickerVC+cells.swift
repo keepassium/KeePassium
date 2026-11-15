@@ -46,16 +46,29 @@ extension ConnectionTypePickerVC {
                     service: service,
                     status: status
                 )
-            case let .s3Provider(provider, status):
-                configureS3ProviderCell(cell, provider: provider, status: status)
             case let .remoteConnection(connectionType, status):
                 configureConnectionTypeCell(
                     cell,
                     connectionType: connectionType,
                     status: status
                 )
+            case let .localStorage(status):
+                configureSystemPickerCell(
+                    cell,
+                    title: LString.titleLocalStorage,
+                    subtitle: nil,
+                    symbol: FileProvider.getLocalStorageIconSymbol(scope: .forDrive),
+                    status: status
+                )
             case let .systemPicker(status):
-                configureSystemPickerCell(cell, status: status)
+                assert(!ProcessInfo.isRunningOnMac, "Should be hidden on macOS")
+                configureSystemPickerCell(
+                    cell,
+                    title: LString.connectionTypeOtherLocations,
+                    subtitle: nil,
+                    symbol: .folder,
+                    status: status
+                )
             }
         }
 
@@ -120,29 +133,6 @@ extension ConnectionTypePickerVC {
         cell.accessories = accessories
     }
 
-    private func configureS3ProviderCell(
-        _ cell: SelectableCollectionViewListCell,
-        provider: S3Provider,
-        status: Item.Status
-    ) {
-        var content = UIListContentConfiguration.cell()
-        content.text = provider.displayName
-        content.textProperties.font = .preferredFont(forTextStyle: .body)
-        content.image = .symbol(provider.iconSymbol)
-        let isEnabled = status.isAllowed && !status.isBusy
-        if isEnabled {
-            content.textProperties.color = .label
-            content.imageProperties.tintColor = .systemTint
-        } else {
-            content.textProperties.color = .disabledText
-            content.imageProperties.tintColor = .disabledText
-            cell.accessibilityTraits.insert(.notEnabled)
-        }
-        cell.contentConfiguration = content
-        cell.indentationWidth = ProcessInfo.isRunningOnMac ? 44 : 20
-        cell.accessories = [.disclosureIndicator()]
-    }
-
     private func configureConnectionTypeCell(
         _ cell: SelectableCollectionViewListCell,
         connectionType: RemoteConnectionType,
@@ -184,9 +174,17 @@ extension ConnectionTypePickerVC {
         cell.accessories = accessories
     }
 
-    private func configureSystemPickerCell(_ cell: SelectableCollectionViewListCell, status: Item.Status) {
+    private func configureSystemPickerCell(
+        _ cell: SelectableCollectionViewListCell,
+        title: String,
+        subtitle: String?,
+        symbol: SymbolName?,
+        status: Item.Status
+    ) {
         var content = UIListContentConfiguration.cell()
-        content.text = LString.connectionTypeOtherLocations
+        content.text = title
+        content.secondaryText = subtitle
+        content.image = .symbol(symbol)
         if !status.isAllowed {
             content.secondaryText = LString.Error.storageAccessDeniedByOrg
         }
@@ -194,9 +192,11 @@ extension ConnectionTypePickerVC {
         if isEnabled {
             content.textProperties.color = .label
             content.secondaryTextProperties.color = .secondaryLabel
+            content.imageProperties.tintColor = .systemTint
         } else {
             content.textProperties.color = .disabledText
             content.secondaryTextProperties.color = .disabledText
+            content.imageProperties.tintColor = .disabledText
             cell.accessibilityTraits.insert(.notEnabled)
         }
         cell.contentConfiguration = content
@@ -214,6 +214,8 @@ extension ConnectionTypePickerVC {
             var content = supplementaryView.defaultContentConfiguration()
             switch _dataSource.sectionIdentifier(for: indexPath.section) {
             case let .remoteConnections(header, _):
+                content.text = header
+            case let .localStorage(header, _):
                 content.text = header
             case let .otherLocations(header, _):
                 content.text = header
@@ -235,6 +237,8 @@ extension ConnectionTypePickerVC {
             var content = supplementaryView.defaultContentConfiguration()
             switch _dataSource.sectionIdentifier(for: indexPath.section) {
             case let .remoteConnections(_, footer):
+                content.text = footer
+            case let .localStorage(_, footer):
                 content.text = footer
             case let .otherLocations(_, footer):
                 content.text = footer

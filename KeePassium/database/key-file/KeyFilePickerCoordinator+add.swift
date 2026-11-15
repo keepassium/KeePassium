@@ -9,35 +9,6 @@
 import KeePassiumLib
 
 extension KeyFilePickerCoordinator {
-    public func startAddingKeyFile(mode: AddingMode, presenter: UIViewController) {
-        self._addingMode = mode
-
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: FileType.keyFileUTIs)
-        picker.delegate = self
-        picker.modalPresentationStyle = .pageSheet
-        presenter.present(picker, animated: true, completion: nil)
-    }
-}
-
-extension KeyFilePickerCoordinator: UIDocumentPickerDelegate {
-    public func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        guard let url = urls.first else { return }
-        guard let _addingMode else {
-            Diag.warning("Adding mode is not defined, cancelling")
-            assertionFailure()
-            return
-        }
-        switch _addingMode {
-        case .import:
-            _addKeyFile(url: url, accessMode: .import, presenter: _filePickerVC)
-        case .use:
-            returnReference(for: url, presenter: _filePickerVC)
-        }
-        self._addingMode = nil
-    }
-}
-
-extension KeyFilePickerCoordinator {
     internal func _addKeyFile(url: URL, accessMode: FileKeeper.OpenMode?, presenter: UIViewController) {
         guard sanityCheck(url, presenter: presenter) else {
             return
@@ -95,32 +66,26 @@ extension KeyFilePickerCoordinator {
 }
 
 extension KeyFilePickerCoordinator {
-    public func startRemoteKeyFilePicker(presenter: UIViewController) {
-        presenter.ensuringNetworkAccessPermitted { [weak self, weak presenter] in
-            guard let self, let presenter else { return }
-            startRemoteKeyFilePickerNetworkConfirmed(presenter: presenter)
-        }
-    }
-
-    private func startRemoteKeyFilePickerNetworkConfirmed(presenter: UIViewController) {
+    public func startUnifiedKeyFilePicker(mode: PickerMode, presenter: UIViewController) {
+        self._pickerMode = mode
         let modalRouter = NavigationRouter.createModal(style: .formSheet)
-        let remoteFilePickerCoordinator = RemoteFilePickerCoordinator(
+        let unifiedFilePickerCoordinator = UnifiedFilePickerCoordinator(
             mode: .pick(.file),
             router: modalRouter
         )
-        remoteFilePickerCoordinator.delegate = self
-        remoteFilePickerCoordinator.start()
+        unifiedFilePickerCoordinator.delegate = self
+        unifiedFilePickerCoordinator.start()
 
         presenter.present(modalRouter, animated: true, completion: nil)
-        addChildCoordinator(remoteFilePickerCoordinator, onDismiss: nil)
+        addChildCoordinator(unifiedFilePickerCoordinator, onDismiss: nil)
     }
 }
 
-extension KeyFilePickerCoordinator: RemoteFilePickerCoordinatorDelegate {
+extension KeyFilePickerCoordinator: UnifiedFilePickerCoordinatorDelegate {
     func didPickRemoteFile(
         url: URL,
         credential: NetworkCredential,
-        in coordinator: RemoteFilePickerCoordinator
+        in coordinator: UnifiedFilePickerCoordinator
     ) {
         CredentialManager.shared.store(credential: credential, for: url)
         addRemoteKeyFileURL(url)
@@ -139,7 +104,32 @@ extension KeyFilePickerCoordinator: RemoteFilePickerCoordinatorDelegate {
         }
     }
 
-    func didSelectSystemFilePicker(in coordinator: RemoteFilePickerCoordinator) {
-        startAddingKeyFile(mode: .use, presenter: _filePickerVC)
+    func didSelectSystemFilePicker(
+        forDirectory directoryURL: URL?,
+        in coordinator: UnifiedFilePickerCoordinator
+    ) {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: FileType.keyFileUTIs)
+        picker.directoryURL = directoryURL
+        picker.delegate = self
+        picker.modalPresentationStyle = .pageSheet
+        _filePickerVC.present(picker, animated: true, completion: nil)
+    }
+}
+
+extension KeyFilePickerCoordinator: UIDocumentPickerDelegate {
+    public func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let url = urls.first else { return }
+        guard let _pickerMode else {
+            Diag.warning("Adding mode is not defined, cancelling")
+            assertionFailure()
+            return
+        }
+        switch _pickerMode {
+        case .import:
+            _addKeyFile(url: url, accessMode: .import, presenter: _filePickerVC)
+        case .returnReference:
+            returnReference(for: url, presenter: _filePickerVC)
+        }
+        self._pickerMode = nil
     }
 }

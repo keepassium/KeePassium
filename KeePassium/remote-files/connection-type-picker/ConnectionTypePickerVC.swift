@@ -12,7 +12,7 @@ protocol ConnectionTypePickerDelegate: AnyObject {
     func shouldSelect(connectionType: RemoteConnectionType, in viewController: ConnectionTypePickerVC) -> Bool
 
     func didSelect(connectionType: RemoteConnectionType, in viewController: ConnectionTypePickerVC)
-    func didSelect(s3Provider: S3Provider, in viewController: ConnectionTypePickerVC)
+    func didSelectLocalStorage(in viewController: ConnectionTypePickerVC)
     func didSelectOtherLocations(in viewController: ConnectionTypePickerVC)
 }
 
@@ -22,14 +22,15 @@ final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndi
     internal typealias Snapshot = NSDiffableDataSourceSnapshot<Section, Item>
     internal typealias SectionSnapshot = NSDiffableDataSourceSectionSnapshot<Item>
     internal enum Section: Hashable {
+        case localStorage(header: String?, footer: String?)
         case remoteConnections(header: String?, footer: String?)
         case otherLocations(header: String?, footer: String?)
     }
 
     internal enum Item: Hashable {
         case service(service: RemoteConnectionType.Service, status: Status)
-        case s3Provider(S3Provider, status: Status)
         case remoteConnection(RemoteConnectionType, status: Status)
+        case localStorage(status: Status)
         case systemPicker(status: Status)
 
         struct Status: Hashable {
@@ -54,7 +55,7 @@ final class ConnectionTypePickerVC: UIViewController, Refreshable, BusyStateIndi
     internal var _isBusy = false
     private lazy var titleView: SpinnerLabel = {
         let view = SpinnerLabel(frame: .zero)
-        view.label.text = LString.titleConnection
+        view.label.text = LString.titleLocations
         view.label.font = .preferredFont(forTextStyle: .headline)
         view.spinner.startAnimating()
         return view
@@ -121,12 +122,6 @@ extension ConnectionTypePickerVC {
                 return
             }
             _toggleExpanded(selectedItem, section: section)
-        case let .s3Provider(provider, status):
-            if !status.isAllowed {
-                showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
-                return
-            }
-            delegate?.didSelect(s3Provider: provider, in: self)
         case let .remoteConnection(connectionType, status):
             if !status.isAllowed {
                 showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
@@ -137,6 +132,13 @@ extension ConnectionTypePickerVC {
                 return
             }
             delegate?.didSelect(connectionType: connectionType, in: self)
+        case let .localStorage(status):
+            if !status.isAllowed {
+                showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)
+                return
+            }
+            Diag.debug("Switching to system file picker for local storage")
+            delegate?.didSelectLocalStorage(in: self)
         case let .systemPicker(status):
             if !status.isAllowed {
                 showManagedSettingNotification(text: LString.Error.storageAccessDeniedByOrg)

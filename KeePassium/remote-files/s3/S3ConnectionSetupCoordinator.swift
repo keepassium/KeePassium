@@ -28,11 +28,11 @@ protocol S3ConnectionSetupCoordinatorDelegate: AnyObject {
 final class S3ConnectionSetupCoordinator: BaseCoordinator, RemoteConnectionSetupAlertPresenting {
     weak var delegate: S3ConnectionSetupCoordinatorDelegate?
 
-    private let setupMode: RemoteConnectionSetupMode
+    private let setupMode: FileConnectionSetupMode
     private let setupVC: S3ConnectionSetupVC
     private var credential: NetworkCredential?
 
-    init(mode: RemoteConnectionSetupMode, provider: S3Provider, router: NavigationRouter) {
+    init(mode: FileConnectionSetupMode, provider: S3Provider, router: NavigationRouter) {
         self.setupMode = mode
         let profile: S3ConnectionProfile
         switch mode {

@@ -84,8 +84,7 @@ extension MainCoordinator {
              #selector(kpmShowRandomGenerator):
             return true
         case #selector(kpmCreateDatabase),
-             #selector(kpmOpenDatabase),
-             #selector(kpmConnectToServer):
+             #selector(kpmOpenDatabase):
             return true
         default:
             return false
@@ -102,10 +101,6 @@ extension MainCoordinator {
             title: LString.actionOpenDatabase,
             action: #selector(kpmOpenDatabase),
             hotkey: .openDatabase))
-        children.append(UIKeyCommand(
-            title: LString.actionConnectToServer,
-            action: #selector(kpmConnectToServer),
-            hotkey: .connectToServer))
         let dbFileMenu = UIMenu(
             title: LString.titleDatabases,
             identifier: .databaseFile,
@@ -171,8 +166,5 @@ extension MainCoordinator {
     }
     @objc func kpmOpenDatabase() {
         _openDatabase()
-    }
-    @objc func kpmConnectToServer() {
-        _connectToServer()
     }
 }

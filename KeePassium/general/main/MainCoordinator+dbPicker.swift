@@ -27,23 +27,7 @@ extension MainCoordinator {
 
     internal func _openDatabase() {
         guard let dbViewer = _databaseViewerCoordinator else {
-            _databasePickerCoordinator.paywalledStartExternalDatabasePicker(presenter: _rootSplitVC)
-            return
-        }
-        dbViewer.closeDatabase(
-            shouldLock: false,
-            reason: .appLevelOperation,
-            animated: true,
-            completion: { [weak self] in
-                guard let self else { return }
-                _databasePickerCoordinator.paywalledStartExternalDatabasePicker(presenter: _rootSplitVC)
-            }
-        )
-    }
-
-    internal func _connectToServer() {
-        guard let dbViewer = _databaseViewerCoordinator else {
-            _databasePickerCoordinator.paywalledStartRemoteDatabasePicker(
+            _databasePickerCoordinator.paywalledStartUnifiedDatabasePicker(
                 bypassPaywall: true,
                 presenter: _rootSplitVC)
             return
@@ -54,7 +38,7 @@ extension MainCoordinator {
             animated: true,
             completion: { [weak self] in
                 guard let self else { return }
-                _databasePickerCoordinator.paywalledStartRemoteDatabasePicker(
+                _databasePickerCoordinator.paywalledStartUnifiedDatabasePicker(
                     bypassPaywall: true,
                     presenter: _rootSplitVC
                 )
@@ -65,9 +49,11 @@ extension MainCoordinator {
     internal func _reinstateDatabase(_ fileRef: URLReference) {
         switch fileRef.location {
         case .external:
-            _databasePickerCoordinator.startExternalDatabasePicker(fileRef, presenter: _presenterForModals)
+            _databasePickerCoordinator.startExternalDatabasePicker(
+                initialDirectory: fileRef.url?.deletingLastPathComponent(),
+                presenter: _presenterForModals)
         case .remote:
-            _databasePickerCoordinator.startRemoteDatabasePicker(
+            _databasePickerCoordinator.startUnifiedDatabasePicker(
                 mode: .reauth(fileRef),
                 presenter: _presenterForModals)
         case .internalBackup, .internalDocuments, .internalInbox:

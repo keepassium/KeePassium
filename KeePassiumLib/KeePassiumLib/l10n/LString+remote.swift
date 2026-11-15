@@ -57,6 +57,17 @@ extension LString {
         bundle: Bundle.framework,
         value: "S3-compatible storage",
         comment: "Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is.")
+    public static let connectionTypeS3AWS = "Amazon S3"
+    public static let connectionTypeS3BackblazeB2 = "Backblaze B2"
+    public static let connectionTypeS3CloudflareR2 = "Cloudflare R2"
+    public static let connectionTypeS3DigitalOcean = "DigitalOcean Spaces"
+    public static let connectionTypeS3IDriveE2 = "iDrive e2"
+    public static let connectionTypeS3Wasabi = "Wasabi"
+    public static let connectionTypeS3Custom = NSLocalizedString(
+        "[StorageService/S3/Custom/title]",
+        bundle: Bundle.framework,
+        value: "Custom S3 storage",
+        comment: "Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is.")
     public static let connectionTypeWoelkli = "Woelkli"
 
     public static let connectionTypeOneDrive = "OneDrive"
@@ -89,17 +100,27 @@ extension LString {
         bundle: Bundle.framework,
         value: "Google Workspace",
         comment: "Name of a cloud storage service")
+    public static let connectionTypeMoreServices = NSLocalizedString(
+        "[StorageService/MoreServices/title]",
+        bundle: Bundle.framework,
+        value: "More Services",
+        comment: "Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services)")
     public static let connectionTypeOtherLocations = NSLocalizedString(
-        "[StorageService/OtherServices/title]",
+        "[StorageService/OtherLocations/title]",
         bundle: Bundle.framework,
-        value: "Other Services",
-        comment: "Title of a file storage service option (for example: Dropbox, OneDrive, Other Services)")
+        value: "Other Locations",
+        comment: "Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations)")
 
-    public static let titleConnection = NSLocalizedString(
-        "[RemoteConnection/Connection/title]",
+    public static let titleLocations = NSLocalizedString(
+        "[RemoteConnection/Locations/title]",
         bundle: Bundle.framework,
-        value: "Connection",
-        comment: "Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`.")
+        value: "Locations",
+        comment: "Title of a list with various file storage locations. Should match https://support.apple.com/102238")
+    public static let titleLocalStorage = NSLocalizedString(
+        "[StorageService/LocalStorage/title]",
+        bundle: Bundle.framework,
+        value: "Local Storage",
+        comment: "Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…)")
     public static let directConnectionTitle = NSLocalizedString(
         "[RemoteConnection/Direct/title]",
         bundle: Bundle.framework,
@@ -108,13 +129,13 @@ extension LString {
     public static let directConnectionDescription = NSLocalizedString(
         "[RemoteConnection/Direct/description]",
         bundle: Bundle.framework,
-        value: "KeePassium will communicate directly with your online storage. This ensures reliable file transfer.",
-        comment: "Description of the `Direct connection` sync method.")
+        value: "KeePassium connects directly to these services for faster and more reliable file access.",
+        comment: "Description of the `Direct connection` connection method.")
     public static let integrationViaFilesAppDescription = NSLocalizedString(
         "[RemoteConnection/ViaFilesApp/description]",
         bundle: Bundle.framework,
-        value: "KeePassium will assign file synchronization to the app of your storage provider. Some apps work better than others.",
-        comment: "Description of the `Integration via Files app` sync method.")
+        value: "These locations are provided by other apps, which handle communication with the storage service. File changes may not appear immediately or at all.",
+        comment: "Description of the `Other Locations` connection method.")
 
     public static let titleAllowUntrustedCertificate = NSLocalizedString(
         "[RemoteConnection/AllowUntrusted/title]",

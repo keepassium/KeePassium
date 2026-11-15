@@ -20,33 +20,30 @@ extension DatabasePickerCoordinator {
             config.imageProperties.maximumSize = CGSize(width: 64, height: 64)
             config.imageProperties.tintColor = .placeholderText
 
-            let appConfig = ManagedAppConfig.shared
-            if appConfig.areSystemFileProvidersAllowed {
-                var buttonConfig = UIButton.Configuration.plain()
-                buttonConfig.title = LString.actionOpenDatabase
-                config.button = buttonConfig
-                config.buttonProperties.primaryAction = UIAction {
-                    [weak coordinator] action in
-                    guard let coordinator else { return }
-                    coordinator.startExternalDatabasePicker(presenter: coordinator._filePickerVC)
-                }
+            var openButtonConfig = UIButton.Configuration.plain()
+            openButtonConfig.title = LString.actionOpenDatabase
+            config.button = openButtonConfig
+            config.buttonProperties.role = .primary
+            config.buttonProperties.primaryAction = UIAction {
+                [weak coordinator] action in
+                guard let coordinator else { return }
+                coordinator.startUnifiedDatabasePicker(
+                    mode: .pick(.file),
+                    presenter: coordinator._filePickerVC
+                )
             }
-            if appConfig.areInAppFileProvidersAllowed {
-                var secondButtonConfig = UIButton.Configuration.plain()
-                secondButtonConfig.title = LString.actionConnectToServer
-                config.secondaryButton = secondButtonConfig
-                config.secondaryButtonProperties.primaryAction = UIAction {
-                    [weak coordinator] action in
-                    guard let coordinator else { return }
-                    coordinator.startRemoteDatabasePicker(
-                        mode: .pick(.file),
-                        presenter: coordinator._filePickerVC
-                    )
-                }
+
+            #if MAIN_APP
+            var createButtonConfig = UIButton.Configuration.plain()
+            createButtonConfig.title = LString.titleNewDatabase
+            config.secondaryButton = createButtonConfig
+            config.secondaryButtonProperties.primaryAction = UIAction {
+                [weak coordinator] action in
+                guard let coordinator else { return }
+                coordinator.paywalledStartDatabaseCreator(presenter: coordinator._filePickerVC)
             }
-            if appConfig.areSystemFileProvidersAllowed && appConfig.areInAppFileProvidersAllowed {
-                config.buttonProperties.role = .primary
-            }
+            #endif
+
             return config
         }
     }

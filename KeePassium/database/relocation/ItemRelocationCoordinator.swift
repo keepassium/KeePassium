@@ -84,9 +84,11 @@ class ItemRelocationCoordinator: BaseCoordinator {
         let presenter = _router.navigationController
         switch fileRef.location {
         case .external:
-            databasePickerCoordinator?.startExternalDatabasePicker(fileRef, presenter: presenter)
+            databasePickerCoordinator?.startExternalDatabasePicker(
+                initialDirectory: fileRef.url?.deletingLastPathComponent(),
+                presenter: presenter)
         case .remote:
-            databasePickerCoordinator?.startRemoteDatabasePicker(
+            databasePickerCoordinator?.startUnifiedDatabasePicker(
                 mode: .reauth(fileRef),
                 presenter: presenter)
         case .internalBackup, .internalDocuments, .internalInbox:
@@ -507,7 +509,7 @@ extension ItemRelocationCoordinator: DatabaseUnlockerCoordinatorDelegate {
 
         _router.pop(animated: true, completion: { [weak self] in
             guard let self else { return }
-            databasePickerCoordinator.paywalledStartRemoteDatabasePicker(
+            databasePickerCoordinator.paywalledStartUnifiedDatabasePicker(
                 bypassPaywall: true,
                 presenter: _router.navigationController
             )

@@ -386,7 +386,7 @@ extension RemoteFileExportCoordinator: ConnectionTypePickerDelegate {
             guard let self else { return }
             switch connectionType {
             case .s3Compatible:
-                startS3Setup(provider: .aws, stateIndicator: viewController)
+                startS3Setup(provider: S3Provider(from: connectionType), stateIndicator: viewController)
             case .genericWebDAV,
                  .genericHTTP,
                  .hetzner,
@@ -410,10 +410,8 @@ extension RemoteFileExportCoordinator: ConnectionTypePickerDelegate {
         }
     }
 
-    func didSelect(s3Provider: S3Provider, in viewController: ConnectionTypePickerVC) {
-        viewController.ensuringNetworkAccessPermitted { [weak self] in
-            self?.startS3Setup(provider: s3Provider, stateIndicator: viewController)
-        }
+    func didSelectLocalStorage(in viewController: ConnectionTypePickerVC) {
+        assertionFailure("Not implemented, this option is supposed to be hidden")
     }
 
     func didSelectOtherLocations(in viewController: ConnectionTypePickerVC) {

@@ -26,13 +26,13 @@ protocol WebDAVConnectionSetupCoordinatorDelegate: AnyObject {
 final class WebDAVConnectionSetupCoordinator: BaseCoordinator, RemoteConnectionSetupAlertPresenting {
     weak var delegate: WebDAVConnectionSetupCoordinatorDelegate?
 
-    private var mode: RemoteConnectionSetupMode
+    private var mode: FileConnectionSetupMode
     private let provider: WebDAVProvider
     private let setupVC: WebDAVConnectionSetupVC
     private var credential: NetworkCredential?
 
     init(
-        mode: RemoteConnectionSetupMode,
+        mode: FileConnectionSetupMode,
         connectionType: RemoteConnectionType,
         router: NavigationRouter
     ) {
