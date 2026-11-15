@@ -102,8 +102,8 @@ class ProtectedTextField: ValidatingTextField {
 
             let d = ProcessInfo.isRunningOnMac ? 4.0 : 2.0
             NSLayoutConstraint.activate([
-                qualityIndicator.leadingAnchor.constraint(equalTo: leadingAnchor, constant: d),
-                qualityIndicator.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -d),
+                qualityIndicator.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 0),
+                qualityIndicator.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 0),
                 qualityIndicator.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -d),
                 qualityIndicator.heightAnchor.constraint(equalToConstant: d),
             ])

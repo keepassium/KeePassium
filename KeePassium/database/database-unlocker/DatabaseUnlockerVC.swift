@@ -9,7 +9,7 @@
 import KeePassiumLib
 import UIKit
 
-final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Section, DatabaseUnlockerVC.Item> {
+final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, DatabaseUnlockerVC.Item> {
     protocol Delegate: AnyObject {
         func shouldDismissFromKeyboard(_ viewController: DatabaseUnlockerVC) -> Bool
 
@@ -63,16 +63,12 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
         }
     }
 
-    enum Item: Hashable {
+    enum Item: DatabaseKeyFormListItem {
         case databaseInfo(DatabaseInfoCell.Config)
-        case password(TextFieldCollectionCell.Config)
-        case keyFile(BasicCell.Config)
-        case hardwareKey(BasicCell.Config)
+        case keyForm(DatabaseKeyFormItem)
         case storedMasterKey(BasicCell.Config)
         case progress
         case successConfirmation
-        case error(ErrorMessageCell.Config)
-        case advancedOptions(AdvancedOptionsCell.Config)
         case primaryActionButton
         case useFallbackButton(ButtonCell.Config)
 
@@ -97,9 +93,6 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
         }
     }
 
-    var password: String { _passwordText }
-    private(set) var keyFileRef: URLReference?
-    private(set) var hardwareKey: HardwareKey?
     var allowsFallback = false {
         didSet {
             if _presentationMode.isUnlocking {
@@ -111,28 +104,15 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
     internal var _presentationMode: DatabaseUnlockerPresentationMode = .idle
 
     private var shouldAutofocus = false
-    internal var _passwordText = ""
-    internal static let _passwordInputID = "databasePassword"
-
-    internal var _errorState: ErrorMessageCell.Config?
-
-    internal weak var _keyFileItemConfig: BasicCell.Config?
-    internal weak var _hardwareKeyItemConfig: BasicCell.Config?
 
     internal var _progressPresentation = ProgressPresentation()
 
     internal var _databaseInfoCellRegistration: UICollectionView
             .CellRegistration<DatabaseInfoCell, DatabaseInfoCell.Config>!
-    internal var _passwordCellRegistration: UICollectionView
-            .CellRegistration<ProtectedTextFieldCollectionCell, ProtectedTextFieldCollectionCell.Config>!
     internal var _progressCellRegistration: UICollectionView
             .CellRegistration<ProgressCell, ProgressCell.Config>!
     internal var _successCellRegistration: UICollectionView
             .CellRegistration<UnlockSuccessCell, UnlockSuccessCell.Config>!
-    internal var _errorMessageCellRegistration: UICollectionView
-            .CellRegistration<ErrorMessageCell, ErrorMessageCell.Config>!
-    internal var _advancedOptionsCellRegistration: UICollectionView
-            .CellRegistration<AdvancedOptionsCell, AdvancedOptionsCell.Config>!
 
     override var canDismissFromKeyboard: Bool {
         delegate?.shouldDismissFromKeyboard(self) ?? false
@@ -165,16 +145,6 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
         DatabaseUnlockerCollectionView(frame: .zero, collectionViewLayout: layout)
     }
 
-    override func _setupCollectionView() {
-        super._setupCollectionView()
-        _collectionView.backgroundColor = .clear
-        _collectionView.keyboardDismissMode = .interactive
-    }
-
-    override func _makeLayout() -> UICollectionViewLayout {
-        _makeListLayout()
-    }
-
     override func _setupDataSource() {
         _registerCells()
         super._setupDataSource()
@@ -186,6 +156,27 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
         in collectionView: UICollectionView
     ) -> UICollectionViewCell? {
         _dequeueListCell(for: item, at: indexPath, in: collectionView)
+    }
+
+    override func _applySnapshot(animated: Bool) {
+        _applyListSnapshot(animated: animated)
+    }
+
+    override func _didChangePassword() {
+        hideErrorMessage(animated: true)
+        _refreshPrimaryActionButton()
+    }
+
+    override func _didPressReturnInPassword() {
+        _performUnlockIfPossible()
+    }
+
+    override func _didPressSelectKeyFile(at popoverAnchor: PopoverAnchor) {
+        delegate?.didPressSelectKeyFile(at: popoverAnchor, in: self)
+    }
+
+    override func _didPressSelectHardwareKey(at popoverAnchor: PopoverAnchor) {
+        delegate?.didPressSelectHardwareKey(at: popoverAnchor, in: self)
     }
 
     override func collectionView(
@@ -200,12 +191,9 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
         canFocusItemAt indexPath: IndexPath
     ) -> Bool {
         switch _dataSource.itemIdentifier(for: indexPath) {
-        case .password:
-            return false
-        case .keyFile,
-             .hardwareKey,
-             .advancedOptions,
-             .primaryActionButton,
+        case .keyForm(let keyItem):
+            return keyItem.isFocusable
+        case .primaryActionButton,
              .useFallbackButton:
             return true
         default:
@@ -222,9 +210,9 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
 
         guard isViewLoaded else { return }
         var snapshot = _dataSource.snapshot()
-        for case .password(let config) in snapshot.itemIdentifiers {
+        for case .keyForm(.password(let config)) in snapshot.itemIdentifiers {
             config.text = _passwordText
-            snapshot.reconfigureItems([.password(config)])
+            snapshot.reconfigureItems([.keyForm(.password(config))])
             _dataSource.apply(snapshot, animatingDifferences: false)
         }
     }
@@ -244,89 +232,7 @@ final class DatabaseUnlockerVC: BaseListViewController<DatabaseUnlockerVC.Sectio
             return
         }
 
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            _collectionView.layoutIfNeeded()
-            let inputCells = _collectionView.visibleCells.compactMap({ $0 as? TextFieldCollectionCell })
-            if let passwordCell = inputCells.first(where: { $0.inputID == Self._passwordInputID }) {
-                passwordCell.focusTextField()
-            }
-        }
-    }
-
-    func setKeyFile(_ fileRef: URLReference?) {
-        keyFileRef = fileRef
-        guard isViewLoaded else { return }
-        hideErrorMessage(animated: false)
-        if let errorDetails = fileRef?.error?.localizedDescription {
-            let message = String.localizedStringWithFormat(LString.keyFileErrorTemplate, errorDetails)
-            Diag.warning(message)
-            showErrorMessage(message)
-        }
-        refresh()
-
-        if fileRef != nil,
-           let _keyFileItemConfig,
-           _errorState == nil
-        {
-            _moveAccessibilityFocus(to: .keyFile(_keyFileItemConfig))
-        }
-    }
-
-    func setHardwareKey(_ hardwareKey: HardwareKey?) {
-        self.hardwareKey = hardwareKey
-        Diag.info(hardwareKey == nil ? "No hardware key selected" : "Hardware key selected")
-        guard isViewLoaded else { return }
-        refresh()
-
-        if hardwareKey != nil,
-           let _hardwareKeyItemConfig,
-           _errorState == nil
-        {
-            _moveAccessibilityFocus(to: .hardwareKey(_hardwareKeyItemConfig))
-        }
-    }
-
-    func showErrorMessage(
-        _ text: String,
-        reason: String? = nil,
-        helpURL: URL? = nil,
-        haptics: HapticFeedback.Kind? = nil,
-        action: ErrorMessageAction? = nil
-    ) {
-        let fullText = [text, reason].compactMap { $0 }.joined(separator: "\n")
-        Diag.error(fullText)
-        if let haptics {
-            HapticFeedback.play(haptics)
-        }
-
-        let resolvedAction: ErrorMessageAction?
-        if let action {
-            resolvedAction = action
-        } else if let helpURL {
-            resolvedAction = .init(title: LString.actionViewHelpArticle, isLink: true) { [weak self] in
-                guard let self else { return }
-                URLOpener(self).open(url: helpURL)
-            }
-        } else {
-            resolvedAction = nil
-        }
-
-        let errorState = ErrorMessageCell.Config(message: fullText, action: resolvedAction)
-        _errorState = errorState
-        StoreReviewSuggester.registerEvent(.trouble)
-        refresh()
-
-        let didFocusOnError = _moveAccessibilityFocus(to: .error(errorState))
-        if !didFocusOnError {
-            UIAccessibility.post(notification: .announcement, argument: fullText)
-        }
-    }
-
-    func hideErrorMessage(animated: Bool) {
-        guard _errorState != nil else { return }
-        _errorState = nil
-        _applySnapshot(animated: animated)
+        _focusTextField(inputID: Self._passwordInputID)
     }
 
     func showMasterKeyInvalid(message: String) {

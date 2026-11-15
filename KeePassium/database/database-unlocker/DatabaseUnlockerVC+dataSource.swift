@@ -10,7 +10,7 @@ import KeePassiumLib
 import UIKit
 
 extension DatabaseUnlockerVC {
-    internal func _applySnapshot(animated: Bool) {
+    internal func _applyListSnapshot(animated: Bool) {
         guard isViewLoaded,
               let databaseRef
         else { return }
@@ -25,7 +25,7 @@ extension DatabaseUnlockerVC {
 
         if let _errorState {
             snapshot.appendSection(.error)
-            snapshot.appendItems([.error(_errorState)])
+            snapshot.appendItems([.keyForm(.error(_errorState))])
         }
 
         let actionItems = makeActionItems()
@@ -44,9 +44,6 @@ extension DatabaseUnlockerVC {
     }
 
     private func makeContentItems() -> [Item] {
-        _keyFileItemConfig = nil
-        _hardwareKeyItemConfig = nil
-
         switch _presentationMode {
         case .idle, .compact(isDone: false):
             break
@@ -61,17 +58,8 @@ extension DatabaseUnlockerVC {
             return [makeRememberedKeyItem()]
         }
 
-        var items: [Item] = [makePasswordItem()]
-        if let keyFileRef {
-            items.append(makeKeyFileItem(keyFileRef))
-        }
-        if let hardwareKey {
-            items.append(makeHardwareKeyItem(hardwareKey))
-        }
-        if keyFileRef == nil || hardwareKey == nil {
-            items.append(makeAdvancedOptionsItem())
-        }
-        return items
+        let passwordItem = _makePasswordItem(returnKeyType: .go, isEnabled: !_presentationMode.isUnlocking)
+        return [passwordItem] + _makeKeyComponentItems()
     }
 
     private func makeActionItems() -> [Item] {
@@ -106,31 +94,6 @@ extension DatabaseUnlockerVC {
         return .databaseInfo(config)
     }
 
-    private func makePasswordItem() -> Item {
-        let config = ProtectedTextFieldCollectionCell.Config(
-            title: "",
-            text: _passwordText,
-            placeholder: LString.fieldPassword,
-            accessibilityLabel: LString.fieldPassword,
-            isEnabled: !_presentationMode.isUnlocking,
-            inputID: Self._passwordInputID,
-            returnKeyType: .go,
-            textDidChange: { [weak self] text in
-                guard let self,
-                      _passwordText != text
-                else { return }
-
-                _passwordText = text
-                hideErrorMessage(animated: true)
-                refreshPrimaryActionButton()
-            },
-            didPressReturn: { [weak self] _ in
-                self?._performUnlockIfPossible()
-            }
-        )
-        return .password(config)
-    }
-
     private func makeRememberedKeyItem() -> Item {
         let clearButton = UICellAccessory.clearMasterKeyButton { [weak self] in
             guard let self else { return }
@@ -151,65 +114,6 @@ extension DatabaseUnlockerVC {
         return .storedMasterKey(config)
     }
 
-    private func makeKeyFileItem(_ keyFileRef: URLReference) -> Item {
-        let isProtected = Settings.current.isKeyFileInputProtected
-        let protectionToggle = UICellAccessory.protectionToggle(
-            isOn: isProtected,
-            accessibilityLabel: LString.toggleShowKeyFile,
-            onToggle: { [weak self] isOn in
-                guard let self else { return }
-                Settings.current.isKeyFileInputProtected = isOn
-                if ManagedAppConfig.shared.isManaged(key: .protectKeyFileInput) {
-                    showManagedSettingNotification()
-                }
-                refresh()
-            }
-        )
-        let title = isProtected ? LString.keyFileSelected : keyFileRef.visibleFileName
-        let config = BasicCell.Config(
-            title: title,
-            fixedAccessories: [protectionToggle],
-            handler: { [weak self] in self?._addKeyFile() }
-        )
-        _keyFileItemConfig = config
-        return .keyFile(config)
-    }
-
-    private func makeHardwareKeyItem(_ hardwareKey: HardwareKey) -> Item {
-        let isProtected = Settings.current.isHardwareKeyInputProtected
-        let protectionToggle = UICellAccessory.protectionToggle(
-            isOn: isProtected,
-            accessibilityLabel: LString.toggleShowHardwareKey,
-            onToggle: { [weak self] isOn in
-                guard let self else { return }
-                Settings.current.isHardwareKeyInputProtected = isOn
-                if ManagedAppConfig.shared.isManaged(key: .protectHardwareKeyInput) {
-                    showManagedSettingNotification()
-                }
-                refresh()
-            }
-        )
-        let title = isProtected ? LString.hardwareKeySelected : hardwareKey.localizedDescription
-        let config = BasicCell.Config(
-            title: title,
-            fixedAccessories: [protectionToggle],
-            handler: { [weak self] in self?._addHardwareKey() }
-        )
-        _hardwareKeyItemConfig = config
-        return .hardwareKey(config)
-    }
-
-    private func makeAdvancedOptionsItem() -> Item {
-        let canAddKeyFile = keyFileRef == nil
-        let canAddHardwareKey = hardwareKey == nil
-        let config = AdvancedOptionsCell.Config(
-            title: LString.titleAdvancedUnlockOptions,
-            didPressAddKeyFile: canAddKeyFile ? { [weak self] in self?._addKeyFile() } : nil,
-            didPressAddHardwareKey: canAddHardwareKey ? { [weak self] in self?._addHardwareKey() } : nil
-        )
-        return .advancedOptions(config)
-    }
-
     private func makeFallbackButtonItem(isEnabled: Bool) -> Item {
         return .useFallbackButton(ButtonCell.Config(
             title: LString.actionUseFallbackDatabase,
@@ -227,7 +131,7 @@ extension DatabaseUnlockerVC {
         ))
     }
 
-    private func refreshPrimaryActionButton() {
+    internal func _refreshPrimaryActionButton() {
         guard isViewLoaded else { return }
         var snapshot = _dataSource.snapshot()
         if snapshot.itemIdentifiers.contains(.primaryActionButton) {
@@ -278,9 +182,6 @@ extension DatabaseUnlockerVC {
     }
 
     private var hasEnoughKeyComponents: Bool {
-        (delegate?.canUnlockAutomatically(self) ?? false)
-            || _passwordText.isNotEmpty
-            || keyFileRef != nil
-            || hardwareKey != nil
+        (delegate?.canUnlockAutomatically(self) ?? false) || _hasEnoughKeyComponents
     }
 }

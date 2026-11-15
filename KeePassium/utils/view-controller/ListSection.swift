@@ -11,4 +11,13 @@ import Foundation
 protocol ListSection: Hashable {
     var header: String? { get }
     var footer: String? { get }
+
+    var topInset: CGFloat { get }
+
+    var bottomInset: CGFloat { get }
+}
+
+extension ListSection {
+    var topInset: CGFloat { 0 }
+    var bottomInset: CGFloat { 0 }
 }

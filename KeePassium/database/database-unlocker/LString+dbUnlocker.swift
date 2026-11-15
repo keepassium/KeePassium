@@ -57,6 +57,6 @@ extension LString {
     static let titleAdvancedUnlockOptions = NSLocalizedString(
         "[DatabaseUnlocker/AdvancedOptions/title]",
         value: "Advanced options",
-        comment: "Title of a menu with unlocking options intended for expert users."
+        comment: "Title of a menu with database master key options intended for expert users."
     )
 }

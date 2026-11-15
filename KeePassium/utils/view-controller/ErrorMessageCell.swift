@@ -28,19 +28,22 @@ final class ErrorMessageCell: UICollectionViewListCell {
         let message: String
         let action: ErrorMessageAction?
 
-        init(message: String, action: ErrorMessageAction?) {
+        init(message: String, image: UIImage? = nil, action: ErrorMessageAction?) {
             self.message = message
             self.action = action
-            super.init(title: message, isEnabled: true)
+            super.init(title: message, image: image, isEnabled: true)
         }
 
         override func isEqual(_ another: ListItemConfig?) -> Bool {
             guard let another = another as? Config else { return false }
-            return message == another.message && action?.title == another.action?.title
+            return message == another.message
+                && image == another.image
+                && action?.title == another.action?.title
         }
 
         override func hash(into hasher: inout Hasher) {
             hasher.combine(message)
+            hasher.combine(image)
             hasher.combine(action?.title)
         }
     }
@@ -57,6 +60,7 @@ final class ErrorMessageCell: UICollectionViewListCell {
     static func makeRegistration() -> UICollectionView.CellRegistration<ErrorMessageCell, Config> {
         .init { cell, _, config in
             cell.messageLabel.text = config.message
+            cell.iconView.image = config.image ?? .symbol(.exclamationMarkTriangle)
             cell.setAction(config.action)
         }
     }
@@ -67,7 +71,6 @@ final class ErrorMessageCell: UICollectionViewListCell {
         messageLabel.translatesAutoresizingMaskIntoConstraints = false
         actionButton.translatesAutoresizingMaskIntoConstraints = false
 
-        iconView.image = .symbol(.exclamationMarkTriangle)
         iconView.preferredSymbolConfiguration = .init(textStyle: .body, scale: .large)
         iconView.tintColor = .destructiveTint
         iconView.setContentHuggingPriority(.required, for: .horizontal)

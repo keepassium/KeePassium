@@ -12,14 +12,6 @@ import UIKit
 extension DatabaseUnlockerVC {
     private static let cancelCountConsideredUnresponsive = 3
 
-    internal func _addKeyFile() {
-        delegate?.didPressSelectKeyFile(at: getAdvancedOptionsPopoverAnchor(), in: self)
-    }
-
-    internal func _addHardwareKey() {
-        delegate?.didPressSelectHardwareKey(at: getAdvancedOptionsPopoverAnchor(), in: self)
-    }
-
     internal func _cancelProgress() {
         guard _presentationMode.isUnlocking,
               _progressPresentation.isCancellable
@@ -42,16 +34,5 @@ extension DatabaseUnlockerVC {
         Watchdog.shared.restart()
         view.endEditing(true)
         delegate?.didPressUnlock(in: self)
-    }
-
-    private func getAdvancedOptionsPopoverAnchor() -> PopoverAnchor {
-        for indexPath in _collectionView.indexPathsForVisibleItems {
-            if case .advancedOptions = _dataSource.itemIdentifier(for: indexPath),
-               let cell = _collectionView.cellForItem(at: indexPath) as? AdvancedOptionsCell
-            {
-                return cell.asPopoverAnchor
-            }
-        }
-        return _collectionView.asPopoverAnchor
     }
 }

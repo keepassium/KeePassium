@@ -129,8 +129,9 @@ final class HardwareKeyPickerCoordinator: BaseCoordinator {
     private func maybeSelectKey(_ hardwareKey: HardwareKey?) {
         if PremiumManager.shared.isAvailable(feature: .canUseHardwareKeys) || hardwareKey == nil {
             setSelectedKey(hardwareKey)
-            delegate?.didSelectKey(hardwareKey, in: self)
-            dismiss()
+            dismiss { [self] in
+                delegate?.didSelectKey(hardwareKey, in: self)
+            }
         } else {
             setSelectedKey(nil) // reset visual selection to "No key"
             offerPremiumUpgrade(for: .canUseHardwareKeys, in: hardwareKeyPickerVC)

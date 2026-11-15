@@ -75,7 +75,7 @@ extension ConnectionTypePickerVC {
             areAllSectionsEmpty = areAllSectionsEmpty && otherLocationsSectionSnapshot.items.isEmpty
             _dataSource.apply(
                 otherLocationsSectionSnapshot,
-                to: Section.localStorage(
+                to: Section.otherLocations(
                     header: nil,
                     footer: LString.integrationViaFilesAppDescription
                 )
@@ -92,12 +92,12 @@ extension ConnectionTypePickerVC {
     }
 
     private func makeLocalStorageSection() -> SectionSnapshot? {
-        let areOtherLocationsAllowed = ManagedAppConfig.shared.areSystemFileProvidersAllowed
-        guard showsOtherLocations && areOtherLocationsAllowed else {
+        let isLocalStorageAllowed = FileProvider.localStorage.isAllowed
+        guard showsOtherLocations && isLocalStorageAllowed else {
             return nil
         }
         var sectionSnapshot = SectionSnapshot()
-        let status = Item.Status(isAllowed: areOtherLocationsAllowed, isBusy: _isBusy, needsPremium: false)
+        let status = Item.Status(isAllowed: isLocalStorageAllowed, isBusy: _isBusy, needsPremium: false)
         sectionSnapshot.append([.localStorage(status: status)])
         return sectionSnapshot
     }

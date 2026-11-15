@@ -13,8 +13,6 @@ class TextFieldCollectionCell: UICollectionViewListCell, TextFieldCollectionCell
     private var itemConfig: Config?
     private var textField: ValidatingTextField!
     private var titleLabel: UILabel!
-    private var stackTopConstraint: NSLayoutConstraint!
-    private var stackBottomConstraint: NSLayoutConstraint!
 
     var _trailingOffset: CGFloat  { 0 }
 
@@ -46,18 +44,15 @@ class TextFieldCollectionCell: UICollectionViewListCell, TextFieldCollectionCell
         stack.spacing = 8
         contentView.addSubview(stack)
         stack.translatesAutoresizingMaskIntoConstraints = false
-        stackTopConstraint = stack.topAnchor.constraint(equalTo: contentView.topAnchor)
-        stackBottomConstraint = stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
         NSLayoutConstraint.activate([
             stack.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
             stack.trailingAnchor.constraint(
                 equalTo: contentView.layoutMarginsGuide.trailingAnchor,
                 constant: _trailingOffset
             ),
-            stackTopConstraint,
-            stackBottomConstraint,
+            stack.topAnchor.constraint(equalTo: contentView.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
         ])
-        updateVerticalMargins()
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (self: Self, _) in
             self.updateVerticalMargins()
         }
@@ -85,12 +80,17 @@ class TextFieldCollectionCell: UICollectionViewListCell, TextFieldCollectionCell
         field.adjustsFontForContentSizeCategory = true
         stack.addArrangedSubview(field)
         textField = field
+        updateVerticalMargins()
     }
 
     private func updateVerticalMargins() {
         let margins = defaultContentConfiguration().directionalLayoutMargins
-        stackTopConstraint.constant = margins.top
-        stackBottomConstraint.constant = -margins.bottom
+        textField.alignmentOutsets = UIEdgeInsets(
+            top: margins.top,
+            left: 0,
+            bottom: margins.bottom,
+            right: 0
+        )
     }
 
     func configure(with itemConfig: Config) {

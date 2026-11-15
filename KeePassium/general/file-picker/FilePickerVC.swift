@@ -206,6 +206,7 @@ class FilePickerVC: UIViewController {
             config.image = item.image
             config.secondaryTextProperties.color = .secondaryLabel
             cell.contentConfiguration = config
+            cell.accessibilityTraits = [.button]
         }
 
         dataSource = UICollectionViewDiffableDataSource<Section, FilePickerItem>(

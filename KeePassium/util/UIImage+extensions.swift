@@ -138,6 +138,9 @@ public enum SymbolName: String, Equatable {
     case key = "key.diagonal"
     case keySlash = "key.slash"
     case keyHorizontal = "key.horizontal"
+
+    @available(iOS 18.0, *)
+    case key2OnRing = "key.2.on.ring"
     case keyboard = "keyboard"
     case lightbulb = "lightbulb"
     case listBullet = "list.bullet"

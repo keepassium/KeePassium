@@ -55,6 +55,12 @@ class ValidatingTextField: UITextField {
         }
     }
 
+    var alignmentOutsets: UIEdgeInsets = .zero {
+        didSet {
+            invalidateIntrinsicContentSize()
+        }
+    }
+
     #if targetEnvironment(macCatalyst)
     private var hoverGestureRecognizer: UIHoverGestureRecognizer?
     public var cursor: NSCursor? {
@@ -128,6 +134,16 @@ class ValidatingTextField: UITextField {
             wasValid = isValid
             validityDelegate?.validatingTextField(self, validityDidChange: isValid)
         }
+    }
+
+    override var alignmentRectInsets: UIEdgeInsets {
+        let insets = super.alignmentRectInsets
+        return UIEdgeInsets(
+            top: insets.top - alignmentOutsets.top,
+            left: insets.left - alignmentOutsets.left,
+            bottom: insets.bottom - alignmentOutsets.bottom,
+            right: insets.right - alignmentOutsets.right
+        )
     }
 
     override func textRect(forBounds bounds: CGRect) -> CGRect {

@@ -10,39 +10,10 @@ import KeePassiumLib
 import UIKit
 
 extension DatabaseUnlockerVC {
-    internal func _makeListLayout() -> UICollectionViewLayout {
-        let configuration = UICollectionViewCompositionalLayoutConfiguration()
-        configuration.interSectionSpacing = 8
-        return UICollectionViewCompositionalLayout(
-            sectionProvider: { [weak self] sectionIndex, environment in
-                var list = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
-                list.headerMode = .none
-                list.footerMode = .none
-                list.backgroundColor = .clear
-                let section = NSCollectionLayoutSection.list(using: list, layoutEnvironment: environment)
-                section.contentInsetsReference = .safeArea
-                let contentWidth = min(400, max(0, environment.container.effectiveContentSize.width - 32))
-                let sideInset = max(16, (environment.container.effectiveContentSize.width - contentWidth) / 2)
-                let sectionID = self?._dataSource.sectionIdentifier(for: sectionIndex)
-                section.contentInsets = .init(
-                    top: sectionID?.topInset ?? 0,
-                    leading: sideInset,
-                    bottom: sectionID?.bottomInset ?? 0,
-                    trailing: sideInset
-                )
-                return section
-            },
-            configuration: configuration
-        )
-    }
-
     internal func _registerCells() {
         _databaseInfoCellRegistration = DatabaseInfoCell.makeRegistration()
-        _passwordCellRegistration = ProtectedTextFieldCollectionCell.makeRegistration()
         _progressCellRegistration = ProgressCell.makeRegistration()
         _successCellRegistration = UnlockSuccessCell.makeRegistration()
-        _errorMessageCellRegistration = ErrorMessageCell.makeRegistration()
-        _advancedOptionsCellRegistration = AdvancedOptionsCell.makeAdvancedRegistration()
     }
 
     internal func _dequeueListCell(
@@ -57,16 +28,11 @@ extension DatabaseUnlockerVC {
                 using: _databaseInfoCellRegistration,
                 for: indexPath,
                 item: config)
-        case .keyFile(let config),
-             .hardwareKey(let config),
-             .storedMasterKey(let config):
+        case .keyForm(let keyItem):
+            cell = _dequeueKeyFormCell(for: keyItem, at: indexPath, in: collectionView)
+        case .storedMasterKey(let config):
             cell = collectionView.dequeueConfiguredReusableCell(
                 using: _basicCellRegistration,
-                for: indexPath,
-                item: config)
-        case .password(let config):
-            cell = collectionView.dequeueConfiguredReusableCell(
-                using: _passwordCellRegistration,
                 for: indexPath,
                 item: config)
         case .progress:
@@ -74,16 +40,6 @@ extension DatabaseUnlockerVC {
                 using: _progressCellRegistration,
                 for: indexPath,
                 item: _makeProgressCellConfig())
-        case .error(let config):
-            cell = collectionView.dequeueConfiguredReusableCell(
-                using: _errorMessageCellRegistration,
-                for: indexPath,
-                item: config)
-        case .advancedOptions(let config):
-            cell = collectionView.dequeueConfiguredReusableCell(
-                using: _advancedOptionsCellRegistration,
-                for: indexPath,
-                item: config)
         case .primaryActionButton:
             cell = collectionView.dequeueConfiguredReusableCell(
                 using: _buttonCellRegistration,

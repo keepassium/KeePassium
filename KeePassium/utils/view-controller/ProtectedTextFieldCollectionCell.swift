@@ -12,6 +12,11 @@ import UIKit
 final class ProtectedTextFieldCollectionCell: TextFieldCollectionCell {
     private weak var protectedTextField: ProtectedTextField?
 
+    var quality: PasswordQuality? {
+        get { protectedTextField?.quality }
+        set { protectedTextField?.quality = newValue }
+    }
+
     override func _makeTextField() -> ValidatingTextField {
         let field = ProtectedTextField(frame: .zero)
         field.isSecureTextEntry = true

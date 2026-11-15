@@ -57,6 +57,12 @@ extension LString {
         value: "Continue",
         comment: "Action/button to proceed with the action"
     )
+    public static let actionContinueAnyway = NSLocalizedString(
+        "[Generic/ContinueAnyway/action]",
+        bundle: Bundle.framework,
+        value: "Continue Anyway",
+        comment: "Action that proceeds despite a shown warning."
+    )
     public static let actionGotIt = NSLocalizedString(
         "[Generic/GotIt/action]",
         bundle: Bundle.framework,
