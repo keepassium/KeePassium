@@ -9,7 +9,7 @@
 import KeePassiumLib
 import UIKit
 
-class ButtonCell: UICollectionViewListCell, ActionableCell {
+class ButtonCell: UICollectionViewListCell, InteractiveCell {
     typealias Handler = () -> Void
 
     static let minButtonHeight: CGFloat = 44
@@ -70,9 +70,21 @@ class ButtonCell: UICollectionViewListCell, ActionableCell {
         )
     }
 
+    override var keyCommands: [UIKeyCommand]? {[
+        UIKeyCommand(input: " ", modifierFlags: [], action: #selector(didPressSpace)),
+    ]}
+
+    @objc private func didPressSpace(_ sender: Any) {
+        performPrimaryAction()
+    }
+
     func performPrimaryAction() {
         guard itemConfig?.isEnabled ?? false else { return }
         itemConfig?.handler?()
+    }
+
+    var canBeHighlighted: Bool {
+        itemConfig?.isEnabled == true && itemConfig?.handler != nil
     }
 
     func configure(with itemConfig: Config) {
@@ -105,9 +117,12 @@ class ButtonCell: UICollectionViewListCell, ActionableCell {
         if itemConfig.role == .destructive {
             configuration.baseBackgroundColor = .destructiveTint
         }
-        button.configuration = configuration
-        button.role = itemConfig.role
-        button.isEnabled = itemConfig.isEnabled
+        UIView.performWithoutAnimation {
+            button.configuration = configuration
+            button.role = itemConfig.role
+            button.isEnabled = itemConfig.isEnabled
+            button.layoutIfNeeded()
+        }
 
         if itemConfig.isEnabled {
             accessibilityTraits.remove(.notEnabled)

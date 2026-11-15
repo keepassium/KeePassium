@@ -67,11 +67,12 @@ final public class HardwareKey: Codable, Hashable, Equatable, CustomStringConver
     }
 
     public var localizedDescription: String {
-        return String.localizedStringWithFormat(
+        let keyAndSlot = String.localizedStringWithFormat(
             LString.hardwareKeySlotNTemplate,
             kind.description,
             slot.rawValue
         )
+        return "\(interface.description) \(keyAndSlot)"
     }
 
     private enum CodingKeys: String, CodingKey {

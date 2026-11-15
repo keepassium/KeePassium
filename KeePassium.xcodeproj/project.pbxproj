@@ -242,7 +242,6 @@
 		753F5DCF2E285A6700F4C290 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				/Localized/database/unlocker/DatabaseUnlockerVC.storyboard,
 				"/Localized/general/file-info/FileInfoVC.storyboard",
 				/Localized/general/PasscodeInputVC.storyboard,
 				"app-icon-emm.icon",
@@ -264,6 +263,20 @@
 				"database/database-picker/DatabasePickerCoordinator+select.swift",
 				"database/database-picker/DatabasePickerCoordinator+toolbars.swift",
 				"database/database-picker/DatabasePickerMode.swift",
+				"database/database-unlocker/cells/AdvancedOptionsCell.swift",
+				"database/database-unlocker/cells/DatabaseInfoCell.swift",
+				"database/database-unlocker/cells/ProgressCell.swift",
+				"database/database-unlocker/cells/UnlockSuccessCell.swift",
+				"database/database-unlocker/DatabaseUnlockerActivationType.swift",
+				"database/database-unlocker/DatabaseUnlockerCollectionView.swift",
+				"database/database-unlocker/DatabaseUnlockerCoordinator.swift",
+				"database/database-unlocker/DatabaseUnlockerPresentationMode.swift",
+				"database/database-unlocker/DatabaseUnlockerVC.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+actions.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+dataSource.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+progress.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+setup.swift",
+				"database/database-unlocker/LString+dbUnlocker.swift",
 				database/DatabaseLoadingWarningsVC.swift,
 				database/DatabaseSaving.swift,
 				"database/entry-viewer/ItemCategory.swift",
@@ -284,9 +297,6 @@
 				database/settings/DatabaseSettingsCoordinator.swift,
 				database/settings/DatabaseSettingsDataProtectionVC.swift,
 				database/settings/DatabaseSettingsVC.swift,
-				database/unlocker/DatabaseUnlockerActivationType.swift,
-				database/unlocker/DatabaseUnlockerCoordinator.swift,
-				database/unlocker/DatabaseUnlockerVC.swift,
 				"database/util/AttachmentMaking+dragItem.swift",
 				"database/util/Entry+extensions.swift",
 				database/util/UserNameHelper.swift,
@@ -391,13 +401,13 @@
 				util/URLOpener.swift,
 				"util/URLReference+extensions.swift",
 				util/Watchdog.swift,
-				"utils/view-controller/ActionableCell.swift",
 				"utils/view-controller/BaseListViewController.swift",
 				"utils/view-controller/BasicCell.swift",
 				"utils/view-controller/ButtonCell.swift",
+				"utils/view-controller/ErrorMessageCell.swift",
+				"utils/view-controller/InteractiveCell.swift",
 				"utils/view-controller/ListItem.swift",
 				"utils/view-controller/ListItemConfig.swift",
-				"utils/view-controller/ListItemProtocol.swift",
 				"utils/view-controller/ListSection.swift",
 				"utils/view-controller/PickerCell.swift",
 				"utils/view-controller/ProtectedTextFieldCollectionCell.swift",
@@ -412,7 +422,6 @@
 				views/DatabaseItemTitleView.swift,
 				views/DismissableNavigationController.swift,
 				views/DismissablePopover.swift,
-				views/ErrorMessageView.swift,
 				views/GradientSeparatorView.swift,
 				views/KeyFileTextField.swift,
 				views/MultilineButton.swift,
@@ -452,7 +461,6 @@
 		753F5DD12E285A6700F4C290 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				/Localized/database/unlocker/DatabaseUnlockerVC.storyboard,
 				"/Localized/general/file-info/FileInfoVC.storyboard",
 				/Localized/general/PasscodeInputVC.storyboard,
 				"app-icon-emm.icon",
@@ -474,6 +482,20 @@
 				"database/database-picker/DatabasePickerCoordinator+select.swift",
 				"database/database-picker/DatabasePickerCoordinator+toolbars.swift",
 				"database/database-picker/DatabasePickerMode.swift",
+				"database/database-unlocker/cells/AdvancedOptionsCell.swift",
+				"database/database-unlocker/cells/DatabaseInfoCell.swift",
+				"database/database-unlocker/cells/ProgressCell.swift",
+				"database/database-unlocker/cells/UnlockSuccessCell.swift",
+				"database/database-unlocker/DatabaseUnlockerActivationType.swift",
+				"database/database-unlocker/DatabaseUnlockerCollectionView.swift",
+				"database/database-unlocker/DatabaseUnlockerCoordinator.swift",
+				"database/database-unlocker/DatabaseUnlockerPresentationMode.swift",
+				"database/database-unlocker/DatabaseUnlockerVC.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+actions.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+dataSource.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+progress.swift",
+				"database/database-unlocker/DatabaseUnlockerVC+setup.swift",
+				"database/database-unlocker/LString+dbUnlocker.swift",
 				database/DatabaseLoadingWarningsVC.swift,
 				database/DatabaseSaving.swift,
 				"database/entry-viewer/ItemCategory.swift",
@@ -494,9 +516,6 @@
 				database/settings/DatabaseSettingsCoordinator.swift,
 				database/settings/DatabaseSettingsDataProtectionVC.swift,
 				database/settings/DatabaseSettingsVC.swift,
-				database/unlocker/DatabaseUnlockerActivationType.swift,
-				database/unlocker/DatabaseUnlockerCoordinator.swift,
-				database/unlocker/DatabaseUnlockerVC.swift,
 				"database/util/AttachmentMaking+dragItem.swift",
 				"database/util/Entry+extensions.swift",
 				database/util/UserNameHelper.swift,
@@ -601,13 +620,13 @@
 				util/URLOpener.swift,
 				"util/URLReference+extensions.swift",
 				util/Watchdog.swift,
-				"utils/view-controller/ActionableCell.swift",
 				"utils/view-controller/BaseListViewController.swift",
 				"utils/view-controller/BasicCell.swift",
 				"utils/view-controller/ButtonCell.swift",
+				"utils/view-controller/ErrorMessageCell.swift",
+				"utils/view-controller/InteractiveCell.swift",
 				"utils/view-controller/ListItem.swift",
 				"utils/view-controller/ListItemConfig.swift",
-				"utils/view-controller/ListItemProtocol.swift",
 				"utils/view-controller/ListSection.swift",
 				"utils/view-controller/PickerCell.swift",
 				"utils/view-controller/ProtectedTextFieldCollectionCell.swift",
@@ -622,7 +641,6 @@
 				views/DatabaseItemTitleView.swift,
 				views/DismissableNavigationController.swift,
 				views/DismissablePopover.swift,
-				views/ErrorMessageView.swift,
 				views/GradientSeparatorView.swift,
 				views/KeyFileTextField.swift,
 				views/MultilineButton.swift,
@@ -1662,7 +1680,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 2.6;
 				MTL_ENABLE_DEBUG_INFO = YES;
@@ -1728,7 +1746,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 2.6;
 				MTL_ENABLE_DEBUG_INFO = NO;

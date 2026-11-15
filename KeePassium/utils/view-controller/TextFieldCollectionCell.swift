@@ -6,21 +6,15 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact us.
 
+import KeePassiumLib
 import UIKit
 
-class TextFieldCollectionCell: UICollectionViewListCell {
+class TextFieldCollectionCell: UICollectionViewListCell, TextFieldCollectionCellRegistering {
     private var itemConfig: Config?
     private var textField: ValidatingTextField!
     private var titleLabel: UILabel!
-
-    class func makeRegistration<CellType: TextFieldCollectionCell>()
-        -> UICollectionView.CellRegistration<CellType, Config>
-    {
-        return UICollectionView.CellRegistration<CellType, Config> {
-            cell, _, itemConfig in
-            cell.configure(with: itemConfig)
-        }
-    }
+    private var stackTopConstraint: NSLayoutConstraint!
+    private var stackBottomConstraint: NSLayoutConstraint!
 
     var _trailingOffset: CGFloat  { 0 }
 
@@ -52,16 +46,21 @@ class TextFieldCollectionCell: UICollectionViewListCell {
         stack.spacing = 8
         contentView.addSubview(stack)
         stack.translatesAutoresizingMaskIntoConstraints = false
+        stackTopConstraint = stack.topAnchor.constraint(equalTo: contentView.topAnchor)
+        stackBottomConstraint = stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
         NSLayoutConstraint.activate([
             stack.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
             stack.trailingAnchor.constraint(
                 equalTo: contentView.layoutMarginsGuide.trailingAnchor,
                 constant: _trailingOffset
             ),
-            stack.topAnchor.constraint(equalTo: contentView.topAnchor),
-            stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
-            stack.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+            stackTopConstraint,
+            stackBottomConstraint,
         ])
+        updateVerticalMargins()
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (self: Self, _) in
+            self.updateVerticalMargins()
+        }
 
         let label = UILabel()
         label.font = .preferredFont(forTextStyle: .body)
@@ -86,8 +85,12 @@ class TextFieldCollectionCell: UICollectionViewListCell {
         field.adjustsFontForContentSizeCategory = true
         stack.addArrangedSubview(field)
         textField = field
+    }
 
-        accessibilityElements = [field]
+    private func updateVerticalMargins() {
+        let margins = defaultContentConfiguration().directionalLayoutMargins
+        stackTopConstraint.constant = margins.top
+        stackBottomConstraint.constant = -margins.bottom
     }
 
     func configure(with itemConfig: Config) {
@@ -111,6 +114,9 @@ class TextFieldCollectionCell: UICollectionViewListCell {
             accessibilityTraits.insert(.notEnabled)
         }
     }
+}
+
+extension TextFieldCollectionCell {
 }
 
 extension TextFieldCollectionCell: ValidatingTextFieldDelegate {
@@ -185,6 +191,19 @@ extension TextFieldCollectionCell {
             hasher.combine(accessibilityLabel)
             hasher.combine(inputID)
             hasher.combine(nextInputID)
+        }
+    }
+}
+
+protocol TextFieldCollectionCellRegistering: TextFieldCollectionCell {}
+
+extension TextFieldCollectionCellRegistering {
+    static func makeRegistration()
+        -> UICollectionView.CellRegistration<Self, TextFieldCollectionCell.Config>
+    {
+        return UICollectionView.CellRegistration<Self, TextFieldCollectionCell.Config> {
+            cell, _, itemConfig in
+            cell.configure(with: itemConfig)
         }
     }
 }

@@ -9,7 +9,7 @@
 import KeePassiumLib
 import UIKit
 
-final class PremiumLinkCell: UICollectionViewCell, ActionableCell {
+final class PremiumLinkCell: UICollectionViewCell, InteractiveCell {
     struct Config {
         enum Alignment {
             case leading
@@ -25,6 +25,8 @@ final class PremiumLinkCell: UICollectionViewCell, ActionableCell {
         var showsActivityIndicator = false
         let onPress: () -> Void
     }
+
+    var canBeHighlighted: Bool { true }
 
     static func makeRegistration() -> UICollectionView.CellRegistration<PremiumLinkCell, Config> {
         return UICollectionView.CellRegistration<PremiumLinkCell, Config> { cell, _, config in

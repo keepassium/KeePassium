@@ -8,6 +8,11 @@
 
 import UIKit
 
-protocol ActionableCell: UICollectionViewCell {
+protocol InteractiveCell: UICollectionViewCell {
+    var canBeHighlighted: Bool { get }
     func performPrimaryAction()
+}
+
+extension InteractiveCell {
+    func performPrimaryAction() {}
 }

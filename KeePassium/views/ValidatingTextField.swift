@@ -143,16 +143,6 @@ class ValidatingTextField: UITextField {
 
 extension ValidatingTextField {
     #if targetEnvironment(macCatalyst)
-    override var focusEffect: UIFocusEffect? {
-        get {
-            UIFocusHaloEffect(
-                roundedRect: bounds,
-                cornerRadius: cornerRadius,
-                curve: .continuous)
-        }
-        set {
-        }
-    }
 
     @objc(_focusRingType)
     var focusRingType: UInt {

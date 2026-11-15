@@ -8,7 +8,7 @@
 
 import UIKit
 
-class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
+class BaseListViewController<Section: ListSection, Item: Hashable>:
     UIViewController,
     UICollectionViewDelegate,
     Refreshable
@@ -44,9 +44,9 @@ class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
     }
 
     internal func _setupCollectionView() {
-        let layout = _makeLayout()
-        _collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        _collectionView = _makeCollectionView(layout: _makeLayout())
         _collectionView.delegate = self
+        _collectionView.preservesSuperviewLayoutMargins = true
         view.addSubview(_collectionView)
 
         _collectionView.translatesAutoresizingMaskIntoConstraints = false
@@ -60,6 +60,10 @@ class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
         _collectionView.alwaysBounceVertical = false
         _collectionView.allowsFocus = true
         _collectionView.allowsSelection = false
+    }
+
+    internal func _makeCollectionView(layout: UICollectionViewLayout) -> UICollectionView {
+        return UICollectionView(frame: .zero, collectionViewLayout: layout)
     }
 
     internal func _makeLayout() -> UICollectionViewLayout {
@@ -145,13 +149,32 @@ class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
         _ collectionView: UICollectionView,
         shouldHighlightItemAt indexPath: IndexPath
     ) -> Bool {
-        return _dataSource.itemIdentifier(for: indexPath)?.canBeHighlighted ?? false
+        return (collectionView.cellForItem(at: indexPath) as? InteractiveCell)?
+            .canBeHighlighted ?? false
     }
 
     @objc func collectionView(
         _ collectionView: UICollectionView,
         performPrimaryActionForItemAt indexPath: IndexPath
     ) {
-        _dataSource.itemIdentifier(for: indexPath)?.primaryAction?()
+        let cell = collectionView.cellForItem(at: indexPath)
+        (cell as? InteractiveCell)?.performPrimaryAction()
+    }
+
+    @discardableResult
+    internal func _moveAccessibilityFocus(
+        to item: Item,
+        notification: UIAccessibility.Notification = .layoutChanged
+    ) -> Bool {
+        _collectionView.layoutIfNeeded()
+        guard let indexPath = _dataSource.indexPath(for: item),
+              let cell = _collectionView.cellForItem(at: indexPath)
+        else {
+            return false
+        }
+        DispatchQueue.main.async {
+            UIAccessibility.post(notification: notification, argument: cell)
+        }
+        return true
     }
 }

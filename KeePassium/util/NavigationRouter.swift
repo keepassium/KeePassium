@@ -84,6 +84,8 @@ final public class NavigationRouter: NSObject {
 
     weak var dismissAttemptDelegate: NavigationRouterDismissAttemptDelegate?
 
+    private var pendingIdleActions = [() -> Void]()
+
     private var progressOverlay: ProgressOverlay?
     private var wasModalInPresentation = false
     private var wasNavigationBarUserInteractionEnabled = true
@@ -172,16 +174,11 @@ final public class NavigationRouter: NSObject {
         navigationController.present(viewController, animated: animated, completion: completion)
     }
 
-    public func prepareCustomTransition(
-        duration: CFTimeInterval = 0.5,
-        type: CATransitionType = .fade,
-        timingFunction: CAMediaTimingFunctionName = .linear
-    ) {
+    public func prepareCrossFade(duration: CFTimeInterval) {
         let transition = CATransition()
+        transition.type = .fade
         transition.duration = duration
-        transition.timingFunction = CAMediaTimingFunction(name: timingFunction)
-        transition.type = type
-        transition.isRemovedOnCompletion = true
+        transition.timingFunction = CAMediaTimingFunction(name: .linear)
         navigationController.view.layer.add(transition, forKey: kCATransition)
     }
 
@@ -275,6 +272,26 @@ final public class NavigationRouter: NSObject {
         completion?()
     }
 
+    public func runOnceIdle(_ handler: @escaping () -> Void) {
+        guard let transitionCoordinator = navigationController.transitionCoordinator else {
+            handler()
+            return
+        }
+        pendingIdleActions.append(handler)
+
+        transitionCoordinator.animate(alongsideTransition: nil) { [weak self] _ in
+            DispatchQueue.main.async { [weak self] in
+                self?.runPendingIdleActions()
+            }
+        }
+    }
+
+    private func runPendingIdleActions() {
+        let actions = pendingIdleActions
+        pendingIdleActions.removeAll()
+        actions.forEach { $0() }
+    }
+
     fileprivate func canPopTopViewControllerFromKeyboard() -> Bool {
         return navigationController.topViewController?.canDismissFromKeyboard ?? false
     }
@@ -332,6 +349,9 @@ extension NavigationRouter: UINavigationControllerDelegate {
         didShow viewController: UIViewController,
         animated: Bool
     ) {
+        defer {
+            runPendingIdleActions()
+        }
         guard let fromVC = navigationController.transitionCoordinator?.viewController(forKey: .from),
               !navigationController.viewControllers.contains(fromVC),
               !(fromVC is UISplitViewController)

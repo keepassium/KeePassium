@@ -290,7 +290,9 @@ final class PremiumPlanCell: SelectableCollectionViewListCell {
     }
 }
 
-extension PremiumPlanCell: ActionableCell {
+extension PremiumPlanCell: InteractiveCell {
+    var canBeHighlighted: Bool { true }
+
     func performPrimaryAction() {
         config?.onSelected()
     }

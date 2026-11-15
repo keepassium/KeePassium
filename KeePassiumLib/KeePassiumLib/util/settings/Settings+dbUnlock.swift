@@ -140,4 +140,22 @@ extension Settings {
             )
         }
     }
+
+    public var isHardwareKeyInputProtected: Bool {
+        get {
+            if let managedValue = ManagedAppConfig.shared.getBoolIfLicensed(.protectHardwareKeyInput) {
+                return managedValue
+            }
+            let stored = UserDefaults.appGroupShared
+                .object(forKey: Keys.hardwareKeyEntryProtected.rawValue) as? Bool
+            return stored ?? true
+        }
+        set {
+            _updateAndNotify(
+                oldValue: isHardwareKeyInputProtected,
+                newValue: newValue,
+                key: .hardwareKeyEntryProtected
+            )
+        }
+    }
 }

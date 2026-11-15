@@ -99,14 +99,9 @@ final class EntryFinderCoordinator: BaseCoordinator {
 
     override func start() {
         super.start()
-        _router.prepareCustomTransition(
-            duration: vcAnimationDuration,
-            type: .fade,
-            timingFunction: .easeOut
-        )
         _router.push(
             _entryFinderVC,
-            animated: false,
+            animated: true,
             replaceTopViewController: true,
             onPop: { [weak self] in
                 guard let self else { return }

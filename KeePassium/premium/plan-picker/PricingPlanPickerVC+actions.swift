@@ -18,8 +18,8 @@ extension PricingPlanPickerVC {
 
     @objc private func _activateFocusedCell() {
         guard let focusedCell = _collectionView.visibleCells.first(where: \.isFocused),
-              let actionableCell = focusedCell as? ActionableCell
+              let interactiveCell = focusedCell as? InteractiveCell
         else { return }
-        actionableCell.performPrimaryAction()
+        interactiveCell.performPrimaryAction()
     }
 }

@@ -26,7 +26,7 @@ extension DatabaseViewerCoordinator: ProgressViewHost {
             switch action {
             case .repeatedCancel:
                 self?._showDiagnostics()
-            case .cancel, .useFallback:
+            case .cancel:
                 break
             }
         }

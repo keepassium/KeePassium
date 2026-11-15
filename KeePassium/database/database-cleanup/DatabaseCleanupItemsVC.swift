@@ -48,13 +48,10 @@ final class DatabaseCleanupItemsVC:
         var footer: String? { nil }
     }
 
-    enum Item: Hashable, ListItemProtocol {
+    enum Item: Hashable {
         case icon(Int)
         case attachment(Int)
         case entry(Int)
-
-        var canBeHighlighted: Bool { false }
-        var primaryAction: (() -> Void)? { nil }
     }
 
     private let content: Content

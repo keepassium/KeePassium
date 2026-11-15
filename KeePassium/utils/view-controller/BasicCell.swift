@@ -30,8 +30,13 @@ class BasicCell: UICollectionViewListCell {
         } else {
             content = UIListContentConfiguration.cell()
         }
-        content.text = itemConfig.title
-        content.secondaryText = itemConfig.subtitle
+        if itemConfig.decorators.contains(.protected) {
+            content.text = "* * * *"
+            content.secondaryText = nil
+        } else {
+            content.text = itemConfig.title
+            content.secondaryText = itemConfig.subtitle
+        }
         content.image = itemConfig.image
         if content.image != nil {
             let iconSize = CGSize(width: 30, height: 30)
@@ -77,15 +82,22 @@ class BasicCell: UICollectionViewListCell {
     }
 }
 
-extension BasicCell {
-    override var keyCommands: [UIKeyCommand]? {
-        [
-            UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(didPressEnter)),
-        ]
+extension BasicCell: InteractiveCell {
+    override var keyCommands: [UIKeyCommand]? {[
+        UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(didPressPrimaryAction)),
+        UIKeyCommand(input: " ", modifierFlags: [], action: #selector(didPressPrimaryAction)),
+    ]}
+
+    @objc private func didPressPrimaryAction(_ sender: Any) {
+        performPrimaryAction()
     }
 
-    @objc private func didPressEnter(_ sender: Any) {
+    func performPrimaryAction() {
         handler?()
+    }
+
+    var canBeHighlighted: Bool {
+        handler != nil
     }
 }
 
@@ -95,6 +107,7 @@ extension BasicCell {
         case destructive
         case value
         case secondary
+        case protected
     }
 
     final class Config: ListItemConfig {

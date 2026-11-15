@@ -14,13 +14,14 @@ final class ProgressOverlay: UIView {
 
     enum CancelAction {
         case cancel
-        case useFallback
         case repeatedCancel
     }
 
     public var title: String? {
         didSet {
             statusLabel.text = title
+            accessibilityLabel = title
+            accessibilityValue = nil
         }
     }
 
@@ -30,7 +31,7 @@ final class ProgressOverlay: UIView {
         }
     }
 
-    public var hasFallback = false {
+    public var showsCancelButton = true {
         didSet {
             updateButtons()
         }
@@ -74,11 +75,12 @@ final class ProgressOverlay: UIView {
     private var percentLabel: UILabel!
     private var progressView: UIProgressView!
     private var cancelButton: UIButton!
-    private var fallbackButton: UIButton!
     private weak var progress: ProgressEx?
 
     private var animatingStatusConstraint: NSLayoutConstraint!
     private var staticStatusConstraint: NSLayoutConstraint!
+    private var panelBottomAfterCancelConstraint: NSLayoutConstraint!
+    private var panelBottomWithoutActionsConstraint: NSLayoutConstraint!
 
     required init?(coder aDecoder: NSCoder) {
         fatalError("ProgressOverlay.aDecoder not implemented")
@@ -125,6 +127,7 @@ final class ProgressOverlay: UIView {
         updateSpinner()
         updateButtons()
         isOpaque = true
+        accessibilityTraits.insert(.updatesFrequently)
     }
 
     func dismiss(animated: Bool, completion: ((Bool) -> Void)? = nil) {
@@ -190,12 +193,6 @@ final class ProgressOverlay: UIView {
         cancelButton.addTarget(self, action: #selector(didPressCancel), for: .touchUpInside)
         panel.addSubview(cancelButton)
 
-        var fallbackConfig = UIButton.Configuration.plain()
-        fallbackConfig.title = LString.actionUseFallbackDatabase
-        fallbackConfig.buttonSize = .small
-        fallbackButton = UIButton(configuration: fallbackConfig)
-        fallbackButton.addTarget(self, action: #selector(didPressFallback), for: .touchUpInside)
-        panel.addSubview(fallbackButton)
     }
 
     private func setupLayout() {
@@ -205,44 +202,47 @@ final class ProgressOverlay: UIView {
         statusLabel.translatesAutoresizingMaskIntoConstraints = false
         percentLabel.translatesAutoresizingMaskIntoConstraints = false
         cancelButton.translatesAutoresizingMaskIntoConstraints = false
-        fallbackButton.translatesAutoresizingMaskIntoConstraints = false
+
+        panelBottomAfterCancelConstraint = cancelButton.bottomAnchor.constraint(
+            equalTo: panel.bottomAnchor,
+            constant: -16
+        )
+        panelBottomWithoutActionsConstraint = progressView.bottomAnchor.constraint(
+            equalTo: panel.bottomAnchor,
+            constant: -16
+        )
 
         NSLayoutConstraint.activate([
             panel.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: 8),
             panel.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -8),
             panel.centerXAnchor.constraint(equalTo: centerXAnchor),
-            panel.centerYAnchor.constraint(equalTo: centerYAnchor),
+            panel.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -4),
 
             progressView.leadingAnchor.constraint(equalTo: panel.leadingAnchor, constant: 16),
             progressView.trailingAnchor.constraint(equalTo: panel.trailingAnchor, constant: -16),
 
             progressView.centerXAnchor.constraint(equalTo: panel.centerXAnchor),
-            progressView.centerYAnchor.constraint(equalTo: panel.centerYAnchor),
             progressView.heightAnchor.constraint(equalToConstant: 2),
 
             spinner.leadingAnchor.constraint(equalTo: progressView.leadingAnchor),
             spinner.centerYAnchor.constraint(equalTo: statusLabel.centerYAnchor),
 
-            statusLabel.topAnchor.constraint(greaterThanOrEqualTo: panel.topAnchor, constant: 16),
+            statusLabel.topAnchor.constraint(equalTo: panel.topAnchor, constant: 16),
             statusLabel.bottomAnchor.constraint(equalTo: progressView.topAnchor, constant: -8),
             statusLabel.trailingAnchor.constraint(lessThanOrEqualTo: percentLabel.leadingAnchor, constant: 8),
 
             percentLabel.bottomAnchor.constraint(equalTo: statusLabel.bottomAnchor),
-            percentLabel.trailingAnchor.constraint(equalTo: progressView.trailingAnchor, constant: -8),
+            percentLabel.trailingAnchor.constraint(equalTo: progressView.trailingAnchor, constant: 0),
 
             cancelButton.topAnchor.constraint(equalTo: progressView.bottomAnchor, constant: 16),
             cancelButton.centerXAnchor.constraint(equalTo: progressView.centerXAnchor),
-
-            fallbackButton.topAnchor.constraint(equalTo: cancelButton.bottomAnchor, constant: 8),
-            fallbackButton.centerXAnchor.constraint(equalTo: progressView.centerXAnchor),
-            fallbackButton.bottomAnchor.constraint(lessThanOrEqualTo: panel.bottomAnchor, constant: -16),
         ])
 
         panel.widthAnchor.constraint(equalToConstant: 400.0)
             .setPriority(.defaultHigh)
             .activate()
         staticStatusConstraint = statusLabel.leadingAnchor
-            .constraint(equalTo: progressView.leadingAnchor, constant: 8)
+            .constraint(equalTo: progressView.leadingAnchor, constant: 0)
             .setPriority(.defaultLow)
             .activate()
         animatingStatusConstraint = statusLabel.leadingAnchor
@@ -274,6 +274,16 @@ final class ProgressOverlay: UIView {
         percentLabel.text = String(format: "%.0f%%", 100.0 * progress.fractionCompleted)
         progressView.setProgress(Float(progress.fractionCompleted), animated: false)
 
+        if progress.isIndeterminate {
+            accessibilityValue = progress.localizedDescription
+        } else {
+            let percentage = progress.fractionCompleted.formatted(
+                .percent.precision(.fractionLength(0))
+            )
+            accessibilityValue = [progress.localizedDescription, percentage]
+                .joined(separator: ", ")
+        }
+
         isAnimating = progress.isIndeterminate
         self.progress = progress
         updateButtons()
@@ -282,12 +292,14 @@ final class ProgressOverlay: UIView {
     private func updateButtons() {
         if let progress {
             cancelButton.isEnabled = isCancellable && progress.isCancellable
-            fallbackButton.isEnabled = cancelButton.isEnabled && !progress.isCancelled
         } else {
             cancelButton.isEnabled = false
-            fallbackButton.isEnabled = false
         }
-        fallbackButton.isHidden = !hasFallback
+        cancelButton.isHidden = !showsCancelButton
+        isAccessibilityElement = !showsCancelButton
+        accessibilityElementsHidden = !showsCancelButton
+        panelBottomAfterCancelConstraint.isActive = showsCancelButton
+        panelBottomWithoutActionsConstraint.isActive = !showsCancelButton
     }
 
     @objc
@@ -302,10 +314,4 @@ final class ProgressOverlay: UIView {
         }
     }
 
-    @objc
-    private func didPressFallback(_ sender: UIButton) {
-        assert(hasFallback, "Fallback button is supposed to be hidden/disabled")
-        progress?.cancel()
-        cancelActionHandler?(.useFallback)
-    }
 }

@@ -11,14 +11,16 @@ import KeePassiumLib
 extension MainCoordinator {
     internal func _showDatabaseUnlocker(
         _ databaseRef: URLReference,
-        context: DatabaseReloadContext?
-    ) -> DatabaseUnlockerCoordinator {
+        context: DatabaseReloadContext?,
+        andThen activation: DatabaseUnlockerActivationType
+    ) {
         if let _databaseUnlockerRouter {
             _rootSplitVC.setSecondaryRouter(_databaseUnlockerRouter)
             if let existingDBUnlocker = childCoordinators.first(where: { $0 is DatabaseUnlockerCoordinator }) {
                 let dbUnlocker = existingDBUnlocker as! DatabaseUnlockerCoordinator
                 dbUnlocker.reloadingContext = context
-                return dbUnlocker
+                dbUnlocker.setDatabase(databaseRef, andThen: activation)
+                return
             } else {
                 Diag.warning("Internal inconsistency: router without coordinator")
                 assertionFailure()
@@ -34,13 +36,12 @@ extension MainCoordinator {
         )
         dbUnlockerCoordinator.delegate = self
         dbUnlockerCoordinator.reloadingContext = context
+        dbUnlockerCoordinator.setDatabase(databaseRef, andThen: activation)
         dbUnlockerCoordinator.start()
         addChildCoordinator(dbUnlockerCoordinator, onDismiss: { [weak self] _ in
             self?._databaseUnlockerRouter = nil
         })
         _rootSplitVC.setSecondaryRouter(dbUnlockerRouter)
-
-        return dbUnlockerCoordinator
     }
 }
 
@@ -78,6 +79,7 @@ extension MainCoordinator: DatabaseUnlockerCoordinatorDelegate {
         databaseFile: DatabaseFile,
         at fileRef: URLReference,
         warnings: DatabaseLoadingWarnings,
+        isTransitionComplete: Bool,
         in coordinator: DatabaseUnlockerCoordinator
     ) {
         _databasePickerCoordinator.setEnabled(true)
@@ -86,7 +88,8 @@ extension MainCoordinator: DatabaseUnlockerCoordinatorDelegate {
             fileRef,
             databaseFile: databaseFile,
             context: coordinator.reloadingContext,
-            warnings: warnings
+            warnings: warnings,
+            isCustomTransitionAllowed: isTransitionComplete
         )
     }
 

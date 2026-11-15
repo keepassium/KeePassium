@@ -13,7 +13,8 @@ extension MainCoordinator {
         _ fileRef: URLReference,
         databaseFile: DatabaseFile,
         context: DatabaseReloadContext?,
-        warnings: DatabaseLoadingWarnings
+        warnings: DatabaseLoadingWarnings,
+        isCustomTransitionAllowed: Bool
     ) {
         let dbViewerCoordinator = DatabaseViewerCoordinator(
             splitViewController: _rootSplitVC,
@@ -21,7 +22,8 @@ extension MainCoordinator {
             databaseFile: databaseFile,
             context: context,
             loadingWarnings: warnings,
-            autoTypeHelper: _autoTypeHelper
+            autoTypeHelper: _autoTypeHelper,
+            isCustomTransitionAllowed: isCustomTransitionAllowed
         )
         dbViewerCoordinator.delegate = self
         dbViewerCoordinator.start()

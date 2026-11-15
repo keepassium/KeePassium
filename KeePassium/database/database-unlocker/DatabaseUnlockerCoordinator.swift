@@ -28,6 +28,7 @@ protocol DatabaseUnlockerCoordinatorDelegate: AnyObject {
         databaseFile: DatabaseFile,
         at fileRef: URLReference,
         warnings: DatabaseLoadingWarnings,
+        isTransitionComplete: Bool,
         in coordinator: DatabaseUnlockerCoordinator
     )
     func didPressReinstateDatabase(_ fileRef: URLReference, in coordinator: DatabaseUnlockerCoordinator)
@@ -35,7 +36,7 @@ protocol DatabaseUnlockerCoordinatorDelegate: AnyObject {
 }
 
 final class DatabaseUnlockerCoordinator: BaseCoordinator {
-    enum State {
+    private enum UnlockStrategy {
         case unlockOriginalFileFast
         case unlockOriginalFileSlow
         case unlockFallbackFile
@@ -47,17 +48,22 @@ final class DatabaseUnlockerCoordinator: BaseCoordinator {
     private let databaseUnlockerVC: DatabaseUnlockerVC
 
     private var databaseRef: URLReference
+    private var isDatabaseSet = false
     private var fallbackDatabaseRef: URLReference?
     private var selectedKeyFileRef: URLReference?
     private var selectedHardwareKey: HardwareKey?
 
-    private var state: State = .unlockOriginalFileFast
+    private var unlockStrategy: UnlockStrategy = .unlockOriginalFileFast
     private var databaseLoader: DatabaseLoader?
+
+    private var presentationMode: DatabaseUnlockerPresentationMode = .idle
+    private var switchToFullModeTask: DispatchWorkItem?
+    private var isAutoUnlocking = false
 
     init(router: NavigationRouter, databaseRef: URLReference) {
         self.databaseRef = databaseRef
         self.fallbackDatabaseRef = DatabaseManager.getFallbackFile(for: databaseRef)
-        databaseUnlockerVC = DatabaseUnlockerVC.instantiateFromStoryboard()
+        databaseUnlockerVC = DatabaseUnlockerVC()
         super.init(router: router)
 
         databaseUnlockerVC.delegate = self
@@ -66,8 +72,10 @@ final class DatabaseUnlockerCoordinator: BaseCoordinator {
 
     override func start() {
         super.start()
+        if !isDatabaseSet {
+            setDatabase(databaseRef, andThen: .doNothing)
+        }
         _pushInitialViewController(databaseUnlockerVC, animated: true)
-        setDatabase(databaseRef, andThen: .doNothing)
     }
 
     override func refresh() {
@@ -83,15 +91,17 @@ final class DatabaseUnlockerCoordinator: BaseCoordinator {
         databaseRef = fileRef
         fallbackDatabaseRef = DatabaseManager.getFallbackFile(for: databaseRef)
         databaseUnlockerVC.databaseRef = fileRef
+        isDatabaseSet = true
 
         guard let dbSettings = DatabaseSettingsManager.shared.getSettings(for: databaseRef) else {
             setKeyFile(nil)
             setHardwareKey(nil)
-            state = .unlockOriginalFileSlow
+            unlockStrategy = .unlockOriginalFileSlow
             refresh()
             return
         }
 
+        databaseUnlockerVC.clearPasswordField()
         if let associatedKeyFileRef = dbSettings.associatedKeyFile {
             let allKeyFiles = FileKeeper.shared.getAllReferences(
                 fileType: .keyFile,
@@ -107,13 +117,11 @@ final class DatabaseUnlockerCoordinator: BaseCoordinator {
         let associatedHardwareKey = dbSettings.associatedHardwareKey
         setHardwareKey(associatedHardwareKey)
 
-        state = .unlockOriginalFileFast
+        unlockStrategy = .unlockOriginalFileFast
         refresh()
 
-        DispatchQueue.main.async { [self] in
-            maybeShowInitialDatabaseError(fileRef)
-            activateDatabase(activation)
-        }
+        maybeShowInitialDatabaseError(fileRef)
+        activateDatabase(activation)
     }
 
     private func maybeShowInitialDatabaseError(_ fileRef: URLReference) {
@@ -141,8 +149,8 @@ final class DatabaseUnlockerCoordinator: BaseCoordinator {
 
 extension DatabaseUnlockerCoordinator {
 
-    public func activateDatabase(_ activation: DatabaseUnlockerActivationType) {
-        if databaseUnlockerVC.isProgressViewVisible() {
+    private func activateDatabase(_ activation: DatabaseUnlockerActivationType) {
+        if presentationMode.isUnlocking {
             return
         }
 
@@ -151,7 +159,7 @@ extension DatabaseUnlockerCoordinator {
             return
         case .unlock:
             if canUnlockAutomatically() {
-                tryToUnlockDatabase()
+                tryToUnlockDatabase(animated: false, isAutomatic: true)
                 return
             }
             fallthrough
@@ -241,7 +249,9 @@ extension DatabaseUnlockerCoordinator {
         return dbSettings.hasMasterKey
     }
 
-    private func tryToUnlockDatabase() {
+    private func tryToUnlockDatabase(animated: Bool, isAutomatic: Bool) {
+        isAutoUnlocking = isAutomatic
+        setPresentationMode(.compact(isDone: false), animated: animated)
         Diag.clear()
 
         delegate?.willUnlockDatabase(databaseRef, in: self)
@@ -251,7 +261,6 @@ extension DatabaseUnlockerCoordinator {
 
     private func retryToUnlockDatabase() {
         guard databaseLoader == nil else {
-            assertionFailure()
             Diag.warning("Parallel unlocking attempt detected, dismissed")
             return
         }
@@ -267,12 +276,12 @@ extension DatabaseUnlockerCoordinator {
         if let storedCompositeKey = reloadingContext?.compositeKey ?? dbSettings?.masterKey {
             compositeKey = storedCompositeKey
             compositeKey.challengeHandler = challengeHandler
-            if state == .unlockOriginalFileSlow {
+            if unlockStrategy == .unlockOriginalFileSlow {
                 compositeKey.eraseFinalKeys()
             }
         } else {
-            if state == .unlockOriginalFileFast {
-                state = .unlockOriginalFileSlow
+            if unlockStrategy == .unlockOriginalFileFast {
+                unlockStrategy = .unlockOriginalFileSlow
             }
             let password = databaseUnlockerVC.password
             compositeKey = CompositeKey(
@@ -284,13 +293,14 @@ extension DatabaseUnlockerCoordinator {
 
         var databaseStatus = DatabaseFile.Status()
         let currentDatabaseRef: URLReference
-        switch state {
+        switch unlockStrategy {
         case .unlockOriginalFileFast,
              .unlockOriginalFileSlow:
             currentDatabaseRef = databaseRef
         case .unlockFallbackFile:
             guard let fallbackDatabaseRef else {
                 assertionFailure("Tried to open non-existent database")
+                setPresentationMode(.idle, animated: true)
                 return
             }
             currentDatabaseRef = fallbackDatabaseRef
@@ -318,6 +328,28 @@ extension DatabaseUnlockerCoordinator {
             delegate: self
         )
         databaseLoader!.load()
+    }
+
+    private func setPresentationMode(_ mode: DatabaseUnlockerPresentationMode, animated: Bool) {
+        presentationMode = mode
+        databaseUnlockerVC.setPresentationMode(mode, animated: animated)
+
+        switchToFullModeTask?.cancel()
+        switchToFullModeTask = nil
+        switch mode {
+        case .idle,
+             .compact(isDone: true),
+             .full:
+            return
+        case .compact(isDone: false):
+            let task = DispatchWorkItem { [weak self] in
+                self?.setPresentationMode(.full(isDone: false), animated: true)
+            }
+            switchToFullModeTask = task
+            DispatchQueue.main.asyncAfter(
+                deadline: .now() + DatabaseUnlockerPresentationMode.compactToFullDelay,
+                execute: task)
+        }
     }
 
     private func eraseMasterKey() {
@@ -354,7 +386,7 @@ extension DatabaseUnlockerCoordinator {
 
     private func showDatabaseLoadError(_ error: DatabaseLoader.Error) {
         let currentDatabaseRef: URLReference
-        switch state {
+        switch unlockStrategy {
         case .unlockOriginalFileFast,
              .unlockOriginalFileSlow:
             currentDatabaseRef = databaseRef
@@ -404,7 +436,7 @@ extension DatabaseUnlockerCoordinator {
     }
 }
 
-extension DatabaseUnlockerCoordinator: DatabaseUnlockerDelegate {
+extension DatabaseUnlockerCoordinator: DatabaseUnlockerVC.Delegate {
     func shouldDismissFromKeyboard(_ viewController: DatabaseUnlockerVC) -> Bool {
         return delegate?.shouldDismissFromKeyboard(self) ?? false
     }
@@ -435,7 +467,7 @@ extension DatabaseUnlockerCoordinator: DatabaseUnlockerDelegate {
         return canUnlockAutomatically()
     }
     func didPressUnlock(in viewController: DatabaseUnlockerVC) {
-        tryToUnlockDatabase()
+        tryToUnlockDatabase(animated: true, isAutomatic: false)
     }
 
     func didPressLock(in viewController: DatabaseUnlockerVC) {
@@ -454,17 +486,22 @@ extension DatabaseUnlockerCoordinator: DatabaseUnlockerDelegate {
         case .cancel:
             cancelLoading(reason: .userRequest)
         case .repeatedCancel:
+            cancelLoading(reason: .userRequest)
             showDiagnostics(in: viewController)
-        case .useFallback:
-            databaseLoader?.cancel(reason: .userRequest)
-            databaseLoader = nil
-            if let fallbackRef = fallbackDatabaseRef, state != .unlockFallbackFile {
-                Diag.info("User requested fallback, switching to local copy [\(fallbackRef.visibleFileName)]")
-                state = .unlockFallbackFile
-                retryToUnlockDatabase()
-            } else {
-                cancelLoading(reason: .userRequest)
-            }
+        }
+    }
+
+    func didPressUseFallback(in viewController: DatabaseUnlockerVC) {
+        databaseLoader?.cancel(reason: .userRequest)
+        databaseLoader = nil
+        if let fallbackRef = fallbackDatabaseRef,
+           unlockStrategy != .unlockFallbackFile
+        {
+            Diag.info("User requested fallback, switching to local copy [\(fallbackRef.visibleFileName)]")
+            unlockStrategy = .unlockFallbackFile
+            retryToUnlockDatabase()
+        } else {
+            cancelLoading(reason: .userRequest)
         }
     }
 }
@@ -501,14 +538,9 @@ extension DatabaseUnlockerCoordinator: HardwareKeyPickerCoordinatorDelegate {
 
 extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
     func databaseLoader(_ databaseLoader: DatabaseLoader, willLoadDatabase dbRef: URLReference) {
-        let hasFallback = (fallbackDatabaseRef != nil && state != .unlockFallbackFile)
+        let hasFallback = (fallbackDatabaseRef != nil && unlockStrategy != .unlockFallbackFile)
         let isRemote = dbRef.url?.isRemoteURL ?? false
-        databaseUnlockerVC.showProgressView(
-            title: LString.databaseStatusLoading,
-            allowCancelling: true,
-            allowFallback: hasFallback && isRemote,
-            animated: true
-        )
+        databaseUnlockerVC.allowsFallback = hasFallback && isRemote
     }
 
     func databaseLoader(
@@ -531,18 +563,18 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
                 dbSettings.clearMasterKey()
             }
 
-            state = .unlockOriginalFileSlow
+            unlockStrategy = .unlockOriginalFileSlow
 
-            databaseUnlockerVC.refresh()
             databaseUnlockerVC.clearPasswordField()
-            databaseUnlockerVC.hideProgressView(animated: true)
+            databaseUnlockerVC.refresh()
+            setPresentationMode(.idle, animated: true)
 
             databaseUnlockerVC.maybeFocusOnPassword()
         case .invalidKey:
-            switch state {
+            switch unlockStrategy {
             case .unlockOriginalFileFast:
                 Diag.info("Express unlock failed, retrying slow")
-                state = .unlockOriginalFileSlow
+                unlockStrategy = .unlockOriginalFileSlow
                 retryToUnlockDatabase()
                 return
             case .unlockOriginalFileSlow,
@@ -551,7 +583,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
                     dbSettings.clearMasterKey()
                 }
                 databaseUnlockerVC.refresh()
-                databaseUnlockerVC.hideProgressView(animated: false)
+                setPresentationMode(.idle, animated: false)
                 databaseUnlockerVC.showMasterKeyInvalid(message: error.localizedDescription)
             }
         case .databaseUnreachable:
@@ -565,8 +597,8 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
             case .useCache:
                 if fallbackDatabaseRef != nil {
                     Diag.info("Original file unreachable, will try fallback")
-                    assert(state != .unlockFallbackFile, "Should not fall back from a fallback file")
-                    state = .unlockFallbackFile
+                    assert(unlockStrategy != .unlockFallbackFile, "Should not fall back from a fallback file")
+                    unlockStrategy = .unlockFallbackFile
                     retryToUnlockDatabase()
                     return
                 } else {
@@ -574,17 +606,17 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
                     fallthrough
                 }
             case .showError:
-                databaseUnlockerVC.hideProgressView(animated: true)
+                setPresentationMode(.idle, animated: true)
                 showDatabaseLoadError(error)
                 databaseUnlockerVC.maybeFocusOnPassword()
             case .reAddDatabase:
-                databaseUnlockerVC.hideProgressView(animated: true)
+                setPresentationMode(.idle, animated: true)
                 showDatabaseLoadError(error)
                 delegate?.didPressReinstateDatabase(databaseRef, in: self)
             }
         case .wrongFormat(let fileFormat):
             databaseUnlockerVC.refresh()
-            databaseUnlockerVC.hideProgressView(animated: true)
+            setPresentationMode(.idle, animated: true)
             switch fileFormat {
             case .intuneProtectedFile:
                 showIntuneProtectionError()
@@ -593,7 +625,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
             }
         default:
             databaseUnlockerVC.refresh()
-            databaseUnlockerVC.hideProgressView(animated: true)
+            setPresentationMode(.idle, animated: true)
 
             showDatabaseLoadError(error)
             databaseUnlockerVC.maybeFocusOnPassword()
@@ -613,19 +645,48 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
         withWarnings warnings: DatabaseLoadingWarnings
     ) {
         self.databaseLoader = nil
-        HapticFeedback.play(.databaseUnlocked)
-
-        if reloadingContext == nil {
-            DatabaseSettingsManager.shared.updateSettings(for: databaseRef) { dbSettings in
-                dbSettings.maybeSetMasterKey(of: databaseFile.database)
-            }
-        }
         databaseUnlockerVC.clearPasswordField()
 
+        switchToFullModeTask?.cancel()
+
+        if reloadingContext != nil {
+            notifyDidUnlockDatabase(databaseFile, warnings: warnings)
+            return
+        }
+
+        if isAutoUnlocking && AppGroup.isAppExtension { // skip "Done" delay in AutoFill
+            notifyDidUnlockDatabase(databaseFile, warnings: warnings)
+            return
+        }
+
+        DatabaseSettingsManager.shared.updateSettings(for: databaseRef) { dbSettings in
+            dbSettings.maybeSetMasterKey(of: databaseFile.database)
+        }
+
+        switch presentationMode {
+        case .compact(isDone: false):
+            setPresentationMode(.compact(isDone: true), animated: true)
+        case .full(isDone: false):
+            setPresentationMode(.full(isDone: true), animated: true)
+        case .idle, .compact(isDone: true), .full(isDone: true):
+            assertionFailure("Unexpected presentation mode on unlock: \(presentationMode)")
+        }
+
+        DispatchQueue.main.asyncAfter(
+            deadline: .now() + DatabaseUnlockerPresentationMode.successDisplayDuration,
+            execute: { [weak self] in
+                self?.notifyDidUnlockDatabase(databaseFile, warnings: warnings)
+            }
+        )
+    }
+
+    private func notifyDidUnlockDatabase(_ databaseFile: DatabaseFile, warnings: DatabaseLoadingWarnings) {
+        HapticFeedback.play(.databaseUnlocked)
         delegate?.didUnlockDatabase(
             databaseFile: databaseFile,
             at: databaseRef,
             warnings: warnings,
+            isTransitionComplete: presentationMode.isDone,
             in: self
         )
     }

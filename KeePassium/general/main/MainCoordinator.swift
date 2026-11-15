@@ -118,8 +118,7 @@ extension MainCoordinator {
             return
         }
 
-        let dbUnlocker = _showDatabaseUnlocker(databaseRef, context: context)
-        dbUnlocker.setDatabase(databaseRef, andThen: activation)
+        _showDatabaseUnlocker(databaseRef, context: context, andThen: activation)
     }
 
     internal func _showDonationScreen(in viewController: UIViewController) {

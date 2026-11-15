@@ -478,6 +478,7 @@ extension ItemRelocationCoordinator: DatabaseUnlockerCoordinatorDelegate {
         databaseFile: DatabaseFile,
         at fileRef: URLReference,
         warnings: DatabaseLoadingWarnings,
+        isTransitionComplete: Bool,
         in coordinator: DatabaseUnlockerCoordinator
     ) {
         showTargetDatabase(databaseFile, at: fileRef, warnings: warnings)

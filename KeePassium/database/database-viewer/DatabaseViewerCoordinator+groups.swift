@@ -9,7 +9,19 @@
 import KeePassiumLib
 
 extension DatabaseViewerCoordinator {
+
+    private var mustAnimateRootGroup: Bool {
+        if #available(iOS 27, *) { return false }
+        if #available(iOS 26, *) { return true }
+        return false
+    }
+
     internal func _pushInitialGroupViewers(replacingTopVC: Bool) {
+        let shouldCrossFade = replacingTopVC && _isCustomTransitionAllowed
+        if shouldCrossFade {
+            _primaryRouter.prepareCrossFade(duration: vcAnimationDuration)
+        }
+
         guard let initialGroupUUID = _initialGroupUUID,
               let initialGroup = _database.root?.findGroup(byUUID: initialGroupUUID)
         else {
@@ -18,7 +30,11 @@ extension DatabaseViewerCoordinator {
                 assertionFailure()
                 return
             }
-            _pushGroupViewer(for: rootGroup, replacingTopVC: replacingTopVC, animated: true)
+            _pushGroupViewer(
+                for: rootGroup,
+                replacingTopVC: replacingTopVC,
+                animated: !shouldCrossFade || mustAnimateRootGroup
+            )
             _maybeActivateInitialSearch()
             return
         }
@@ -32,17 +48,23 @@ extension DatabaseViewerCoordinator {
         groupStack.reverse()
 
         let rootGroup = groupStack.removeFirst()
-        _pushGroupViewer(for: rootGroup, replacingTopVC: replacingTopVC, animated: false)
 
-        groupStack.forEach { subgroup in
-            DispatchQueue.main.async { [self] in
-                _pushGroupViewer(for: subgroup, animated: false)
-            }
+        _pushGroupViewer(
+            for: rootGroup,
+            replacingTopVC: replacingTopVC,
+            animated: !shouldCrossFade || mustAnimateRootGroup
+        )
+        for subgroup in groupStack {
+            _pushGroupViewer(for: subgroup, animated: !shouldCrossFade || mustAnimateRootGroup)
         }
         _maybeActivateInitialSearch()
     }
 
-    internal func _pushGroupViewer(for group: Group, replacingTopVC: Bool = false, animated: Bool) {
+    internal func _pushGroupViewer(
+        for group: Group,
+        replacingTopVC: Bool = false,
+        animated: Bool,
+    ) {
         if let previousGroupViewer = _groupViewers.last {
             previousGroupViewer.setEditing(false, animated: animated)
             _searchQuery = nil
@@ -68,17 +90,9 @@ extension DatabaseViewerCoordinator {
         groupViewerVC.delegate = self
         _groupViewers.append(groupViewerVC)
 
-        let isCustomTransition = replacingTopVC && animated
-        if isCustomTransition {
-            _primaryRouter.prepareCustomTransition(
-                duration: vcAnimationDuration,
-                type: .fade,
-                timingFunction: .easeOut
-            )
-        }
         _primaryRouter.push(
             groupViewerVC,
-            animated: animated && !isCustomTransition,
+            animated: animated,
             replaceTopViewController: replacingTopVC,
             onPop: { [weak self, weak groupViewerVC] in
                 guard let self else { return }

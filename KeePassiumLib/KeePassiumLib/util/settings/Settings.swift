@@ -93,6 +93,7 @@ public class Settings {
         case primaryPaneWidthFraction
 
         case keyFileEntryProtected
+        case hardwareKeyEntryProtected
     }
 
     internal enum Notifications {

@@ -8,8 +8,10 @@
 
 import KeePassiumLib
 
-final class PickerCell: UICollectionViewListCell {
+final class PickerCell: UICollectionViewListCell, InteractiveCell {
     private var itemConfig: Config!
+
+    var canBeHighlighted: Bool { true }
 
     static func makeRegistration() -> UICollectionView.CellRegistration<PickerCell, Config> {
         return UICollectionView.CellRegistration<PickerCell, Config> {

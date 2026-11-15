@@ -81,10 +81,7 @@ class ProtectedTextField: ValidatingTextField {
 
         toggleButton.isSelected = !isSecureTextEntry
         toggleButton.isAccessibilityElement = true
-        toggleButton.accessibilityLabel = NSLocalizedString(
-            "[ProtectedTextField] Show Password",
-            value: "Show Password",
-            comment: "Action/button to make password visible as plain-text")
+        toggleButton.accessibilityLabel = LString.actionShowPassword
         self.rightView = toggleButton
         self.rightViewMode = .always
     }
@@ -150,4 +147,11 @@ class ProtectedTextField: ValidatingTextField {
             autocorrectionType = .no
         }
     }
+}
+
+extension LString {
+    static let actionShowPassword = NSLocalizedString(
+        "[ProtectedTextField] Show Password",
+        value: "Show Password",
+        comment: "Action/button to make password visible as plain-text")
 }

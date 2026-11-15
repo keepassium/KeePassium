@@ -83,6 +83,12 @@ extension MainCoordinator: DatabasePickerCoordinatorDelegate {
         cause: ItemActivationCause?,
         in coordinator: DatabasePickerCoordinator
     ) {
+        _primaryRouter.runOnceIdle { [weak self] in
+            self?._didSelectDatabase(fileRef, cause: cause)
+        }
+    }
+
+    private func _didSelectDatabase(_ fileRef: URLReference?, cause: ItemActivationCause?) {
         switch cause {
         case .keyPress:
             _setDatabase(fileRef, andThen: .unlock)

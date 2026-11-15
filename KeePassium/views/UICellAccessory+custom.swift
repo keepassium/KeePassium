@@ -100,6 +100,49 @@ extension UICellAccessory {
         ))
     }
 
+    static func protectionToggle(
+        isOn: Bool,
+        isEnabled: Bool = true,
+        accessibilityLabel: String? = nil,
+        onToggle: ((_ isOn: Bool) -> Void)?
+    ) -> UICellAccessory {
+        let unhideImage = UIImage.symbol(.eye)
+        let hideImage = UIImage.symbol(.eyeFill)
+
+        var buttonConfig = UIButton.Configuration.plain()
+        buttonConfig.contentInsets = .zero
+        buttonConfig.baseBackgroundColor = .clear
+        buttonConfig.background.backgroundColor = .clear
+        buttonConfig.background.backgroundColorTransformer = nil
+        buttonConfig.preferredSymbolConfigurationForImage = .init(textStyle: .body, scale: .medium)
+
+        let button = ExpandedHitAreaButton(configuration: buttonConfig)
+        button.setContentHuggingPriority(.required, for: .horizontal)
+        button.setContentHuggingPriority(.required, for: .vertical)
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
+        button.setContentCompressionResistancePriority(.required, for: .vertical)
+        button.configurationUpdateHandler = { button in
+            button.configuration?.image = button.isSelected ? hideImage : unhideImage
+        }
+        button.addAction(
+            UIAction { [weak button] _ in
+                guard let button else { return }
+                button.isSelected.toggle()
+                onToggle?(!button.isSelected)
+            },
+            for: .touchUpInside)
+        button.isSelected = !isOn
+        button.isEnabled = isEnabled
+        button.isAccessibilityElement = true
+        button.accessibilityLabel = accessibilityLabel ?? LString.actionShowInPlainText
+        button.sizeToFit()
+
+        return .customView(configuration: .init(
+            customView: button,
+            placement: .trailing(displayed: .always)
+        ))
+    }
+
     static func smartGroupIndicator(isAccessibilityElement: Bool = true) -> UICellAccessory {
         let imageView = UIImageView(image: .symbol(
             .smartGroup,
@@ -110,5 +153,43 @@ extension UICellAccessory {
         imageView.accessibilityTraits = [.staticText]
         imageView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .body, scale: .default)
         return UICellAccessory.customView(configuration: .init(customView: imageView, placement: .trailing()))
+    }
+
+    static func clearMasterKeyButton(onTap: @escaping () -> Void) -> UICellAccessory {
+        var buttonConfig = UIButton.Configuration.plain()
+        buttonConfig.buttonSize = .small
+        buttonConfig.image = .symbol(.xmark)
+        let button = ExpandedHitAreaButton(
+            configuration: buttonConfig,
+            primaryAction: UIAction { _ in onTap() }
+        )
+        button.accessibilityLabel = LString.actionForgetMasterKey
+        return .customView(configuration: .init(customView: button, placement: .trailing()))
+    }
+}
+
+private final class ExpandedHitAreaButton: UIButton {
+    private static let minHitWidth: CGFloat = 44
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        guard let superview else {
+            return super.point(inside: point, with: event)
+        }
+        let dx = max(0, Self.minHitWidth - bounds.width) / 2
+        let superBounds = convert(superview.bounds, from: superview)
+        var minX = bounds.minX - dx
+        var maxX = bounds.maxX + dx
+        if effectiveUserInterfaceLayoutDirection == .rightToLeft {
+            minX = superBounds.minX
+        } else {
+            maxX = superBounds.maxX
+        }
+        let hitArea = CGRect(
+            x: minX,
+            y: superBounds.minY,
+            width: maxX - minX,
+            height: superBounds.height
+        )
+        return hitArea.contains(point)
     }
 }

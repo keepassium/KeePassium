@@ -49,6 +49,7 @@ final class DatabaseViewerCoordinator: BaseCoordinator {
 
     internal var _initialGroupUUID: UUID?
     internal var _initialEntryUUID: UUID?
+    internal let _isCustomTransitionAllowed: Bool
     internal weak var _currentGroup: Group?
     internal weak var _currentEntry: Entry?
 
@@ -105,7 +106,8 @@ final class DatabaseViewerCoordinator: BaseCoordinator {
         databaseFile: DatabaseFile,
         context: DatabaseReloadContext?,
         loadingWarnings: DatabaseLoadingWarnings?,
-        autoTypeHelper: AutoTypeHelper?
+        autoTypeHelper: AutoTypeHelper?,
+        isCustomTransitionAllowed: Bool
     ) {
         self._splitViewController = splitViewController
         self._databaseFile = databaseFile
@@ -114,6 +116,7 @@ final class DatabaseViewerCoordinator: BaseCoordinator {
         self._autoTypeHelper = autoTypeHelper
         self._initialGroupUUID = context?.groupUUID
         self._initialEntryUUID = context?.entryUUID
+        self._isCustomTransitionAllowed = isCustomTransitionAllowed
         super.init(router: primaryRouter)
 
         actionsManager = ActionsManager(coordinator: self)

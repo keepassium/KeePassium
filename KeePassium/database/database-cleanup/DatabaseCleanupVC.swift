@@ -61,7 +61,7 @@ final class DatabaseCleanupVC: BaseListViewController<DatabaseCleanupVC.Section,
         }
     }
 
-    enum Item: Hashable, ListItemProtocol {
+    enum Item: Hashable {
         case size
         case option(DatabaseCleanupService.Category)
         case picker(DatabaseCleanupService.Category)
@@ -69,16 +69,6 @@ final class DatabaseCleanupVC: BaseListViewController<DatabaseCleanupVC.Section,
         case description(String)
         case review
 
-        var canBeHighlighted: Bool {
-            switch self {
-            case .picker:
-                return true
-            case .size, .option, .preview, .description, .review:
-                return false
-            }
-        }
-
-        var primaryAction: (() -> Void)? { nil }
     }
 
     private enum RefreshStyle {

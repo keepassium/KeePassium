@@ -121,7 +121,7 @@ public enum LString {
         )
     }
 
-    enum Progress {
+    public enum Progress {
         static let contactingStorageProvider = NSLocalizedString(
             "[Database/Progress/resolving]",
             bundle: Bundle.framework,
@@ -162,7 +162,7 @@ public enum LString {
             bundle: Bundle.framework,
             value: "Writing database file…",
             comment: "Database saving status")
-        static let done = NSLocalizedString(
+        public static let done = NSLocalizedString(
             "[Database/Progress] Done",
             bundle: Bundle.framework,
             value: "Done",

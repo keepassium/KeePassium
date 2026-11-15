@@ -67,6 +67,7 @@ extension AutoFillCoordinator: DatabaseUnlockerCoordinatorDelegate {
         databaseFile: DatabaseFile,
         at fileRef: URLReference,
         warnings: DatabaseLoadingWarnings,
+        isTransitionComplete: Bool,
         in coordinator: DatabaseUnlockerCoordinator
     ) {
         if let _memoryFootprintBeforeDatabaseMiB {

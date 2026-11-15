@@ -35,14 +35,11 @@ final class DatabaseCleanupReviewVC:
         }
     }
 
-    enum Item: Hashable, ListItemProtocol {
+    enum Item: Hashable {
         case result(Int)
         case summary
         case backupToggle
         case confirm
-
-        var canBeHighlighted: Bool { false }
-        var primaryAction: (() -> Void)? { nil }
     }
 
     weak var delegate: Delegate?

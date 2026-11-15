@@ -36,22 +36,12 @@ final class S3ConnectionSetupVC: BaseListViewController<S3ConnectionSetupVC.Sect
         var footer: String? { nil }
     }
 
-    enum Item: Hashable, ListItemProtocol {
+    enum Item: Hashable {
         case textField(TextFieldCollectionCell.Config)
         case protectedTextField(TextFieldCollectionCell.Config)
         case picker(PickerCell.Config)
         case toggle(ToggleCell.Config)
 
-        var canBeHighlighted: Bool {
-            switch self {
-            case .textField, .protectedTextField, .toggle:
-                return false
-            case .picker:
-                return true
-            }
-        }
-
-        var primaryAction: (() -> Void)? { nil }
     }
 
     private enum FieldID {
@@ -83,7 +73,7 @@ final class S3ConnectionSetupVC: BaseListViewController<S3ConnectionSetupVC.Sect
     private var _textFieldCellRegistration: UICollectionView
         .CellRegistration<TextFieldCollectionCell, TextFieldCollectionCell.Config>!
     private var _protectedTextFieldCellRegistration: UICollectionView
-        .CellRegistration<ProtectedTextFieldCollectionCell, TextFieldCollectionCell.Config>!
+        .CellRegistration<ProtectedTextFieldCollectionCell, ProtectedTextFieldCollectionCell.Config>!
 
     init(profile: S3ConnectionProfile) {
         self.profile = profile

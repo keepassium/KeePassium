@@ -8,36 +8,11 @@
 
 import UIKit
 
-enum SettingsItem: Hashable, ListItemProtocol {
+enum SettingsItem: Hashable {
     case basic(_ config: BasicCell.Config)
     case toggle(_ config: ToggleCell.Config)
     case button(_ config: ButtonCell.Config)
     case picker(_ config: PickerCell.Config)
     case textScale(_ config: TextScaleCell.Config)
 
-    var canBeHighlighted: Bool {
-        switch self {
-        case .basic(let cfg):
-            return cfg.handler != nil
-        case .toggle:
-            return false
-        case .button(let cfg):
-            return cfg.isEnabled && cfg.handler != nil
-        case .picker:
-            return true
-        case .textScale:
-            return false
-        }
-    }
-
-    var primaryAction: (() -> Void)? {
-        switch self {
-        case .basic(let cfg):
-            return cfg.handler
-        case .button(let cfg):
-            return cfg.isEnabled ? cfg.handler : nil
-        case .toggle, .picker, .textScale:
-            return nil
-        }
-    }
 }
