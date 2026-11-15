@@ -6,10 +6,10 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
+import AuthenticationServices
 import KeePassiumLib
 import LocalAuthentication
 import UIKit
-import AuthenticationServices
 
 protocol OnboardingCoordinatorDelegate: AnyObject {
     func didPressCreateDatabase(in coordinator: OnboardingCoordinator)

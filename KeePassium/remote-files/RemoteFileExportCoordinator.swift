@@ -325,7 +325,8 @@ final class RemoteFileExportCoordinator: BaseCoordinator {
         stateIndicator: BusyStateIndicating?,
         alertPresenter: RemoteConnectionSetupAlertPresenting
     ) {
-        let doCreateFile = { [weak alertPresenter] in
+        let doCreateFile = { [weak self, weak stateIndicator, weak alertPresenter] in
+            guard let self else { return }
             stateIndicator?.indicateState(isBusy: true)
             manager.createFile(
                 in: folder,

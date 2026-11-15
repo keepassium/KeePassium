@@ -6,7 +6,7 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
-public enum FileProvider: Hashable {
+public enum FileProvider: Hashable, Sendable {
     public static var all: Set<FileProvider> = {
         Set(providerByID.values)
     }()

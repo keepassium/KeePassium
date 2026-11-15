@@ -44,7 +44,6 @@ struct S3ErrorMapper {
 
         let provider = config.presetID ?? "custom"
         let region = (provider == "custom") ? "-" : config.region
-        // swiftlint:disable:next line_length
         Diag.error("S3 error [status: \(statusCode), code: \(code ?? "-"), operation: \(operation), mode: \(config.accessMode), provider: \(provider), region: \(region)]")
 
         switch (statusCode, code) {

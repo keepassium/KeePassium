@@ -12,12 +12,6 @@ struct S3SigV4Credentials {
     let accessKeyID: String
     let secretAccessKey: String
     let sessionToken: String?
-
-    init(accessKeyID: String, secretAccessKey: String, sessionToken: String?) {
-        self.accessKeyID = accessKeyID
-        self.secretAccessKey = secretAccessKey
-        self.sessionToken = sessionToken
-    }
 }
 
 struct S3SigV4Signer {

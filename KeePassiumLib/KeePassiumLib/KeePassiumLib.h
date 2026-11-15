@@ -17,9 +17,9 @@ FOUNDATION_EXPORT const unsigned char KeePassiumLibVersionString[];
 // In this header, you should import all the public headers of your framework using statements like #import <KeePassiumLib/PublicHeader.h>
 
 #import <CommonCrypto/CommonCrypto.h>
-#import "salsa20.h"
-#import "chacha20.h"
-#import "argon2.h"
-#import "twofish.h"
-#import "aeskdf.h"
+#import <KeePassiumLib/salsa20.h>
+#import <KeePassiumLib/chacha20.h>
+#import <KeePassiumLib/argon2.h>
+#import <KeePassiumLib/twofish.h>
+#import <KeePassiumLib/aeskdf.h>
 

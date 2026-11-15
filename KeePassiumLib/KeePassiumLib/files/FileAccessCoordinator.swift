@@ -12,7 +12,7 @@ protocol FileAccessCoordinator {
     func coordinate(
         with intents: [NSFileAccessIntent],
         queue: OperationQueue,
-        byAccessor accessor: @escaping (Error?) -> Void
+        byAccessor accessor: @escaping @Sendable (Error?) -> Void
     )
     func cancel()
 }
@@ -21,7 +21,7 @@ class PassthroughFileAccessCoordinator: FileAccessCoordinator {
     func coordinate(
         with intents: [NSFileAccessIntent],
         queue: OperationQueue,
-        byAccessor accessor: @escaping (Error?) -> Void
+        byAccessor accessor: @escaping @Sendable (Error?) -> Void
     ) {
         queue.addOperation {
             accessor(nil)

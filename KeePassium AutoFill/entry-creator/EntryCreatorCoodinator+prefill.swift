@@ -97,6 +97,8 @@ extension EntryCreatorCoordinator {
                 return URL(string: "https://" + serviceID.identifier)
             case .URL:
                 return URL(string: serviceID.identifier)
+            case .app:
+                return URL(string: "app://" + serviceID.identifier)
             @unknown default:
                 assertionFailure("Unexpected service identifier type: \(serviceID.type)")
                 return nil

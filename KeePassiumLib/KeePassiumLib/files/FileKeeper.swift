@@ -6,8 +6,8 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
-import UIKit
 import OSLog
+import UIKit
 
 public enum FileKeeperError: LocalizedError {
     case openError(reason: String)

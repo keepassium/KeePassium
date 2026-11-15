@@ -32,6 +32,8 @@ struct AutoFillSearchContext {
         switch firstServiceIdentifier.type {
         case .domain:
             return URL(string: "https://\(firstServiceIdentifier.identifier)")
+        case .app:
+            return URL(string: "app://\(firstServiceIdentifier.identifier)")
         case .URL:
             guard let url = URL(string: firstServiceIdentifier.identifier),
                   var urlComponents = URLComponents(url: url, resolvingAgainstBaseURL: false)

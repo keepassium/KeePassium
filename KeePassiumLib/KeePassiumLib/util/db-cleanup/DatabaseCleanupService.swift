@@ -734,7 +734,7 @@ extension PlanBuilder {
     }
 }
 
-fileprivate struct RemovalReasons<Item> {
+private struct RemovalReasons<Item> {
     private(set) var storage: [ObjectIdentifier: DatabaseCleanupService.Category] = [:]
 
     subscript(_ item: Item) -> DatabaseCleanupService.Category? {

@@ -109,7 +109,7 @@ class FilePickerCoordinator: BaseCoordinator, FilePickerVC.Delegate {
         case .backupFilesVisible:
             refresh(animated: false, reloadInfo: true)
         case .filesSortOrder:
-            fallthrough
+            return
         default:
             return
         }

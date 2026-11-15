@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		75060C592B8CEADF006C7B50 /* MacUtils.bundle in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 75060C552B8CEA84006C7B50 /* MacUtils.bundle */; platformFilter = maccatalyst; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		75060C5C2B8CEB33006C7B50 /* MacUtils.bundle in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 75060C552B8CEA84006C7B50 /* MacUtils.bundle */; platformFilter = maccatalyst; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		75060C5F2B8CEB3E006C7B50 /* MacUtils.bundle in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 75060C552B8CEA84006C7B50 /* MacUtils.bundle */; platformFilter = maccatalyst; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		75060C592B8CEADF006C7B50 /* MacUtils.bundle in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75060C552B8CEA84006C7B50 /* MacUtils.bundle */; platformFilter = maccatalyst; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		75060C5C2B8CEB33006C7B50 /* MacUtils.bundle in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75060C552B8CEA84006C7B50 /* MacUtils.bundle */; platformFilter = maccatalyst; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		75060C5F2B8CEB3E006C7B50 /* MacUtils.bundle in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75060C552B8CEA84006C7B50 /* MacUtils.bundle */; platformFilter = maccatalyst; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		750CFBC821BA9ACD00E62B09 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7550D231215D758800360E0C /* AuthenticationServices.framework */; };
-		750CFBD321BA9ACD00E62B09 /* KeePassium AutoFill.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 750CFBC721BA9ACD00E62B09 /* KeePassium AutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		750CFBD321BA9ACD00E62B09 /* KeePassium AutoFill.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 750CFBC721BA9ACD00E62B09 /* KeePassium AutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		750CFBD721BA9B6200E62B09 /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; };
 		751146E6233F9E2900443BCD /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 751146E5233F9E2900443BCD /* KeePassiumLib.framework */; };
 		7521EAD82E8D55B700016FB8 /* WhatsNewKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7521EAD72E8D55B700016FB8 /* WhatsNewKit */; };
@@ -21,7 +21,7 @@
 		756D946D2BA2F27D0084BDF5 /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = 756D946C2BA2F27D0084BDF5 /* YubiKit */; settings = {ATTRIBUTES = (Weak, ); }; };
 		756D946F2BA2F29F0084BDF5 /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = 756D946E2BA2F29F0084BDF5 /* YubiKit */; };
 		757687DE21940CEB00305F97 /* KeePassiumLib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		75966332303758B900393938 /* KPM Pro AutoFill Confirmation.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 75966330303757C200393938 /* KPM Pro AutoFill Confirmation.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		75966332303758B900393938 /* KPM Pro AutoFill Confirmation.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75966330303757C200393938 /* KPM Pro AutoFill Confirmation.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7598963F2341590300DF39AA /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; };
 		759896402341590300DF39AA /* KeePassiumLib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		75A26778228F4E820097C693 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75A26777228F4E820097C693 /* StoreKit.framework */; };
@@ -49,9 +49,9 @@
 		75D2191629C2215600D6F327 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D2190029C2207D00D6F327 /* libsqlite3.tbd */; };
 		75D2192F29C4C24800D6F327 /* MSAL in Frameworks */ = {isa = PBXBuildFile; productRef = 75D2192E29C4C24800D6F327 /* MSAL */; };
 		75D7DFAA233E5E310029AD87 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7550D231215D758800360E0C /* AuthenticationServices.framework */; };
-		75D7DFC7233E5E8C0029AD87 /* KeePassium Pro AutoFill.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 75D7DFBE233E5E310029AD87 /* KeePassium Pro AutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		75D7DFC7233E5E8C0029AD87 /* KeePassium Pro AutoFill.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75D7DFBE233E5E310029AD87 /* KeePassium Pro AutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		75FEC2232175292C0034334B /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; };
-		F3256CC52EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F3256CAD2EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F3256CC52EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F3256CAD2EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F331EF282A8509860084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF272A8509860084473D /* Zxcvbn */; };
 		F331EF2A2A8509A10084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF292A8509A10084473D /* Zxcvbn */; };
 		F331EF2C2A8509AC0084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF2B2A8509AC0084473D /* Zxcvbn */; };
@@ -122,17 +122,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		7550D241215D758800360E0C /* Embed App Extensions */ = {
+		7550D241215D758800360E0C /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				75060C592B8CEADF006C7B50 /* MacUtils.bundle in Embed App Extensions */,
-				750CFBD321BA9ACD00E62B09 /* KeePassium AutoFill.appex in Embed App Extensions */,
-				F3256CC52EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex in Embed App Extensions */,
+				75060C592B8CEADF006C7B50 /* MacUtils.bundle in Embed Foundation Extensions */,
+				750CFBD321BA9ACD00E62B09 /* KeePassium AutoFill.appex in Embed Foundation Extensions */,
+				F3256CC52EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex in Embed Foundation Extensions */,
 			);
-			name = "Embed App Extensions";
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		757687DC21940CE800305F97 /* Embed Frameworks */ = {
@@ -157,28 +157,28 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		75B38C79233E5B7C006BDEFC /* Embed App Extensions */ = {
+		75B38C79233E5B7C006BDEFC /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				75060C5C2B8CEB33006C7B50 /* MacUtils.bundle in Embed App Extensions */,
-				75966332303758B900393938 /* KPM Pro AutoFill Confirmation.appex in Embed App Extensions */,
-				75D7DFC7233E5E8C0029AD87 /* KeePassium Pro AutoFill.appex in Embed App Extensions */,
+				75060C5C2B8CEB33006C7B50 /* MacUtils.bundle in Embed Foundation Extensions */,
+				75966332303758B900393938 /* KPM Pro AutoFill Confirmation.appex in Embed Foundation Extensions */,
+				75D7DFC7233E5E8C0029AD87 /* KeePassium Pro AutoFill.appex in Embed Foundation Extensions */,
 			);
-			name = "Embed App Extensions";
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		75D076D028B639D200F02E39 /* Embed App Extensions */ = {
+		75D076D028B639D200F02E39 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				75060C5F2B8CEB3E006C7B50 /* MacUtils.bundle in Embed App Extensions */,
+				75060C5F2B8CEB3E006C7B50 /* MacUtils.bundle in Embed Foundation Extensions */,
 			);
-			name = "Embed App Extensions";
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		75D076D228B639D200F02E39 /* Embed Frameworks */ = {
@@ -986,7 +986,7 @@
 				754BF0782082A6BD00E3A292 /* Frameworks */,
 				754BF0792082A6BD00E3A292 /* Resources */,
 				757687DC21940CE800305F97 /* Embed Frameworks */,
-				7550D241215D758800360E0C /* Embed App Extensions */,
+				7550D241215D758800360E0C /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
@@ -1035,7 +1035,7 @@
 				75B38BF2233E5B7C006BDEFC /* Sources */,
 				75B38C4B233E5B7C006BDEFC /* Frameworks */,
 				75B38C50233E5B7C006BDEFC /* Resources */,
-				75B38C79233E5B7C006BDEFC /* Embed App Extensions */,
+				75B38C79233E5B7C006BDEFC /* Embed Foundation Extensions */,
 				759896412341590300DF39AA /* Embed Frameworks */,
 			);
 			buildRules = (
@@ -1066,7 +1066,7 @@
 				75D075B028B639D200F02E39 /* Sources */,
 				75D0766B28B639D200F02E39 /* Frameworks */,
 				75D0767128B639D200F02E39 /* Resources */,
-				75D076D028B639D200F02E39 /* Embed App Extensions */,
+				75D076D028B639D200F02E39 /* Embed Foundation Extensions */,
 				75D076D228B639D200F02E39 /* Embed Frameworks */,
 			);
 			buildRules = (
@@ -1164,8 +1164,9 @@
 		754BF0732082A6BD00E3A292 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 1640;
-				LastUpgradeCheck = 1250;
+				LastUpgradeCheck = 2700;
 				ORGANIZATIONNAME = "Andrei Popleteev";
 				TargetAttributes = {
 					75060C542B8CEA84006C7B50 = {
@@ -1494,12 +1495,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 84W4PHXS24;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025 KeePassium Labs. All rights reserved.";
 				INFOPLIST_KEY_NSPrincipalClass = "";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.keepassium.MacUtils;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1520,12 +1522,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 84W4PHXS24;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025 KeePassium Labs. All rights reserved.";
 				INFOPLIST_KEY_NSPrincipalClass = "";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.keepassium.MacUtils;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1666,6 +1669,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = "";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -1730,6 +1734,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -2002,7 +2007,6 @@
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.keepassium.intune;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRIP_SWIFT_SYMBOLS = NO;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG MAIN_APP PREPAID_VERSION INTUNE";
 				SWIFT_OBJC_BRIDGING_HEADER = "KeePassium-Bridging-Header.h";
@@ -2040,7 +2044,6 @@
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.keepassium.intune;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRIP_SWIFT_SYMBOLS = NO;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "MAIN_APP PREPAID_VERSION INTUNE";
 				SWIFT_OBJC_BRIDGING_HEADER = "KeePassium-Bridging-Header.h";

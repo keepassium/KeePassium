@@ -186,7 +186,7 @@ public final class NetworkCredential: Codable {
         case .anonymous(let allowUntrustedCertificate):
             try container.encode(StoredType.anonymous, forKey: .type)
             try container.encode(allowUntrustedCertificate, forKey: .allowUntrustedCertificate)
-        case .usernamePassword(let username, let password, let allowUntrustedCertificate):
+        case let .usernamePassword(username, password, allowUntrustedCertificate):
             try container.encode(StoredType.usernamePassword, forKey: .type)
             try container.encode(username, forKey: .username)
             try container.encode(password, forKey: .password)

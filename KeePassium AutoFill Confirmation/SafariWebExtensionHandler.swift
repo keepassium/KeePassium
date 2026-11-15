@@ -6,8 +6,8 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact us.
 
-import SafariServices
 import os.log
+import SafariServices
 
 final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 

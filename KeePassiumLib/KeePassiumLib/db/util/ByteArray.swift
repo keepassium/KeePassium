@@ -406,7 +406,7 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
 
     deinit {
         erase()
-        bytes.withUnsafeBufferPointer { ptr in
+        _ = bytes.withUnsafeBufferPointer { ptr in
             munlock(ptr.baseAddress, ptr.count)
         }
     }

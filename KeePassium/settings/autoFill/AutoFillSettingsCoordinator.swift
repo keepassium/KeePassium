@@ -6,8 +6,8 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
-import KeePassiumLib
 import AuthenticationServices
+import KeePassiumLib
 
 final class AutoFillSettingsCoordinator: BaseCoordinator {
     private let autoFillSettingsVC: AutoFillSettingsVC

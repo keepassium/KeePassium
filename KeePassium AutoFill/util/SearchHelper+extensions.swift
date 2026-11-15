@@ -28,6 +28,9 @@ extension SearchHelper {
                 case .domain:
                     let partialResults = performSearch(in: database, domain: si.identifier)
                     relevantEntries.append(contentsOf: partialResults)
+                case .app:
+                    let partialResults = performSearch(in: database, url: "app://" + si.identifier)
+                    relevantEntries.append(contentsOf: partialResults)
                 case .URL:
                     let partialResults = performSearch(in: database, url: si.identifier)
                     relevantEntries.append(contentsOf: partialResults)
