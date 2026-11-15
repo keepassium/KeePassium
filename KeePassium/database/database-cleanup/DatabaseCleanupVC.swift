@@ -450,8 +450,8 @@ final class DatabaseCleanupVC: BaseListViewController<DatabaseCleanupVC.Section,
         )
     }
 
-    private func makeReviewConfig() -> PillButtonCell.Config {
-        return PillButtonCell.Config(
+    private func makeReviewConfig() -> ButtonCell.Config {
+        return ButtonCell.Config(
             title: LString.databaseCleanupReviewChanges,
             isEnabled: (report?.selectedByteCount ?? 0) > 0,
             handler: { [weak self] in

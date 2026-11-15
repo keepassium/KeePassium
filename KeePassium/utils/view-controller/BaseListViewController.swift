@@ -21,7 +21,7 @@ class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
     internal var _basicCellRegistration: UICollectionView.CellRegistration<BasicCell, BasicCell.Config>!
     internal var _toggleCellRegistration: UICollectionView.CellRegistration<ToggleCell, ToggleCell.Config>!
     internal var _pickerCellRegistration: UICollectionView.CellRegistration<PickerCell, PickerCell.Config>!
-    internal var _buttonCellRegistration: UICollectionView.CellRegistration<PillButtonCell, PillButtonCell.Config>!
+    internal var _buttonCellRegistration: UICollectionView.CellRegistration<ButtonCell, ButtonCell.Config>!
 
     init() {
         super.init(nibName: nil, bundle: nil)
@@ -73,7 +73,7 @@ class BaseListViewController<Section: ListSection, Item: ListItemProtocol>:
         _basicCellRegistration = BasicCell.makeRegistration()
         _toggleCellRegistration = ToggleCell.makeRegistration()
         _pickerCellRegistration = PickerCell.makeRegistration()
-        _buttonCellRegistration = PillButtonCell.makeRegistration()
+        _buttonCellRegistration = ButtonCell.makeRegistration()
 
         _dataSource = DataSource(collectionView: _collectionView) { [weak self] cv, indexPath, item in
             self?._dequeueCell(for: item, at: indexPath, in: cv)

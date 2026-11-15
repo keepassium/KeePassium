@@ -16,6 +16,10 @@ extension UIView {
         }
         set {
             layer.borderColor = newValue?.cgColor
+
+            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _) in
+                self.layer.borderColor = newValue?.cgColor
+            }
         }
     }
 
@@ -74,5 +78,9 @@ extension UIView {
             return
         }
         self.isHidden = !visible
+    }
+
+    func setHiddenIfNecessary(_ hidden: Bool) {
+        setVisible(!hidden)
     }
 }

@@ -110,7 +110,7 @@ final class WebDAVConnectionSetupVC: UITableViewController {
         tableView.register(
             ProtectedTextFieldCell.classForCoder(),
             forCellReuseIdentifier: CellID.protectedTextFieldCell)
-        tableView.register(ButtonCell.classForCoder(), forCellReuseIdentifier: CellID.buttonCell)
+        tableView.register(ButtonTableCell.classForCoder(), forCellReuseIdentifier: CellID.buttonCell)
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: CellID.fullUrlCell)
         tableView.alwaysBounceVertical = false
 
@@ -318,7 +318,7 @@ extension WebDAVConnectionSetupVC {
             configureFullURLCell(cell)
 
         case .help:
-            configureHelpButtonCell(cell as! ButtonCell)
+            configureHelpButtonCell(cell as! ButtonTableCell)
         }
     }
 
@@ -388,7 +388,7 @@ extension WebDAVConnectionSetupVC {
         cell.selectionStyle = .none
     }
 
-    private func configureHelpButtonCell(_ cell: ButtonCell) {
+    private func configureHelpButtonCell(_ cell: ButtonTableCell) {
         var config = cell.button.configuration ?? UIButton.Configuration.plain()
         config.title = self.config.helpButtonTitle
         config.baseForegroundColor = .actionTint

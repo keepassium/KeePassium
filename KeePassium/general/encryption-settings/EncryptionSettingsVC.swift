@@ -182,7 +182,7 @@ final class EncryptionSettingsVC: UITableViewController {
             UINib(nibName: ParameterValueCell.reuseIdentifier, bundle: nil),
             forCellReuseIdentifier: CellID.parameterValueCell)
         tableView.register(
-            ButtonCell.classForCoder(),
+            ButtonTableCell.classForCoder(),
             forCellReuseIdentifier: CellID.buttonCell)
     }
 
@@ -243,7 +243,7 @@ final class EncryptionSettingsVC: UITableViewController {
             let cell = tableView.dequeueReusableCell(
                 withIdentifier: CellID.buttonCell,
                 for: indexPath)
-                as! ButtonCell
+                as! ButtonTableCell
             let isDefaultSettings = (settings == EncryptionSettings.defaultSettings())
             cell.button.isEnabled = !isDefaultSettings
             cell.button.configuration?.title = LString.encryptionSettingsReset

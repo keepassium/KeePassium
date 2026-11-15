@@ -10,6 +10,20 @@ import UIKit
 
 extension UILabel {
 
+    convenience init(
+        _ text: String? = nil,
+        textStyle: UIFont.TextStyle,
+        color: UIColor = .label,
+        numberOfLines: Int = 0
+    ) {
+        self.init()
+        self.text = text
+        font = .preferredFont(forTextStyle: textStyle)
+        adjustsFontForContentSizeCategory = true
+        self.textColor = color
+        self.numberOfLines = numberOfLines
+    }
+
     public func setText(_ text: String?, strikethrough: Bool) {
         if let text, strikethrough {
             let attributedText = NSAttributedString(

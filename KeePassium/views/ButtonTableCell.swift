@@ -8,7 +8,7 @@
 
 import UIKit
 
-final class ButtonCell: UITableViewCell {
+final class ButtonTableCell: UITableViewCell {
     var button: UIButton!
     var buttonPressHandler: ((UIButton) -> Void)?
 

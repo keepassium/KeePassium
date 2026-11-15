@@ -11,7 +11,7 @@ import UIKit
 enum SettingsItem: Hashable, ListItemProtocol {
     case basic(_ config: BasicCell.Config)
     case toggle(_ config: ToggleCell.Config)
-    case button(_ config: PillButtonCell.Config)
+    case button(_ config: ButtonCell.Config)
     case picker(_ config: PickerCell.Config)
     case textScale(_ config: TextScaleCell.Config)
 

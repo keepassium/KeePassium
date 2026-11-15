@@ -19,7 +19,6 @@ struct PricingPlanCondition {
         case allPremiumFeatures
         case upcomingPremiumFeatures
         case currentPremiumFeatures
-        case perpetualFallback
         case familySharing
     }
 
@@ -42,17 +41,15 @@ struct PricingPlanCondition {
         case .communitySupport:
             return LString.planConditionCommunitySupport
         case .emailSupport:
-            return LString.planConditionEmailSupport
+            return LString.planConditionSupportViaEmail
         case .oneYearEmailSupport:
             return LString.planConditionOneYearEmailSupport
         case .allPremiumFeatures:
-            return LString.planConditionAllPremiumFeatures
+            return LString.premiumAllPremiumFeatures
         case .upcomingPremiumFeatures:
             return LString.planConditionUpcomingPremiumFeatures
         case .currentPremiumFeatures:
             return LString.planConditionCurrentPremiumFeatures
-        case .perpetualFallback:
-            return LString.planConditionSubscriptionAsPurchase
         case .familySharing:
             return LString.planConditionFamilySharing
         }
@@ -99,6 +96,16 @@ struct PricingPlanBenefit {
         title: LString.premiumBenefitCreativeAutoFillTitle,
         description: LString.premiumBenefitCreativeAutoFillDescription
     )
+
+    static let all: [PricingPlanBenefit] = [
+        .multipleDatabases,
+        .hardwareKeyChallengeResponse,
+        .businessClouds,
+        .creativeAutoFill,
+        .quickAutoFill,
+        .passwordAudit,
+        .linkedDatabases,
+    ]
 }
 
 class PricingPlanFactory {
@@ -131,12 +138,21 @@ class PricingPlanFactory {
         case .donationSmall,
              .donationMedium,
              .donationLarge:
+            assertionFailure()
             return nil
         }
     }
 }
 
 class PricingPlan {
+    enum Kind {
+        case subscription
+        case versionPurchase
+        case forever
+    }
+
+    fileprivate(set) var product: Product?
+    fileprivate(set) var planKind: Kind?
     fileprivate(set) var title: String
     fileprivate(set) var isFree: Bool
 
@@ -149,67 +165,43 @@ class PricingPlan {
     fileprivate(set) var ctaSubtitle: String?
 
     fileprivate(set) var conditions: [PricingPlanCondition]
-    fileprivate(set) var benefits: [PricingPlanBenefit]
     fileprivate(set) var smallPrint: String?
 
-    init() {
-        self.title = ""
-        self.isFree = true
+    init(_ product: Product? = nil) {
+        self.product = product
+        self.planKind = Self.inferPlanKind(from: product)
+        self.title = product?.displayName ?? ""
+        self.isFree = product.map { $0.price == 0 } ?? true
         self.isDefault = false
-        self.price = 0
-        self.localizedPrice = ""
+        self.price = product?.price ?? 0
+        self.localizedPrice = product?.displayPrice ?? ""
         self.localizedPriceWithPeriod = nil
         self.callToAction = LString.premiumCallToActionUpgradeNow
         self.ctaSubtitle = nil
         self.conditions = []
-        self.benefits = []
         self.smallPrint = nil
     }
-}
 
-class FreePricingPlan: PricingPlan {
-    override init() {
-        super.init()
-        self.title = LString.premiumFreePlanTitle
-        self.isFree = true
-        self.localizedPrice = LString.premiumFreePlanPrice
-        self.localizedPriceWithPeriod = nil
-        self.callToAction = LString.premiumCallToActionFree
-        self.conditions = [
-            PricingPlanCondition(kind: .updatesAndFixes, isIncluded: true),
-            PricingPlanCondition(kind: .freemiumReminders, isIncluded: true),
-            PricingPlanCondition(kind: .communitySupport, isIncluded: true),
-            PricingPlanCondition(kind: .emailSupport, isIncluded: false),
-            PricingPlanCondition(kind: .allPremiumFeatures, isIncluded: false),
-        ]
-        self.benefits = [
-            PricingPlanBenefit.multipleDatabases,
-            PricingPlanBenefit.hardwareKeyChallengeResponse,
-            PricingPlanBenefit.businessClouds,
-            PricingPlanBenefit.creativeAutoFill,
-            PricingPlanBenefit.quickAutoFill,
-            PricingPlanBenefit.passwordAudit,
-            PricingPlanBenefit.linkedDatabases,
-        ]
-        self.smallPrint = nil
-    }
-}
-
-class RealPricingPlan: PricingPlan {
-    fileprivate(set) var product: Product
-
-    init(_ product: Product) {
-        self.product = product
-        super.init()
-        self.title = product.displayName
-        self.isFree = (product.price == 0)
-        self.price = product.price
-        self.localizedPrice = product.displayPrice
-        self.localizedPriceWithPeriod = nil
+    private static func inferPlanKind(from product: Product?) -> Kind? {
+        guard let product,
+              let iapProduct = InAppProduct(rawValue: product.id),
+              iapProduct.kind == .premium
+        else {
+            return nil
+        }
+        if iapProduct.isSubscription {
+            return .subscription
+        }
+        if iapProduct.isVersionPurchase {
+            return .versionPurchase
+        }
+        return .forever
     }
 
     fileprivate func maybeOfferTrial() {
-        guard PremiumManager.shared.isTrialAvailable else {
+        guard let product,
+              PremiumManager.shared.isTrialAvailable
+        else {
             return
         }
         guard let localizedTrialDuration = product.localizedTrialDuration else {
@@ -227,10 +219,9 @@ class RealPricingPlan: PricingPlan {
     }
 }
 
-class PricingPlanPremiumMonthly: RealPricingPlan {
-    override init(_ product: Product) {
+class PricingPlanPremiumMonthly: PricingPlan {
+    init(_ product: Product) {
         super.init(product)
-
         self.localizedPriceWithPeriod =
             String.localizedStringWithFormat(LString.priceTemplateMonthly, localizedPrice)
         self.callToAction = LString.premiumCallToActionUpgradeNow
@@ -238,29 +229,20 @@ class PricingPlanPremiumMonthly: RealPricingPlan {
         self.conditions = [
             PricingPlanCondition(kind: .allPremiumFeatures, isIncluded: true),
             PricingPlanCondition(kind: .updatesAndFixes, isIncluded: true),
-            PricingPlanCondition(kind: .perpetualFallback, isIncluded: true, infoURL: URL.AppHelp.perpetualFallback),
             PricingPlanCondition(kind: .emailSupport, isIncluded: true),
             PricingPlanCondition(kind: .familySharing, isIncluded: true, infoURL: URL.AppHelp.familySharing),
-        ]
-        self.benefits = [
-            PricingPlanBenefit.multipleDatabases,
-            PricingPlanBenefit.hardwareKeyChallengeResponse,
-            PricingPlanBenefit.businessClouds,
-            PricingPlanBenefit.creativeAutoFill,
-            PricingPlanBenefit.quickAutoFill,
-            PricingPlanBenefit.passwordAudit,
-            PricingPlanBenefit.linkedDatabases,
         ]
         self.smallPrint = LString.subscriptionConditions
         self.maybeOfferTrial()
     }
 }
 
-class PricingPlanPremiumYearly: RealPricingPlan {
-    override init(_ product: Product) {
+class PricingPlanPremiumYearly: PricingPlan {
+    init(_ product: Product) {
         super.init(product)
 
         isDefault = true
+        self.planKind = .subscription
         self.localizedPriceWithPeriod =
             String.localizedStringWithFormat(LString.priceTemplateYearly, localizedPrice)
         self.callToAction = LString.premiumCallToActionUpgradeNow
@@ -268,31 +250,20 @@ class PricingPlanPremiumYearly: RealPricingPlan {
         self.conditions = [
             PricingPlanCondition(kind: .allPremiumFeatures, isIncluded: true),
             PricingPlanCondition(kind: .updatesAndFixes, isIncluded: true),
-            PricingPlanCondition(kind: .perpetualFallback, isIncluded: true, infoURL: URL.AppHelp.perpetualFallback),
             PricingPlanCondition(kind: .emailSupport, isIncluded: true),
             PricingPlanCondition(kind: .familySharing, isIncluded: true, infoURL: URL.AppHelp.familySharing),
-        ]
-        self.benefits = [
-            PricingPlanBenefit.multipleDatabases,
-            PricingPlanBenefit.hardwareKeyChallengeResponse,
-            PricingPlanBenefit.businessClouds,
-            PricingPlanBenefit.creativeAutoFill,
-            PricingPlanBenefit.quickAutoFill,
-            PricingPlanBenefit.passwordAudit,
-            PricingPlanBenefit.linkedDatabases,
         ]
         self.smallPrint = LString.subscriptionConditions
         self.maybeOfferTrial()
     }
 }
 
-class PricingPlanVersionPurchase: RealPricingPlan {
-    override init(_ product: Product) {
+class PricingPlanVersionPurchase: PricingPlan {
+    init(_ product: Product) {
         super.init(product)
-
         self.localizedPriceWithPeriod = localizedPrice
         self.callToAction = LString.premiumCallToActionBuyNow
-        self.ctaSubtitle = LString.planConditionFullPriceUpgrade
+        self.ctaSubtitle = nil
         self.conditions = [
             PricingPlanCondition(kind: .currentPremiumFeatures, isIncluded: true),
             PricingPlanCondition(kind: .updatesAndFixes, isIncluded: true),
@@ -300,23 +271,13 @@ class PricingPlanVersionPurchase: RealPricingPlan {
             PricingPlanCondition(kind: .upcomingPremiumFeatures, isIncluded: false),
             PricingPlanCondition(kind: .familySharing, isIncluded: false, infoURL: URL.AppHelp.familySharing),
         ]
-        self.benefits = [
-            PricingPlanBenefit.multipleDatabases,
-            PricingPlanBenefit.hardwareKeyChallengeResponse,
-            PricingPlanBenefit.businessClouds,
-            PricingPlanBenefit.creativeAutoFill,
-            PricingPlanBenefit.quickAutoFill,
-            PricingPlanBenefit.passwordAudit,
-            PricingPlanBenefit.linkedDatabases,
-        ]
         self.smallPrint = nil
     }
 }
 
-class PricingPlanPremiumForever: RealPricingPlan {
-    override init(_ product: Product) {
+class PricingPlanPremiumForever: PricingPlan {
+    init(_ product: Product) {
         super.init(product)
-
         self.localizedPriceWithPeriod = localizedPrice
         self.callToAction = LString.premiumCallToActionBuyNow
         self.ctaSubtitle = nil
@@ -326,15 +287,6 @@ class PricingPlanPremiumForever: RealPricingPlan {
             PricingPlanCondition(kind: .updatesAndFixes, isIncluded: true),
             PricingPlanCondition(kind: .emailSupport, isIncluded: true),
             PricingPlanCondition(kind: .familySharing, isIncluded: false, infoURL: URL.AppHelp.familySharing),
-        ]
-        self.benefits = [
-            PricingPlanBenefit.multipleDatabases,
-            PricingPlanBenefit.hardwareKeyChallengeResponse,
-            PricingPlanBenefit.businessClouds,
-            PricingPlanBenefit.creativeAutoFill,
-            PricingPlanBenefit.quickAutoFill,
-            PricingPlanBenefit.passwordAudit,
-            PricingPlanBenefit.linkedDatabases,
         ]
         self.smallPrint = nil
     }

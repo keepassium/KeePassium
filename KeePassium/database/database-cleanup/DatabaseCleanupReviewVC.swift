@@ -190,8 +190,8 @@ final class DatabaseCleanupReviewVC:
         _dataSource.apply(snapshot, animatingDifferences: false)
     }
 
-    private func makeConfirmButtonConfig() -> PillButtonCell.Config {
-        return PillButtonCell.Config(
+    private func makeConfirmButtonConfig() -> ButtonCell.Config {
+        return ButtonCell.Config(
             title: LString.databaseCleanupConfirm,
             role: .destructive,
             isEnabled: isConfirmButtonEnabled,
