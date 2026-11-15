@@ -137,9 +137,8 @@ extension MainCoordinator {
     }
 
     private func showPasscodeRequest() {
-        let passcodeInputVC = PasscodeInputVC.instantiateFromStoryboard()
+        let passcodeInputVC = PasscodeInputVC(mode: .verification)
         passcodeInputVC.delegate = self
-        passcodeInputVC.mode = .verification
         passcodeInputVC.isCancelAllowed = false
         passcodeInputVC.isBiometricsAllowed = _canUseBiometrics()
 

@@ -39,9 +39,8 @@ extension AutoFillCoordinator: WatchdogDelegate {
             return
         }
 
-        let passcodeInputVC = PasscodeInputVC.instantiateFromStoryboard()
+        let passcodeInputVC = PasscodeInputVC(mode: .verification)
         passcodeInputVC.delegate = self
-        passcodeInputVC.mode = .verification
         passcodeInputVC.isCancelAllowed = true
         passcodeInputVC.isBiometricsAllowed = shouldUseBiometrics
         passcodeInputVC.modalTransitionStyle = .crossDissolve

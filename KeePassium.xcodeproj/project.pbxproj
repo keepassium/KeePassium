@@ -243,7 +243,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"/Localized/general/file-info/FileInfoVC.storyboard",
-				/Localized/general/PasscodeInputVC.storyboard,
 				"app-icon-emm.icon",
 				"app-icon-pro.icon",
 				"app-icon.icon",
@@ -462,7 +461,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"/Localized/general/file-info/FileInfoVC.storyboard",
-				/Localized/general/PasscodeInputVC.storyboard,
 				"app-icon-emm.icon",
 				"app-icon-pro.icon",
 				"app-icon.icon",

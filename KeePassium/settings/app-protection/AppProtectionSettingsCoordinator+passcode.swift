@@ -11,9 +11,8 @@ import KeePassiumLib
 extension AppProtectionSettingsCoordinator {
 
     internal func _showChangePasscode(isInitialSetup: Bool) {
-        let passcodeInputVC = PasscodeInputVC.instantiateFromStoryboard()
+        let passcodeInputVC = PasscodeInputVC(mode: isInitialSetup ? .setup : .change)
         passcodeInputVC.delegate = self
-        passcodeInputVC.mode = isInitialSetup ? .setup : .change
         passcodeInputVC.modalPresentationStyle = .formSheet
         passcodeInputVC.isCancelAllowed = true
         _appProtectionSettingsVC.present(passcodeInputVC, animated: true, completion: nil)

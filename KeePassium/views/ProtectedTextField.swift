@@ -13,6 +13,7 @@ class ProtectedTextField: ValidatingTextField {
     private let verticalInsets = CGFloat(2.0)
     private let unhideImage = UIImage.symbol(.eye)!
     private let hideImage = UIImage.symbol(.eyeFill)!
+    private let toggleSymbolConfig = UIImage.SymbolConfiguration(textStyle: .body, scale: .medium)
 
     public var onSecureTextEntryChanged: ((_ isSecureTextEntry: Bool) -> Void)?
 
@@ -67,7 +68,7 @@ class ProtectedTextField: ValidatingTextField {
         buttonConfig.background.backgroundColor = .clear
         buttonConfig.background.backgroundColorTransformer = nil
         buttonConfig.imagePlacement = .all
-        buttonConfig.preferredSymbolConfigurationForImage = .init(textStyle: .body, scale: .medium)
+        buttonConfig.preferredSymbolConfigurationForImage = toggleSymbolConfig
         toggleButton = UIButton(configuration: buttonConfig)
         toggleButton.configurationUpdateHandler = { [self] button in
             if button.state.contains(.selected) {
@@ -115,11 +116,13 @@ class ProtectedTextField: ValidatingTextField {
     }
 
     override func rightViewRect(forBounds bounds: CGRect) -> CGRect {
+        let imageConfig = toggleSymbolConfig.withTraitCollection(traitCollection)
+        let imageSize = hideImage.withConfiguration(imageConfig).size
         return CGRect(
-            x: bounds.maxX - hideImage.size.width - 2 * horizontalInsets,
-            y: bounds.midY - hideImage.size.height / 2 - verticalInsets,
-            width: hideImage.size.width + 2 * horizontalInsets,
-            height: hideImage.size.height + 2 * verticalInsets)
+            x: bounds.maxX - imageSize.width - 2 * horizontalInsets,
+            y: bounds.midY - imageSize.height / 2 - verticalInsets,
+            width: imageSize.width + 2 * horizontalInsets,
+            height: imageSize.height + 2 * verticalInsets)
     }
 
     @objc

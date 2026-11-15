@@ -20,8 +20,7 @@ extension MainCoordinator {
     }
 
     private func _showAppPasscodeSetup() {
-        let passcodeVC = PasscodeInputVC.instantiateFromStoryboard()
-        passcodeVC.mode = .setup
+        let passcodeVC = PasscodeInputVC(mode: .setup)
         passcodeVC.isCancelAllowed = false
         passcodeVC.delegate = self
         _presenterForModals.present(passcodeVC, animated: true)
