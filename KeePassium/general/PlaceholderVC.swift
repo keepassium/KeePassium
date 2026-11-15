@@ -11,11 +11,29 @@ import UIKit
 class PlaceholderVC: UIViewController {
 
     static func make() -> UIViewController {
-        return PlaceholderVC.instantiateFromStoryboard()
+        return PlaceholderVC()
     }
 
     override var isPlaceholder: Bool {
         return true
+    }
+
+    override func loadView() {
+        let rootView = UIView()
+        rootView.backgroundColor = .systemGroupedBackground
+
+        let imageView = UIImageView(image: UIImage(asset: .placeholderLogo))
+        imageView.alpha = 0.8
+        imageView.contentMode = .center
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        rootView.addSubview(imageView)
+
+        NSLayoutConstraint.activate([
+            imageView.centerXAnchor.constraint(equalTo: rootView.safeAreaLayoutGuide.centerXAnchor),
+            imageView.centerYAnchor.constraint(equalTo: rootView.centerYAnchor)
+        ])
+
+        view = rootView
     }
 }
 

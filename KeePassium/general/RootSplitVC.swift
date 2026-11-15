@@ -20,7 +20,7 @@ class RootSplitVC: UISplitViewController {
     private weak var secondaryRouter: NavigationRouter?
 
     init() {
-        let placeholderVC = PlaceholderVC.instantiateFromStoryboard()
+        let placeholderVC = PlaceholderVC.make()
         placeholderRouter = NavigationRouter(RouterNavigationController(rootViewController: placeholderVC))
 
         super.init(style: .doubleColumn)

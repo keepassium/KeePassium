@@ -12,6 +12,7 @@ import LocalAuthentication.LAContext
 enum ImageAsset: String {
     case appCoverPattern = "app-cover-pattern"
     case backgroundPattern = "background-pattern"
+    case placeholderLogo = "placeholder-splash"
 
     case yubikeyMFIPhoneNew = "yubikey-mfi-phone-new"
     case yubikeyMFIPhone = "yubikey-mfi-phone"
