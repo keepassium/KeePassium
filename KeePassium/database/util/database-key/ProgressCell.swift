@@ -15,14 +15,22 @@ final class ProgressCell: UICollectionViewListCell {
 
         let minimumHeight: CGFloat
 
-        init(title: String, minimumHeight: CGFloat, progress: ProgressEx?) {
+        let successSymbol: SymbolName?
+
+        init(title: String, minimumHeight: CGFloat, progress: ProgressEx?, successSymbol: SymbolName? = nil) {
             self.minimumHeight = minimumHeight
             self.progress = progress
+            self.successSymbol = successSymbol
             super.init(title: title, isEnabled: true)
         }
     }
 
+    private static let successSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 32, weight: .light)
+
     private let progressOverlay = ProgressOverlay()
+    private let successView = UIStackView()
+    private let successSymbolView = UIImageView()
+    private let successTitleLabel = UILabel()
     private var minimumHeightConstraint: NSLayoutConstraint!
 
     override init(frame: CGRect) {
@@ -43,24 +51,96 @@ final class ProgressCell: UICollectionViewListCell {
             progressOverlay.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
             progressOverlay.bottomAnchor.constraint(equalTo: margins.bottomAnchor),
         ])
-
+        setupSuccessView()
     }
 
     required init?(coder: NSCoder) {
         fatalError("Not implemented")
     }
 
+    private func setupSuccessView() {
+        successTitleLabel.font = .preferredFont(forTextStyle: .body)
+        successTitleLabel.adjustsFontForContentSizeCategory = true
+        successTitleLabel.numberOfLines = 1
+
+        successView.addArrangedSubview(successSymbolView)
+        successView.addArrangedSubview(successTitleLabel)
+        successView.axis = .horizontal
+        successView.alignment = .center
+        successView.spacing = 8
+        successView.isHidden = true
+        successView.isAccessibilityElement = true
+        successView.accessibilityTraits.insert(.staticText)
+        successView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(successView)
+
+        let margins = contentView.layoutMarginsGuide
+        NSLayoutConstraint.activate([
+            successView.centerXAnchor.constraint(equalTo: margins.centerXAnchor),
+            successView.centerYAnchor.constraint(equalTo: margins.centerYAnchor),
+            successView.leadingAnchor.constraint(greaterThanOrEqualTo: margins.leadingAnchor),
+            successView.topAnchor.constraint(greaterThanOrEqualTo: margins.topAnchor),
+        ])
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        successSymbolView.removeAllSymbolEffects(animated: false)
+        successSymbolView.image = nil
+    }
+
     static func makeRegistration()
         -> UICollectionView.CellRegistration<ProgressCell, Config>
     {
         .init { cell, _, config in
-            cell.minimumHeightConstraint.constant = config.minimumHeight
-            cell.progressOverlay.title = config.title
-            if let progress = config.progress {
-                cell.update(with: progress)
-            } else {
-                cell.progressOverlay.isAnimating = true
-            }
+            cell.configure(with: config)
+        }
+    }
+
+    private func configure(with config: Config) {
+        minimumHeightConstraint.constant = config.minimumHeight
+        if let successSymbol = config.successSymbol {
+            showSuccess(title: config.title, symbol: successSymbol)
+            return
+        }
+
+        progressOverlay.isHidden = false
+        successView.isHidden = true
+        progressOverlay.title = config.title
+        if let progress = config.progress {
+            update(with: progress)
+        } else {
+            progressOverlay.isAnimating = true
+        }
+    }
+
+    private func showSuccess(title: String, symbol: SymbolName) {
+        let image = UIImage.symbol(symbol)?.applyingSymbolConfiguration(Self.successSymbolConfiguration)
+        let isNewImage = successSymbolView.image != image
+        successSymbolView.image = image
+        successTitleLabel.text = title
+        successView.accessibilityLabel = title
+
+        let wasShowingProgress = !progressOverlay.isHidden
+        let switchToSuccess = { [self] in
+            progressOverlay.isHidden = true
+            successView.isHidden = false
+        }
+        if wasShowingProgress && !UIAccessibility.isReduceMotionEnabled {
+            UIView.transition(
+                with: contentView,
+                duration: 0.3,
+                options: [.transitionCrossDissolve, .allowAnimatedContent],
+                animations: switchToSuccess
+            )
+        } else {
+            switchToSuccess()
+        }
+
+        if #available(iOS 27, *),
+           isNewImage
+        {
+            successSymbolView.addSymbolEffect(.bounce, options: .nonRepeating)
         }
     }
 

@@ -74,6 +74,7 @@ extension DatabaseSaving {
             self.fileExportHelper = nil
             self.savingProgressHost?.hideProgressView(animated: true)
             guard let newURL else {
+                self.didCancelSaving(databaseFile: databaseFile)
                 return
             }
             databaseFile.setData(databaseFile.data, updateHash: true)

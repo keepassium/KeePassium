@@ -226,24 +226,21 @@ extension DatabaseCreatorCoordinator: DatabaseCreatorVC.Delegate {
         instantiateDatabase(fileName: databaseCreatorVC.databaseFileName)
     }
 
-    func didPressPickKeyFile(in databaseCreatorVC: DatabaseCreatorVC, at popoverAnchor: PopoverAnchor) {
+    func didPressPickKeyFile(in databaseCreatorVC: DatabaseCreatorVC) {
         _router.dismissModals(animated: false, completion: { [weak self] in
-            self?.showKeyFilePicker(at: popoverAnchor)
+            self?.showKeyFilePicker()
         })
     }
 
-    func didPressPickHardwareKey(
-        in databaseCreatorVC: DatabaseCreatorVC,
-        at popoverAnchor: PopoverAnchor
-    ) {
+    func didPressPickHardwareKey(in databaseCreatorVC: DatabaseCreatorVC) {
         _router.dismissModals(animated: false, completion: { [weak self] in
-            self?.showHardwareKeyPicker(at: popoverAnchor)
+            self?.showHardwareKeyPicker()
         })
     }
 }
 
 extension DatabaseCreatorCoordinator: KeyFilePickerCoordinatorDelegate {
-    private func showKeyFilePicker(at popoverAnchor: PopoverAnchor) {
+    private func showKeyFilePicker() {
         let keyFilePickerCoordinator = KeyFilePickerCoordinator(router: _router)
         keyFilePickerCoordinator.delegate = self
         keyFilePickerCoordinator.start()
@@ -367,7 +364,7 @@ extension DatabaseCreatorCoordinator: DatabaseCreatorReminderVC.Delegate {
 }
 
 extension DatabaseCreatorCoordinator: HardwareKeyPickerCoordinatorDelegate {
-    func showHardwareKeyPicker(at popoverAnchor: PopoverAnchor) {
+    func showHardwareKeyPicker() {
         let hardwareKeyPickerCoordinator = HardwareKeyPickerCoordinator(router: _router)
         hardwareKeyPickerCoordinator.delegate = self
         hardwareKeyPickerCoordinator.setSelectedKey(databaseCreatorVC.hardwareKey)

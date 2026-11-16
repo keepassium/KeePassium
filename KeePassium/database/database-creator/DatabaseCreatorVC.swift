@@ -15,12 +15,8 @@ final class DatabaseCreatorVC:
 {
     protocol Delegate: AnyObject {
         func didPressSaveDatabase(in databaseCreatorVC: DatabaseCreatorVC)
-        func didPressPickKeyFile(
-            in databaseCreatorVC: DatabaseCreatorVC,
-            at popoverAnchor: PopoverAnchor)
-        func didPressPickHardwareKey(
-            in databaseCreatorVC: DatabaseCreatorVC,
-            at popoverAnchor: PopoverAnchor)
+        func didPressPickKeyFile(in databaseCreatorVC: DatabaseCreatorVC)
+        func didPressPickHardwareKey(in databaseCreatorVC: DatabaseCreatorVC)
     }
 
     enum Section: Hashable, ListSection {
@@ -147,7 +143,7 @@ final class DatabaseCreatorVC:
         snapshot.appendSection(.fileName)
         snapshot.appendItems([.fileName])
         snapshot.appendSection(.masterKey)
-        snapshot.appendItems([_makePasswordItem(returnKeyType: .continue)])
+        snapshot.appendItems(_makePasswordItems(returnKeyType: .continue))
         snapshot.appendItems(_makeKeyComponentItems())
         if let _errorState {
             snapshot.appendSection(.error)
@@ -171,16 +167,16 @@ final class DatabaseCreatorVC:
         didPressSaveDatabase()
     }
 
-    override func _didPressSelectKeyFile(at popoverAnchor: PopoverAnchor) {
+    override func _didPressSelectKeyFile() {
         view.endEditing(true)
         hideErrorMessage(animated: true)
-        delegate?.didPressPickKeyFile(in: self, at: popoverAnchor)
+        delegate?.didPressPickKeyFile(in: self)
     }
 
-    override func _didPressSelectHardwareKey(at popoverAnchor: PopoverAnchor) {
+    override func _didPressSelectHardwareKey() {
         view.endEditing(true)
         hideErrorMessage(animated: true)
-        delegate?.didPressPickHardwareKey(in: self, at: popoverAnchor)
+        delegate?.didPressPickHardwareKey(in: self)
     }
 
     override func collectionView(

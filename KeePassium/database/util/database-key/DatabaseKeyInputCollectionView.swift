@@ -8,7 +8,7 @@
 
 import UIKit
 
-final class DatabaseUnlockerCollectionView: UICollectionView {
+final class DatabaseKeyInputCollectionView: UICollectionView {
     override func layoutSubviews() {
         super.layoutSubviews()
         centerContentVertically()

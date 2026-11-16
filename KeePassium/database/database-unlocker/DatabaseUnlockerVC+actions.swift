@@ -10,26 +10,8 @@ import KeePassiumLib
 import UIKit
 
 extension DatabaseUnlockerVC {
-    private static let cancelCountConsideredUnresponsive = 3
-
-    internal func _cancelProgress() {
-        guard _presentationMode.isUnlocking,
-              _progressPresentation.isCancellable
-        else { return }
-
-        _progressPresentation.cancelPressCount += 1
-        let action: ProgressOverlay.CancelAction
-        if _progressPresentation.cancelPressCount >= Self.cancelCountConsideredUnresponsive {
-            action = .repeatedCancel
-            _progressPresentation.cancelPressCount = 0
-        } else {
-            action = .cancel
-        }
-        delegate?.didPressCancelAction(action, in: self)
-    }
-
     internal func _performUnlockIfPossible() {
-        if _presentationMode.isUnlocking { return }
+        if _presentationMode.isInProgress { return }
 
         Watchdog.shared.restart()
         view.endEditing(true)

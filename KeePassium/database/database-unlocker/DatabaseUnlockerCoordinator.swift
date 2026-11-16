@@ -56,8 +56,6 @@ final class DatabaseUnlockerCoordinator: BaseCoordinator {
     private var unlockStrategy: UnlockStrategy = .unlockOriginalFileFast
     private var databaseLoader: DatabaseLoader?
 
-    private var presentationMode: DatabaseUnlockerPresentationMode = .idle
-    private var switchToFullModeTask: DispatchWorkItem?
     private var isAutoUnlocking = false
 
     init(router: NavigationRouter, databaseRef: URLReference) {
@@ -150,7 +148,7 @@ final class DatabaseUnlockerCoordinator: BaseCoordinator {
 extension DatabaseUnlockerCoordinator {
 
     private func activateDatabase(_ activation: DatabaseUnlockerActivationType) {
-        if presentationMode.isUnlocking {
+        if databaseUnlockerVC.isProgressShown {
             return
         }
 
@@ -176,22 +174,16 @@ extension DatabaseUnlockerCoordinator {
         addChildCoordinator(diagnosticsViewerCoordinator, onDismiss: nil)
     }
 
-    private func makeRouterForKeyComponentCoordinator(
-        style: UIModalPresentationStyle,
-        at popoverAnchor: PopoverAnchor
-    ) -> NavigationRouter {
+    private func makeRouterForKeyComponentCoordinator(style: UIModalPresentationStyle) -> NavigationRouter {
         #if AUTOFILL_EXT
         return _router
         #else
-        return NavigationRouter.createModal(style: style, at: popoverAnchor)
+        return NavigationRouter.createModal(style: style)
         #endif
     }
 
-    private func selectKeyFile(
-        at popoverAnchor: PopoverAnchor,
-        in viewController: UIViewController
-    ) {
-        let modalRouter = makeRouterForKeyComponentCoordinator(style: .formSheet, at: popoverAnchor)
+    private func selectKeyFile(in viewController: UIViewController) {
+        let modalRouter = makeRouterForKeyComponentCoordinator(style: .formSheet)
         let keyFilePickerCoordinator = KeyFilePickerCoordinator(router: modalRouter)
         keyFilePickerCoordinator.delegate = self
         keyFilePickerCoordinator.start()
@@ -201,11 +193,8 @@ extension DatabaseUnlockerCoordinator {
         }
     }
 
-    private func selectHardwareKey(
-        at popoverAnchor: PopoverAnchor,
-        in viewController: UIViewController
-    ) {
-        let targetRouter = makeRouterForKeyComponentCoordinator(style: .formSheet, at: popoverAnchor)
+    private func selectHardwareKey(in viewController: UIViewController) {
+        let targetRouter = makeRouterForKeyComponentCoordinator(style: .formSheet)
         let hardwareKeyPickerCoordinator = HardwareKeyPickerCoordinator(router: targetRouter)
         hardwareKeyPickerCoordinator.delegate = self
         hardwareKeyPickerCoordinator.setSelectedKey(selectedHardwareKey)
@@ -251,7 +240,7 @@ extension DatabaseUnlockerCoordinator {
 
     private func tryToUnlockDatabase(animated: Bool, isAutomatic: Bool) {
         isAutoUnlocking = isAutomatic
-        setPresentationMode(.compact(isDone: false), animated: animated)
+        databaseUnlockerVC.startProgress(animated: animated)
         Diag.clear()
 
         delegate?.willUnlockDatabase(databaseRef, in: self)
@@ -300,7 +289,7 @@ extension DatabaseUnlockerCoordinator {
         case .unlockFallbackFile:
             guard let fallbackDatabaseRef else {
                 assertionFailure("Tried to open non-existent database")
-                setPresentationMode(.idle, animated: true)
+                databaseUnlockerVC.stopProgress(animated: true)
                 return
             }
             currentDatabaseRef = fallbackDatabaseRef
@@ -328,28 +317,6 @@ extension DatabaseUnlockerCoordinator {
             delegate: self
         )
         databaseLoader!.load()
-    }
-
-    private func setPresentationMode(_ mode: DatabaseUnlockerPresentationMode, animated: Bool) {
-        presentationMode = mode
-        databaseUnlockerVC.setPresentationMode(mode, animated: animated)
-
-        switchToFullModeTask?.cancel()
-        switchToFullModeTask = nil
-        switch mode {
-        case .idle,
-             .compact(isDone: true),
-             .full:
-            return
-        case .compact(isDone: false):
-            let task = DispatchWorkItem { [weak self] in
-                self?.setPresentationMode(.full(isDone: false), animated: true)
-            }
-            switchToFullModeTask = task
-            DispatchQueue.main.asyncAfter(
-                deadline: .now() + DatabaseUnlockerPresentationMode.compactToFullDelay,
-                execute: task)
-        }
     }
 
     private func eraseMasterKey() {
@@ -441,26 +408,16 @@ extension DatabaseUnlockerCoordinator: DatabaseUnlockerVC.Delegate {
         return delegate?.shouldDismissFromKeyboard(self) ?? false
     }
 
-    func didPressSelectKeyFile(
-        at popoverAnchor: PopoverAnchor,
-        in viewController: DatabaseUnlockerVC
-    ) {
+    func didPressSelectKeyFile(in viewController: DatabaseUnlockerVC) {
         _router.dismissModals(animated: false, completion: { [weak self] in
-            self?.selectKeyFile(at: popoverAnchor, in: viewController)
+            self?.selectKeyFile(in: viewController)
         })
     }
 
-    func didPressSelectHardwareKey(
-        at popoverAnchor: PopoverAnchor,
-        in viewController: DatabaseUnlockerVC
-    ) {
+    func didPressSelectHardwareKey(in viewController: DatabaseUnlockerVC) {
         _router.dismissModals(animated: false, completion: { [weak self] in
-            self?.selectHardwareKey(at: popoverAnchor, in: viewController)
+            self?.selectHardwareKey(in: viewController)
         })
-    }
-
-    func shouldDismissPopovers(in viewController: DatabaseUnlockerVC) {
-        _router.dismissModals(animated: false, completion: nil)
     }
 
     func canUnlockAutomatically(_ viewController: DatabaseUnlockerVC) -> Bool {
@@ -478,17 +435,8 @@ extension DatabaseUnlockerCoordinator: DatabaseUnlockerVC.Delegate {
         showDiagnostics(in: viewController)
     }
 
-    func didPressCancelAction(
-        _ action: ProgressOverlay.CancelAction,
-        in viewController: DatabaseUnlockerVC
-    ) {
-        switch action {
-        case .cancel:
-            cancelLoading(reason: .userRequest)
-        case .repeatedCancel:
-            cancelLoading(reason: .userRequest)
-            showDiagnostics(in: viewController)
-        }
+    func didPressCancel(in viewController: DatabaseUnlockerVC) {
+        cancelLoading(reason: .userRequest)
     }
 
     func didPressUseFallback(in viewController: DatabaseUnlockerVC) {
@@ -548,7 +496,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
         didChangeProgress progress: ProgressEx,
         for dbRef: URLReference
     ) {
-        databaseUnlockerVC.updateProgressView(with: progress)
+        databaseUnlockerVC.updateProgress(with: progress)
     }
 
     func databaseLoader(
@@ -567,7 +515,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
 
             databaseUnlockerVC.clearPasswordField()
             databaseUnlockerVC.refresh()
-            setPresentationMode(.idle, animated: true)
+            databaseUnlockerVC.stopProgress(animated: true)
 
             databaseUnlockerVC.maybeFocusOnPassword()
         case .invalidKey:
@@ -583,7 +531,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
                     dbSettings.clearMasterKey()
                 }
                 databaseUnlockerVC.refresh()
-                setPresentationMode(.idle, animated: false)
+                databaseUnlockerVC.stopProgress(animated: false)
                 databaseUnlockerVC.showMasterKeyInvalid(message: error.localizedDescription)
             }
         case .databaseUnreachable:
@@ -606,17 +554,17 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
                     fallthrough
                 }
             case .showError:
-                setPresentationMode(.idle, animated: true)
+                databaseUnlockerVC.stopProgress(animated: true)
                 showDatabaseLoadError(error)
                 databaseUnlockerVC.maybeFocusOnPassword()
             case .reAddDatabase:
-                setPresentationMode(.idle, animated: true)
+                databaseUnlockerVC.stopProgress(animated: true)
                 showDatabaseLoadError(error)
                 delegate?.didPressReinstateDatabase(databaseRef, in: self)
             }
         case .wrongFormat(let fileFormat):
             databaseUnlockerVC.refresh()
-            setPresentationMode(.idle, animated: true)
+            databaseUnlockerVC.stopProgress(animated: true)
             switch fileFormat {
             case .intuneProtectedFile:
                 showIntuneProtectionError()
@@ -625,7 +573,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
             }
         default:
             databaseUnlockerVC.refresh()
-            setPresentationMode(.idle, animated: true)
+            databaseUnlockerVC.stopProgress(animated: true)
 
             showDatabaseLoadError(error)
             databaseUnlockerVC.maybeFocusOnPassword()
@@ -647,15 +595,17 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
         self.databaseLoader = nil
         databaseUnlockerVC.clearPasswordField()
 
-        switchToFullModeTask?.cancel()
+        let notifyDidUnlock: () -> Void = { [weak self] in
+            self?.notifyDidUnlockDatabase(databaseFile, warnings: warnings)
+        }
 
         if reloadingContext != nil {
-            notifyDidUnlockDatabase(databaseFile, warnings: warnings)
+            databaseUnlockerVC.finishProgress(showsSuccess: false, completion: notifyDidUnlock)
             return
         }
 
         if isAutoUnlocking && AppGroup.isAppExtension { // skip "Done" delay in AutoFill
-            notifyDidUnlockDatabase(databaseFile, warnings: warnings)
+            databaseUnlockerVC.finishProgress(showsSuccess: false, completion: notifyDidUnlock)
             return
         }
 
@@ -663,21 +613,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
             dbSettings.maybeSetMasterKey(of: databaseFile.database)
         }
 
-        switch presentationMode {
-        case .compact(isDone: false):
-            setPresentationMode(.compact(isDone: true), animated: true)
-        case .full(isDone: false):
-            setPresentationMode(.full(isDone: true), animated: true)
-        case .idle, .compact(isDone: true), .full(isDone: true):
-            assertionFailure("Unexpected presentation mode on unlock: \(presentationMode)")
-        }
-
-        DispatchQueue.main.asyncAfter(
-            deadline: .now() + DatabaseUnlockerPresentationMode.successDisplayDuration,
-            execute: { [weak self] in
-                self?.notifyDidUnlockDatabase(databaseFile, warnings: warnings)
-            }
-        )
+        databaseUnlockerVC.finishProgress(showsSuccess: true, completion: notifyDidUnlock)
     }
 
     private func notifyDidUnlockDatabase(_ databaseFile: DatabaseFile, warnings: DatabaseLoadingWarnings) {
@@ -686,7 +622,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
             databaseFile: databaseFile,
             at: databaseRef,
             warnings: warnings,
-            isTransitionComplete: presentationMode.isDone,
+            isTransitionComplete: databaseUnlockerVC.isProgressSuccessShown,
             in: self
         )
     }

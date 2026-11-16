@@ -8,16 +8,18 @@
 
 import Foundation
 
-enum DatabaseUnlockerPresentationMode: Equatable {
+enum ProgressPresentationMode: Equatable {
     case idle
+
     case compact(isDone: Bool)
+
     case full(isDone: Bool)
 
     static let compactToFullDelay: TimeInterval = 0.5
 
     static let successDisplayDuration: TimeInterval = 0.5
 
-    var isUnlocking: Bool {
+    var isInProgress: Bool {
         switch self {
         case .idle:
             return false

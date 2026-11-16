@@ -1,298 +1,312 @@
 //  KeePassium Password Manager
-//  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
-// 
+//  Copyright © 2018-2026 KeePassium Labs <info@keepassium.com>
+//
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
-//  For commercial licensing, please contact the author.
+//  For commercial licensing, please contact us.
 
 import KeePassiumLib
+import UIKit
 
-protocol DatabaseKeyChangerDelegate: AnyObject {
-    func didPressSelectKeyFile(at popoverAnchor: PopoverAnchor, in viewController: DatabaseKeyChangerVC)
-    func didPressSelectHardwareKey(at popoverAnchor: PopoverAnchor, in viewController: DatabaseKeyChangerVC)
-    func didPressSaveChanges(in viewController: DatabaseKeyChangerVC)
-    func shouldDismissPopovers(in viewController: DatabaseKeyChangerVC)
-}
-
-final class DatabaseKeyChangerVC: UIViewController {
-
-    @IBOutlet private weak var databaseNameLabel: UILabel!
-    @IBOutlet private weak var databaseIcon: UIImageView!
-    @IBOutlet private weak var inputPanel: UIView!
-    @IBOutlet private weak var passwordField: ProtectedTextField!
-    @IBOutlet private weak var repeatPasswordField: ProtectedTextField!
-    @IBOutlet private weak var keyFileField: ValidatingTextField!
-    @IBOutlet private weak var hardwareKeyField: ValidatingTextField!
-    @IBOutlet private weak var passwordMismatchImage: UIImageView!
-
-    weak var delegate: DatabaseKeyChangerDelegate?
-
-    internal var password: String { return passwordField.text ?? ""}
-    internal private(set) var keyFileRef: URLReference?
-    internal private(set) var hardwareKey: HardwareKey?
-    private var databaseFile: DatabaseFile!
-
-    static func make(for databaseFile: DatabaseFile) -> DatabaseKeyChangerVC {
-        let vc = DatabaseKeyChangerVC.instantiateFromStoryboard()
-        vc.databaseFile = databaseFile
-        return vc
+final class DatabaseKeyChangerVC:
+    DatabaseKeyInputVC<DatabaseKeyChangerVC.Section, DatabaseKeyChangerVC.Item>
+{
+    protocol Delegate: AnyObject {
+        func didPressSelectKeyFile(in viewController: DatabaseKeyChangerVC)
+        func didPressSelectHardwareKey(in viewController: DatabaseKeyChangerVC)
+        func didPressSaveChanges(in viewController: DatabaseKeyChangerVC)
     }
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
+    enum Section: Hashable, ListSection {
+        case databaseInfo
+        case masterKey
+        case error
+        case actions
 
-        title = LString.titleMasterKey
-        databaseNameLabel.text = databaseFile.visibleFileName
-        databaseIcon.image = .symbol(databaseFile.getIconSymbol())
+        var header: String? { nil }
+        var footer: String? { nil }
 
-        passwordField.invalidBackgroundColor = nil
-        repeatPasswordField.invalidBackgroundColor = nil
-        keyFileField.invalidBackgroundColor = nil
-        hardwareKeyField.invalidBackgroundColor = nil
-        passwordField.delegate = self
-        passwordField.validityDelegate = self
-        repeatPasswordField.delegate = self
-        repeatPasswordField.validityDelegate = self
-        keyFileField.delegate = self
-        keyFileField.validityDelegate = self
-        hardwareKeyField.delegate = self
-        hardwareKeyField.validityDelegate = self
+        var topInset: CGFloat {
+            switch self {
+            case .databaseInfo, .masterKey:
+                return 0
+            case .error, .actions:
+                return 8
+            }
+        }
 
-        hardwareKeyField.placeholder = LString.noHardwareKey
+        var bottomInset: CGFloat {
+            switch self {
+            case .databaseInfo, .masterKey, .error:
+                return 0
+            case .actions:
+                return 16
+            }
+        }
+    }
 
-        passwordField.accessibilityLabel = LString.fieldPassword
-        repeatPasswordField.accessibilityLabel = LString.fieldRepeatPassword
-        keyFileField.accessibilityLabel = LString.fieldKeyFile
-        hardwareKeyField.accessibilityLabel = LString.fieldHardwareKey
+    private enum WeakPasswordWarningState {
+        case none
+        case shown
+        case accepted
+    }
 
-        passwordField.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
-        repeatPasswordField.maskedCorners = []
-        keyFileField.maskedCorners = []
-        hardwareKeyField.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+    enum Item: DatabaseKeyFormListItem {
+        case keyForm(DatabaseKeyFormItem)
+        case saveButton
 
-        #if targetEnvironment(macCatalyst)
-        keyFileField.cursor = .arrow
-        hardwareKeyField.cursor = .arrow
-        #endif
+        var focusGroupIdentifier: String { String(describing: self) }
+    }
 
-        view.backgroundColor = ImageAsset.backgroundPattern.asColor()
-        view.layer.isOpaque = false
+    weak var delegate: Delegate?
 
-        navigationItem.rightBarButtonItem?.isEnabled = false
+    private let databaseFile: DatabaseFile
+    private var shouldAutofocus = true
+    private var weakPasswordWarning: WeakPasswordWarningState = .none
+
+    private var isDismissalBlocked = false
+    private var wasModalInPresentation = false
+
+    private var canSaveChanges: Bool {
+        !_presentationMode.isInProgress && _hasEnoughKeyComponents
+    }
+
+    init(databaseFile: DatabaseFile) {
+        self.databaseFile = databaseFile
+        super.init()
+        _showsRepeatPassword = true
+        _passwordPlaceholder = LString.fieldNewPassword
+        view.backgroundColor = .systemGroupedBackground
+        navigationItem.title = LString.titleMasterKey
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("Not implemented")
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        passwordField.becomeFirstResponder()
-        refresh()
+        if shouldAutofocus {
+            shouldAutofocus = false
+            maybeFocusOnPassword()
+        }
     }
 
-    func refresh() {
-        navigationItem.rightBarButtonItem?.isEnabled = areAllFieldsValid()
+    override func _dequeueCell(
+        for item: Item,
+        at indexPath: IndexPath,
+        in collectionView: UICollectionView
+    ) -> UICollectionViewCell? {
+        let cell: UICollectionViewCell
+        switch item {
+        case .keyForm(let keyItem):
+            cell = _dequeueKeyFormCell(for: keyItem, at: indexPath, in: collectionView)
+        case .saveButton:
+            cell = collectionView.dequeueConfiguredReusableCell(
+                using: _buttonCellRegistration,
+                for: indexPath,
+                item: makeSaveChangesConfig())
+        }
+        cell.focusGroupIdentifier = item.focusGroupIdentifier
+        return cell
     }
 
-    func setKeyFile(_ urlRef: URLReference?) {
-        self.keyFileRef = urlRef
+    override func _applySnapshot(animated: Bool) {
+        var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
+        snapshot.appendSection(.databaseInfo)
+        snapshot.appendItems([_makeDatabaseInfoItem(for: databaseFile)])
+        snapshot.appendSection(.masterKey)
+        if let progressItems = _makeProgressItems() {
+            snapshot.appendItems(progressItems)
+        } else {
+            let isEnabled = !_presentationMode.isInProgress
+            snapshot.appendItems(_makePasswordItems(returnKeyType: .done, isEnabled: isEnabled))
+            snapshot.appendItems(_makeKeyComponentItems())
+        }
+        if let _errorState {
+            snapshot.appendSection(.error)
+            snapshot.appendItems([.keyForm(.error(_errorState))])
+        }
+        snapshot.appendSection(.actions)
+        snapshot.appendItems([.saveButton])
 
-        guard let keyFileRef = urlRef else {
-            keyFileField.text = ""
+        snapshot.reconfigureItems([.saveButton])
+        if snapshot.itemIdentifiers.contains(.keyForm(.progress)) {
+            snapshot.reconfigureItems([.keyForm(.progress)])
+        }
+        _dataSource.apply(snapshot, animatingDifferences: animated && !UIAccessibility.isReduceMotionEnabled)
+    }
+
+    override func _didChangePassword() {
+        _updatePasswordQuality()
+        refreshButtons()
+        weakPasswordWarning = .none
+        hideErrorMessage(animated: true)
+    }
+
+    override func _didChangeRepeatPassword() {
+        hideErrorMessage(animated: true)
+    }
+
+    override func _didPressReturnInPassword() {
+        didPressSaveChanges()
+    }
+
+    override func _didPressSelectKeyFile() {
+        guard !_presentationMode.isInProgress else {
+            assertionFailure("Cannot select key file while saving")
+            return
+        }
+        view.endEditing(true)
+        hideErrorMessage(animated: true)
+        delegate?.didPressSelectKeyFile(in: self)
+    }
+
+    override func _didPressSelectHardwareKey() {
+        guard !_presentationMode.isInProgress else {
+            assertionFailure("Cannot select hardware key while saving")
+            return
+        }
+        view.endEditing(true)
+        hideErrorMessage(animated: true)
+        delegate?.didPressSelectHardwareKey(in: self)
+    }
+
+    override var _progressContentSection: Section { .masterKey }
+    override var _progressStatusText: String { LString.databaseStatusSaving }
+    override var _progressDefaultTitle: String { LString.databaseStatusSaving }
+    override var _successSymbol: SymbolName { .checkmarkCircle }
+
+    override func _didPressCancel(progress: ProgressEx) {
+        progress.cancel(reason: .userRequest)
+    }
+
+    override func _didChangePresentationMode() {
+        preventDialogDismissal(_presentationMode.isInProgress)
+    }
+
+    override func collectionView(
+        _ collectionView: UICollectionView,
+        canFocusItemAt indexPath: IndexPath
+    ) -> Bool {
+        switch _dataSource.itemIdentifier(for: indexPath) {
+        case .keyForm(let keyItem):
+            return keyItem.isFocusable
+        case .saveButton:
+            return true
+        case nil:
+            return false
+        }
+    }
+
+    override func refresh() {
+        _applySnapshot(animated: true)
+    }
+
+    override func hideErrorMessage(animated: Bool) {
+        if weakPasswordWarning == .shown {
+            weakPasswordWarning = .none
+        }
+        super.hideErrorMessage(animated: animated)
+    }
+
+    func maybeFocusOnPassword() {
+        guard !UIAccessibility.isVoiceOverRunning,
+              !_presentationMode.isInProgress
+        else { return }
+        _focusTextField(inputID: Self._passwordInputID)
+    }
+
+    private func preventDialogDismissal(_ isBlocked: Bool) {
+        guard isBlocked != isDismissalBlocked else { return }
+        isDismissalBlocked = isBlocked
+        navigationItem.leftBarButtonItem?.isEnabled = !isBlocked
+        guard let navigationController else { return }
+        if isBlocked {
+            wasModalInPresentation = navigationController.isModalInPresentation
+            navigationController.isModalInPresentation = true
+        } else {
+            navigationController.isModalInPresentation = wasModalInPresentation
+        }
+    }
+
+    private func refreshButtons() {
+        var snapshot = _dataSource.snapshot()
+        snapshot.reconfigureItems([.saveButton])
+        _dataSource.apply(snapshot, animatingDifferences: false)
+    }
+}
+
+extension DatabaseKeyChangerVC {
+    private func makeSaveChangesConfig() -> ButtonCell.Config {
+        switch _presentationMode {
+        case .idle:
+            break
+        case .compact, .full:
+            return _makeProgressButtonConfig()
+        }
+
+        let title = weakPasswordWarning == .shown
+            ? LString.actionContinueAnyway
+            : LString.actionSaveChanges
+        return ButtonCell.Config(
+            title: title,
+            style: .prominentGlass,
+            isEnabled: canSaveChanges,
+            handler: { [weak self] in
+                self?.didPressSaveChanges()
+            }
+        )
+    }
+}
+
+extension DatabaseKeyChangerVC {
+    private func verifyEnteredKey(success successHandler: @escaping () -> Void) {
+        guard _hasEnoughKeyComponents else {
+            Diag.warning("No key components entered, cannot save")
             return
         }
 
-        if let error = keyFileRef.error {
-            keyFileField.text = ""
-            showErrorAlert(error)
-        } else {
-            keyFileField.text = keyFileRef.visibleFileName
+        guard _isPasswordRepeatedCorrectly else {
+            showErrorMessage(LString.passwordsDoNotMatch, haptics: .wrongPassword)
+            _focusTextField(inputID: Self._repeatPasswordInputID)
+            return
         }
-        refresh()
-    }
 
-    func setHardwareKey(_ hardwareKey: HardwareKey?) {
-        self.hardwareKey = hardwareKey
-
-        if let hardwareKey {
-            hardwareKeyField.text = hardwareKey.localizedDescription
-            Diag.info("Hardware key selected [key: \(hardwareKey)]")
-        } else {
-            hardwareKeyField.text = "" // use "No Hardware Key" placeholder
-            Diag.info("No hardware key selected")
-        }
-        refresh()
-    }
-
-    private func isFieldValid(_ textField: UITextField) -> Bool {
-        switch textField {
-        case passwordField, keyFileField, hardwareKeyField:
-            let gotPassword = passwordField.text?.isNotEmpty ?? false
-            let gotKeyFile = keyFileRef != nil
-            let gotHardwareKey = hardwareKey != nil
-            return gotPassword || gotKeyFile || gotHardwareKey
-        case repeatPasswordField:
-            let isPasswordsMatch = (passwordField.text == repeatPasswordField.text)
-            UIView.animate(withDuration: 0.5) {
-                self.passwordMismatchImage.alpha = isPasswordsMatch ? 0.0 : 1.0
-            }
-            return isPasswordsMatch
-        default:
-            return true
-        }
-    }
-
-    private func areAllFieldsValid() -> Bool {
-        let result = passwordField.isValid &&
-            repeatPasswordField.isValid &&
-            keyFileField.isValid &&
-            hardwareKeyField.isValid
-        return result
-    }
-
-    private func verifyEnteredKey(success successHandler: @escaping () -> Void) {
-        let entropy = Float(passwordField.quality?.entropy ?? 0)
-        let length = passwordField.text?.count ?? 0
+        let entropy = Float(_passwordQuality?.entropy ?? 0)
+        let length = _passwordText.count
         guard ManagedAppConfig.shared.isAcceptableDatabasePassword(length: length, entropy: entropy) else {
             Diag.warning("Database password strength does not meet organization's requirements")
-            showNotification(
+            showErrorMessage(
                 LString.orgRequiresStrongerDatabasePassword,
-                title: nil,
-                image: .symbol(.managedParameter)?.withTintColor(.iconTint, renderingMode: .alwaysOriginal),
-                hidePrevious: true,
-                duration: 3
+                image: .symbol(.managedParameter),
+                haptics: .wrongPassword
             )
             return
         }
 
-        guard areAllFieldsValid() else {
-            Diag.warning("Not all fields are valid, cannot save")
-            return
-        }
-
         let isGoodEnough = entropy > PasswordQuality.minDatabasePasswordEntropy
-        if isGoodEnough || keyFileRef != nil || hardwareKey != nil {
+        if isGoodEnough || keyFileRef != nil || hardwareKey != nil || weakPasswordWarning == .accepted {
             successHandler()
             return
         }
-        let confirmationAlert = UIAlertController.make(
-            title: LString.titleWarning,
-            message: LString.databasePasswordTooWeak,
-            dismissButtonTitle: LString.actionCancel)
-        confirmationAlert.addAction(title: LString.actionContinue) { _ in
+        if weakPasswordWarning == .shown {
+            weakPasswordWarning = .accepted
+            hideErrorMessage(animated: true)
             successHandler()
-        }
-        present(confirmationAlert, animated: true)
-    }
-
-    private func shakeInvalidInputs() {
-        if areAllFieldsValid() {
-            assertionFailure("Everything is ok, why are we here?")
             return
         }
-
-        if !repeatPasswordField.isValid {
-            repeatPasswordField.shake()
-            passwordMismatchImage.shake()
-        } else {
-            inputPanel.shake()
-            passwordMismatchImage.shake()
-        }
+        weakPasswordWarning = .shown
+        showErrorMessage(LString.databasePasswordTooWeak, haptics: .error)
     }
 
-    @IBAction private func didPressSaveChanges(_ sender: Any) {
+    private func didPressSaveChanges() {
+        guard canSaveChanges else { return }
         verifyEnteredKey(success: { [weak self] in
             guard let self else { return }
+            view.endEditing(true)
             delegate?.didPressSaveChanges(in: self)
         })
-    }
-}
-
-extension DatabaseKeyChangerVC: UITextFieldDelegate {
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        switch textField {
-        case passwordField:
-            repeatPasswordField.becomeFirstResponder()
-        case repeatPasswordField:
-            if areAllFieldsValid() {
-                didPressSaveChanges(self)
-            } else {
-                shakeInvalidInputs()
-            }
-        default:
-            break
-        }
-        return true
-    }
-
-    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
-        guard UIDevice.current.userInterfaceIdiom == .phone else {
-            return true
-        }
-        let popoverAnchor = textField.asPopoverAnchor
-        switch textField {
-        case keyFileField:
-            delegate?.didPressSelectKeyFile(at: popoverAnchor, in: self)
-            return false
-        case hardwareKeyField:
-            delegate?.didPressSelectHardwareKey(at: popoverAnchor, in: self)
-            return false
-        default:
-            break
-        }
-        return true
-    }
-
-    func textFieldDidBeginEditing(_ textField: UITextField) {
-        guard UIDevice.current.userInterfaceIdiom != .phone else {
-            return
-        }
-        let isMac = ProcessInfo.isRunningOnMac
-        let popoverAnchor = textField.asPopoverAnchor
-        switch textField {
-        case keyFileField:
-            delegate?.didPressSelectKeyFile(at: popoverAnchor, in: self)
-            if isMac {
-                passwordField.becomeFirstResponder()
-            }
-        case hardwareKeyField:
-            delegate?.didPressSelectHardwareKey(at: popoverAnchor, in: self)
-            if isMac {
-                passwordField.becomeFirstResponder()
-            }
-        default:
-            if !isMac {
-                delegate?.shouldDismissPopovers(in: self)
-            }
-        }
-    }
-
-    func textField(
-        _ textField: UITextField,
-        shouldChangeCharactersIn range: NSRange,
-        replacementString string: String
-    ) -> Bool {
-        if textField === keyFileField || textField === hardwareKeyField {
-            return false
-        }
-        return true
-    }
-}
-
-extension DatabaseKeyChangerVC: ValidatingTextFieldDelegate {
-    func validatingTextFieldShouldValidate(_ sender: ValidatingTextField) -> Bool {
-        return isFieldValid(sender)
-    }
-
-    func validatingTextField(_ sender: ValidatingTextField, textDidChange text: String) {
-        if sender === passwordField {
-            passwordField.quality = nil
-            PasswordQuality.estimate(for: text) { [weak self] quality in
-                self?.passwordField.quality = quality
-            }
-            repeatPasswordField.validate()
-        }
-    }
-
-    func validatingTextField(_ sender: ValidatingTextField, validityDidChange isValid: Bool) {
-        refresh()
     }
 }

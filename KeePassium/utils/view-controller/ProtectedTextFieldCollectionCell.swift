@@ -17,6 +17,13 @@ final class ProtectedTextFieldCollectionCell: TextFieldCollectionCell {
         set { protectedTextField?.quality = newValue }
     }
 
+    var isProtected: Bool {
+        get { protectedTextField?.isSecureTextEntry ?? true }
+        set { protectedTextField?.isSecureTextEntry = newValue }
+    }
+
+    var protectionDidChange: ((_ isProtected: Bool) -> Void)?
+
     override func _makeTextField() -> ValidatingTextField {
         let field = ProtectedTextField(frame: .zero)
         field.isSecureTextEntry = true
@@ -30,12 +37,19 @@ final class ProtectedTextFieldCollectionCell: TextFieldCollectionCell {
         super.init(frame: frame)
         updateProtectionAccessory(isProtected: true)
         protectedTextField?.onSecureTextEntryChanged = { [weak self] isProtected in
-            self?.updateProtectionAccessory(isProtected: isProtected)
+            guard let self else { return }
+            updateProtectionAccessory(isProtected: isProtected)
+            protectionDidChange?(isProtected)
         }
     }
 
     required init?(coder: NSCoder) {
         fatalError("Not implemented")
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        protectionDidChange = nil
     }
 
     private func updateProtectionAccessory(isProtected: Bool) {

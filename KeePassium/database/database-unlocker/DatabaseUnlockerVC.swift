@@ -13,13 +13,8 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
     protocol Delegate: AnyObject {
         func shouldDismissFromKeyboard(_ viewController: DatabaseUnlockerVC) -> Bool
 
-        func didPressSelectKeyFile(
-            at popoverAnchor: PopoverAnchor,
-            in viewController: DatabaseUnlockerVC)
-        func didPressSelectHardwareKey(
-            at popoverAnchor: PopoverAnchor,
-            in viewController: DatabaseUnlockerVC)
-        func shouldDismissPopovers(in viewController: DatabaseUnlockerVC)
+        func didPressSelectKeyFile(in viewController: DatabaseUnlockerVC)
+        func didPressSelectHardwareKey(in viewController: DatabaseUnlockerVC)
 
         func canUnlockAutomatically(_ viewController: DatabaseUnlockerVC) -> Bool
         func didPressUnlock(in viewController: DatabaseUnlockerVC)
@@ -29,9 +24,7 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
             at popoverAnchor: PopoverAnchor,
             in viewController: DatabaseUnlockerVC)
 
-        func didPressCancelAction(
-            _ action: ProgressOverlay.CancelAction,
-            in viewController: DatabaseUnlockerVC)
+        func didPressCancel(in viewController: DatabaseUnlockerVC)
         func didPressUseFallback(in viewController: DatabaseUnlockerVC)
     }
 
@@ -64,23 +57,12 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
     }
 
     enum Item: DatabaseKeyFormListItem {
-        case databaseInfo(DatabaseInfoCell.Config)
         case keyForm(DatabaseKeyFormItem)
         case storedMasterKey(BasicCell.Config)
-        case progress
-        case successConfirmation
         case primaryActionButton
         case useFallbackButton(ButtonCell.Config)
 
         var focusGroupIdentifier: String { String(describing: self) }
-    }
-
-    internal struct ProgressPresentation {
-        var title: String? { progress?.localizedDescription }
-        var minimumHeight: CGFloat = 0
-        var progress: ProgressEx?
-        var isCancellable: Bool { progress?.isCancellable ?? false }
-        var cancelPressCount = 0
     }
 
     weak var delegate: Delegate?
@@ -95,24 +77,13 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
 
     var allowsFallback = false {
         didSet {
-            if _presentationMode.isUnlocking {
+            if _presentationMode.isInProgress {
                 refresh()
             }
         }
     }
 
-    internal var _presentationMode: DatabaseUnlockerPresentationMode = .idle
-
     private var shouldAutofocus = false
-
-    internal var _progressPresentation = ProgressPresentation()
-
-    internal var _databaseInfoCellRegistration: UICollectionView
-            .CellRegistration<DatabaseInfoCell, DatabaseInfoCell.Config>!
-    internal var _progressCellRegistration: UICollectionView
-            .CellRegistration<ProgressCell, ProgressCell.Config>!
-    internal var _successCellRegistration: UICollectionView
-            .CellRegistration<UnlockSuccessCell, UnlockSuccessCell.Config>!
 
     override var canDismissFromKeyboard: Bool {
         delegate?.shouldDismissFromKeyboard(self) ?? false
@@ -141,15 +112,6 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
         }
     }
 
-    override func _makeCollectionView(layout: UICollectionViewLayout) -> UICollectionView {
-        DatabaseUnlockerCollectionView(frame: .zero, collectionViewLayout: layout)
-    }
-
-    override func _setupDataSource() {
-        _registerCells()
-        super._setupDataSource()
-    }
-
     override func _dequeueCell(
         for item: Item,
         at indexPath: IndexPath,
@@ -171,12 +133,21 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
         _performUnlockIfPossible()
     }
 
-    override func _didPressSelectKeyFile(at popoverAnchor: PopoverAnchor) {
-        delegate?.didPressSelectKeyFile(at: popoverAnchor, in: self)
+    override func _didPressSelectKeyFile() {
+        delegate?.didPressSelectKeyFile(in: self)
     }
 
-    override func _didPressSelectHardwareKey(at popoverAnchor: PopoverAnchor) {
-        delegate?.didPressSelectHardwareKey(at: popoverAnchor, in: self)
+    override func _didPressSelectHardwareKey() {
+        delegate?.didPressSelectHardwareKey(in: self)
+    }
+
+    override var _progressContentSection: Section { .content }
+    override var _progressStatusText: String { LString.statusUnlockingDatabase }
+    override var _progressDefaultTitle: String { LString.databaseStatusLoading }
+    override var _successSymbol: SymbolName { .checkmarkCircle }
+
+    override func _didPressCancel(progress: ProgressEx) {
+        delegate?.didPressCancel(in: self)
     }
 
     override func collectionView(
@@ -228,7 +199,7 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
             return
         }
 
-        if _presentationMode.isUnlocking || (delegate?.canUnlockAutomatically(self) ?? false) {
+        if _presentationMode.isInProgress || (delegate?.canUnlockAutomatically(self) ?? false) {
             return
         }
 

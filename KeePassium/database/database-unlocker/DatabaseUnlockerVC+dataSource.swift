@@ -18,7 +18,7 @@ extension DatabaseUnlockerVC {
         var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
 
         snapshot.appendSection(.databaseInfo)
-        snapshot.appendItems([makeDatabaseInfoItem(databaseRef)])
+        snapshot.appendItems([_makeDatabaseInfoItem(for: databaseRef)])
 
         snapshot.appendSection(.content)
         snapshot.appendItems(makeContentItems())
@@ -34,7 +34,7 @@ extension DatabaseUnlockerVC {
             snapshot.appendItems(actionItems)
         }
 
-        for item in [Item.primaryActionButton, Item.progress] {
+        for item in [Item.primaryActionButton, Item.keyForm(.progress)] {
             if snapshot.itemIdentifiers.contains(item) {
                 snapshot.reconfigureItems([item])
             }
@@ -44,22 +44,16 @@ extension DatabaseUnlockerVC {
     }
 
     private func makeContentItems() -> [Item] {
-        switch _presentationMode {
-        case .idle, .compact(isDone: false):
-            break
-        case .full(isDone: false):
-            return [.progress]
-        case .compact(isDone: true),
-             .full(isDone: true):
-            return [.successConfirmation]
+        if let progressItems = _makeProgressItems() {
+            return progressItems
         }
 
         if delegate?.canUnlockAutomatically(self) ?? false {
             return [makeRememberedKeyItem()]
         }
 
-        let passwordItem = _makePasswordItem(returnKeyType: .go, isEnabled: !_presentationMode.isUnlocking)
-        return [passwordItem] + _makeKeyComponentItems()
+        let passwordItems = _makePasswordItems(returnKeyType: .go, isEnabled: !_presentationMode.isInProgress)
+        return passwordItems + _makeKeyComponentItems()
     }
 
     private func makeActionItems() -> [Item] {
@@ -69,7 +63,7 @@ extension DatabaseUnlockerVC {
             return [Item.primaryActionButton]
         case .compact(isDone: false),
              .full(isDone: false):
-            canUseFallback = _progressPresentation.isCancellable
+            canUseFallback = _isProgressCancellable
                 && _progressPresentation.progress?.isCancelled == false
         case .compact(isDone: true),
              .full(isDone: true):
@@ -85,19 +79,10 @@ extension DatabaseUnlockerVC {
 }
 
 extension DatabaseUnlockerVC {
-    private func makeDatabaseInfoItem(_ databaseRef: URLReference) -> Item {
-        let config = DatabaseInfoCell.Config(
-            title: databaseRef.visibleFileName,
-            subtitle: databaseRef.fileProvider?.localizedName,
-            symbol: databaseRef.getIconSymbol(fileType: .database)
-        )
-        return .databaseInfo(config)
-    }
-
     private func makeRememberedKeyItem() -> Item {
         let clearButton = UICellAccessory.clearMasterKeyButton { [weak self] in
             guard let self else { return }
-            if _presentationMode.isUnlocking {
+            if _presentationMode.isInProgress {
                 _cancelProgress()
             } else {
                 delegate?.didPressLock(in: self)
@@ -123,7 +108,7 @@ extension DatabaseUnlockerVC {
                 guard let self,
                       allowsFallback,
                       let progress = _progressPresentation.progress,
-                      _progressPresentation.isCancellable,
+                      _isProgressCancellable,
                       !progress.isCancelled
                 else { return }
                 delegate?.didPressUseFallback(in: self)
@@ -142,18 +127,6 @@ extension DatabaseUnlockerVC {
 }
 
 extension DatabaseUnlockerVC {
-    internal func _makeProgressCellConfig() -> ProgressCell.Config {
-        return ProgressCell.Config(
-            title: _progressPresentation.title ?? LString.databaseStatusLoading,
-            minimumHeight: _progressPresentation.minimumHeight,
-            progress: _progressPresentation.progress
-        )
-    }
-
-    internal func _makeSuccessCellConfig() -> UnlockSuccessCell.Config {
-        return UnlockSuccessCell.Config(minimumHeight: _progressPresentation.minimumHeight)
-    }
-
     internal func _makePrimaryButtonConfig() -> ButtonCell.Config {
         switch _presentationMode {
         case .idle:
@@ -163,21 +136,8 @@ extension DatabaseUnlockerVC {
                 isEnabled: hasEnoughKeyComponents,
                 handler: { [weak self] in self?._performUnlockIfPossible() }
             )
-        case .compact(let isDone):
-            return ButtonCell.Config(
-                title: isDone ? LString.Progress.done : LString.statusUnlockingDatabase,
-                style: .tinted,
-                isEnabled: _progressPresentation.isCancellable && !isDone,
-                showsActivityIndicator: !isDone,
-                handler: { [weak self] in self?._cancelProgress() }
-            )
-        case .full(let isDone):
-            return ButtonCell.Config(
-                title: isDone ? LString.Progress.done : LString.actionCancel,
-                style: .tinted,
-                isEnabled: _progressPresentation.isCancellable && !isDone,
-                handler: { [weak self] in self?._cancelProgress() }
-            )
+        case .compact, .full:
+            return _makeProgressButtonConfig()
         }
     }
 

@@ -10,17 +10,20 @@ import KeePassiumLib
 import UIKit
 
 enum DatabaseKeyFormItem: Hashable {
+    case databaseInfo(DatabaseInfoCell.Config)
     case password(ProtectedTextFieldCollectionCell.Config)
+    case repeatPassword(ProtectedTextFieldCollectionCell.Config)
     case keyFile(BasicCell.Config)
     case hardwareKey(BasicCell.Config)
     case advancedOptions(AdvancedOptionsCell.Config)
     case error(ErrorMessageCell.Config)
+    case progress
 
     var isFocusable: Bool {
         switch self {
-        case .password:
+        case .password, .repeatPassword:
             return false
-        case .error:
+        case .databaseInfo, .error, .progress:
             return false
         case .keyFile, .hardwareKey, .advancedOptions:
             return true
@@ -40,12 +43,25 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
     BaseListViewController<Section, Item>
 {
     internal static var _passwordInputID: String { "databasePassword" }
+    internal static var _repeatPasswordInputID: String { "databaseRepeatPassword" }
 
     var password: String { _passwordText }
     private(set) var keyFileRef: URLReference?
     private(set) var hardwareKey: HardwareKey?
 
     internal var _passwordText = ""
+    internal var _repeatPasswordText = ""
+
+    internal var _showsRepeatPassword = false
+
+    private var isPasswordProtected = true
+
+    internal var _passwordPlaceholder = LString.fieldPassword
+    internal var _repeatPasswordPlaceholder = LString.fieldRepeatPassword
+
+    internal var _isPasswordRepeatedCorrectly: Bool {
+        !_showsRepeatPassword || _passwordText == _repeatPasswordText
+    }
 
     internal private(set) var _passwordQuality: PasswordQuality?
 
@@ -57,16 +73,25 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
         _passwordText.isNotEmpty || keyFileRef != nil || hardwareKey != nil
     }
 
+    internal var _presentationMode: ProgressPresentationMode = .idle
+
+    internal var _progressPresentation = ProgressPresentationState()
+
+    internal var _switchToFullProgressTask: DispatchWorkItem?
+
     private var keyFileItem: DatabaseKeyFormItem?
     private var hardwareKeyItem: DatabaseKeyFormItem?
-    private var advancedOptionsItem: DatabaseKeyFormItem?
 
+    private var databaseInfoCellRegistration: UICollectionView
+            .CellRegistration<DatabaseInfoCell, DatabaseInfoCell.Config>!
     private var passwordCellRegistration: UICollectionView
             .CellRegistration<ProtectedTextFieldCollectionCell, ProtectedTextFieldCollectionCell.Config>!
     private var advancedOptionsCellRegistration: UICollectionView
             .CellRegistration<AdvancedOptionsCell, AdvancedOptionsCell.Config>!
     private var errorMessageCellRegistration: UICollectionView
             .CellRegistration<ErrorMessageCell, ErrorMessageCell.Config>!
+    private var progressCellRegistration: UICollectionView
+            .CellRegistration<ProgressCell, ProgressCell.Config>!
 
     internal func _applySnapshot(animated: Bool) {
         fatalError("Subclass must override _applySnapshot(animated:)")
@@ -74,14 +99,42 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
 
     internal func _didChangePassword() {}
 
+    internal func _didChangeRepeatPassword() {}
+
     internal func _didPressReturnInPassword() {}
 
-    internal func _didPressSelectKeyFile(at popoverAnchor: PopoverAnchor) {
-        fatalError("Subclass must override _didPressSelectKeyFile(at:)")
+    internal func _didPressSelectKeyFile() {
+        fatalError("Subclass must override _didPressSelectKeyFile()")
     }
 
-    internal func _didPressSelectHardwareKey(at popoverAnchor: PopoverAnchor) {
-        fatalError("Subclass must override _didPressSelectHardwareKey(at:)")
+    internal func _didPressSelectHardwareKey() {
+        fatalError("Subclass must override _didPressSelectHardwareKey()")
+    }
+
+    internal var _progressContentSection: Section {
+        fatalError("Subclass must override _progressContentSection")
+    }
+
+    internal var _progressStatusText: String {
+        fatalError("Subclass must override _progressStatusText")
+    }
+
+    internal var _progressDefaultTitle: String {
+        fatalError("Subclass must override _progressDefaultTitle")
+    }
+
+    internal var _successSymbol: SymbolName {
+        fatalError("Subclass must override _successSymbol")
+    }
+
+    internal func _didChangePresentationMode() {}
+
+    internal func _didPressCancel(progress: ProgressEx) {
+        fatalError("Subclass must override _didPressCancel(progress:)")
+    }
+
+    override func _makeCollectionView(layout: UICollectionViewLayout) -> UICollectionView {
+        DatabaseKeyInputCollectionView(frame: .zero, collectionViewLayout: layout)
     }
 
     override func _setupCollectionView() {
@@ -110,9 +163,11 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
     }
 
     override func _setupDataSource() {
+        databaseInfoCellRegistration = DatabaseInfoCell.makeRegistration()
         passwordCellRegistration = ProtectedTextFieldCollectionCell.makeRegistration()
         advancedOptionsCellRegistration = AdvancedOptionsCell.makeAdvancedRegistration()
         errorMessageCellRegistration = ErrorMessageCell.makeRegistration()
+        progressCellRegistration = ProgressCell.makeRegistration()
         super._setupDataSource()
     }
 
@@ -122,12 +177,26 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
         in collectionView: UICollectionView
     ) -> UICollectionViewCell {
         switch keyItem {
+        case .databaseInfo(let config):
+            return collectionView.dequeueConfiguredReusableCell(
+                using: databaseInfoCellRegistration,
+                for: indexPath,
+                item: config)
         case .password(let config):
             let cell = collectionView.dequeueConfiguredReusableCell(
                 using: passwordCellRegistration,
                 for: indexPath,
                 item: config)
             cell.quality = _passwordQuality
+            setupFieldProtectionSync(for: cell)
+            return cell
+        case .repeatPassword(let config):
+            let cell = collectionView.dequeueConfiguredReusableCell(
+                using: passwordCellRegistration,
+                for: indexPath,
+                item: config)
+            cell.quality = nil
+            setupFieldProtectionSync(for: cell)
             return cell
         case .keyFile(let config),
              .hardwareKey(let config):
@@ -145,6 +214,11 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
                 using: errorMessageCellRegistration,
                 for: indexPath,
                 item: config)
+        case .progress:
+            return collectionView.dequeueConfiguredReusableCell(
+                using: progressCellRegistration,
+                for: indexPath,
+                item: _makeProgressCellConfig())
         }
     }
 
@@ -275,6 +349,29 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
         }
     }
 
+    private func setupFieldProtectionSync(for cell: ProtectedTextFieldCollectionCell) {
+        cell.isProtected = isPasswordProtected
+        cell.protectionDidChange = { [weak self] isProtected in
+            self?.setPasswordProtection(isProtected)
+        }
+    }
+
+    private func setPasswordProtection(_ isProtected: Bool) {
+        guard isProtected != isPasswordProtected else {
+            return
+        }
+        isPasswordProtected = isProtected
+        let passwordInputIDs = [Self._passwordInputID, Self._repeatPasswordInputID]
+        _collectionView.visibleCells.forEach { cell in
+            if let protectedFieldCell = cell as? ProtectedTextFieldCollectionCell,
+               let inputID = protectedFieldCell.inputID,
+               passwordInputIDs.contains(inputID)
+            {
+                protectedFieldCell.isProtected = isProtected
+            }
+        }
+    }
+
     private func setPasswordQuality(_ quality: PasswordQuality?) {
         _passwordQuality = quality
         let passwordCell = _collectionView.visibleCells
@@ -282,29 +379,53 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
             .first(where: { $0.inputID == Self._passwordInputID })
         passwordCell?.quality = quality
     }
-
-    private func getPopoverAnchor(for keyItem: DatabaseKeyFormItem?) -> PopoverAnchor {
-        guard let keyItem,
-              let indexPath = _dataSource.indexPath(for: .keyForm(keyItem)),
-              let cell = _collectionView.cellForItem(at: indexPath)
-        else {
-            return _collectionView.asPopoverAnchor
-        }
-        return cell.asPopoverAnchor
-    }
 }
 
 extension DatabaseKeyInputVC {
-    internal func _makePasswordItem(
+    internal func _makeDatabaseInfoItem(for databaseRef: URLReference) -> Item {
+        let config = DatabaseInfoCell.Config(
+            title: databaseRef.visibleFileName,
+            subtitle: databaseRef.fileProvider?.localizedName,
+            symbol: databaseRef.getIconSymbol(fileType: .database)
+        )
+        return .keyForm(.databaseInfo(config))
+    }
+
+    internal func _makeDatabaseInfoItem(for databaseFile: DatabaseFile) -> Item {
+        let config = DatabaseInfoCell.Config(
+            title: databaseFile.visibleFileName,
+            subtitle: databaseFile.fileProvider?.localizedName,
+            symbol: databaseFile.getIconSymbol()
+        )
+        return .keyForm(.databaseInfo(config))
+    }
+
+    internal func _makePasswordItems(
         returnKeyType: UIReturnKeyType,
-        isEnabled: Bool = true,
-        nextInputID: String? = nil
+        isEnabled: Bool = true
+    ) -> [Item] {
+        guard _showsRepeatPassword else {
+            return [makePasswordItem(returnKeyType: returnKeyType, isEnabled: isEnabled, nextInputID: nil)]
+        }
+        let passwordItem = makePasswordItem(
+            returnKeyType: .next,
+            isEnabled: isEnabled,
+            nextInputID: Self._repeatPasswordInputID
+        )
+        let repeatPasswordItem = makeRepeatPasswordItem(returnKeyType: returnKeyType, isEnabled: isEnabled)
+        return [passwordItem, repeatPasswordItem]
+    }
+
+    private func makePasswordItem(
+        returnKeyType: UIReturnKeyType,
+        isEnabled: Bool,
+        nextInputID: String?
     ) -> Item {
         let config = ProtectedTextFieldCollectionCell.Config(
             title: "",
             text: _passwordText,
-            placeholder: LString.fieldPassword,
-            accessibilityLabel: LString.fieldPassword,
+            placeholder: _passwordPlaceholder,
+            accessibilityLabel: _passwordPlaceholder,
             isEnabled: isEnabled,
             inputID: Self._passwordInputID,
             nextInputID: nextInputID,
@@ -328,10 +449,32 @@ extension DatabaseKeyInputVC {
         return .keyForm(.password(config))
     }
 
+    private func makeRepeatPasswordItem(returnKeyType: UIReturnKeyType, isEnabled: Bool) -> Item {
+        let config = ProtectedTextFieldCollectionCell.Config(
+            title: "",
+            text: _repeatPasswordText,
+            placeholder: _repeatPasswordPlaceholder,
+            accessibilityLabel: _repeatPasswordPlaceholder,
+            isEnabled: isEnabled,
+            inputID: Self._repeatPasswordInputID,
+            returnKeyType: returnKeyType,
+            textDidChange: { [weak self] text in
+                guard let self,
+                      _repeatPasswordText != text
+                else { return }
+                _repeatPasswordText = text
+                _didChangeRepeatPassword()
+            },
+            didPressReturn: { [weak self] _ in
+                self?._didPressReturnInPassword()
+            }
+        )
+        return .keyForm(.repeatPassword(config))
+    }
+
     internal func _makeKeyComponentItems() -> [Item] {
         keyFileItem = nil
         hardwareKeyItem = nil
-        advancedOptionsItem = nil
 
         var items = [DatabaseKeyFormItem]()
         if let keyFileRef {
@@ -345,9 +488,7 @@ extension DatabaseKeyInputVC {
             items.append(item)
         }
         if keyFileRef == nil || hardwareKey == nil {
-            let item = makeAdvancedOptionsItem()
-            advancedOptionsItem = item
-            items.append(item)
+            items.append(makeAdvancedOptionsItem())
         }
         return items.map { .keyForm($0) }
     }
@@ -371,8 +512,7 @@ extension DatabaseKeyInputVC {
             title: title,
             fixedAccessories: [protectionToggle],
             handler: { [weak self] in
-                guard let self else { return }
-                _didPressSelectKeyFile(at: getPopoverAnchor(for: keyFileItem))
+                self?._didPressSelectKeyFile()
             }
         )
         return .keyFile(config)
@@ -397,8 +537,7 @@ extension DatabaseKeyInputVC {
             title: title,
             fixedAccessories: [protectionToggle],
             handler: { [weak self] in
-                guard let self else { return }
-                _didPressSelectHardwareKey(at: getPopoverAnchor(for: hardwareKeyItem))
+                self?._didPressSelectHardwareKey()
             }
         )
         return .hardwareKey(config)
@@ -408,8 +547,7 @@ extension DatabaseKeyInputVC {
         let addKeyFileHandler: (() -> Void)?
         if keyFileRef == nil {
             addKeyFileHandler = { [weak self] in
-                guard let self else { return }
-                _didPressSelectKeyFile(at: getPopoverAnchor(for: advancedOptionsItem))
+                self?._didPressSelectKeyFile()
             }
         } else {
             addKeyFileHandler = nil
@@ -418,8 +556,7 @@ extension DatabaseKeyInputVC {
         let addHardwareKeyHandler: (() -> Void)?
         if hardwareKey == nil {
             addHardwareKeyHandler = { [weak self] in
-                guard let self else { return }
-                _didPressSelectHardwareKey(at: getPopoverAnchor(for: advancedOptionsItem))
+                self?._didPressSelectHardwareKey()
             }
         } else {
             addHardwareKeyHandler = nil

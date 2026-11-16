@@ -24,13 +24,13 @@ final class DatabaseKeyChangerCoordinator: BaseCoordinator {
 
     var databaseSaver: DatabaseSaver?
     var fileExportHelper: FileExportHelper?
-    var savingProgressHost: ProgressViewHost? { return _router }
+    var savingProgressHost: ProgressViewHost? { nil }
     var saveSuccessHandler: (() -> Void)?
 
     init(databaseFile: DatabaseFile, router: NavigationRouter) {
         self.databaseFile = databaseFile
         self.database = databaseFile.database
-        databaseKeyChangerVC = DatabaseKeyChangerVC.make(for: databaseFile)
+        databaseKeyChangerVC = DatabaseKeyChangerVC(databaseFile: databaseFile)
         super.init(router: router)
         databaseKeyChangerVC.delegate = self
     }
@@ -42,29 +42,18 @@ final class DatabaseKeyChangerCoordinator: BaseCoordinator {
 }
 
 extension DatabaseKeyChangerCoordinator {
-    func showKeyFilePicker(at popoverAnchor: PopoverAnchor) {
-        let isAlreadyShown = childCoordinators.contains(where: { $0 is KeyFilePickerCoordinator })
-        guard !isAlreadyShown else {
-            assertionFailure()
-            Diag.warning("Key file picker is already shown")
-            return
-        }
-
-        let modalRouter = NavigationRouter.createModal(style: .popover, at: popoverAnchor)
-        let keyFilePickerCoordinator = KeyFilePickerCoordinator(router: modalRouter)
+    private func showKeyFilePicker() {
+        let keyFilePickerCoordinator = KeyFilePickerCoordinator(router: _router)
         keyFilePickerCoordinator.delegate = self
         keyFilePickerCoordinator.start()
-        _router.present(modalRouter, animated: true, completion: nil)
         addChildCoordinator(keyFilePickerCoordinator, onDismiss: nil)
     }
 
-    private func showHardwareKeyPicker(at popoverAnchor: PopoverAnchor) {
-        let modalRouter = NavigationRouter.createModal(style: .popover, at: popoverAnchor)
-        let hardwareKeyPickerCoordinator = HardwareKeyPickerCoordinator(router: modalRouter)
+    private func showHardwareKeyPicker() {
+        let hardwareKeyPickerCoordinator = HardwareKeyPickerCoordinator(router: _router)
         hardwareKeyPickerCoordinator.delegate = self
         hardwareKeyPickerCoordinator.setSelectedKey(databaseKeyChangerVC.hardwareKey)
         hardwareKeyPickerCoordinator.start()
-        _router.present(modalRouter, animated: true, completion: nil)
         addChildCoordinator(hardwareKeyPickerCoordinator, onDismiss: nil)
     }
 
@@ -82,6 +71,7 @@ extension DatabaseKeyChangerCoordinator {
         let newKeyFile = databaseKeyChangerVC.keyFileRef
         let newHardwareKey = databaseKeyChangerVC.hardwareKey
 
+        databaseKeyChangerVC.startProgress(animated: true)
         database.keyHelper.createCompositeKey(
             password: newPassword,
             keyFile: newKeyFile,
@@ -93,43 +83,35 @@ extension DatabaseKeyChangerCoordinator {
                 guard let self else { return }
                 switch result {
                 case .success(let newCompositeKey):
-                    self.database.changeCompositeKey(to: newCompositeKey)
-                    DatabaseSettingsManager.shared.updateSettings(for: self.databaseFile) { dbSettings in
+                    database.changeCompositeKey(to: newCompositeKey)
+                    DatabaseSettingsManager.shared.updateSettings(for: databaseFile) { dbSettings in
                         dbSettings.maybeSetMasterKey(newCompositeKey)
                         dbSettings.maybeSetAssociatedKeyFile(newKeyFile)
                         dbSettings.maybeSetAssociatedHardwareKey(newHardwareKey)
                     }
-                    self.saveDatabase(self.databaseFile)
+                    saveDatabase(databaseFile)
                 case .failure(let errorMessage):
                     Diag.error("Failed to create new composite key [message: \(errorMessage)]")
-                    self.databaseKeyChangerVC.showErrorAlert(errorMessage, title: LString.titleError)
+                    databaseKeyChangerVC.stopProgress(animated: true)
+                    databaseKeyChangerVC.showErrorMessage(errorMessage, haptics: .error)
                 }
             }
         )
     }
+
 }
 
-extension DatabaseKeyChangerCoordinator: DatabaseKeyChangerDelegate {
-    func didPressSelectKeyFile(
-        at popoverAnchor: PopoverAnchor,
-        in viewController: DatabaseKeyChangerVC
-    ) {
+extension DatabaseKeyChangerCoordinator: DatabaseKeyChangerVC.Delegate {
+    func didPressSelectKeyFile(in viewController: DatabaseKeyChangerVC) {
         _router.dismissModals(animated: false, completion: { [weak self] in
-            self?.showKeyFilePicker(at: popoverAnchor)
+            self?.showKeyFilePicker()
         })
     }
 
-    func didPressSelectHardwareKey(
-        at popoverAnchor: PopoverAnchor,
-        in viewController: DatabaseKeyChangerVC
-    ) {
+    func didPressSelectHardwareKey(in viewController: DatabaseKeyChangerVC) {
         _router.dismissModals(animated: false, completion: { [weak self] in
-            self?.showHardwareKeyPicker(at: popoverAnchor)
+            self?.showHardwareKeyPicker()
         })
-    }
-
-    func shouldDismissPopovers(in viewController: DatabaseKeyChangerVC) {
-        _router.dismissModals(animated: false, completion: nil)
     }
 
     func didPressSaveChanges(in viewController: DatabaseKeyChangerVC) {
@@ -144,19 +126,26 @@ extension DatabaseKeyChangerCoordinator: KeyFilePickerCoordinatorDelegate {
         in coordinator: KeyFilePickerCoordinator
     ) {
         assert(cause != nil, "Unexpected in single-panel mode")
-        databaseKeyChangerVC.setKeyFile(fileRef)
+        setKeyFile(fileRef)
     }
 
     func didEliminateKeyFile(_ keyFile: URLReference, in coordinator: KeyFilePickerCoordinator) {
         if databaseKeyChangerVC.keyFileRef == keyFile {
-            databaseKeyChangerVC.setKeyFile(nil)
+            setKeyFile(nil)
         }
+    }
+
+    private func setKeyFile(_ fileRef: URLReference?) {
+        databaseKeyChangerVC.setKeyFile(fileRef)
+        databaseKeyChangerVC.maybeFocusOnPassword()
     }
 }
 
 extension DatabaseKeyChangerCoordinator: HardwareKeyPickerCoordinatorDelegate {
     func didSelectKey(_ hardwareKey: HardwareKey?, in coordinator: HardwareKeyPickerCoordinator) {
+        databaseKeyChangerVC.hideErrorMessage(animated: false)
         databaseKeyChangerVC.setHardwareKey(hardwareKey)
+        databaseKeyChangerVC.maybeFocusOnPassword()
     }
 }
 
@@ -165,10 +154,30 @@ extension DatabaseKeyChangerCoordinator: DatabaseSaving {
         return false
     }
 
+    func databaseSaver(
+        _ databaseSaver: DatabaseSaver,
+        didChangeProgress progress: ProgressEx,
+        for databaseFile: DatabaseFile
+    ) {
+        guard databaseKeyChangerVC.isProgressShown else { return }
+        databaseKeyChangerVC.updateProgress(with: progress)
+    }
+
+    func didCancelSaving(databaseFile: DatabaseFile) {
+        Diag.info("Master key change cancelled")
+        databaseKeyChangerVC.stopProgress(animated: true)
+    }
+
+    func didFailSaving(databaseFile: DatabaseFile) {
+        databaseKeyChangerVC.stopProgress(animated: true)
+    }
+
     func didSave(databaseFile: DatabaseFile) {
         Diag.info("Master key change saved")
-        _router.pop(animated: true) { [self] in
-            self.delegate?.didChangeDatabaseKey(in: self)
+        databaseKeyChangerVC.finishProgress(showsSuccess: true) { [self] in
+            _router.pop(animated: true) { [self] in
+                delegate?.didChangeDatabaseKey(in: self)
+            }
         }
     }
 
