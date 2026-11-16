@@ -47,9 +47,10 @@ extension AutoFillCoordinator: WatchdogDelegate {
 
         passcodeInputVC.shouldActivateKeyboard = !shouldUseBiometrics
 
+        let passcodeNavVC = UINavigationController(rootViewController: passcodeInputVC)
         rootController.swapChildViewControllers(
             from: _router.navigationController,
-            to: passcodeInputVC,
+            to: passcodeNavVC,
             options: .transitionCrossDissolve)
         _router.dismissModals(animated: false, completion: nil)
         passcodeInputVC.shouldActivateKeyboard = false
@@ -72,9 +73,9 @@ extension AutoFillCoordinator: WatchdogDelegate {
     }
 
     private func dismissPasscodeAndContinue() {
-        if let _passcodeInputController {
+        if let passcodeNavVC = _passcodeInputController?.navigationController {
             rootController.swapChildViewControllers(
-                from: _passcodeInputController,
+                from: passcodeNavVC,
                 to: _router.navigationController,
                 options: .transitionCrossDissolve,
                 completion: { [weak self] _ in

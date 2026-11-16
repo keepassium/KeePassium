@@ -133,9 +133,10 @@ final class OnboardingCoordinator: BaseCoordinator {
     private func startAppProtectionSetup() {
         let passcodeInputVC = PasscodeInputVC(mode: .setup)
         passcodeInputVC.delegate = self
-        passcodeInputVC.modalPresentationStyle = .formSheet
         passcodeInputVC.isCancelAllowed = true
-        _router.present(passcodeInputVC, animated: true, completion: nil)
+        let navVC = UINavigationController(rootViewController: passcodeInputVC)
+        navVC.modalPresentationStyle = .formSheet
+        _router.present(navVC, animated: true, completion: nil)
     }
 
     private func showNext() {

@@ -13,9 +13,10 @@ extension AppProtectionSettingsCoordinator {
     internal func _showChangePasscode(isInitialSetup: Bool) {
         let passcodeInputVC = PasscodeInputVC(mode: isInitialSetup ? .setup : .change)
         passcodeInputVC.delegate = self
-        passcodeInputVC.modalPresentationStyle = .formSheet
         passcodeInputVC.isCancelAllowed = true
-        _appProtectionSettingsVC.present(passcodeInputVC, animated: true, completion: nil)
+        let navVC = UINavigationController(rootViewController: passcodeInputVC)
+        navVC.modalPresentationStyle = .formSheet
+        _appProtectionSettingsVC.present(navVC, animated: true, completion: nil)
     }
 }
 

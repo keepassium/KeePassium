@@ -97,22 +97,28 @@ class ProtectedTextField: ValidatingTextField {
         if qualityIndicator == nil {
             qualityIndicator = UIProgressView(frame: .zero)
             qualityIndicator.trackTintColor = .clear
-            qualityIndicator.translatesAutoresizingMaskIntoConstraints = false
             addSubview(qualityIndicator)
-
-            let d = ProcessInfo.isRunningOnMac ? 4.0 : 2.0
-            NSLayoutConstraint.activate([
-                qualityIndicator.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 0),
-                qualityIndicator.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 0),
-                qualityIndicator.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -d),
-                qualityIndicator.heightAnchor.constraint(equalToConstant: d),
-            ])
+            setNeedsLayout()
         }
         qualityIndicator.progressTintColor = quality.strengthColor
         qualityIndicator.progress = min(
             Float(quality.entropy) / Float(PasswordQuality.highestEntropyCutoff),
             1.0
         )
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let qualityIndicator else { return }
+
+        let textRect = textRect(forBounds: bounds)
+        let alignmentBounds = bounds.inset(by: alignmentRectInsets)
+        let height = ProcessInfo.isRunningOnMac ? 4.0 : 2.0
+        qualityIndicator.frame = CGRect(
+            x: textRect.minX,
+            y: alignmentBounds.maxY - 2 * height,
+            width: textRect.width,
+            height: height)
     }
 
     override func rightViewRect(forBounds bounds: CGRect) -> CGRect {
