@@ -2,7 +2,7 @@
     "sections": [
         {
             "version": "2.6",
-            "releaseDate": "2026-09-21T00:00:00Z",
+            "releaseDate": "2026-11-16T00:00:00Z",
             "items": [
                 {
                     "title": "Added: Direct in-app support for S3-compatible storage",
@@ -27,6 +27,12 @@
                 {
                     "title": "Improved: Updated app icons to iOS/macOS 26 style",
                     "credits": "Iiro"
+                },
+                {
+                    "title": "Improved: UI updated to iOS 26/27 design language (partially)"
+                },
+                {
+                    "title": "Improved: File picker dialogs unified to include both system picker and direct connections"
                 },
                 {
                     "title": "Improved: Accept file drops onto entries in group viewer"
@@ -78,9 +84,48 @@
                     "edition": "org"
                 },
                 {
-                    "title": "Fixed: Possible attachment corruption (#482)",
+                    "title": "Changed: Switched to StoreKit 2"
+                },
+                {
+                    "title": "Fixed: Possible attachment corruption",
                     "github": "#482",
                     "credits": "lajawi, makulatur, schuch"
+                },
+                {
+                    "title": "Fixed: macOS: popup menus disappearing on macOS 27.2",
+                    "github": "#552",
+                    "credits": "everyone",
+                    "os": "macos"
+                },
+                {
+                    "title": "Fixed: File export sheet could appear empty on iOS 27",
+                    "credits": "everyone"
+                },
+                {
+                    "title": "Fixed: AutoFill: enforce app protection in Quick AutoFill mode",
+                    "github": "#545",
+                    "credits": "Malte, Ray, everyone",
+                    "edition": "free,pro"
+                },
+                {
+                    "title": "Fixed: session lock erroneously detected as reboot",
+                    "github": "#484",
+                    "credits": "Stuart",
+                    "os": "macos"
+                },
+                {
+                    "title": "Fixed: Device lock interfering with user-idle timeout"
+                },
+                {
+                    "title": "Fixed: Keyboard navigation tracked as user activity"
+                },
+                {
+                    "title": "Fixed: App protection's cover could be misplaced on iOS 26/27"
+                },
+                {
+                    "title": "Fixed: app/DB locks triggered by switching between app's own windows",
+                    "credits": "everyone",
+                    "os": "macos"
                 },
                 {
                     "title": "Fixed: Re-added accessibility actions to copy entry fields from database viewer (regression in v2.4)",

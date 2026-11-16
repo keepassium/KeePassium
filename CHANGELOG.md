@@ -1,5 +1,25 @@
 #CHANGELOG
 
+## [2.6.176] - 2026-11-16
+
+### Improved
+
+- File picker dialogs unified to include both system picker and direct connections
+- UI partially updated to iOS 26/27 design language: passcode input, group editor, DB unlocker, DB creator, DB key changer, AutoFill setup, premium upgrade, onboarding
+- Switched to StoreKit 2
+
+### Fixed
+
+- macOS: popup menus disappearing on macOS 27.2 (#552) [thanks, everyone]
+- AutoFill: enforce app protection in Quick AutoFill mode (#545) [thanks, Malte, Ray, everyone]
+- macOS: session lock erroneously detected as reboot (#484) [thanks, Stuart]
+- Device lock interfering with user-idle timeout
+- Keyboard navigation tracked as user activity
+- App protection's cover could be misplaced on iOS 26/27
+- macOS: app/DB locks triggered by switching between app's own windows [thanks, everyone]
+- File export sheet could appear empty on iOS 27 [thanks, everyone]
+
+
 ## [2.6.175] - 2026-09-21
 
 ### Fixed
