@@ -84,24 +84,3 @@ class ValidatingTextView: WatchdogAwareTextView {
         wasValid = isValid
     }
 }
-
-extension ValidatingTextView {
-    #if targetEnvironment(macCatalyst)
-    override var focusEffect: UIFocusEffect? {
-        get {
-            UIFocusHaloEffect(
-                roundedRect: bounds,
-                cornerRadius: cornerRadius,
-                curve: .continuous)
-        }
-        set {
-        }
-    }
-
-    @objc(_focusRingType)
-    var focusRingType: UInt {
-        return 1
-    }
-
-    #endif
-}

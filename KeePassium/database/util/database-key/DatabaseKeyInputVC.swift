@@ -139,6 +139,7 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
 
     override func _setupCollectionView() {
         super._setupCollectionView()
+        view.backgroundColor = .systemBackground
         _collectionView.backgroundColor = .clear
         _collectionView.keyboardDismissMode = .interactive
     }

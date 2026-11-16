@@ -42,6 +42,9 @@ extension UIColor {
     static var errorMessage: UIColor {
         return UIColor.systemRed
     }
+    static var errorTint: UIColor {
+        return errorMessage.withAlphaComponent(0.2)
+    }
     static var warningMessage: UIColor {
         return UIColor.systemOrange
     }

@@ -25,7 +25,7 @@ class BaseListViewController<Section: ListSection, Item: Hashable>:
 
     init() {
         super.init(nibName: nil, bundle: nil)
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .systemGroupedBackground
         _setupCollectionView()
         _setupDataSource()
     }

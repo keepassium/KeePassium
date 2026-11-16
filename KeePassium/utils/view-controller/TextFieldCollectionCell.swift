@@ -119,6 +119,26 @@ class TextFieldCollectionCell: UICollectionViewListCell, TextFieldCollectionCell
 extension TextFieldCollectionCell {
 }
 
+extension TextFieldCollectionCell: InteractiveCell {
+    override var keyCommands: [UIKeyCommand]? {
+        if textField.isFirstResponder {
+            return nil
+        }
+        return [UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(didPressPrimaryAction))]
+    }
+
+    var canBeHighlighted: Bool { false }
+
+    @objc private func didPressPrimaryAction(_ sender: Any) {
+        Watchdog.shared.restart()
+        performPrimaryAction()
+    }
+
+    func performPrimaryAction() {
+        focusTextField()
+    }
+}
+
 extension TextFieldCollectionCell: ValidatingTextFieldDelegate {
     func validatingTextField(_ sender: ValidatingTextField, textDidChange text: String) {
         itemConfig?.text = text

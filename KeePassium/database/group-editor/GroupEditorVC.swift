@@ -1,6 +1,6 @@
 //  KeePassium Password Manager
 //  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
-// 
+//
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
@@ -17,62 +17,40 @@ protocol GroupEditorDelegate: AnyObject {
     func didPressTags(in groupEditor: GroupEditorVC)
 }
 
-final class GroupEditorVC: UITableViewController {
+final class GroupEditorVC: BaseListViewController<GroupEditorVC.Section, GroupEditorVC.Item> {
     enum ExtraField {
         case tags
         case notes
     }
-    private enum Section: Int, CaseIterable {
-        case general
+
+    enum Section: ListSection {
+        case title
+        case notes
+        case tags
         case properties
 
-        static func count(hasProperties: Bool) -> Int {
-            return hasProperties ? allCases.count : allCases.count - 1
-        }
-        static func generalCount(with extraFields: Set<ExtraField>) -> Int {
-            return 1 + extraFields.count
-        }
-    }
+        var header: String? { nil }
+        var footer: String? { nil }
 
-    private enum Row {
-        case title
-        case tags
-        case notes
-        case properties(index: Int)
-
-        static func at(_ indexPath: IndexPath, with extraFields: Set<ExtraField>) -> Self? {
-            let hasTags = extraFields.contains(.tags)
-            let hasNotes = extraFields.contains(.notes)
-            switch (indexPath.section, indexPath.row) {
-            case (Section.general.rawValue, 0):
-                return .title
-            case (Section.general.rawValue, 1):
-                if hasTags {
-                    return .tags
-                } else if  hasNotes {
-                    return .notes
-                } else {
-                    return nil
-                }
-            case (Section.general.rawValue, 2):
-                if hasTags && hasNotes {
-                    return .notes
-                } else {
-                    return nil
-                }
-            case (Section.properties.rawValue, _):
-                return .properties(index: indexPath.row)
-            default:
-                return nil
+        var topInset: CGFloat {
+            switch self {
+            case .title:
+                return 16
+            case .notes, .tags, .properties:
+                return 0
             }
         }
     }
 
-    private enum CellID {
-        static let parameterValueCell = "ParameterValueCell"
-        static let titleAndIconCell = "TitleAndIconCell"
-        static let tagsCell = "TagsCell"
-        static let notesCell = "NotesCell"
+    enum Item: Hashable {
+        case title
+        case tags(BasicTagsCell.Config)
+        case notes(TextViewCollectionCell.Config)
+        case property(PickerCell.Config)
+    }
+
+    private enum InputID {
+        static let notes = "notes"
     }
 
     private lazy var closeButton = UIBarButtonItem(
@@ -87,15 +65,6 @@ final class GroupEditorVC: UITableViewController {
         },
         menu: nil)
 
-    private lazy var tagsCellConfiguration: UIListContentConfiguration = {
-        var configuration = UIListContentConfiguration.subtitleCell()
-        configuration.textProperties.font = UIFont.preferredFont(forTextStyle: .callout)
-        configuration.textProperties.color = .auxiliaryText
-        configuration.textToSecondaryTextVerticalPadding = 8
-        configuration.directionalLayoutMargins = .init(top: 8, leading: 0, bottom: 10, trailing: 0)
-        return configuration
-    }()
-
     weak var delegate: GroupEditorDelegate?
 
     private let group: Group
@@ -104,6 +73,13 @@ final class GroupEditorVC: UITableViewController {
     private var isFirstFocus = true
     private var properties: [Property]
     private let isSmartGroup: Bool
+
+    private var titleCellRegistration: UICollectionView
+        .CellRegistration<GroupEditorTitleCell, Void>!
+    private var tagsCellRegistration: UICollectionView
+        .CellRegistration<BasicTagsCell, BasicTagsCell.Config>!
+    private var notesCellRegistration: UICollectionView
+        .CellRegistration<GroupEditorNotesCell, TextViewCollectionCell.Config>!
 
     init(
         group: Group,
@@ -117,7 +93,7 @@ final class GroupEditorVC: UITableViewController {
         self.extraFields = Set(extraFields)
         self.properties = properties
         self.isSmartGroup = isSmartGroup
-        super.init(style: .plain)
+        super.init()
     }
 
     required init?(coder: NSCoder) {
@@ -126,111 +102,145 @@ final class GroupEditorVC: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
         navigationItem.leftBarButtonItem = closeButton
         navigationItem.rightBarButtonItem = doneButton
-        tableView.alwaysBounceVertical = false
-        tableView.separatorStyle = .none
-
-        registerCellClasses(tableView)
     }
 
-    private func registerCellClasses(_ tableView: UITableView) {
-        tableView.register(
-            UINib(nibName: ParameterValueCell.reuseIdentifier, bundle: nil),
-            forCellReuseIdentifier: CellID.parameterValueCell)
-        tableView.register(
-            GroupEditorTitleCell.classForCoder(),
-            forCellReuseIdentifier: CellID.titleAndIconCell
+    override func _setupCollectionView() {
+        super._setupCollectionView()
+        _collectionView.contentInset.bottom = 16
+    }
+
+    override func _makeLayout() -> UICollectionViewLayout {
+        let configuration = UICollectionViewCompositionalLayoutConfiguration()
+        configuration.interSectionSpacing = 16
+        return UICollectionViewCompositionalLayout(
+            sectionProvider: { [weak self] sectionIndex, environment in
+                let sectionID = self?._dataSource.sectionIdentifier(for: sectionIndex)
+                let list = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
+                let section = NSCollectionLayoutSection.list(using: list, layoutEnvironment: environment)
+                section.contentInsets.top = sectionID?.topInset ?? 0
+                section.contentInsets.bottom = sectionID?.bottomInset ?? 0
+                return section
+            },
+            configuration: configuration
         )
-        tableView.register(
-            UITableViewCell.self,
-            forCellReuseIdentifier: CellID.tagsCell
-        )
-        tableView.register(
-            GroupEditorNotesCell.self,
-            forCellReuseIdentifier: CellID.notesCell
-        )
     }
 
-    override func numberOfSections(in tableView: UITableView) -> Int {
-        return Section.count(hasProperties: !properties.isEmpty)
-    }
-
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        switch Section(rawValue: section) {
-        case .general:
-            return Section.generalCount(with: extraFields)
-        case .properties:
-            return properties.count
-        case .none:
-            fatalError("Invalid section")
+    override func _setupDataSource() {
+        titleCellRegistration = UICollectionView.CellRegistration<GroupEditorTitleCell, Void> {
+            [weak self] cell, _, _ in
+            self?.configure(cell: cell)
         }
-    }
-
-    override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        switch Section(rawValue: section) {
-        case .general:
-            return CGFloat.leastNonzeroMagnitude
-        default:
-            return UITableView.automaticDimension
+        tagsCellRegistration = BasicTagsCell.makeRegistration()
+        notesCellRegistration = UICollectionView.CellRegistration<GroupEditorNotesCell, TextViewCollectionCell.Config> {
+            [weak self] cell, _, itemConfig in
+            cell.configure(with: itemConfig)
+            cell.isSmartGroup = self?.isSmartGroup ?? false
+            cell.delegate = self
         }
+        super._setupDataSource()
     }
 
-    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        switch Row.at(indexPath, with: extraFields) {
-        case .tags:
-            delegate?.didPressTags(in: self)
-        default:
-            break
-        }
-    }
-
-    override func tableView(
-        _ tableView: UITableView,
-        cellForRowAt indexPath: IndexPath
-    ) -> UITableViewCell {
-        switch Row.at(indexPath, with: extraFields) {
+    override func _dequeueCell(
+        for item: Item,
+        at indexPath: IndexPath,
+        in collectionView: UICollectionView
+    ) -> UICollectionViewCell? {
+        switch item {
         case .title:
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: CellID.titleAndIconCell,
-                for: indexPath)
-                as! GroupEditorTitleCell
-            configure(cell: cell)
-            return cell
-        case .tags:
-            assert(extraFields.contains(.tags), "Tried to show Tags row when tags must be hidden")
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: CellID.tagsCell,
-                for: indexPath)
-            configure(cell: cell)
-            return cell
-        case .notes:
-            assert(extraFields.contains(.notes), "Tried to show Notes row when tags must be hidden")
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: CellID.notesCell,
-                for: indexPath)
-                as! GroupEditorNotesCell
-            configure(cell: cell)
-            return cell
-        case .properties(let index):
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: CellID.parameterValueCell,
-                for: indexPath)
-                as! ParameterValueCell
-            let model = properties[index]
-            configure(cell: cell, with: model)
-            return cell
-        case .none:
-            fatalError("Unexpected index path")
+            return collectionView.dequeueConfiguredReusableCell(
+                using: titleCellRegistration,
+                for: indexPath,
+                item: ()
+            )
+        case .tags(let itemConfig):
+            return collectionView.dequeueConfiguredReusableCell(
+                using: tagsCellRegistration,
+                for: indexPath,
+                item: itemConfig
+            )
+        case .notes(let itemConfig):
+            return collectionView.dequeueConfiguredReusableCell(
+                using: notesCellRegistration,
+                for: indexPath,
+                item: itemConfig
+            )
+        case .property(let itemConfig):
+            return collectionView.dequeueConfiguredReusableCell(
+                using: _pickerCellRegistration,
+                for: indexPath,
+                item: itemConfig
+            )
         }
+    }
+
+    override func refresh() {
+        var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
+        snapshot.appendSections([.title])
+        snapshot.appendItems([.title])
+        if extraFields.contains(.notes) {
+            snapshot.appendSections([.notes])
+            snapshot.appendItems([makeNotesItem()])
+        }
+        if extraFields.contains(.tags) {
+            snapshot.appendSections([.tags])
+            snapshot.appendItems([makeTagsItem()])
+        }
+        if properties.count > 0 {
+            snapshot.appendSections([.properties])
+            snapshot.appendItems(properties.map { makePropertyItem(for: $0) })
+        }
+        snapshot.reconfigureItems([.title])
+        _dataSource.apply(snapshot, animatingDifferences: false)
+    }
+
+    private func makeTagsItem() -> Item {
+        return .tags(BasicTagsCell.Config(
+            title: LString.fieldTags,
+            tags: group.tags,
+            handler: { [weak self] in
+                guard let self else { return }
+                delegate?.didPressTags(in: self)
+            }
+        ))
+    }
+
+    private func makeNotesItem() -> Item {
+        let title = isSmartGroup ? LString.titleSmartGroupQuery : LString.titleGroupNotes
+        return .notes(TextViewCollectionCell.Config(
+            title: title,
+            text: group.notes,
+            inputID: InputID.notes,
+            smartQuotesType: isSmartGroup ? .no : .default,
+            textDidChange: { [weak self] text in
+                self?.group.notes = text
+            }
+        ))
+    }
+
+    private func makePropertyItem(for model: Property) -> Item {
+        let menuActions = Property.possibleValues.map { altValue in
+            UIAction(
+                title: model.description(for: altValue, inheritedValue: model.inheritedValue),
+                state: model.value == altValue ? .on : .off,
+                handler: { [weak self] _ in
+                    self?.view.endEditing(true)
+                    self?.update(property: model, newValue: altValue)
+                }
+            )
+        }
+        return .property(PickerCell.Config(
+            title: model.title,
+            value: model.description,
+            menu: UIMenu(children: menuActions)
+        ))
     }
 
     private func configure(cell: GroupEditorTitleCell) {
-        cell.selectionStyle = .none
         cell.delegate = self
-        cell.group = group
+        cell.name = group.name
+        cell.icon = .kpIcon(forGroup: group)
 
         guard isFirstFocus else {
             return
@@ -240,48 +250,6 @@ final class GroupEditorVC: UITableViewController {
         DispatchQueue.main.async {
             cell.focus()
         }
-    }
-
-    private func configure(cell: GroupEditorNotesCell) {
-        cell.selectionStyle = .none
-        cell.isSmartGroup = isSmartGroup
-        cell.notes = group.notes
-        cell.delegate = self
-    }
-
-    private func configure(cell: UITableViewCell) {
-        var configuration = tagsCellConfiguration
-        configuration.text = LString.fieldTags
-
-        configuration.secondaryAttributedText = TagFormatter.format(tags: group.tags)
-        cell.contentConfiguration = configuration
-        cell.accessoryType = .disclosureIndicator
-    }
-
-    private func configure(cell: ParameterValueCell, with model: Property) {
-        let menuActions = Property.possibleValues.map { altValue in
-            UIAction(
-                title: model.description(for: altValue, inheritedValue: model.inheritedValue),
-                state: model.value == altValue ? .on : .off,
-                handler: { [weak self] _ in
-                    self?.update(property: model, newValue: altValue)
-                }
-            )
-        }
-
-        cell.selectionStyle = .none
-        cell.textLabel?.text = model.title
-        cell.detailTextLabel?.text = model.description
-        cell.menu = UIMenu(
-            title: model.title,
-            options: .displayInline,
-            children: [
-                UIDeferredMenuElement.uncached { [weak self] completion in
-                    self?.view.endEditing(true)
-                    completion(menuActions)
-                }
-            ]
-        )
     }
 
     private func update(property: Property, newValue: Bool?) {
@@ -301,12 +269,6 @@ final class GroupEditorVC: UITableViewController {
 
     private func didPressDone() {
         delegate?.didPressDone(in: self)
-    }
-}
-
-extension GroupEditorVC: Refreshable {
-    func refresh() {
-        tableView.reloadData()
     }
 }
 
@@ -339,10 +301,6 @@ extension GroupEditorVC: GroupEditorTitleCellDelegate {
 }
 
 extension GroupEditorVC: GroupEditorNotesCellDelegate {
-    func didChangeNotes(notes: String, in cell: GroupEditorNotesCell) {
-        group.notes = notes
-    }
-
     func didPressAboutSmartGroups(in cell: GroupEditorNotesCell) {
         URLOpener(self).open(url: URL.AppHelp.smartGroups)
     }

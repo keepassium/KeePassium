@@ -18,18 +18,22 @@ protocol GroupEditorTitleCellDelegate: AnyObject {
     func didChangeValidity(isValid: Bool, in cell: GroupEditorTitleCell)
 }
 
-final class GroupEditorTitleCell: UITableViewCell {
+final class GroupEditorTitleCell: UICollectionViewListCell {
+    enum Presentation {
+        case normal
+        case invalid
+    }
 
     private lazy var iconButton: UIButton = {
-        let button = UIButton(configuration: .tinted(), primaryAction: UIAction { [weak self] action in
+        var config = UIButton.Configuration.tinted()
+        config.cornerStyle = .fixed
+        config.background.cornerRadius = 0
+        config.baseForegroundColor = .iconTint
+        let button = UIButton(configuration: config, primaryAction: UIAction { [weak self] action in
             guard let self else { return }
             let popoverAnchor = action.presentationSourceItem?.asPopoverAnchor
             delegate?.didPressChangeIcon(at: popoverAnchor, in: self)
         })
-        button.configuration?.baseForegroundColor = .iconTint
-        button.borderColor = .actionTint
-        button.borderWidth = 1
-        button.cornerRadius = 5
         button.accessibilityLabel = LString.fieldIcon
         button.accessibilityTraits.insert(.image)
         return button
@@ -37,35 +41,51 @@ final class GroupEditorTitleCell: UITableViewCell {
 
     private lazy var nameTextField: ValidatingTextField = {
         let textField = ValidatingTextField(frame: .zero)
-        textField.font = .preferredFont(forTextStyle: .body)
-        textField.textColor = .primaryText
+        textField.font = .preferredFont(forTextStyle: .headline)
+        textField.textColor = .label
         textField.adjustsFontForContentSizeCategory = true
-        textField.borderStyle = .roundedRect
+        textField.borderStyle = .none
+        textField.borderWidth = 0
         textField.placeholder = LString.titleGroupName
+        textField.accessibilityLabel = LString.titleGroupName
         textField.autocapitalizationType = .none
+        textField.invalidBackgroundColor = nil
 
         textField.delegate = self
         textField.validityDelegate = self
         return textField
     }()
 
+    var presentation: Presentation = .normal {
+        didSet {
+            setNeedsUpdateConfiguration()
+        }
+    }
+
     weak var delegate: GroupEditorTitleCellDelegate? {
         didSet {
-            delegate?.didChangeValidity(isValid: nameTextField.isValid, in: self)
+            updateValidity()
         }
     }
 
-    var group: Group? {
+    var name: String? {
+        get { nameTextField.text }
+        set {
+            if nameTextField.text != newValue {
+                nameTextField.text = newValue
+            }
+            updateValidity()
+        }
+    }
+
+    var icon: UIImage? {
         didSet {
-            nameTextField.text = group?.name
-            let icon = (group != nil) ? UIImage.kpIcon(forGroup: group!) : nil
             iconButton.configuration?.image = icon?.downscalingToSquare(maxSidePoints: 30)
-            delegate?.didChangeValidity(isValid: nameTextField.isValid, in: self)
         }
     }
 
-    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
-        super.init(style: style, reuseIdentifier: reuseIdentifier)
+    override init(frame: CGRect) {
+        super.init(frame: frame)
         setupView()
     }
 
@@ -73,32 +93,45 @@ final class GroupEditorTitleCell: UITableViewCell {
         fatalError("Not implemented")
     }
 
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        setupView()
-    }
-
     private func setupView() {
-        selectionStyle = .none
+        iconButton.setContentHuggingPriority(.required, for: .horizontal)
+        iconButton.setContentHuggingPriority(.defaultLow, for: .vertical)
+        iconButton.setContentCompressionResistancePriority(.required, for: .horizontal)
         contentView.addSubview(iconButton)
         contentView.addSubview(nameTextField)
         iconButton.translatesAutoresizingMaskIntoConstraints = false
         nameTextField.translatesAutoresizingMaskIntoConstraints = false
+        let margins = contentView.layoutMarginsGuide
         NSLayoutConstraint.activate([
-            iconButton.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
-            iconButton.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
-            iconButton.widthAnchor.constraint(equalToConstant: 40),
-            iconButton.heightAnchor.constraint(equalToConstant: 40),
-            nameTextField.leadingAnchor.constraint(equalTo: iconButton.trailingAnchor, constant: 8),
-            nameTextField.trailingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.trailingAnchor),
-            nameTextField.topAnchor.constraint(equalTo: contentView.layoutMarginsGuide.topAnchor),
-            nameTextField.bottomAnchor.constraint(equalTo: contentView.layoutMarginsGuide.bottomAnchor),
+            iconButton.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            iconButton.topAnchor.constraint(equalTo: contentView.topAnchor),
+            iconButton.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+
+            nameTextField.leadingAnchor.constraint(equalTo: iconButton.trailingAnchor, constant: 16),
+            nameTextField.trailingAnchor.constraint(equalTo: margins.trailingAnchor),
+            nameTextField.topAnchor.constraint(equalTo: contentView.topAnchor),
+            nameTextField.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+            nameTextField.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
         ])
+        accessibilityElements = [iconButton, nameTextField]
     }
 
-    override func layoutSubviews() {
-        separatorInset.left = bounds.width
-        super.layoutSubviews()
+    override func updateConfiguration(using state: UICellConfigurationState) {
+        super.updateConfiguration(using: state)
+        var background = defaultBackgroundConfiguration().updated(for: state)
+        switch presentation {
+        case .normal:
+            break
+        case .invalid:
+            background.backgroundColor = .errorTint
+        }
+        backgroundConfiguration = background
+    }
+
+    private func updateValidity() {
+        let isValid = nameTextField.isValid
+        presentation = isValid ? .normal : .invalid
+        delegate?.didChangeValidity(isValid: isValid, in: self)
     }
 
     public func focus() {
@@ -115,7 +148,7 @@ extension GroupEditorTitleCell: ValidatingTextFieldDelegate {
     }
 
     func validatingTextField(_ sender: ValidatingTextField, validityDidChange isValid: Bool) {
-        delegate?.didChangeValidity(isValid: nameTextField.isValid, in: self)
+        updateValidity()
     }
 
     func validatingTextField(_ sender: ValidatingTextField, textDidChange text: String) {
