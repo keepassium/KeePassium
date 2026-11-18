@@ -94,6 +94,16 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
         let isDefaultFont = entryTextFontDescriptor == nil
         let isDefaultSize = abs(textScale - 1.0).isLessThanOrEqualTo(.ulpOfOne)
         let entryTextFont = UIFont.monospaceFont(descriptor: entryTextFontDescriptor, style: .body)
+        let textScaleItem = SettingsItem.textScale(.init(
+            title: LString.appearanceTextSizeTitle,
+            value: textScale,
+            font: entryTextFont,
+            handler: { [unowned self] itemConfig in
+                self.textScale = itemConfig.value
+                refresh()
+                delegate?.didChangeTextScale(itemConfig.value, in: self)
+            }
+        ))
         snapshot.appendItems([
             .toggle(.init(
                 title: LString.appearanceOpenLastUsedTabTitle,
@@ -104,16 +114,7 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
                     delegate?.didToggleOpenLastUsedTab(itemConfig.isOn, in: self)
                 }
             )),
-            .textScale(.init(
-                title: LString.appearanceTextSizeTitle,
-                value: textScale,
-                font: entryTextFont,
-                handler: { [unowned self] itemConfig in
-                    self.textScale = itemConfig.value
-                    refresh()
-                    delegate?.didChangeTextScale(itemConfig.value, in: self)
-                }
-            )),
+            textScaleItem,
             .basic(.init(
                 title: LString.appearanceFontTitle,
                 subtitle: isDefaultFont ? LString.appearanceFontDefaultTitle : entryTextFont.familyName,
@@ -145,6 +146,7 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
                 }
             )),
         ])
+        snapshot.reconfigureItems([textScaleItem])
         _dataSource.apply(snapshot, animatingDifferences: false)
     }
 }
