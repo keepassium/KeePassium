@@ -8,7 +8,7 @@
 
 import KeePassiumLib
 
-struct AppIcon: Equatable {
+struct AppIcon: Hashable {
     let name: String
     let key: String?
     let asset: String

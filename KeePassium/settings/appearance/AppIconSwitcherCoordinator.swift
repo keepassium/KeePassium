@@ -8,11 +8,11 @@
 
 import KeePassiumLib
 
-class AppIconSwitcherCoordinator: BaseCoordinator {
+final class AppIconSwitcherCoordinator: BaseCoordinator {
     private let picker: AppIconPicker
 
     override init(router: NavigationRouter) {
-        picker = AppIconPicker.instantiateFromStoryboard()
+        picker = AppIconPicker()
         super.init(router: router)
         picker.delegate = self
     }
@@ -28,7 +28,7 @@ class AppIconSwitcherCoordinator: BaseCoordinator {
     }
 }
 
-extension AppIconSwitcherCoordinator: AppIconPickerDelegate {
+extension AppIconSwitcherCoordinator: AppIconPicker.Delegate {
     func didSelectIcon(_ appIcon: AppIcon, in appIconPicker: AppIconPicker) {
         assert(UIApplication.shared.supportsAlternateIcons)
         setAppIcon(appIcon)

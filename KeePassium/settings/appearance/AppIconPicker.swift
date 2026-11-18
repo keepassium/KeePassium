@@ -7,21 +7,21 @@
 //  For commercial licensing, please contact the author.
 
 import KeePassiumLib
+import UIKit
 
-protocol AppIconPickerDelegate: AnyObject {
-    func didSelectIcon(_ appIcon: AppIcon, in appIconPicker: AppIconPicker)
-}
+final class AppIconPicker: BaseListViewController<AppIconPicker.Section, AppIcon> {
+    protocol Delegate: AnyObject {
+        func didSelectIcon(_ appIcon: AppIcon, in appIconPicker: AppIconPicker)
+    }
 
-class AppIconPickerCell: UITableViewCell {
-    static let storyboardID = "AppIconPickerCell"
+    enum Section: ListSection {
+        case icons
 
-    @IBOutlet weak var iconView: UIImageView!
-    @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var premiumBadge: UIImageView!
-}
+        var header: String? { nil }
+        var footer: String? { nil }
+    }
 
-class AppIconPicker: UITableViewController, Refreshable {
-    weak var delegate: AppIconPickerDelegate?
+    weak var delegate: Delegate?
 
     private let appIcons: [AppIcon] = {
         switch BusinessModel.type {
@@ -37,45 +37,39 @@ class AppIconPicker: UITableViewController, Refreshable {
         title = LString.appearanceAppIconTitle
     }
 
-    func refresh() {
-        tableView.reloadData()
+    override func refresh() {
+        var snapshot = NSDiffableDataSourceSnapshot<Section, AppIcon>()
+        snapshot.appendSections([.icons])
+        snapshot.appendItems(appIcons)
+        snapshot.reconfigureItems(appIcons)
+        _dataSource.apply(snapshot, animatingDifferences: false)
     }
 
-    override func numberOfSections(in tableView: UITableView) -> Int {
-        return 1
-    }
-
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return appIcons.count
-    }
-
-    override func tableView(
-        _ tableView: UITableView,
-        cellForRowAt indexPath: IndexPath
-    ) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(
-            withIdentifier: AppIconPickerCell.storyboardID,
-            for: indexPath)
-            as! AppIconPickerCell
-        let appIcon = appIcons[indexPath.row]
-        cell.iconView?.image = UIImage(named: appIcon.asset)
-        cell.titleLabel?.text = appIcon.name
-
-        cell.premiumBadge.isHidden = true
-        cell.accessibilityLabel = AccessibilityHelper.decorateAccessibilityLabel(
-            premiumFeature: appIcon.name,
-            isEnabled: true
+    override func _dequeueCell(
+        for item: AppIcon,
+        at indexPath: IndexPath,
+        in collectionView: UICollectionView
+    ) -> UICollectionViewCell? {
+        let isCurrent = UIApplication.shared.alternateIconName == item.key
+        let config = BasicCell.Config(
+            title: item.name,
+            image: UIImage(named: item.asset),
+            fixedAccessories: isCurrent ? [.checkmark()] : [],
+            handler: { [weak self] in
+                guard let self else { return }
+                delegate?.didSelectIcon(item, in: self)
+            }
         )
-
-        let isCurrent = (UIApplication.shared.alternateIconName == appIcon.key)
-        cell.accessoryType = isCurrent ? .checkmark : .none
+        let cell = collectionView.dequeueConfiguredReusableCell(
+            using: _basicCellRegistration,
+            for: indexPath,
+            item: config
+        )
+        if isCurrent {
+            cell.accessibilityTraits.insert(.selected)
+        } else {
+            cell.accessibilityTraits.remove(.selected)
+        }
         return cell
-    }
-
-    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        let selectedIcon = appIcons[indexPath.row]
-        delegate?.didSelectIcon(selectedIcon, in: self)
-        tableView.reloadData()
     }
 }
