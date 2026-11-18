@@ -11,7 +11,7 @@ import UIKit
 import WhatsNewKit
 
 final class WhatsNewHelper {
-    private static let version = WhatsNew.Version(stringLiteral: "2.4")
+    private static let version = WhatsNew.Version(stringLiteral: "2.6")
     private static let versionStore = UserDefaultsWhatsNewVersionStore(userDefaults: .appGroupShared)
 
     static func makeAnnouncement(
@@ -57,79 +57,58 @@ final class WhatsNewHelper {
         return nil
         if versionStore.hasPresented(version) {
             return nil
+
+        let designSymbol: SymbolName
+        if #available(iOS 26, *) {
+            designSymbol = .circleOnSquare
+        } else {
+            designSymbol = .compassDrawing
         }
 
-        var features = [WhatsNew.Feature]()
-        if !BusinessModel.isIntuneEdition {
-            features.append(.init(
-                image: .init(systemName: SymbolName.personBadgePlus.rawValue),
+        let features: [WhatsNew.Feature] = [
+            .init(
+                image: .init(systemName: designSymbol.rawValue),
                 title: .init(NSLocalizedString(
-                    "[WhatsNew/Feature/CreativeAutoFill/title]",
-                    value: "Faster Sign-Ups",
-                    comment: "Title of a feature highlight, a noun phrase."
+                    "[WhatsNew/Feature/RounderCorners/title]",
+                    value: "Rounder Corners",
+                    comment: "Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS."
+                    // swiftlint:disable:previous line_length
                 )),
                 subtitle: .init(NSLocalizedString(
-                    "[WhatsNew/Feature/CreativeAutoFill/description]",
-                    value: "Create new entries in AutoFill with main fields pre-filled automatically.",
-                    comment: "Description of a feature highlight, a call to action."
+                    "[WhatsNew/Feature/RounderCorners/description]",
+                    value: "Embrace the all-around design of the latest iOS and macOS.",
+                    comment: "Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'."
+                    // swiftlint:disable:previous line_length
                 ))
-            ))
-            features.append(.init(
-                image: .init(systemName: SymbolName.personCropCircleBadgeCheckmark.rawValue),
+            ),
+            .init(
+                image: .init(name: SymbolName.fileProviderS3.rawValue),
                 title: .init(NSLocalizedString(
-                    "[WhatsNew/Feature/AutoFillWithMemory/title]",
-                    value: "Smarter AutoFill",
-                    comment: "Title of a feature highlight, a noun phrase."
+                    "[WhatsNew/Feature/DirectS3/title]",
+                    value: "Direct S3 Connections",
+                    comment: "Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is."
+                    // swiftlint:disable:previous line_length
                 )),
                 subtitle: .init(NSLocalizedString(
-                    "[WhatsNew/Feature/AutoFillWithMemory/description]",
-                    value: "KeePassium remembers the entry you choose on each website.",
-                    comment: "Description of a feature highlight, a call to action."
+                    "[WhatsNew/Feature/DirectS3/description]",
+                    value: "Sync reliably with AWS, Cloudflare or your own object storage.",
+                    comment: "Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is."
                 ))
-            ))
-        }
-        if ProcessInfo.isRunningOnMac {
-            features.append(.init(
-                image: .init(systemName: SymbolName.keyboard.rawValue),
+            ),
+            .init(
+                image: .init(systemName: SymbolName.databaseCleanup.rawValue),
                 title: .init(NSLocalizedString(
-                    "[WhatsNew/Feature/AutoType/title]",
-                    value: "Password Auto-Type",
-                    comment: "Title of a feature highlight, a noun phrase."
+                    "[WhatsNew/Feature/DatabaseCleanup/title]",
+                    value: "Database Cleanup",
+                    comment: "Title of a feature highlight, a noun phrase. Cleanup of a database."
                 )),
                 subtitle: .init(NSLocalizedString(
-                    "[WhatsNew/Feature/AutoType/description]",
-                    value: "Quickly sign in to any app or web browser using key-press emulation.",
+                    "[WhatsNew/Feature/DatabaseCleanup/description]",
+                    value: "Find out what takes up space and remove what’s no longer needed.",
                     comment: "Description of a feature highlight, a call to action."
                 ))
-            ))
-        }
-        features.append(.init(
-            image: .init(name: SymbolName.networkBadgeShield.rawValue),
-            title: .init(NSLocalizedString(
-                "[WhatsNew/Feature/AppScopedConnections/title]",
-                value: "Safer Cloud Access",
-                comment: "Title of a feature highlight, a noun phrase."
-            )),
-            subtitle: .init(NSLocalizedString(
-                "[WhatsNew/Feature/AppScopedConnections/description]",
-                value: "Protect your cloud data using app-folder-only permissions.",
-                comment: "Description of a feature highlight, a call to action."
-            ))
-        ))
-        features.append(.init(
-            image: .init(systemName: SymbolName.handPointUpLeftAndText.rawValue),
-            title: .init(NSLocalizedString(
-                "[WhatsNew/Feature/MoreInteractions/title]",
-                value: "More Ways to Interact",
-                comment: "Title of a feature highlight, a noun phrase."
-            )),
-            subtitle: .init(NSLocalizedString(
-                "[WhatsNew/Feature/MoreInteractions/description]",
-                value: "Drag and drop, select multiple items, and browse alphabetically.",
-                comment: "Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters."
-                // swiftlint:disable:previous line_length
-            ))
-        ))
+            ),
+        ]
 
         return WhatsNew(
             version: Self.version,
