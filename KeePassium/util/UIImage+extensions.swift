@@ -134,6 +134,7 @@ public enum SymbolName: String, Equatable {
     case globe = "globe"
     case hammer = "hammer"
     case handPointUpLeftAndText = "hand.point.up.left.and.text"
+    case handThumbsUp = "hand.thumbsup"
     case heart = "heart"
     case heartTextSquare = "heart.text.square"
     case iCloud = "icloud"

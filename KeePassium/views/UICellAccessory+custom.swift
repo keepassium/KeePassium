@@ -80,6 +80,15 @@ extension UICellAccessory {
         return UICellAccessory.customView(configuration: .init(customView: imageView, placement: .trailing()))
     }
 
+    static func externalLink(accessibilityLabel: String? = nil) -> UICellAccessory {
+        let imageView = UIImageView(image: .symbol(.externalLink, tint: .secondaryLabel))
+        imageView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .body, scale: .default)
+        imageView.isAccessibilityElement = accessibilityLabel != nil
+        imageView.accessibilityLabel = accessibilityLabel
+        imageView.accessibilityTraits = [.staticText]
+        return UICellAccessory.customView(configuration: .init(customView: imageView, placement: .trailing()))
+    }
+
     static func otpCode(
         generator: TOTPGenerator,
         mode displayMode: OTPDisplayMode,

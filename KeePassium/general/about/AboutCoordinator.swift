@@ -12,7 +12,7 @@ final class AboutCoordinator: BaseCoordinator {
     private let aboutVC: AboutVC
 
     override init(router: NavigationRouter) {
-        aboutVC = AboutVC.instantiateFromStoryboard()
+        aboutVC = AboutVC()
         super.init(router: router)
         aboutVC.delegate = self
     }
@@ -29,11 +29,11 @@ extension AboutCoordinator: AboutDelegate {
         SupportEmailComposer.show(subject: .supportRequest, parent: viewController, popoverAnchor: popoverAnchor)
     }
 
-    func didPressWriteReview(at popoverAnchor: PopoverAnchor, in viewController: AboutVC) {
+    func didPressWriteReview(in viewController: AboutVC) {
         AppStoreHelper.writeReview()
     }
 
-    func didPressOpenURL(_ url: URL, at popoverAnchor: PopoverAnchor, in viewController: AboutVC) {
+    func didPressOpenURL(_ url: URL, in viewController: AboutVC) {
         AppGroup.applicationShared?.open(url, options: [:], completionHandler: nil)
     }
 }

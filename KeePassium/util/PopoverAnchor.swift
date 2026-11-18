@@ -39,3 +39,13 @@ extension UITableView {
         return PopoverAnchor.sourceItem(item: cell)
     }
 }
+
+extension UICollectionView {
+    func popoverAnchor(at indexPath: IndexPath) -> PopoverAnchor {
+        guard let cell = cellForItem(at: indexPath) else {
+            assertionFailure("Cannot create popover for non-existent cell")
+            return PopoverAnchor.sourceItem(item: self)
+        }
+        return PopoverAnchor.sourceItem(item: cell)
+    }
+}

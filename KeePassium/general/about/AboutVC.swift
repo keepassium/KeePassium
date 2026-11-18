@@ -1,6 +1,6 @@
 //  KeePassium Password Manager
 //  Copyright © 2018-2025 KeePassium Labs <info@keepassium.com>
-// 
+//
 //  This program is free software: you can redistribute it and/or modify it
 //  under the terms of the GNU General Public License version 3 as published
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
@@ -11,130 +11,156 @@ import UIKit
 
 protocol AboutDelegate: AnyObject {
     func didPressContactSupport(at popoverAnchor: PopoverAnchor, in viewController: AboutVC)
-    func didPressWriteReview(at popoverAnchor: PopoverAnchor, in viewController: AboutVC)
-    func didPressOpenURL(_ url: URL, at popoverAnchor: PopoverAnchor, in viewController: AboutVC)
+    func didPressWriteReview(in viewController: AboutVC)
+    func didPressOpenURL(_ url: URL, in viewController: AboutVC)
 }
 
-final class AboutVC: UITableViewController {
-    @IBOutlet private weak var appTitleLabel: UILabel!
-    @IBOutlet private weak var contactSupportCell: UITableViewCell!
-    @IBOutlet private weak var writeReviewCell: UITableViewCell!
-    @IBOutlet private weak var versionLabel: UILabel!
-    @IBOutlet private weak var copyrightLabel: UILabel!
-    @IBOutlet private weak var acceptInputFromAutoFillCell: UITableViewCell!
-    @IBOutlet private weak var privacyPolicyCell: UITableViewCell!
-    @IBOutlet private weak var privacyPolicyLabel: UILabel!
+final class AboutVC: BaseListViewController<AboutVC.Section, AboutVC.Item> {
+    enum Section: ListSection {
+        case appTitle
+        case feedback
+        case privacyPolicy
+        case credits
+        case troubleshooting
 
-    private static let creditsSectionIndex = 3
-    private static let credistsCellId = "creditsCell"
+        var header: String? {
+            switch self {
+            case .appTitle: return nil
+            case .feedback: return LString.About.feedbackSectionTitle
+            case .privacyPolicy: return LString.About.titlePrivacyPolicy
+            case .credits: return LString.About.creditsSectionTitle
+            case .troubleshooting: return "Troubleshooting"
+            }
+        }
+        var footer: String? { nil }
+    }
 
-    private lazy var creditsCellConfiguration: UIListContentConfiguration = {
-        var configuration = UIListContentConfiguration.subtitleCell()
-        configuration.textProperties.font = UIFont.preferredFont(forTextStyle: .body)
-        configuration.textProperties.color = .primaryText
-        configuration.secondaryTextProperties.color = .auxiliaryText
-        configuration.secondaryTextProperties.font = UIFont.preferredFont(forTextStyle: .caption1)
-        configuration.textToSecondaryTextVerticalPadding = 4
-        return configuration
-    }()
+    enum Item: Hashable {
+        case appTitle
+        case contactSupport
+        case writeReview
+        case privacyPolicy
+        case credit(index: Int)
+        case acceptAutoFillInput
+    }
 
     weak var delegate: AboutDelegate?
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        tableView.rowHeight = UITableView.automaticDimension
-        tableView.estimatedRowHeight = 44
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: Self.credistsCellId)
+    private let credits = Credits.all
+    private var titleCellRegistration: UICollectionView.CellRegistration<AboutTitleCell, AboutTitleCell.Config>!
 
-        var versionParts = ["v\(AppInfo.version).\(AppInfo.build)"]
-        if Settings.current.isTestEnvironment {
-            versionParts.append("beta")
-        } else {
-            if BusinessModel.type == .prepaid {
+    override func _setupDataSource() {
+        titleCellRegistration = AboutTitleCell.makeRegistration()
+        super._setupDataSource()
+    }
+
+    override func refresh() {
+        var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
+        snapshot.appendSections([.appTitle])
+        snapshot.appendItems([.appTitle])
+        snapshot.appendSections([.feedback])
+        snapshot.appendItems([.contactSupport, .writeReview])
+        snapshot.appendSections([.privacyPolicy])
+        snapshot.appendItems([.privacyPolicy])
+        snapshot.appendSections([.credits])
+        snapshot.appendItems(credits.indices.map { Item.credit(index: $0) })
+        snapshot.appendSections([.troubleshooting])
+        snapshot.appendItems([.acceptAutoFillInput])
+        snapshot.reconfigureItems(snapshot.itemIdentifiers)
+        _dataSource.apply(snapshot, animatingDifferences: false)
+    }
+
+    override func _dequeueCell(
+        for item: Item,
+        at indexPath: IndexPath,
+        in collectionView: UICollectionView
+    ) -> UICollectionViewCell? {
+        let cv = collectionView
+        switch item {
+        case .appTitle:
+            var versionParts = ["v\(AppInfo.version).\(AppInfo.build)"]
+            if Settings.current.isTestEnvironment {
+                versionParts.append("beta")
+            } else if BusinessModel.type == .prepaid {
                 versionParts.append("Pro")
             }
-        }
-        appTitleLabel.text = AppInfo.name
-        versionLabel.text = versionParts.joined(separator: " ")
-        copyrightLabel.text = LString.copyrightNotice
-        contactSupportCell.detailTextLabel?.text = SupportEmailComposer.getSupportEmail()
-        if Settings.current.isNetworkAccessAllowed {
-            privacyPolicyLabel.text = LString.About.onlinePrivacyPolicyText
-        } else {
-            privacyPolicyLabel.text = LString.About.offlinePrivacyPolicyText
-        }
-    }
-
-    override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        if section == 0 {
-            return 0.1
-        }
-        return super.tableView(tableView, heightForHeaderInSection: section)
-    }
-
-    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.section == Self.creditsSectionIndex {
-            let item = Credits.all[indexPath.row]
-            let cell = tableView.dequeueReusableCell(withIdentifier: Self.credistsCellId, for: indexPath)
-            configure(cell: cell, item: item)
-            return cell
-        }
-        let cell = super.tableView(tableView, cellForRowAt: indexPath)
-        if cell == acceptInputFromAutoFillCell {
-            cell.accessoryType = Settings.current.acceptAutoFillInput ? .checkmark : .none
-        }
-        return cell
-    }
-
-    private func configure(cell: UITableViewCell, item: Credits) {
-        var configuration = creditsCellConfiguration
-        configuration.text = item.title
-        configuration.secondaryText = item.license.title
-        cell.contentConfiguration = configuration
-        cell.accessoryType = item.url != nil ? .disclosureIndicator : .none
-        cell.selectionStyle = item.url != nil ? .default : .none
-    }
-
-    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        guard let selectedCell = tableView.cellForRow(at: indexPath) else { return }
-
-        let popoverAnchor = tableView.popoverAnchor(at: indexPath)
-        switch selectedCell {
-        case contactSupportCell:
-            delegate?.didPressContactSupport(at: popoverAnchor, in: self)
-        case writeReviewCell:
-            delegate?.didPressWriteReview(at: popoverAnchor, in: self)
-        case privacyPolicyCell:
-            delegate?.didPressOpenURL(URL.AppHelp.currentPrivacyPolicy, at: popoverAnchor, in: self)
-        case acceptInputFromAutoFillCell:
-            let newValue = !Settings.current.acceptAutoFillInput
-            Settings.current.acceptAutoFillInput = newValue
-            Diag.info("Accept input from AutoFill providers: \(newValue)")
-            tableView.reloadData()
-        default:
-            if let url = Credits.all[indexPath.row].url {
-                delegate?.didPressOpenURL(url, at: popoverAnchor, in: self)
+            let config = AboutTitleCell.Config(
+                appName: AppInfo.name,
+                version: versionParts.joined(separator: " "),
+                copyright: LString.copyrightNotice
+            )
+            return cv.dequeueConfiguredReusableCell(using: titleCellRegistration, for: indexPath, item: config)
+        case .contactSupport:
+            let config = BasicCell.Config(
+                title: LString.actionContactSupport,
+                subtitle: SupportEmailComposer.getSupportEmail(),
+                image: .symbol(.at),
+                fixedAccessories: [.disclosureIndicator()],
+                handler: { [weak self] in
+                    guard let self else { return }
+                    let popoverAnchor = _collectionView.popoverAnchor(at: indexPath)
+                    delegate?.didPressContactSupport(at: popoverAnchor, in: self)
+                }
+            )
+            return cv.dequeueConfiguredReusableCell(using: _basicCellRegistration, for: indexPath, item: config)
+        case .writeReview:
+            let config = BasicCell.Config(
+                title: LString.About.writeReviewTitle,
+                subtitle: LString.About.writeReviewSubtitle,
+                image: .symbol(.handThumbsUp),
+                fixedAccessories: [.disclosureIndicator()],
+                handler: { [weak self] in
+                    guard let self else { return }
+                    delegate?.didPressWriteReview(in: self)
+                }
+            )
+            return cv.dequeueConfiguredReusableCell(using: _basicCellRegistration, for: indexPath, item: config)
+        case .privacyPolicy:
+            let policyText: String
+            if Settings.current.isNetworkAccessAllowed {
+                policyText = LString.About.onlinePrivacyPolicyText
+            } else {
+                policyText = LString.About.offlinePrivacyPolicyText
             }
+            let config = BasicCell.Config(
+                title: policyText,
+                fixedAccessories: [.externalLink()],
+                handler: { [weak self] in
+                    guard let self else { return }
+                    let url = URL.AppHelp.currentPrivacyPolicy
+                    delegate?.didPressOpenURL(url, in: self)
+                }
+            )
+            return cv.dequeueConfiguredReusableCell(using: _basicCellRegistration, for: indexPath, item: config)
+        case .credit(let index):
+            let credit = credits[index]
+            var handler: BasicCell.Handler?
+            var accessories = [UICellAccessory]()
+            if let url = credit.url {
+                accessories.append(.externalLink())
+                handler = { [weak self] in
+                    guard let self else { return }
+                    delegate?.didPressOpenURL(url, in: self)
+                }
+            }
+            let config = BasicCell.Config(
+                title: credit.title,
+                subtitle: credit.license.title,
+                fixedAccessories: accessories,
+                handler: handler
+            )
+            return cv.dequeueConfiguredReusableCell(using: _basicCellRegistration, for: indexPath, item: config)
+        case .acceptAutoFillInput:
+            let title = "Accept input from AutoFill providers"
+            let config = ToggleCell.Config(
+                title: title,
+                isOn: Settings.current.acceptAutoFillInput,
+                handler: { config in
+                    Settings.current.acceptAutoFillInput = config.isOn
+                    Diag.info("Accept input from AutoFill providers: \(config.isOn)")
+                }
+            )
+            return cv.dequeueConfiguredReusableCell(using: _toggleCellRegistration, for: indexPath, item: config)
         }
-    }
-
-    override func numberOfSections(in tableView: UITableView) -> Int {
-        return 5
-    }
-
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        if section == Self.creditsSectionIndex {
-            return Credits.all.count
-        }
-        return super.tableView(tableView, numberOfRowsInSection: section)
-    }
-
-    override func tableView(_ tableView: UITableView, indentationLevelForRowAt indexPath: IndexPath) -> Int {
-        return 0
-    }
-
-    override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return UITableView.automaticDimension
     }
 }
