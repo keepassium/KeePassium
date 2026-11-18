@@ -9,164 +9,170 @@
 import KeePassiumLib
 import StoreKit
 
-protocol TipBoxDelegate: AnyObject {
-    func didFinishLoading(_ viewController: TipBoxVC)
-    func didPressPurchase(product: Product, in viewController: TipBoxVC)
-}
+final class TipBoxVC: BaseListViewController<TipBoxVC.Section, TipBoxVC.Item> {
+    protocol Delegate: AnyObject {
+        func didPressPurchase(product: Product, in viewController: TipBoxVC)
+    }
 
-final class TipBoxVC: UIViewController {
-    @IBOutlet private weak var rootStackView: UIStackView!
-    @IBOutlet private weak var descriptionLabel: UILabel!
-    @IBOutlet private weak var buttonsStackView: UIStackView!
-    @IBOutlet private weak var spinner: UIActivityIndicatorView!
-    @IBOutlet private weak var statusLabel: UILabel!
-    @IBOutlet private weak var thankYouLabel: UILabel!
+    enum Section: ListSection {
+        case description
+        case buttons
 
-    public weak var delegate: TipBoxDelegate?
+        var header: String? { nil }
+        var footer: String? { nil }
+    }
+
+    enum Item: Hashable {
+        case description
+        case tipButtons
+        case status
+        case thankYou
+    }
+
+    weak var delegate: Delegate?
 
     private var products = [Product]()
-    private var purchaseButtons = [UIButton]()
+    private var isBusy = false
+    private var statusText: String?
+    private var isThankYouVisible = false
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
+    private var textCellRegistration:
+        UICollectionView.CellRegistration<TipBoxTextCell, TipBoxTextCell.Config>!
+    private var buttonsCellRegistration:
+        UICollectionView.CellRegistration<TipBoxButtonsCell, TipBoxButtonsCell.Config>!
 
+    override init() {
+        super.init()
+        view.backgroundColor = .systemBackground
         navigationItem.title = LString.tipBoxTitle3
-        descriptionLabel.attributedText = getDescription()
-        thankYouLabel.text = LString.tipBoxThankYou
-        setStatus(busy: false, text: nil, animated: false)
+    }
 
-        updatePurchaseButtons()
-        delegate?.didFinishLoading(self)
+    required init?(coder: NSCoder) {
+        fatalError("Not implemented")
+    }
+
+    override func _makeLayout() -> UICollectionViewLayout {
+        var layoutConfig = UICollectionLayoutListConfiguration(appearance: .plain)
+        layoutConfig.headerMode = .none
+        layoutConfig.footerMode = .none
+        layoutConfig.showsSeparators = false
+        return UICollectionViewCompositionalLayout.list(using: layoutConfig)
+    }
+
+    override func _setupDataSource() {
+        textCellRegistration = TipBoxTextCell.makeRegistration()
+        buttonsCellRegistration = TipBoxButtonsCell.makeRegistration()
+        super._setupDataSource()
+    }
+
+    override func refresh() {
+        applySnapshot(animated: false)
+    }
+
+    private func applySnapshot(animated: Bool, completion: (() -> Void)? = nil) {
+        var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
+        snapshot.appendSection(.description)
+        snapshot.appendItems([.description])
+        snapshot.appendSection(.buttons)
+        if isThankYouVisible {
+            snapshot.appendItems([.thankYou])
+        } else if products.count > 0 {
+            snapshot.appendItems([.tipButtons])
+        }
+        if isBusy || statusText != nil {
+            snapshot.appendItems([.status])
+        }
+        snapshot.reconfigureItems(snapshot.itemIdentifiers)
+        _dataSource.apply(snapshot, animatingDifferences: animated, completion: completion)
     }
 
     public func setStatus(busy: Bool, text: String?, animated: Bool) {
-        view.isUserInteractionEnabled = !busy
-        statusLabel.text = text
-        let shouldHideText = (text == nil)
-        let shouldHideSpinner = !busy
-        UIView.animate(
-            withDuration: animated ? 0.3 : 0,
-            delay: 0,
-            options: [.beginFromCurrentState],
-            animations: { [weak self] in
-                guard let self else { return }
-                if self.statusLabel.isHidden != shouldHideText {
-                    self.statusLabel.isHidden = shouldHideText
-                }
-                if self.spinner.isHidden != shouldHideSpinner {
-                    self.spinner.isHidden = shouldHideSpinner
-                }
-                self.rootStackView.layoutIfNeeded()
-            },
-            completion: { [weak self] _ in
-                guard let self else { return }
-                if !self.statusLabel.isHidden {
-                    UIAccessibility.post(notification: .layoutChanged, argument: self.statusLabel)
-                }
-            }
-        )
+        isBusy = busy
+        statusText = text
+        applySnapshot(animated: animated) { [weak self] in
+            guard let self, statusText != nil else { return }
+            _moveAccessibilityFocus(to: .status)
+        }
     }
 
-    public func setThankYou(visible: Bool) {
-        let shouldHide = !visible
-        guard thankYouLabel.isHidden != shouldHide else {
-            return
-        }
+    public func setThankYouVisible(_ visible: Bool) {
+        guard isThankYouVisible != visible else { return }
+        isThankYouVisible = visible
+        applySnapshot(animated: true)
         if visible {
-            UIAccessibility.post(notification: .announcement, argument: thankYouLabel.text)
+            UIAccessibility.post(notification: .announcement, argument: LString.tipBoxThankYou)
         }
-        UIView.animate(
-            withDuration: 0.3,
-            delay: shouldHide ? 0 : 0.5,
-            options: [.curveEaseInOut],
-            animations: { [weak self] in
-                guard let self else { return }
-                self.thankYouLabel.isHidden = shouldHide
-                self.rootStackView.layoutIfNeeded()
-            },
-            completion: nil
-        )
     }
 
     public func setProducts(_ products: [Product]) {
         self.products = products
-        if isViewLoaded {
-            updatePurchaseButtons()
+        applySnapshot(animated: true)
+    }
+
+    override func _dequeueCell(
+        for item: Item,
+        at indexPath: IndexPath,
+        in collectionView: UICollectionView
+    ) -> UICollectionViewCell? {
+        let cv = collectionView
+        switch item {
+        case .description:
+            let text = [LString.tipBoxDescription2, LString.tipBoxCallToAction2]
+                .joined(separator: "\n")
+            let config = TipBoxTextCell.Config(
+                text: text,
+                textStyle: .body,
+                textColor: .primaryText,
+                alignment: .natural
+            )
+            return cv.dequeueConfiguredReusableCell(using: textCellRegistration, for: indexPath, item: config)
+        case .tipButtons:
+            let config = TipBoxButtonsCell.Config(
+                titles: products.map { $0.displayPrice },
+                isEnabled: !isBusy,
+                handler: { [weak self] index in
+                    self?.didPressPurchaseButton(index: index)
+                }
+            )
+            return cv.dequeueConfiguredReusableCell(using: buttonsCellRegistration, for: indexPath, item: config)
+        case .status:
+            let config = TipBoxTextCell.Config(
+                text: statusText,
+                textStyle: .callout,
+                textColor: .auxiliaryText,
+                alignment: .center,
+                showsSpinner: isBusy
+            )
+            return cv.dequeueConfiguredReusableCell(using: textCellRegistration, for: indexPath, item: config)
+        case .thankYou:
+            let config = TipBoxTextCell.Config(
+                text: LString.tipBoxThankYou,
+                textStyle: .title1,
+                textColor: .primaryText,
+                alignment: .center
+            )
+            return cv.dequeueConfiguredReusableCell(using: textCellRegistration, for: indexPath, item: config)
         }
     }
 
-    private func updatePurchaseButtons() {
-        buttonsStackView.arrangedSubviews.forEach {
-            buttonsStackView.removeArrangedSubview($0)
-            $0.removeFromSuperview()
-        }
-        purchaseButtons.removeAll()
-
-        let buttonTitles = products.map { $0.displayPrice }
-        for buttonTitle in buttonTitles {
-            let button = makePurchaseButton(buttonTitle)
-            buttonsStackView.addArrangedSubview(button)
-            purchaseButtons.append(button)
-        }
+    override func collectionView(
+        _ collectionView: UICollectionView,
+        canFocusItemAt indexPath: IndexPath
+    ) -> Bool {
+        return false
     }
 
-    private func makePurchaseButton(_ title: String) -> UIButton {
-        var buttonConfig = UIButton.Configuration.filled()
-        buttonConfig.title = title
-        buttonConfig.titleLineBreakMode = .byWordWrapping
-        buttonConfig.titlePadding = 8
-        buttonConfig.background.cornerRadius = 10
-        let button = UIButton(configuration: buttonConfig)
-        button.addTarget(self, action: #selector(didPressPurchaseButton(_:)), for: .touchUpInside)
-        return button
-    }
-
-    @objc
-    private func didPressPurchaseButton(_ sender: UIButton) {
-        guard let buttonIndex = purchaseButtons.firstIndex(of: sender) else {
-            Diag.warning("No such button, aborting")
-            assertionFailure()
-            return
-        }
-        guard buttonIndex < products.count else {
+    private func didPressPurchaseButton(index: Int) {
+        guard index < products.count else {
             Diag.warning("Unexpected product index, aborting")
             assertionFailure()
             return
         }
-        let selectedProduct = products[buttonIndex]
+        guard !isBusy else {
+            Diag.debug("Busy, ignoring purchase request")
+            return
+        }
+        let selectedProduct = products[index]
         delegate?.didPressPurchase(product: selectedProduct, in: self)
-    }
-}
-
-extension TipBoxVC {
-    private func getDescription() -> NSAttributedString {
-        let text = [LString.tipBoxDescription2, LString.tipBoxCallToAction2]
-            .joined(separator: "\n")
-        return makeAttributedString(text: text)
-    }
-
-    private func makeAttributedString(text: String) -> NSAttributedString {
-        let paragraphStyle = NSMutableParagraphStyle()
-        paragraphStyle.alignment = .natural
-        paragraphStyle.lineBreakMode = .byWordWrapping
-        paragraphStyle.lineHeightMultiple = 1.2
-        paragraphStyle.paragraphSpacing = 6.0
-        paragraphStyle.paragraphSpacingBefore = 6.0
-
-        let font = UIFont.preferredFont(forTextStyle: .body)
-
-        let attributedText = NSMutableAttributedString(
-            string: text,
-            attributes: [
-                NSAttributedString.Key.font: font,
-                NSAttributedString.Key.paragraphStyle: paragraphStyle
-            ]
-        )
-        attributedText.addAttribute(
-            .foregroundColor,
-            value: UIColor.primaryText,
-            range: NSRange(0..<attributedText.length)
-        )
-        return attributedText
     }
 }

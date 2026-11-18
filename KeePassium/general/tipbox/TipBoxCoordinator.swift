@@ -16,7 +16,7 @@ final class TipBoxCoordinator: BaseCoordinator {
 
     override init(router: NavigationRouter) {
         self.premiumManager = PremiumManager.shared
-        tipBoxVC = TipBoxVC.instantiateFromStoryboard()
+        tipBoxVC = TipBoxVC()
         super.init(router: router)
         tipBoxVC.delegate = self
     }
@@ -27,6 +27,7 @@ final class TipBoxCoordinator: BaseCoordinator {
 
         Diag.info(TipBox.getStatus())
         TipBox.registerTipBoxSeen()
+        refreshAvailableProducts()
     }
 
     private func refreshAvailableProducts() {
@@ -55,18 +56,18 @@ final class TipBoxCoordinator: BaseCoordinator {
 
     private func startPurchase(_ product: Product) {
         tipBoxVC.setStatus(busy: true, text: LString.statusContactingAppStore, animated: true)
-        tipBoxVC.setThankYou(visible: false)
+        tipBoxVC.setThankYouVisible(false)
 
         Watchdog.shared.ignoreMinimizationOnce()
 
         Task { @MainActor [weak self] in
+            defer { Watchdog.shared.endIgnoringMinimization() }
             guard let self else { return }
             do {
                 let outcome = try await premiumManager.purchase(product)
                 switch outcome {
                 case .success:
                     purchaseSucceeded(product)
-                    return
                 case .pending:
                     Diag.info("Purchase deferred")
                     tipBoxVC.setStatus(busy: false, text: LString.statusDeferredPurchase, animated: true)
@@ -78,13 +79,12 @@ final class TipBoxCoordinator: BaseCoordinator {
                 tipBoxVC.showErrorAlert(error)
                 tipBoxVC.setStatus(busy: false, text: nil, animated: true)
             }
-            Watchdog.shared.endIgnoringMinimization()
         }
     }
 
     private func purchaseSucceeded(_ product: Product) {
         tipBoxVC.setStatus(busy: false, text: nil, animated: false)
-        tipBoxVC.setThankYou(visible: true)
+        tipBoxVC.setThankYouVisible(true)
 
         Watchdog.shared.ignoreMinimizationOnce()
 
@@ -96,11 +96,7 @@ final class TipBoxCoordinator: BaseCoordinator {
     }
 }
 
-extension TipBoxCoordinator: TipBoxDelegate {
-    func didFinishLoading(_ viewController: TipBoxVC) {
-        refreshAvailableProducts()
-    }
-
+extension TipBoxCoordinator: TipBoxVC.Delegate {
     func didPressPurchase(product: Product, in viewController: TipBoxVC) {
         startPurchase(product)
     }
