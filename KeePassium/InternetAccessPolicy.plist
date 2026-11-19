@@ -37,9 +37,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>DropboxOAuthPurpose</string>
+			<string>StorageSignInPurpose</string>
 			<key>DenyConsequences</key>
-			<string>DropboxDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- Dropbox API - File Operations -->
@@ -53,9 +53,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>DropboxAPIPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>DropboxDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- Dropbox Content API -->
@@ -69,9 +69,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>DropboxContentPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>DropboxDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- OneDrive - OAuth -->
@@ -85,9 +85,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>OneDriveOAuthPurpose</string>
+			<string>StorageSignInPurpose</string>
 			<key>DenyConsequences</key>
-			<string>OneDriveDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- OneDrive - Microsoft Graph API -->
@@ -101,9 +101,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>OneDriveAPIPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>OneDriveDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- Google Drive - OAuth -->
@@ -117,9 +117,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>GoogleDriveOAuthPurpose</string>
+			<string>StorageSignInPurpose</string>
 			<key>DenyConsequences</key>
-			<string>GoogleDriveDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- Google Drive - API -->
@@ -133,23 +133,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>GoogleDriveAPIPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>GoogleDriveDenyConsequences</string>
-		</dict>
-
-		<!-- KeePassium Help & Documentation -->
-		<dict>
-			<key>Host</key>
-			<string>keepassium.com</string>
-			<key>NetworkProtocol</key>
-			<string>TCP</string>
-			<key>Port</key>
-			<string>443</string>
-			<key>Purpose</key>
-			<string>HelpDocsPurpose</string>
-			<key>DenyConsequences</key>
-			<string>HelpDocsDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- WebDAV Provider: Hetzner Storage Box -->
@@ -163,9 +149,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>HetznerPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>WebDAVDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- WebDAV Provider: HiDrive (IONOS) -->
@@ -179,9 +165,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>HiDriveIonosPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>WebDAVDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- WebDAV Provider: HiDrive (Strato) -->
@@ -195,9 +181,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>HiDriveStratoPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>WebDAVDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- WebDAV Provider: Koofr -->
@@ -211,9 +197,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>KoofrPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>WebDAVDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- WebDAV Provider: MagentaCloud (Telekom) -->
@@ -227,9 +213,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>MagentaCloudPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>WebDAVDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- WebDAV Provider: Woelkli (Swiss Cloud) -->
@@ -243,9 +229,9 @@
 			<key>Relevance</key>
 			<string>Default</string>
 			<key>Purpose</key>
-			<string>WoelkliPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>WebDAVDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- WebDAV Provider: QNAP Cloud -->
@@ -254,10 +240,14 @@
 			<string>*.myqnapcloud.com</string>
 			<key>NetworkProtocol</key>
 			<string>TCP</string>
+			<key>Port</key>
+			<string>443</string>
+			<key>Relevance</key>
+			<string>Default</string>
 			<key>Purpose</key>
-			<string>QNAPCloudPurpose</string>
+			<string>StoragePurpose</string>
 			<key>DenyConsequences</key>
-			<string>WebDAVDenyConsequences</string>
+			<string>StorageDenyConsequences</string>
 		</dict>
 
 		<!-- User-Configured Servers & Favicons (HTTPS) -->
@@ -269,7 +259,7 @@
 			<key>Port</key>
 			<string>443</string>
 			<key>Purpose</key>
-			<string>UserServersHTTPSPurpose</string>
+			<string>UserServersPurpose</string>
 			<key>DenyConsequences</key>
 			<string>UserServersDenyConsequences</string>
 		</dict>
@@ -283,7 +273,7 @@
 			<key>Port</key>
 			<string>80</string>
 			<key>Purpose</key>
-			<string>UserServersHTTPPurpose</string>
+			<string>UserServersPurpose</string>
 			<key>DenyConsequences</key>
 			<string>UserServersDenyConsequences</string>
 		</dict>
