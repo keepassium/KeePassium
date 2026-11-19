@@ -39,12 +39,13 @@ class ItemIconPickerCoordinator: BaseCoordinator {
         self.database = databaseFile.database
         self.faviconDownloader = FaviconDownloader()
         self.customFaviconUrl = customFaviconUrl
-        iconPicker = ItemIconPicker.instantiateFromStoryboard()
+        iconPicker = ItemIconPicker()
         super.init(router: router)
         iconPicker.delegate = self
     }
 
     override func start() {
+        super.start()
         refresh()
         iconPicker.selectIcon(for: item)
         _pushInitialViewController(iconPicker, animated: true)
@@ -198,6 +199,7 @@ class ItemIconPickerCoordinator: BaseCoordinator {
             db2.deleteCustomIcon(uuid: $0)
         }
         refresh()
+        iconPicker.setEditing(false, animated: true)
         switch item {
         case let entry as Entry2 where iconUUIDs.contains(entry.customIconUUID):
             delegate?.didDeleteIcon(customIcon: entry.customIconUUID, in: self)
@@ -210,11 +212,7 @@ class ItemIconPickerCoordinator: BaseCoordinator {
     }
 }
 
-extension ItemIconPickerCoordinator: ItemIconPickerDelegate {
-    func didPressCancel(in viewController: ItemIconPicker) {
-        _router.pop(animated: true)
-    }
-
+extension ItemIconPickerCoordinator: ItemIconPicker.Delegate {
     func didSelect(standardIcon iconID: IconID, in viewController: ItemIconPicker) {
         delegate?.didSelectIcon(standardIcon: iconID, in: self)
         _router.pop(animated: true)

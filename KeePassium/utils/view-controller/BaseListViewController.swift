@@ -121,8 +121,14 @@ class BaseListViewController<Section: ListSection, Item: Hashable>:
             elementKind: UICollectionView.elementKindSectionHeader
         ) { [weak self] view, _, indexPath in
             var content = view.defaultContentConfiguration()
-            content.text = self?._dataSource.sectionIdentifier(for: indexPath.section)?.header
+            let headerText = self?._dataSource.sectionIdentifier(for: indexPath.section)?.header
+            content.text = headerText
             view.contentConfiguration = content
+            if headerText?.isEmpty ?? true {
+                view.accessibilityTraits.remove(.header)
+            } else {
+                view.accessibilityTraits.insert(.header)
+            }
         }
     }
 
@@ -136,6 +142,40 @@ class BaseListViewController<Section: ListSection, Item: Hashable>:
             content.text = self?._dataSource.sectionIdentifier(for: indexPath.section)?.footer
             view.contentConfiguration = content
         }
+    }
+
+    @objc func collectionView(
+        _ collectionView: UICollectionView,
+        shouldSelectItemAt indexPath: IndexPath
+    ) -> Bool {
+        return true
+    }
+
+    @objc func collectionView(
+        _ collectionView: UICollectionView,
+        canPerformPrimaryActionForItemAt indexPath: IndexPath
+    ) -> Bool {
+        return !collectionView.isEditing
+    }
+
+    @objc func collectionView(
+        _ collectionView: UICollectionView,
+        didSelectItemAt indexPath: IndexPath
+    ) {
+    }
+
+    @objc func collectionView(
+        _ collectionView: UICollectionView,
+        didDeselectItemAt indexPath: IndexPath
+    ) {
+    }
+
+    @objc func collectionView(
+        _ collectionView: UICollectionView,
+        contextMenuConfigurationForItemAt indexPath: IndexPath,
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
+        return nil
     }
 
     @objc func collectionView(
