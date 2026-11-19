@@ -43,17 +43,17 @@ extension LString {
     static let databaseInventoryContentTypeHistory = NSLocalizedString(
         "[Database/Inventory/ContentType/history]",
         value: "History Entries",
-        comment: "Database content type"
+        comment: "Database content type: old revisions of an entry"
     )
     static let databaseInventoryContentTypeAttachments = NSLocalizedString(
         "[Database/Inventory/ContentType/attachments]",
         value: "Attachments",
-        comment: "Database content type"
+        comment: "Database content type: files attached to an entry"
     )
     static let databaseInventoryContentTypeRecycleBin = NSLocalizedString(
         "[Database/Inventory/ContentType/recycleBin]",
         value: "Recycle Bin",
-        comment: "Database content type"
+        comment: "Database content type: items in Recycle Bin group"
     )
     static let databaseInventoryContentTypeIcons = NSLocalizedString(
         "[Database/Inventory/ContentType/icons]",
@@ -63,6 +63,6 @@ extension LString {
     static let databaseInventoryContentTypePluginData = NSLocalizedString(
         "[Database/Inventory/ContentType/pluginData]",
         value: "Plugin Data",
-        comment: "Database content type"
+        comment: "Database content type: data from third-party plugins"
     )
 }

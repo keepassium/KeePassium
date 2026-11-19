@@ -76,10 +76,7 @@ extension LString {
         value: "Prefix (optional)",
         comment: "Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path).")
 
-    public static let s3DirectModePlaceholder = NSLocalizedString(
-        "[RemoteConnection/S3/AccessMode/Direct/placeholder]",
-        value: "keepass/passwords.kdbx",
-        comment: "Placeholder for S3 direct access mode. An example file path.")
+    public static let s3DirectModePlaceholder = "keepass/passwords.kdbx"
 
     public static let sectionS3Advanced = NSLocalizedString(
         "[RemoteConnection/S3/Section/Advanced/title]",

@@ -179,17 +179,6 @@ extension LString {
         value: "Folder is empty",
         comment: "Placeholder for folders without files")
 
-    public static let titlePrivateBrowserMode = NSLocalizedString(
-        "[RemoteConnection/SignIn/PrivateMode/title]",
-        bundle: Bundle.framework,
-        value: "Private mode",
-        comment: "")
-    public static let descriptionPrivateBrowserMode = NSLocalizedString(
-        "[RemoteConnection/SignIn/PrivateMode/description]",
-        bundle: Bundle.framework,
-        value: "Open sign-in page in private web browser mode",
-        comment: "")
-
     public static let actionSignInToOneDrive = NSLocalizedString(
         "[RemoteConnection/SignIn/OneDrive/action]",
         bundle: Bundle.framework,

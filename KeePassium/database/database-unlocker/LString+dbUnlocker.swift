@@ -46,7 +46,7 @@ extension LString {
     )
     static let toggleShowKeyFile = NSLocalizedString(
         "[DatabaseUnlocker/KeyFile/ShowName/action]",
-        value: "Show Key File Name",
+        value: "Show key file name",
         comment: "On/off toggle that reveals/hides the name of the selected key file."
     )
     static let hardwareKeySelected = NSLocalizedString(
@@ -56,7 +56,7 @@ extension LString {
     )
     static let toggleShowHardwareKey = NSLocalizedString(
         "[DatabaseUnlocker/HardwareKey/ShowName/action]",
-        value: "Show Hardware Key Details",
+        value: "Show hardware key details",
         comment: "On/off toggle that reveals/hides details of the selected hardware key."
     )
     static let titleAdvancedUnlockOptions = NSLocalizedString(

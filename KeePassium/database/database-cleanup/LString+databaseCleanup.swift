@@ -215,11 +215,6 @@ extension LString {
         comment: "Title of database cleanup review screen"
     )
 
-    static let databaseCleanupBackupNotice = NSLocalizedString(
-        "[Database/Cleanup/Review/backupNotice]",
-        value: "A backup copy of the current file will be kept before any changes are made.",
-        comment: "Database cleanup safety notice"
-    )
     static let databaseCleanupBackupToggle = NSLocalizedString(
         "[Database/Cleanup/Review/backupToggle]",
         value: "Back Up Database Before Cleanup",

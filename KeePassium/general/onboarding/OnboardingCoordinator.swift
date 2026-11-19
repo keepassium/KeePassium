@@ -329,6 +329,5 @@ extension LString {
             value: "Add Existing Database",
             comment: "Action/button"
         )
-        public static let connectToServerAction = LString.actionConnectToServer
     }
 }

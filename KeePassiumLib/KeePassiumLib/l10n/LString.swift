@@ -51,11 +51,6 @@ public enum LString {
             bundle: Bundle.framework,
             value: "Incorrect database format: %@.",
             comment: "Error message, when the real file format is recognized. For example: 'Incorrect database format: JPEG.'")
-        public static let unrecognizedDatabaseFormat = NSLocalizedString(
-            "[Database/Load/Error] Unrecognized database format",
-            bundle: Bundle.framework,
-            value: "Unrecognized database format",
-            comment: "Error message")
         public static let databaseProtectedByIntune = NSLocalizedString(
             "[Database/Load/Error/encryptedByIntune]",
             bundle: Bundle.framework,
