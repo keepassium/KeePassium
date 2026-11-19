@@ -96,6 +96,7 @@ public enum SymbolName: String, Equatable {
     case checkmarkCircle = "checkmark.circle"
     case checkmarkCircleFill = "checkmark.circle.fill"
     case checkmarkSeal = "checkmark.seal"
+    case checkmarkSealFill = "checkmark.seal.fill"
     case chevronDown = "chevron.down"
     case chevronForward = "chevron.forward"
     case chevronUp = "chevron.up"

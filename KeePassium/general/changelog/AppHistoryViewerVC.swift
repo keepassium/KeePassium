@@ -9,29 +9,40 @@
 import KeePassiumLib
 import UIKit
 
-final class AppHistoryViewerVC: UITableViewController {
+final class AppHistoryViewerVC: BaseListViewController<AppHistoryViewerVC.Section, AppHistoryViewerVC.Item> {
+
+    enum Section: ListSection {
+        case fallbackSeparator(date: Date)
+        case historySection(index: Int, version: String, releaseDate: Date)
+
+        var header: String? {
+            switch self {
+            case .fallbackSeparator:
+                return nil
+            case let .historySection(_, version, releaseDate):
+                let formattedDate = AppHistoryViewerVC.dateFormatter.string(from: releaseDate)
+                return "Version \(version) (\(formattedDate))"
+            }
+        }
+
+        var footer: String? { nil }
+    }
+
+    enum Item: Hashable {
+        case premiumStatus(fallbackDate: Date)
+        case historyItem(section: Int, index: Int)
+    }
 
     var appHistory: AppHistory? {
         didSet {
-            updateSections()
+            refresh()
         }
-    }
-
-    private enum TableSection {
-        case fallbackSeparator(date: Date)
-        case historySection(section: AppHistory.Section)
-    }
-
-    private enum CellID {
-        static let fallbackCell = "FallbackCell"
-        static let itemCell = "ItemCell"
     }
 
     private let premiumStatus: PremiumManager.Status
     private let fallbackDate: Date?
-    private var sections = [TableSection]()
 
-    private let dateFormatter: DateFormatter = {
+    private static let dateFormatter: DateFormatter = {
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = .long
         dateFormatter.timeStyle = .none
@@ -39,28 +50,10 @@ final class AppHistoryViewerVC: UITableViewController {
         return dateFormatter
     }()
 
-    private lazy var itemCellConfiguration: UIListContentConfiguration = {
-        var configuration = UIListContentConfiguration.subtitleCell()
-        configuration.textProperties.font = UIFont.preferredFont(forTextStyle: .callout)
-        configuration.textProperties.color = .primaryText
-        configuration.secondaryTextProperties.color = .auxiliaryText
-        configuration.textToSecondaryTextVerticalPadding = 4
-        configuration.directionalLayoutMargins = .init(top: 8, leading: 0, bottom: 10, trailing: 2)
-        return configuration
-    }()
-
-    private lazy var fallbackCellConfiguration: UIListContentConfiguration = {
-        var configuration = UIListContentConfiguration.cell()
-        configuration.textProperties.font = UIFont.preferredFont(forTextStyle: .body)
-        configuration.textProperties.color = .primaryText
-        configuration.image = .symbol(.checkmarkSeal)
-        return configuration
-    }()
-
     init(premiumStatus: PremiumManager.Status, fallbackDate: Date?) {
         self.premiumStatus = premiumStatus
         self.fallbackDate = fallbackDate
-        super.init(style: .plain)
+        super.init()
     }
 
     required init?(coder: NSCoder) {
@@ -70,81 +63,64 @@ final class AppHistoryViewerVC: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = LString.titleAppHistory
-        registerCellClasses(tableView)
     }
 
-    private func updateSections() {
-        sections.removeAll()
+    override func refresh() {
+        var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
         defer {
-            tableView.reloadData()
+            _dataSource.apply(snapshot, animatingDifferences: false)
         }
-
         guard let appHistory else { return }
 
-        sections = appHistory.sections.map { return TableSection.historySection(section: $0) }
         if let fallbackDate {
-            sections.insert(TableSection.fallbackSeparator(date: fallbackDate), at: 0)
+            snapshot.appendSections([.fallbackSeparator(date: fallbackDate)])
+            snapshot.appendItems([.premiumStatus(fallbackDate: fallbackDate)])
         }
-    }
-}
-
-extension AppHistoryViewerVC {
-    private func registerCellClasses(_ tableView: UITableView) {
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: CellID.itemCell)
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: CellID.fallbackCell)
-    }
-
-    override func numberOfSections(in tableView: UITableView) -> Int {
-        return sections.count
-    }
-
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        switch sections[section] {
-        case .fallbackSeparator:
-            return 1
-        case .historySection(section: let appHistorySection):
-            return appHistorySection.items.count
+        for (sectionIndex, section) in appHistory.sections.enumerated() {
+            snapshot.appendSections([
+                .historySection(index: sectionIndex, version: section.version, releaseDate: section.releaseDate)
+            ])
+            let items = section.items.indices.map {
+                Item.historyItem(section: sectionIndex, index: $0)
+            }
+            snapshot.appendItems(items)
         }
     }
 
-    override func tableView(
-        _ tableView: UITableView,
-        titleForHeaderInSection section: Int
-    ) -> String? {
-        switch sections[section] {
-        case .fallbackSeparator:
-            return nil
-        case .historySection(section: let sectionInfo):
-            let formattedDate = dateFormatter.string(from: sectionInfo.releaseDate)
-            return "Version \(sectionInfo.version) (\(formattedDate))"
+    override func _dequeueCell(
+        for item: Item,
+        at indexPath: IndexPath,
+        in collectionView: UICollectionView
+    ) -> UICollectionViewCell? {
+        let config: BasicCell.Config
+        var accessibilityLabel: String?
+        switch item {
+        case .premiumStatus(let fallbackDate):
+            config = makePremiumStatusConfig(fallbackDate: fallbackDate)
+            accessibilityLabel = nil
+        case let .historyItem(sectionIndex, itemIndex):
+            guard let section = appHistory?.sections[sectionIndex] else {
+                assertionFailure("History item without app history")
+                return nil
+            }
+            let historyItem = section.items[itemIndex]
+            let isOwned = fallbackDate.map { section.releaseDate < $0 } ?? false
+            config = makeHistoryItemConfig(historyItem, isOwned: isOwned)
+            accessibilityLabel = "\(historyItem.change.description): \(historyItem.title)"
+            if let thanksText = historyItem.thanksString {
+                accessibilityLabel = "\(accessibilityLabel ?? ""). \(thanksText)"
+            }
         }
+        let cell = collectionView.dequeueConfiguredReusableCell(
+            using: _basicCellRegistration,
+            for: indexPath,
+            item: config
+        )
+        cell.accessibilityLabel = accessibilityLabel
+        return cell
     }
 
-    override func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
-        if let headerView = view as? UITableViewHeaderFooterView {
-            headerView.textLabel?.text = self.tableView(tableView, titleForHeaderInSection: section)
-        }
-    }
-
-    override func tableView(
-        _ tableView: UITableView,
-        cellForRowAt indexPath: IndexPath
-    ) -> UITableViewCell {
-        switch sections[indexPath.section] {
-        case .fallbackSeparator(date: let fallbackDate):
-            let cell = tableView.dequeueReusableCell(withIdentifier: CellID.fallbackCell, for: indexPath)
-            configurePremiumStatusCell(cell, fallbackDate: fallbackDate)
-            return cell
-        case .historySection(section: let releaseInfo):
-            let item = releaseInfo.items[indexPath.row]
-            let isOwned = (fallbackDate != nil) && (releaseInfo.releaseDate < fallbackDate!)
-            let cell = tableView.dequeueReusableCell(withIdentifier: CellID.itemCell, for: indexPath)
-            configureHistoryItemCell(cell, item: item, isOwned: isOwned)
-            return cell
-        }
-    }
-
-    private func configurePremiumStatusCell(_ cell: UITableViewCell, fallbackDate: Date) {
+    private func makePremiumStatusConfig(fallbackDate: Date) -> BasicCell.Config {
         var descriptionLines = [String]()
         if fallbackDate == .distantFuture {
             descriptionLines.append(LString.perpetualLicense)
@@ -156,94 +132,104 @@ extension AppHistoryViewerVC {
                 descriptionLines.append(String.localizedStringWithFormat(
                     LString.premiumStatusPerpetualLicenseVersionTemplate,
                     fallbackVersion
-               ))
+                ))
             }
         }
 
-        var configuration = fallbackCellConfiguration
-        configuration.text = descriptionLines.joined(separator: "\n")
-        cell.contentConfiguration = configuration
-        cell.accessoryType = fallbackDate == .distantFuture ? .none : .disclosureIndicator
+        let config = BasicCell.Config(
+            title: descriptionLines.joined(separator: "\n"),
+            image: .symbol(.checkmarkSeal),
+            handler: nil
+        )
+        if fallbackDate != .distantFuture {
+            config.fixedAccessories = [.disclosureIndicator()]
+            config.handler = { [weak self] in
+                self?.scrollToDate(fallbackDate)
+            }
+        }
+        return config
     }
 
-    private func configureHistoryItemCell(_ cell: UITableViewCell, item: AppHistory.Item, isOwned: Bool) {
-        var configuration = itemCellConfiguration
-        configuration.text = item.title
-        configuration.image = .symbol(item.change.symbolName)
-        configuration.imageProperties.tintColor = item.change.tintColor
-        configuration.imageProperties.preferredSymbolConfiguration = .init(scale: .large)
-        if item.credits.isEmpty {
-            configuration.secondaryText = nil
-        } else {
-            let creditsText = String.localizedStringWithFormat(
-                LString.appHistoryThanksTemplate,
-                item.credits.joined(separator: ", ")
-            )
-            let subtitle = [item.github, creditsText]
+    private func makeHistoryItemConfig(_ item: AppHistory.Item, isOwned: Bool) -> BasicCell.Config {
+        var subtitle: String?
+        if let thanksText = item.thanksString {
+            subtitle = [item.github, thanksText]
                 .compactMap { $0 }
                 .joined(separator: " • ")
-            configuration.secondaryText = subtitle
         }
-        cell.contentConfiguration = configuration
-        cell.selectionStyle = .none
 
-        cell.isAccessibilityElement = true
-        cell.accessibilityLabel = [item.change.description, ": ", item.title].joined()
+        let config = BasicCell.Config(
+            title: item.title,
+            subtitle: subtitle,
+            image: .symbol(item.change.symbolName, tint: item.change.tintColor),
+            handler: nil
+        )
 
         let itemType = LicenseManager.shared.hasAcceptableBusinessLicense ? .none : item.type
         switch itemType {
         case .none:
-            cell.accessoryView = nil
-            cell.accessoryType = .none
-            cell.tintColor = .auxiliaryText
+            break
         case .free:
-            cell.accessoryView = nil
-            cell.tintColor = .auxiliaryText
             if isOwned {
-                cell.accessoryType = .checkmark
-            } else {
-                cell.accessoryType = .none
-                cell.accessoryView = FreeBadgeAccessory()
-                cell.accessoryView?.sizeToFit()
+                config.fixedAccessories = isOwned ? [makeLicensedAccessory(isPremium: false)] : []
             }
         case .premium:
             if isOwned {
-                cell.accessoryView = nil
-                cell.accessoryType = .checkmark
-                cell.tintColor = .systemYellow
+                config.fixedAccessories = [makeLicensedAccessory(isPremium: true)]
             } else {
-                cell.accessoryType = .none
-                cell.accessoryView = PremiumBadgeAccessory()
+                config.needsPremium = true
             }
         }
+        return config
     }
 
-    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        switch sections[indexPath.section] {
-        case .fallbackSeparator(date: let fallbackDate):
-            scrollToDate(fallbackDate)
-        default:
-            break
+    private func makeLicensedAccessory(isPremium: Bool) -> UICellAccessory {
+        let image: UIImage?
+        let accessibilityLabel: String?
+        if isPremium {
+            image = .symbol(.checkmarkSealFill, tint: .systemYellow)
+            accessibilityLabel = [LString.premiumFeatureGenericTitle, LString.A11y.includedInLicense]
+                .joined(separator: ", ")
+        } else {
+            image = .symbol(.checkmarkSeal, tint: .secondaryLabel)
+            accessibilityLabel = nil
         }
+
+        let imageView = UIImageView(image: image)
+        imageView.preferredSymbolConfiguration = .init(textStyle: .body)
+        imageView.isAccessibilityElement = accessibilityLabel != nil
+        imageView.accessibilityLabel = accessibilityLabel
+        imageView.accessibilityTraits = [.staticText]
+        return .customView(configuration: .init(customView: imageView, placement: .trailing()))
     }
 
     private func scrollToDate(_ date: Date) {
+        let sections = _dataSource.snapshot().sectionIdentifiers
         let sectionIndex = sections.firstIndex(where: {
             switch $0 {
             case .fallbackSeparator:
                 return false
-            case .historySection(section: let section):
-                return section.releaseDate < date
+            case let .historySection(_, _, releaseDate):
+                return releaseDate < date
             }
         })
         guard let sectionIndex else {
             return
         }
-        tableView.scrollToRow(
-            at: IndexPath(row: 0, section: sectionIndex),
+        _collectionView.scrollToItem(
+            at: IndexPath(item: 0, section: sectionIndex),
             at: .top,
             animated: true
+        )
+    }
+}
+
+extension AppHistory.Item {
+    var thanksString: String? {
+        guard credits.count > 0 else { return nil }
+        return String.localizedStringWithFormat(
+            LString.appHistoryThanksTemplate,
+            credits.joined(separator: ", ")
         )
     }
 }

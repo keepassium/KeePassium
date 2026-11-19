@@ -20,3 +20,11 @@ extension LString {
         comment: "Price of the free pricing plan"
     )
 }
+
+extension LString.A11y {
+    static let includedInLicense = NSLocalizedString(
+        "[Accessibility/AppHistory/includedItem]",
+        value: "Included in your license.",
+        comment: "Accessibility notification for premium items enabled by user's license."
+    )
+}
