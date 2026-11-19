@@ -14,7 +14,7 @@
 "HIBPPurpose" = "Check if your passwords appear in known data breaches (Have I Been Pwned). Only a partial hash of each password is sent, to maintain privacy.";
 "HIBPDenyConsequences" = "Without these connections, password breach checks will not work.";
 
-/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV providers) */
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
 "StorageSignInPurpose" = "Sign in to your online storage account.";
 "StoragePurpose" = "Sync your databases with online storage.";
 "StorageDenyConsequences" = "Without these connections, you will need to use third-party applications to sync database files.";

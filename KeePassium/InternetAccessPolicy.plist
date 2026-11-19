@@ -250,6 +250,102 @@
 			<string>StorageDenyConsequences</string>
 		</dict>
 
+		<!-- S3 Provider: Amazon S3 (s3.REGION and BUCKET.s3.REGION) -->
+		<dict>
+			<key>Host</key>
+			<string>*.amazonaws.com</string>
+			<key>NetworkProtocol</key>
+			<string>TCP</string>
+			<key>Port</key>
+			<string>443</string>
+			<key>Relevance</key>
+			<string>Default</string>
+			<key>Purpose</key>
+			<string>StoragePurpose</string>
+			<key>DenyConsequences</key>
+			<string>StorageDenyConsequences</string>
+		</dict>
+
+		<!-- S3 Provider: Backblaze B2 (s3.REGION and BUCKET.s3.REGION) -->
+		<dict>
+			<key>Host</key>
+			<string>*.backblazeb2.com</string>
+			<key>NetworkProtocol</key>
+			<string>TCP</string>
+			<key>Port</key>
+			<string>443</string>
+			<key>Relevance</key>
+			<string>Default</string>
+			<key>Purpose</key>
+			<string>StoragePurpose</string>
+			<key>DenyConsequences</key>
+			<string>StorageDenyConsequences</string>
+		</dict>
+
+		<!-- S3 Provider: Cloudflare R2 (ACCOUNT and BUCKET.ACCOUNT) -->
+		<dict>
+			<key>Host</key>
+			<string>*.r2.cloudflarestorage.com</string>
+			<key>NetworkProtocol</key>
+			<string>TCP</string>
+			<key>Port</key>
+			<string>443</string>
+			<key>Relevance</key>
+			<string>Default</string>
+			<key>Purpose</key>
+			<string>StoragePurpose</string>
+			<key>DenyConsequences</key>
+			<string>StorageDenyConsequences</string>
+		</dict>
+
+		<!-- S3 Provider: DigitalOcean Spaces (REGION and BUCKET.REGION) -->
+		<dict>
+			<key>Host</key>
+			<string>*.digitaloceanspaces.com</string>
+			<key>NetworkProtocol</key>
+			<string>TCP</string>
+			<key>Port</key>
+			<string>443</string>
+			<key>Relevance</key>
+			<string>Default</string>
+			<key>Purpose</key>
+			<string>StoragePurpose</string>
+			<key>DenyConsequences</key>
+			<string>StorageDenyConsequences</string>
+		</dict>
+
+		<!-- S3 Provider: IDrive e2 (s3.REGION and BUCKET.s3.REGION) -->
+		<dict>
+			<key>Host</key>
+			<string>*.idrivee2.com</string>
+			<key>NetworkProtocol</key>
+			<string>TCP</string>
+			<key>Port</key>
+			<string>443</string>
+			<key>Relevance</key>
+			<string>Default</string>
+			<key>Purpose</key>
+			<string>StoragePurpose</string>
+			<key>DenyConsequences</key>
+			<string>StorageDenyConsequences</string>
+		</dict>
+
+		<!-- S3 Provider: Wasabi (s3.REGION and BUCKET.s3.REGION) -->
+		<dict>
+			<key>Host</key>
+			<string>*.wasabisys.com</string>
+			<key>NetworkProtocol</key>
+			<string>TCP</string>
+			<key>Port</key>
+			<string>443</string>
+			<key>Relevance</key>
+			<string>Default</string>
+			<key>Purpose</key>
+			<string>StoragePurpose</string>
+			<key>DenyConsequences</key>
+			<string>StorageDenyConsequences</string>
+		</dict>
+
 		<!-- User-Configured Servers & Favicons (HTTPS) -->
 		<dict>
 			<key>Host</key>
