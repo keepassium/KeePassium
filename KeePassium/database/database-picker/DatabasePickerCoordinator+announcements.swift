@@ -34,8 +34,11 @@ extension DatabasePickerCoordinator {
             announcements.append(orgLicenseAnnouncement)
         }
 
-        if let whatsNewAnnouncement = WhatsNewHelper.makeAnnouncement(
-            presenter: _filePickerVC,
+        if let whatsNewAnnouncement = WhatsNewCoordinator.makeAnnouncement(
+            onDidPressShow: { [weak self] in
+                guard let self else { return }
+                _showWhatsNew(in: _filePickerVC)
+            },
             completion: { [weak self] in self?.refresh(animated: true, reloadInfo: false) }
         ) {
             announcements.append(whatsNewAnnouncement)

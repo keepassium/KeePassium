@@ -1,5 +1,5 @@
 {
-  "originHash" : "5c747523ea7ddf84a039b469916d875fef54ce36191b5f79008da4e52b24572c",
+  "originHash" : "895a696c7321b6fb522dc09bca9d7a27a890a1439082cdde21b69dc92865eb33",
   "pins" : [
     {
       "identity" : "microsoft-authentication-library-for-objc",
@@ -35,15 +35,6 @@
       "state" : {
         "branch" : "keepassium",
         "revision" : "17642aa186caca61ab008dc5a4ebda770d93033a"
-      }
-    },
-    {
-      "identity" : "whatsnewkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/WhatsNewKit",
-      "state" : {
-        "branch" : "keepassium-166",
-        "revision" : "e64c7d625ca65dfaeeddb1045757619328beff01"
       }
     },
     {

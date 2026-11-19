@@ -40,8 +40,11 @@ extension DatabaseViewerCoordinator {
             announcements.append(orgLicenseAnnouncement)
         }
 
-        if let whatsNewAnnouncement = WhatsNewHelper.makeAnnouncement(
-            presenter: _topGroupViewer,
+        if let whatsNewAnnouncement = WhatsNewCoordinator.makeAnnouncement(
+            onDidPressShow: { [weak self] in
+                guard let self else { return }
+                _showWhatsNew(in: _topGroupViewer)
+            },
             completion: { [weak self] in self?.refresh(animated: true) }
         ) {
             announcements.append(whatsNewAnnouncement)
