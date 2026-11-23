@@ -107,7 +107,7 @@ enum DatabaseCleanupFormatter {
         assert(months > 0)
         return String.localizedStringWithFormat(
             LString.databaseCleanupExpiredEntriesDescriptionTemplate,
-            relativeDuration(months: -months) // negating to ensure "ago"
+            relativeDuration(months: months)
         )
     }
 
@@ -115,7 +115,7 @@ enum DatabaseCleanupFormatter {
         assert(months > 0)
         return String.localizedStringWithFormat(
             LString.databaseCleanupEntriesOlderThanTemplate,
-            relativeDuration(months: -months) // negating to ensure "ago"
+            relativeDuration(months: months)
         )
     }
 }

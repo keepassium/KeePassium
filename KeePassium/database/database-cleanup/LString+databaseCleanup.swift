@@ -159,7 +159,7 @@ extension LString {
     static let databaseCleanupExpiredEntriesDescriptionTemplate = NSLocalizedString(
         "[Database/Cleanup/ExpiredEntries/description]",
         value: "Expired more than %@",
-        comment: "Description of expired entries (plural only). Example: 'Expired Entries / Expired more than: 30 days ago' [relativeDate: String]"
+        comment: "Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String]"
     )
     static let databaseCleanupExpiredMoreThan = NSLocalizedString(
         "[Database/Cleanup/ExpiredEntries/age]",
