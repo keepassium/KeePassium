@@ -600,7 +600,8 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
         }
 
         if reloadingContext != nil {
-            databaseUnlockerVC.finishProgress(showsSuccess: false, completion: notifyDidUnlock)
+
+            databaseUnlockerVC.finishProgress(showsSuccess: true, completion: notifyDidUnlock)
             return
         }
 
