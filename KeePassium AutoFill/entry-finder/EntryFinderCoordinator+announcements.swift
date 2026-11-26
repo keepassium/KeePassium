@@ -49,6 +49,7 @@ extension EntryFinderCoordinator {
         else { return nil }
 
         let announcement = AnnouncementItem(
+            id: "rememberAutoFillContext",
             title: LString.rememberAutoFillContextCallToAction,
             body: LString.rememberAutoFillContextDescription,
             image: .symbol(.chartLineUptrendXyaxis),
@@ -82,6 +83,7 @@ extension EntryFinderCoordinator {
         }
 
         let announcement = AnnouncementItem(
+            id: "quickAutoFill",
             title: LString.callToActionActivateQuickAutoFill,
             body: LString.premiumFeatureQuickAutoFillDescription,
             image: .symbol(.infoCircle),
@@ -119,6 +121,7 @@ extension EntryFinderCoordinator {
             action = nil
         }
         let announcement = AnnouncementItem(
+            id: "fallbackDatabase",
             title: LString.databaseIsFallbackCopy,
             body: originalRef.error?.errorDescription,
             image: .symbol(.iCloudSlash),
@@ -129,6 +132,7 @@ extension EntryFinderCoordinator {
 
     private func makeReadOnlyDatabaseAnnouncement(for viewController: EntryFinderVC) -> AnnouncementItem {
         return AnnouncementItem(
+            id: "readOnlyDatabase",
             title: nil,
             body: LString.databaseIsReadOnly,
             image: nil
@@ -137,6 +141,7 @@ extension EntryFinderCoordinator {
 
     private func makePendingChangesAnnouncement(for viewController: EntryFinderVC) -> AnnouncementItem {
         return AnnouncementItem(
+            id: "pendingChanges",
             title: LString.titleUnsavedChanges,
             body: LString.titleOpenAppToSaveChanges,
             image: .symbol(.unsavedChanges, tint: .warningMessage),
@@ -153,6 +158,7 @@ extension EntryFinderCoordinator {
         for viewController: EntryFinderVC
     ) -> AnnouncementItem {
         return AnnouncementItem(
+            id: "passkeyForExistingEntry",
             title: nil,
             body: LString.callToActionSelectEntryForPasskey,
             image: .symbol(.infoCircle)

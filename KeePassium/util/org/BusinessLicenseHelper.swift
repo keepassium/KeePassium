@@ -21,6 +21,7 @@ enum BusinessLicenseHelper {
             title = LString.Intune.orgLicenseExpired
         }
         return AnnouncementItem(
+            id: "orgLicenseProblem",
             title: title,
             body: LString.Intune.hintContactYourAdmin,
             image: .symbol(.orgLicenseProblem)?

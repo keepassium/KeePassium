@@ -180,6 +180,7 @@ final class EntryFieldViewerVC: UITableViewController, Refreshable {
             fpIcon = UIImage.premiumBadge
         }
         return AnnouncementItem(
+            id: "linkedDatabase",
             title: dbRef.visibleFileName,
             body: nil,
             image: fpIcon,

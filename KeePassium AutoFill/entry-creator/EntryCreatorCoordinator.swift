@@ -108,6 +108,7 @@ extension EntryCreatorCoordinator {
             return nil
         }
         return AnnouncementItem(
+            id: "creativeAutoFillPremiumUpgrade",
             title: PremiumFeature.canCreateEntriesInAutoFill.titleName,
             body: PremiumFeature.canCreateEntriesInAutoFill.upgradeNoticeText,
             image: .symbol(.premiumBenefitCreativeAutoFill),

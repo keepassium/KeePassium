@@ -9,6 +9,7 @@
 import KeePassiumLib
 
 struct AnnouncementItem: Hashable {
+    var id: String
     var title: String?
     var body: String?
     var image: UIImage?
@@ -16,19 +17,11 @@ struct AnnouncementItem: Hashable {
     var onDidPressClose: ((AnnouncementView) -> Void)?
 
     func hash(into hasher: inout Hasher) {
-        hasher.combine(title)
-        hasher.combine(body)
-        hasher.combine(image)
-        hasher.combine(action)
-        hasher.combine(onDidPressClose.debugDescription)
+        hasher.combine(id)
     }
 
     static func == (lhs: Self, rhs: Self) -> Bool {
-        return lhs.title == rhs.title
-            && lhs.body == rhs.body
-            && lhs.image == rhs.image
-            && lhs.action == rhs.action
-            && lhs.onDidPressClose.debugDescription == rhs.onDidPressClose.debugDescription
+        return lhs.id == rhs.id
     }
 }
 

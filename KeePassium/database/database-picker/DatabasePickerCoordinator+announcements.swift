@@ -55,6 +55,7 @@ extension DatabasePickerCoordinator {
 
     private func makeSandboxUnreachableAnnouncement(for viewController: UIViewController) -> AnnouncementItem {
         return AnnouncementItem(
+            id: "sandboxUnreachable",
             title: nil,
             body: LString.messageLocalFilesMissing,
             image: .symbol(.questionmarkFolder),
@@ -70,6 +71,7 @@ extension DatabasePickerCoordinator {
     private func makePendingTransactionsAnnouncement(for viewController: UIViewController) -> AnnouncementItem {
         if AppGroup.isAppExtension {
             return AnnouncementItem(
+                id: "pendingTransactions",
                 title: LString.titleUnsavedChanges,
                 body: LString.titleOpenAppToSaveChanges,
                 image: .symbol(.unsavedChanges, tint: .warningMessage),
@@ -82,6 +84,7 @@ extension DatabasePickerCoordinator {
             )
         } else {
             return AnnouncementItem(
+                id: "pendingTransactions",
                 title: LString.titleUnsavedChanges,
                 body: LString.titleSomeDatabasesHaveUnsavedChanges,
                 image: .symbol(.unsavedChanges, tint: .warningMessage)
@@ -91,6 +94,7 @@ extension DatabasePickerCoordinator {
 
     private func makeIncomingOTPAuthURLAnnouncement(for viewController: UIViewController) -> AnnouncementItem {
         return AnnouncementItem(
+            id: "incomingOTPAuthURL",
             title: LString.titleSetupVerificationOTPCode,
             body: LString.messageSelectDatabaseForOTPSetup,
             image: .symbol(.oneTimePassword),

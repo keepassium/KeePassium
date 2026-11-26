@@ -36,6 +36,7 @@ final class WhatsNewCoordinator: BaseCoordinator {
         }
 
         return AnnouncementItem(
+            id: "whatsNew",
             title: "\(AppInfo.name) \(version)",
             body: LString.WhatsNew.announcementMessage,
             image: UIImage.symbol(.wandAndStars),

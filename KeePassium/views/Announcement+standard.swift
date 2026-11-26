@@ -11,6 +11,7 @@ import KeePassiumLib
 extension AnnouncementItem {
     static func macMultiSelectHint() -> AnnouncementItem {
         return AnnouncementItem(
+            id: "macMultiSelectHint",
             title: nil,
             body: LString.messageHoldKeyForMultiSelection,
             image: .symbol(.checklistChecked)

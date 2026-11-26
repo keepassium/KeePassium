@@ -143,6 +143,7 @@ final class PasswordAuditResultsVC: UIViewController {
             forCellReuseIdentifier: CellID.announcement)
 
         announcements.append(AnnouncementItem(
+            id: "exposureCountInfo",
             title: nil,
             body: LString.exposureCountDescription,
             image: .symbol(.infoCircle)

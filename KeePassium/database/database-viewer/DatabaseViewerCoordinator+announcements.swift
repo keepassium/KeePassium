@@ -86,6 +86,7 @@ extension DatabaseViewerCoordinator {
             return nil
         }
         let announcement = AnnouncementItem(
+            id: "appProtectionSetup",
             title: LString.titleAppProtection,
             body: LString.appProtectionDescription,
             image: .symbol(.appProtection),
@@ -147,6 +148,7 @@ extension DatabaseViewerCoordinator {
             recoveryAction = nil
         }
         return AnnouncementItem(
+            id: "fallbackDatabase",
             title: LString.databaseIsFallbackCopy,
             body: originalRef.error?.errorDescription,
             image: .symbol(.iCloudSlash),
@@ -158,6 +160,7 @@ extension DatabaseViewerCoordinator {
         for viewController: GroupViewerVC
     ) -> AnnouncementItem {
         return AnnouncementItem(
+            id: "readOnlyDatabase",
             title: nil,
             body: LString.databaseIsReadOnly,
         )
@@ -191,6 +194,7 @@ extension DatabaseViewerCoordinator {
         }
 
         return AnnouncementItem(
+            id: "pendingOperations",
             title: LString.titleUnsavedChanges,
             body: messages.joined(separator: "\n\n"),
             image: .symbol(.unsavedChanges, tint: .warningMessage),
@@ -208,6 +212,7 @@ extension DatabaseViewerCoordinator {
             return nil
         }
         return AnnouncementItem(
+            id: "incomingOTPAuthURL",
             title: LString.titleSetupVerificationOTPCode,
             body: LString.messageSelectEntryForOTPSetup,
             image: .symbol(.oneTimePassword),
@@ -227,6 +232,7 @@ extension DatabaseViewerCoordinator {
         }
 
         let announcement = AnnouncementItem(
+            id: "donation",
             title: nil,
             body: LString.tipBoxDescription2,
             image: .symbol(.heart)?.withTintColor(.systemRed, renderingMode: .alwaysOriginal),

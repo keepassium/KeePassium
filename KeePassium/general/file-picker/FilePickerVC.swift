@@ -373,6 +373,7 @@ class FilePickerVC: UIViewController {
         if !announcementItems.isEmpty {
             snapshot.appendSections([.announcements])
             snapshot.appendItems(announcementItems, toSection: .announcements)
+            snapshot.reconfigureItems(announcementItems)
         }
 
         if let noFileItem,
