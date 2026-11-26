@@ -100,7 +100,6 @@ final class DatabaseUnlockerVC: DatabaseKeyInputVC<DatabaseUnlockerVC.Section, D
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        clearPasswordField()
         refresh()
     }
 
