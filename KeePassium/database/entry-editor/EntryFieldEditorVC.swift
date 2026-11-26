@@ -65,6 +65,8 @@ final class EntryFieldEditorVC: UITableViewController, Refreshable {
 
     private weak var iconButton: UIButton?
 
+    private var cellHeightCache = [ObjectIdentifier: CGFloat]()
+
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.rowHeight = UITableView.automaticDimension
@@ -370,6 +372,23 @@ final class EntryFieldEditorVC: UITableViewController, Refreshable {
         if editingStyle == .delete {
             didPressDeleteField(at: indexPath)
         }
+    }
+
+    override func tableView(
+        _ tableView: UITableView,
+        willDisplay cell: UITableViewCell,
+        forRowAt indexPath: IndexPath
+    ) {
+        let field = fields[indexPath.row]
+        cellHeightCache[ObjectIdentifier(field)] = cell.frame.height
+    }
+
+    override func tableView(
+        _ tableView: UITableView,
+        estimatedHeightForRowAt indexPath: IndexPath
+    ) -> CGFloat {
+        let field = fields[indexPath.row]
+        return cellHeightCache[ObjectIdentifier(field)] ?? tableView.estimatedRowHeight
     }
 }
 
