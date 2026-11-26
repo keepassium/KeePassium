@@ -241,6 +241,10 @@ extension DatabaseViewerCoordinator {
             return
         }
 
+        if !_databaseFile.originalReference.isRefreshingInfo {
+            _checkAndProcessExternalChanges()
+        }
+
         if _announcementCount == 0 {
             StoreReviewSuggester.maybeShowAppReview(
                 appVersion: AppInfo.version,

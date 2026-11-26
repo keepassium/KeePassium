@@ -549,6 +549,11 @@ final public class URLReference:
         return cachedInfo
     }
 
+    internal func setCachedInfo(_ info: FileInfo) {
+        cachedInfo = info
+        error = nil
+    }
+
     private func refreshInfoSync() {
         let semaphore = DispatchSemaphore(value: 0)
         resolveQueue.async { [self] in

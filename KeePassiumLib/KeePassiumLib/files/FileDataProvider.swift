@@ -78,8 +78,17 @@ extension FileDataProvider {
         canUseCache: Bool,
         timeout: Timeout,
         completionQueue: OperationQueue? = nil,
-        completion: @escaping FileOperationCompletion<FileInfo>
+        completion externalCompletion: @escaping (FileOperationResult<FileInfo>) -> Bool
     ) {
+        let wrappedCompletion: FileOperationCompletion<FileInfo> = { result in
+            let shouldUpdateReference = externalCompletion(result)
+            if shouldUpdateReference,
+               case let .success(fileInfo) = result
+            {
+                fileRef.setCachedInfo(fileInfo)
+            }
+        }
+
         if canUseCache,
            let fileURL = fileRef.url
         {
@@ -89,7 +98,7 @@ extension FileDataProvider {
                 canUseCache: true,
                 timeout: timeout,
                 completionQueue: completionQueue,
-                completion: completion
+                completion: wrappedCompletion
             )
             return
         }
@@ -106,12 +115,12 @@ extension FileDataProvider {
                     canUseCache: canUseCache,
                     timeout: timeout,
                     completionQueue: completionQueue,
-                    completion: completion
+                    completion: wrappedCompletion
                 )
             case .failure(let fileAccessError):
                 Diag.error("Failed to resolve file reference [message: \(fileAccessError.localizedDescription)]")
                 completionQueue.addOperation {
-                    completion(.failure(fileAccessError))
+                    wrappedCompletion(.failure(fileAccessError))
                 }
             }
         }
