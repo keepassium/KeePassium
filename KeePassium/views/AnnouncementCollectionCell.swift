@@ -16,6 +16,18 @@ final class AnnouncementCollectionCell: UICollectionViewListCell {
         return view
     }()
 
+    private lazy var containerView: UIView = {
+        guard #available(iOS 26, *) else {
+            return UIView()
+        }
+        let glassEffect = UIGlassEffect()
+        let glassView = UIVisualEffectView(effect: glassEffect)
+        glassView.cornerConfiguration = .corners(radius: .containerConcentric(minimum: 16))
+        self.glassEffect = glassEffect
+        return glassView
+    }()
+    private var glassEffect: UIVisualEffect?
+
     private var topConstraint: NSLayoutConstraint!
     private var leadingConstraint: NSLayoutConstraint!
     private var trailingConstraint: NSLayoutConstraint!
@@ -39,18 +51,42 @@ final class AnnouncementCollectionCell: UICollectionViewListCell {
         fatalError("Not implemented")
     }
 
+    override func apply(_ layoutAttributes: UICollectionViewLayoutAttributes) {
+        super.apply(layoutAttributes)
+        guard let glassView = containerView as? UIVisualEffectView else { return }
+        alpha = 1
+        announcementView.alpha = layoutAttributes.alpha
+        if layoutAttributes.alpha > 0 {
+            glassView.effect = glassEffect
+        } else {
+            glassView.effect = nil
+        }
+    }
+
     override func awakeFromNib() {
         super.awakeFromNib()
         setupView()
     }
 
     private func setupView() {
-        contentView.addSubview(announcementView)
+        automaticallyUpdatesBackgroundConfiguration = false
+
+        let containerContentView = (containerView as? UIVisualEffectView)?.contentView ?? containerView
+        containerContentView.addSubview(announcementView)
         announcementView.translatesAutoresizingMaskIntoConstraints = false
-        topConstraint = announcementView.topAnchor.constraint(equalTo: contentView.topAnchor)
-        bottomConstraint = announcementView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
-        leadingConstraint = announcementView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor)
-        trailingConstraint = announcementView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor)
+        NSLayoutConstraint.activate([
+            announcementView.topAnchor.constraint(equalTo: containerContentView.topAnchor),
+            announcementView.bottomAnchor.constraint(equalTo: containerContentView.bottomAnchor),
+            announcementView.leadingAnchor.constraint(equalTo: containerContentView.leadingAnchor),
+            announcementView.trailingAnchor.constraint(equalTo: containerContentView.trailingAnchor)
+        ])
+
+        contentView.addSubview(containerView)
+        containerView.translatesAutoresizingMaskIntoConstraints = false
+        topConstraint = containerView.topAnchor.constraint(equalTo: contentView.topAnchor)
+        bottomConstraint = containerView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
+        leadingConstraint = containerView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor)
+        trailingConstraint = containerView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor)
         NSLayoutConstraint.activate([
             topConstraint,
             bottomConstraint,
@@ -92,6 +128,10 @@ final class AnnouncementCollectionCell: UICollectionViewListCell {
         }
         self.backgroundConfiguration = bgConfig
 
-        announcementView.apply(announcement)
+        if containerView is UIVisualEffectView {
+            announcementView.apply(announcement, backgroundColor: .clear)
+        } else {
+            announcementView.apply(announcement)
+        }
     }
 }

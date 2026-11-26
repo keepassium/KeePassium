@@ -52,6 +52,8 @@ final class ErrorMessageCell: UICollectionViewListCell {
     private let messageLabel = UILabel(nil, textStyle: .body, color: .destructiveTint, numberOfLines: 0)
     private let actionButton = UIButton(type: .system)
     private var action: ErrorMessageAction?
+    private var glassView: UIVisualEffectView?
+    private var glassEffect: UIVisualEffect?
 
     private var messageBottomConstraint: NSLayoutConstraint!
     private var actionTopConstraint: NSLayoutConstraint!
@@ -126,8 +128,21 @@ final class ErrorMessageCell: UICollectionViewListCell {
             messageBottomConstraint,
         ])
 
+        automaticallyUpdatesBackgroundConfiguration = false
         var background = UIBackgroundConfiguration.listGroupedCell()
-        background.backgroundColor = .destructiveTint.withAlphaComponent(0.3)
+        let tintColor = UIColor.destructiveTint.withAlphaComponent(0.3)
+        if #available(iOS 26, *) {
+            let glassEffect = UIGlassEffect()
+            glassEffect.tintColor = tintColor
+            let glassView = UIVisualEffectView(effect: glassEffect)
+            glassView.cornerConfiguration = .corners(radius: .containerConcentric(minimum: 16))
+            background.customView = glassView
+            background.backgroundColor = .clear
+            self.glassView = glassView
+            self.glassEffect = glassEffect
+        } else {
+            background.backgroundColor = tintColor
+        }
         backgroundConfiguration = background
 
         isAccessibilityElement = false
@@ -135,6 +150,18 @@ final class ErrorMessageCell: UICollectionViewListCell {
 
     required init?(coder: NSCoder) {
         fatalError("Not implemented")
+    }
+
+    override func apply(_ layoutAttributes: UICollectionViewLayoutAttributes) {
+        super.apply(layoutAttributes)
+        guard let glassView else { return }
+        alpha = 1
+        contentView.alpha = layoutAttributes.alpha
+        if layoutAttributes.alpha > 0 {
+            glassView.effect = glassEffect
+        } else {
+            glassView.effect = nil
+        }
     }
 
     private func setAction(_ action: ErrorMessageAction?) {
