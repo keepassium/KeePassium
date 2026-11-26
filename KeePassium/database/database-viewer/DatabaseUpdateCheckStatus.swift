@@ -8,10 +8,10 @@
 
 import KeePassiumLib
 
-enum DatabaseUpdateCheckStatus: CustomStringConvertible {
+enum DatabaseUpdateCheckStatus: Equatable, CustomStringConvertible {
     case idle
     case inProgress
-    case failed
+    case failed(message: String)
     case upToDate
 
     var description: String {
@@ -21,7 +21,7 @@ enum DatabaseUpdateCheckStatus: CustomStringConvertible {
         case .inProgress:
             return LString.statusCheckingDatabaseForExternalChanges
         case .failed:
-            return "⚠️ " + LString.statusDatabaseFileUpdateFailed
+            return LString.statusDatabaseFileUpdateFailed
         case .upToDate:
             return LString.statusDatabaseFileIsUpToDate
         }

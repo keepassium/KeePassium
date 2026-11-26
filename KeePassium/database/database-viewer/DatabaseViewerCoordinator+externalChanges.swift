@@ -92,7 +92,7 @@ extension DatabaseViewerCoordinator {
                 return false
             case let .failure(error):
                 Diag.error("Reading database file info failed [message: \(error.localizedDescription)]")
-                changeDatabaseUpdateCheckStatus(to: .failed)
+                changeDatabaseUpdateCheckStatus(to: .failed(message: error.localizedDescription))
                 completion(.isTheSame)
                 return false
             }
@@ -156,5 +156,16 @@ extension DatabaseViewerCoordinator {
             }
         }
         _topGroupViewer?.refresh(animated: true)
+    }
+}
+
+extension DatabaseViewerCoordinator {
+    internal func _showDatabaseUpdateCheckError(_ message: String) {
+        let alert = UIAlertController.make(
+            title: LString.statusDatabaseFileUpdateFailed,
+            message: message,
+            dismissButtonTitle: LString.actionOK
+        )
+        _presenterForModals.present(alert, animated: true)
     }
 }
