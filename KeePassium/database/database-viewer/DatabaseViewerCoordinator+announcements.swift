@@ -98,7 +98,7 @@ extension DatabaseViewerCoordinator {
             ),
             onDidPressClose: { [weak self] _ in
                 Settings.current.isHideAppLockSetupReminder = true
-                self?._updateAnnouncements()
+                self?.refresh(animated: true)
             }
         )
         return announcement
@@ -116,7 +116,7 @@ extension DatabaseViewerCoordinator {
                 handler: { [weak self] _ in
                     guard let self else { return }
                     delegate?.didPressReinstateDatabase(originalRef, in: self)
-                    _updateAnnouncements()
+                    refresh()
                 }
             )
         case .managedAccessDenied,
@@ -240,12 +240,12 @@ extension DatabaseViewerCoordinator {
                 title: LString.tipBoxCallToAction2,
                 handler: { [weak self] _ in
                     self?._showTipBox()
-                    self?._updateAnnouncements()
+                    self?.refresh(animated: true)
                 }
             ),
             onDidPressClose: { [weak self] _ in
                 TipBox.registerTipBoxSeen()
-                self?._updateAnnouncements()
+                self?.refresh(animated: true)
             }
         )
         return announcement

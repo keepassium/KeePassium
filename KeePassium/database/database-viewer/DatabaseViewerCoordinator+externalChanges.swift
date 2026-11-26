@@ -17,7 +17,7 @@ extension DatabaseViewerCoordinator {
     internal func _checkAndProcessExternalChanges() {
         wasDatabaseModifiedExternally { [weak self] result in
             guard let self else { return }
-            _updateAnnouncements()
+            refresh(animated: true)
             switch result {
             case let .hasChanged(behavior):
                 processDatabaseChange(behavior: behavior)
