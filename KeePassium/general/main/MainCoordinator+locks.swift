@@ -61,6 +61,9 @@ extension MainCoordinator {
                 Diag.warning("Biometric auth successful")
                 _lastSuccessfulBiometricAuthTime = Date.now
                 _watchdog.unlockApp()
+                #if targetEnvironment(macCatalyst)
+                _setupMacToolbar()
+                #endif
             } else {
                 Diag.warning("Biometric auth failed")
                 _lastSuccessfulBiometricAuthTime = .distantPast

@@ -11,7 +11,7 @@ import KeePassiumLib
 #if targetEnvironment(macCatalyst)
 extension MainCoordinator {
     internal func _setupMacToolbar() {
-        guard let scene = UIApplication.shared.currentActiveScene else {
+        guard let scene = _mainWindow.windowScene else {
             assertionFailure()
             return
         }
@@ -28,8 +28,13 @@ extension MainCoordinator {
         }
 
         DispatchQueue.main.async { [self] in
+            guard !isAppLockVisible else { return }
             titlebar.toolbar = _mainToolbar
-            titlebar.toolbarStyle = .unifiedCompact
+            if #available(iOS 26, *) {
+                titlebar.toolbarStyle = .unified
+            } else {
+                titlebar.toolbarStyle = .unifiedCompact
+            }
         }
     }
 
