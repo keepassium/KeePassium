@@ -16,6 +16,7 @@ extension MainCoordinator {
     func start(waitForIncomingURL: Bool, proposeReset: Bool) {
         Diag.info(AppInfo.description)
         guard !proposeReset else {
+            _isPreparingAppReset = true
             showAppResetPrompt()
             return
         }
@@ -57,13 +58,17 @@ extension MainCoordinator {
         alert.addAction(title: LString.actionResetApp, style: .destructive, preferred: false) {
             [unowned self] _ in
             AppEraser.resetApp { [unowned self] in
+                _isPreparingAppReset = false
                 start(waitForIncomingURL: false, proposeReset: false)
             }
         }
         alert.addAction(title: LString.actionCancel, style: .cancel) { [weak self] _ in
+            self?._isPreparingAppReset = false
             self?.start(waitForIncomingURL: false, proposeReset: false)
         }
-        _presenterForModals.present(alert, animated: true)
+        DispatchQueue.main.async { [weak self, alert] in
+            self?._presenterForModals.present(alert, animated: true)
+        }
     }
 
     internal func _runAfterStartTasks(waitForIncomingURL: Bool) {

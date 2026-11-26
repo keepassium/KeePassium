@@ -48,6 +48,8 @@ final class MainCoordinator: UIResponder, Coordinator {
 
     internal var _isInitialDatabase = true
 
+    internal var _isPreparingAppReset = false
+
     internal var _incomingOTPAuthURL: URL?
 
     #if targetEnvironment(macCatalyst)

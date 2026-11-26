@@ -12,12 +12,15 @@ import LocalAuthentication
 extension MainCoordinator {
     internal func _canUseBiometrics() -> Bool {
         return Settings.current.isBiometricAppLockEnabled
-        && LAContext.isBiometricsAvailable()
-        && Keychain.shared.isBiometricAuthPrepared()
+            && LAContext.isBiometricsAvailable()
+            && Keychain.shared.isBiometricAuthPrepared()
+            && !_isPreparingAppReset
     }
 
     internal func _showAppLockScreen() {
-        guard !isAppLockVisible else { return }
+        guard !isAppLockVisible,
+              !_isPreparingAppReset
+        else { return }
 
         #if targetEnvironment(macCatalyst)
         _removeMacToolbar()
