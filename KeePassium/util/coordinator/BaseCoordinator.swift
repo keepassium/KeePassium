@@ -95,8 +95,15 @@ class BaseCoordinator: NSObject, Coordinator, Refreshable, SettingsObserver {
     }
 
     func settingsDidChange(key: Settings.Keys) {
-        guard key != .recentUserActivityTimestamp else { return }
-        refresh()
+        switch key {
+        case .recentUserActivityTimestamp,
+             .entryViewerPage,
+             .passwordGeneratorConfig,
+             .textScale:
+            return
+        default:
+            refresh()
+        }
     }
 }
 
