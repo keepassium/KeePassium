@@ -21,9 +21,9 @@ final class DatabaseCreatorReminderVC: UIViewController {
     private let messageLabel = UILabel()
     private let contentStackView = UIStackView()
     private let scrollView = UIScrollView()
-    private let buttonsBorderView = UIView()
     private lazy var continueButton = makeContinueButton()
     private var imgHeightConstraint: NSLayoutConstraint?
+    private var scrollContentMinHeightConstraint: NSLayoutConstraint?
 
     private var illustrationHeight: CGFloat {
         traitCollection.verticalSizeClass == .compact ? 80 : 100
@@ -56,7 +56,7 @@ final class DatabaseCreatorReminderVC: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        refreshButtonsBackground()
+        refreshScrollInsets()
     }
 
     private func configureViews() {
@@ -88,11 +88,8 @@ final class DatabaseCreatorReminderVC: UIViewController {
         contentStackView.addArrangedSubview(titleLabel)
         contentStackView.addArrangedSubview(messageLabel)
 
-        buttonsBorderView.backgroundColor = .opaqueSeparator
-
         [
             scrollView,
-            buttonsBorderView,
             continueButton,
             contentStackView,
         ].forEach {
@@ -100,7 +97,6 @@ final class DatabaseCreatorReminderVC: UIViewController {
         }
 
         view.addSubview(scrollView)
-        view.addSubview(buttonsBorderView)
         view.addSubview(continueButton)
         scrollView.addSubview(contentStackView)
     }
@@ -111,38 +107,38 @@ final class DatabaseCreatorReminderVC: UIViewController {
         )
         self.imgHeightConstraint = imgHeightConstraint
 
-        let safeArea = view.safeAreaLayoutGuide
         let scrollContent = scrollView.contentLayoutGuide
         let scrollFrame = scrollView.frameLayoutGuide
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: safeArea.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
+        let scrollContentMinHeightConstraint = scrollContent.heightAnchor
+            .constraint(greaterThanOrEqualTo: scrollFrame.heightAnchor)
+        self.scrollContentMinHeightConstraint = scrollContentMinHeightConstraint
 
-            scrollContent.heightAnchor.constraint(greaterThanOrEqualTo: scrollFrame.heightAnchor),
+        let safeArea = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+
+            scrollContentMinHeightConstraint,
             scrollContent.heightAnchor
-                .constraint(equalTo: scrollFrame.heightAnchor)
+                .constraint(equalToConstant: 0)
                 .setPriority(.defaultLow),
             contentStackView.centerYAnchor.constraint(equalTo: scrollContent.centerYAnchor),
             contentStackView.topAnchor.constraint(greaterThanOrEqualTo: scrollContent.topAnchor, constant: 16),
             contentStackView.bottomAnchor
                 .constraint(lessThanOrEqualTo: scrollContent.bottomAnchor, constant: -16),
 
-            contentStackView.centerXAnchor.constraint(equalTo: scrollFrame.centerXAnchor),
+            scrollContent.widthAnchor.constraint(equalTo: scrollFrame.widthAnchor),
+            contentStackView.centerXAnchor.constraint(equalTo: safeArea.centerXAnchor),
             contentStackView.leadingAnchor
-                .constraint(greaterThanOrEqualTo: scrollContent.leadingAnchor, constant: 32),
+                .constraint(greaterThanOrEqualTo: safeArea.leadingAnchor, constant: 32),
             contentStackView.trailingAnchor
-                .constraint(lessThanOrEqualTo: scrollContent.trailingAnchor, constant: -32),
+                .constraint(lessThanOrEqualTo: safeArea.trailingAnchor, constant: -32),
             contentStackView.widthAnchor
                 .constraint(lessThanOrEqualToConstant: DatabaseKeyInputLayout.maxContentWidth),
             imgHeightConstraint,
 
-            buttonsBorderView.topAnchor.constraint(equalTo: scrollView.bottomAnchor),
-            buttonsBorderView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            buttonsBorderView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            buttonsBorderView.heightAnchor.constraint(equalToConstant: 1),
-
-            continueButton.topAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: 16),
             continueButton.centerXAnchor.constraint(equalTo: safeArea.centerXAnchor),
             continueButton.leadingAnchor
                 .constraint(greaterThanOrEqualTo: safeArea.leadingAnchor, constant: 16),
@@ -187,8 +183,17 @@ final class DatabaseCreatorReminderVC: UIViewController {
         )
     }
 
-    private func refreshButtonsBackground() {
-        let isScrollable = scrollView.contentSize.height > scrollView.bounds.height
-        buttonsBorderView.isHidden = !isScrollable
+    private func refreshScrollInsets() {
+        let bottomInset = view.bounds.maxY - continueButton.frame.minY - view.safeAreaInsets.bottom
+        if scrollView.contentInset.bottom != bottomInset {
+            scrollView.contentInset.bottom = bottomInset
+            scrollView.verticalScrollIndicatorInsets.bottom = bottomInset
+        }
+
+        let adjustedInsets = scrollView.adjustedContentInset
+        let minHeightOffset = -(adjustedInsets.top + adjustedInsets.bottom)
+        if scrollContentMinHeightConstraint?.constant != minHeightOffset {
+            scrollContentMinHeightConstraint?.constant = minHeightOffset
+        }
     }
 }

@@ -90,14 +90,14 @@ final class ConnectionTypePickerVC:
     internal var _isBusy = false
     private lazy var titleView: SpinnerLabel = {
         let view = SpinnerLabel(frame: .zero)
-        view.label.text = LString.titleLocations
         view.label.font = .preferredFont(forTextStyle: .headline)
         view.spinner.startAnimating()
         return view
     }()
 
-    override init() {
+    init(title: String? = nil) {
         super.init()
+        titleView.label.text = title ?? LString.titleLocations
         navigationItem.titleView = titleView
         navigationItem.title = titleView.label.text
     }

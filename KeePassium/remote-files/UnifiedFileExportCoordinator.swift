@@ -34,7 +34,7 @@ final class UnifiedFileExportCoordinator: BaseCoordinator {
         self.fileURL = fileURL
         self.data = data
         self.fileName = fileURL.lastPathComponent
-        connectionTypePicker = ConnectionTypePickerVC()
+        connectionTypePicker = ConnectionTypePickerVC(title: LString.actionFileSaveAs)
         super.init(router: router)
         connectionTypePicker.delegate = self
         connectionTypePicker.showsOtherLocations = true
