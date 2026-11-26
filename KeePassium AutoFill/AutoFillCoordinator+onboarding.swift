@@ -21,7 +21,8 @@ extension AutoFillCoordinator {
     }
 
     internal func _presentOnboarding() {
-        let firstSetupVC = FirstSetupVC.make(delegate: self)
+        let firstSetupVC = FirstSetupVC()
+        firstSetupVC.delegate = self
         firstSetupVC.navigationItem.hidesBackButton = true
         _router.present(firstSetupVC, animated: false, completion: nil)
     }
@@ -35,22 +36,22 @@ extension AutoFillCoordinator {
     }
 }
 
-extension AutoFillCoordinator: FirstSetupDelegate {
-    func didPressCancel(in firstSetup: FirstSetupVC) {
+extension AutoFillCoordinator: FirstSetupVC.Delegate {
+    func didPressCancel(in viewController: FirstSetupVC) {
         dismissAndQuit()
     }
 
-    func didPressAddExistingDatabase(in firstSetup: FirstSetupVC) {
+    func didPressAddExistingDatabase(in viewController: FirstSetupVC) {
         watchdog.restart()
-        firstSetup.dismiss(animated: true, completion: nil)
+        viewController.dismiss(animated: true, completion: nil)
         _databasePickerCoordinator.paywalledStartUnifiedDatabasePicker(
             bypassPaywall: false,
             presenter: _router.navigationController
         )
     }
 
-    func didPressSkip(in firstSetup: FirstSetupVC) {
+    func didPressSkip(in viewController: FirstSetupVC) {
         watchdog.restart()
-        firstSetup.dismiss(animated: true, completion: nil)
+        viewController.dismiss(animated: true, completion: nil)
     }
 }

@@ -34,8 +34,17 @@
 /* Title for referring to the app or webpage that launched AutoFill. For example: `Context: google.com` */
 "[AutoFill/Search/Context/title]" = "Контекст";
 
+/* Action that adds an existing database file to AutoFill. */
+"[AutoFill/Setup/AddDatabase/action]" = "Добавить базу паролей";
+
 /* No comment provided by engineer. */
 "[AutoFill/Setup/footer]" = "Автозаполнение не может автоматически открывать файлы, уже добавленные в основное приложение.\n\nПочему? С точки зрения системы, Автозаполнение — это отдельное приложение, независимое от основного. В целях безопасности, приложение не может просто так открывать файлы в других приложениях, если только пользователь не свяжет эти файлы с данным приложением. Таким образом, система гарантирует, что приложения могут работать только с несколькими специально выбранными файлами.\n\nВ результате и Автозаполнение, и основное приложение должны получить \"отдельные приглашения\" для работы с каждым внешним файлом. К счастью, эта процедура нужна только один раз.";
+
+/* Shown when AutoFill is launched without any databases. Files added in the main app are not available in AutoFill. */
+"[AutoFill/Setup/message]" = "Для использования в Автозаполнении, добавьте базы паролей и ключевые файлы ещё раз.";
+
+/* Title of the screen shown when AutoFill is launched without any databases. */
+"[AutoFill/Setup/title]" = "Настройка Автозаполнения";
 
 /* Must match Apple's translation, as found in iOS 18 Settings → General → AutoFill & Passwords. If unsure, leave untranslated. */
 "[AutoFill/Setup/UncheckKeychain/autofillFrom]" = "Источник автозаполнения:";

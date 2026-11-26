@@ -34,8 +34,17 @@
 /* Title for referring to the app or webpage that launched AutoFill. For example: `Context: google.com` */
 "[AutoFill/Search/Context/title]" = "コンテキスト";
 
+/* Action that adds an existing database file to AutoFill. */
+"[AutoFill/Setup/AddDatabase/action]" = "データベースを追加";
+
 /* No comment provided by engineer. */
 "[AutoFill/Setup/footer]" = "自動入力は、メインアプリ内のファイルに勝手にはアクセスできません。\n\nなぜか。自動入力はメインアプリとは別のアプリとして扱われており、安全のため外部のファイルに直接はアクセスできない仕組みになっているためです――ユーザーが明示的に指定しない限りは。この指定を通して、ユーザーが意図したファイルだけにしかアプリがアクセスできないことが保証されています。\n\nその結果、メインアプリと自動入力はそれぞれ別々にファイルアクセスの許可を必要とします。ただ、これは一度すれば済む手続きです。";
+
+/* Shown when AutoFill is launched without any databases. Files added in the main app are not available in AutoFill. */
+"[AutoFill/Setup/message]" = "自動入力で使用するデータベースとキーファイルをもう一度追加してください。";
+
+/* Title of the screen shown when AutoFill is launched without any databases. */
+"[AutoFill/Setup/title]" = "自動入力を設定";
 
 /* Must match Apple's translation, as found in iOS 18 Settings → General → AutoFill & Passwords. If unsure, leave untranslated. */
 "[AutoFill/Setup/UncheckKeychain/autofillFrom]" = "自動入力の取得元:";

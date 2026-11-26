@@ -34,8 +34,17 @@
 /* Title for referring to the app or webpage that launched AutoFill. For example: `Context: google.com` */
 "[AutoFill/Search/Context/title]" = "上下文";
 
+/* Action that adds an existing database file to AutoFill. */
+"[AutoFill/Setup/AddDatabase/action]" = "添加数据库";
+
 /* No comment provided by engineer. */
 "[AutoFill/Setup/footer]" = "自动填充功能无法自动访问主KeePassium应用程序中已有的数据库。\n\n为什么？ 在系统后台，系统将自动填充视为一个独立的应用程序，独立于主要的KeePassium处理程序。 出于安全原因，应用程序无法简单地访问任何外部文件 - 除非您明确将这些文件添加到该应用程序。系统安全特性保证应用程序只能访问您允许的少数文件。\n\n因此，需要为自动填充和KeePassium应用程序赋予所需的数据库文件以及密钥文件权限。 幸运的是，这只要设置一次。";
+
+/* Shown when AutoFill is launched without any databases. Files added in the main app are not available in AutoFill. */
+"[AutoFill/Setup/message]" = "请重新添加数据库以及密钥文件用于使用系统自动填充的功能。";
+
+/* Title of the screen shown when AutoFill is launched without any databases. */
+"[AutoFill/Setup/title]" = "设置自动填充";
 
 /* Must match Apple's translation, as found in iOS 18 Settings → General → AutoFill & Passwords. If unsure, leave untranslated. */
 "[AutoFill/Setup/UncheckKeychain/autofillFrom]" = "自动填充自：";

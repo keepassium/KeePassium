@@ -34,8 +34,17 @@
 /* Title for referring to the app or webpage that launched AutoFill. For example: `Context: google.com` */
 "[AutoFill/Search/Context/title]" = "Kontext";
 
+/* Action that adds an existing database file to AutoFill. */
+"[AutoFill/Setup/AddDatabase/action]" = "Přidat databázi";
+
 /* No comment provided by engineer. */
 "[AutoFill/Setup/footer]" = "Služba automatického vyplňování hesel nemá přístup k databázovým souborům, které jste přidali v hlavní aplikaci KeePassium.\n\nProč? Operační systém považuje službu automatického vyplňování za samostatnou aplikaci, která je nezávislá na té hlavní. Z bezpečnostních důvodů mohou aplikace přistupovat pouze k těm souborům, ke kterým jim dáte svolení.\n\nZ tohoto důvodu je nutné dát svolení k přístupu jak samotné aplikaci KeePassium, tak službě automatického vyplňování. Tohle je však potřeba provést pouze jednou.";
+
+/* Shown when AutoFill is launched without any databases. Files added in the main app are not available in AutoFill. */
+"[AutoFill/Setup/message]" = "Prosím znovu přidejte databáze a soubory s klíčem, které chcete používat pro automatické vyplňování.";
+
+/* Title of the screen shown when AutoFill is launched without any databases. */
+"[AutoFill/Setup/title]" = "Nastavení automatického vyplňování";
 
 /* Must match Apple's translation, as found in iOS 18 Settings → General → AutoFill & Passwords. If unsure, leave untranslated. */
 "[AutoFill/Setup/UncheckKeychain/autofillFrom]" = "Zdroje:";

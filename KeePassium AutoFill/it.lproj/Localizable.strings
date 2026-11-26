@@ -34,8 +34,17 @@
 /* Title for referring to the app or webpage that launched AutoFill. For example: `Context: google.com` */
 "[AutoFill/Search/Context/title]" = "Contesto";
 
+/* Action that adds an existing database file to AutoFill. */
+"[AutoFill/Setup/AddDatabase/action]" = "Aggiungi database";
+
 /* No comment provided by engineer. */
 "[AutoFill/Setup/footer]" = "L'inserimento automatico non può accedere automaticamente ai file che hai già nell'app principale di KeePassium.\n\nPerché? Dietro le quinte, il sistema tratta l'inserimento automatico come un'app separata, indipendente dal processo principale di KeePassium. Per ragioni di sicurezza, un’app non può semplicemente accedere a qualsiasi file esterno, a meno che il file non venga esplicitamente collegato all'app. In questo modo, il sistema si assicura che l'app abbia accesso solo ai file che tu hai autorizzato.\n\nDi conseguenza, sia l'inserimento automatico che l'app principale di KeePassium devono avere la loro autorizzazione specifica per ogni file esterno. Fortunatamente, dovrai dare questa autorizzazione una sola volta.";
+
+/* Shown when AutoFill is launched without any databases. Files added in the main app are not available in AutoFill. */
+"[AutoFill/Setup/message]" = "Aggiungi di nuovo i database e i file chiave che vuoi utilizzare con l'inserimento automatico.";
+
+/* Title of the screen shown when AutoFill is launched without any databases. */
+"[AutoFill/Setup/title]" = "Configurazione inserimento automatico";
 
 /* Must match Apple's translation, as found in iOS 18 Settings → General → AutoFill & Passwords. If unsure, leave untranslated. */
 "[AutoFill/Setup/UncheckKeychain/autofillFrom]" = "Inserisci automaticamente da:";

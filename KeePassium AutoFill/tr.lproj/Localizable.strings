@@ -34,8 +34,17 @@
 /* Title for referring to the app or webpage that launched AutoFill. For example: `Context: google.com` */
 "[AutoFill/Search/Context/title]" = "Bağlam";
 
+/* Action that adds an existing database file to AutoFill. */
+"[AutoFill/Setup/AddDatabase/action]" = "Veri Tabanı ekle";
+
 /* No comment provided by engineer. */
 "[AutoFill/Setup/footer]" = "Otomatik Doldurma, hâlihazırda ana KeePassium uygulamasında bulunan dosyalara otomatik olarak erişemez.\n\nNeden mi? Arka planda, sistem Otomatik Doldurma'yı KeePassium işleminden bağımsız, ayrı bir uygulama olarak kabul eder. Güvenlik sebebiyle, bu dosyaları o uygulamaya özel olarak bağlamazsanız uygulama harici dosyalara erişemez. Dolayısıyla sistem, uygulamanın yalnızca izin verdiğiniz birkaç dosyaya erişebilmesini garantiler.\n\nSonuç olarak hem Otomatik Doldurmaya hem de ana KeePassium uygulamasına her bir harici dosya için kendi izinlerinin verilmesi gerekir. Neyse ki, bu tek seferlik bir prosedürdür.";
+
+/* Shown when AutoFill is launched without any databases. Files added in the main app are not available in AutoFill. */
+"[AutoFill/Setup/message]" = "Lütfen Otomatik Doldurma özelliği ile kullanmak istediğiniz veri tabanlarını ve anahtar dosyalarını tekrar ekleyin.";
+
+/* Title of the screen shown when AutoFill is launched without any databases. */
+"[AutoFill/Setup/title]" = "Otomatik Doldurma Kurulumu";
 
 /* Must match Apple's translation, as found in iOS 18 Settings → General → AutoFill & Passwords. If unsure, leave untranslated. */
 "[AutoFill/Setup/UncheckKeychain/autofillFrom]" = "Otomatik Doldurma kaynağı:";

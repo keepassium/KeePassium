@@ -34,8 +34,17 @@
 /* Title for referring to the app or webpage that launched AutoFill. For example: `Context: google.com` */
 "[AutoFill/Search/Context/title]" = "Contexto";
 
+/* Action that adds an existing database file to AutoFill. */
+"[AutoFill/Setup/AddDatabase/action]" = "Adicionar Base de Dados";
+
 /* No comment provided by engineer. */
 "[AutoFill/Setup/footer]" = "O Preenchimento Automático precisa de ser autorizado a aceder aos arquivos que já tem adicionados à aplicação KeePassium.\n\nPorquê? Internamente, o sistema trata o Preenchimento Automático como um se fosse a sua própria aplicação, independente do KeePassium principal. Por segurança, uma aplicação não pode aceder a ficheiros externos, a menos que lhe lhes seja dado acesso explicitamente. Assim, o sistema garante que cada aplicação só possa aceder aos ficheiros que tenham sido autorizados.\n\nPor conseguinte, tanto o Preenchimento Automático quanto a aplicação KeePassium precisam de autorização separada para cada ficheiro externo. Felizmente, é só uma vez que tem de fazer isto por ficheiro.";
+
+/* Shown when AutoFill is launched without any databases. Files added in the main app are not available in AutoFill. */
+"[AutoFill/Setup/message]" = "Por favor, re-adicione quaisquer bases de dados e ficheiros-chave que pretenda utilizar com o Auto-Preenchimento.";
+
+/* Title of the screen shown when AutoFill is launched without any databases. */
+"[AutoFill/Setup/title]" = "Configuração do Preenchimento Automático";
 
 /* Must match Apple's translation, as found in iOS 18 Settings → General → AutoFill & Passwords. If unsure, leave untranslated. */
 "[AutoFill/Setup/UncheckKeychain/autofillFrom]" = "Preencher automaticamente de:";
@@ -77,16 +86,16 @@
 "[DatabaseUnlocker/AdvancedOptions/title]" = "Opções avançadas";
 
 /* Status message, shown in place of the hardware key name when the latter is hidden. */
-"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Tecla física selecionada";
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Chave física selecionada";
 
 /* On/off toggle that reveals/hides details of the selected hardware key. */
-"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Exibir detalhes da tecla física";
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Apresentar detalhes da chave física";
 
 /* Status message, shown in place of the key file name when the latter is hidden. */
 "[DatabaseUnlocker/KeyFile/Hidden/title]" = "Ficheiro-chave selecionado";
 
 /* On/off toggle that reveals/hides the name of the selected key file. */
-"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Exibir nome do ficheiro-chave";
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Apresentar nome do ficheiro-chave";
 
 /* Notification shown when the database has been successfully opened. */
 "[DatabaseUnlocker/Ready/status]" = "Pronto";
