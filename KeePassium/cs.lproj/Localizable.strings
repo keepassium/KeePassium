@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "O aplikaci";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "Poděkování";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "Zpětná vazba";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "Zanechte recenzi na AppStore.";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "Líbí se vám naše aplikace?";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "Součástí vaší licence.";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "Ikona aplikace";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "Novinky";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "Kód aplikace";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "Tento kód aplikace se dá snadno uhodnout. Zkuste zadat nějaký silnější.";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "Toast-Swift by Charles Scalesse";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "TPInAppReceipt by Pavel Tikhonenko";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "Překlad od přispěvovatelů pro KeePassium";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "Twofish Implementation by Niels Ferguson";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "WhatsNewKit od Svena Tiigiho";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "Seznam přístupových frází od EFF";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "Veřejná doména";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "Nové heslo";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "Hesla se neshodují.";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "Pokročilé";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "Vyčistit databázi";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "Odstranit záznamy, jejichž platnost vypršela";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "Platnost vypršela před více než";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "Záznamy s prošlou platností";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "Platnost vypršela %@";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "Platnost vypršela před více než %@";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "Odstranit historii záznamů";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "Starší než";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "Historie záznamů";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "Odstraní staré revize záznamů. Nemá vliv na aktuální data.";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "Odstranit přílohy z historie";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "Přílohy z historie";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "Odstraní přílohy pouze ze starších revizí záznamů. Aktuální přílohy zůstanou beze změny.";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "Žádné";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "Položky k odstranění";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "Odstranit velké přílohy";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "Velké přílohy";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "Upozornění! Dojde k odstranění aktuálních příloh. Ujistěte se, že máte zálohu.";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "Odstranit velké vlastní ikony";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "Velké vlastní ikony";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "Aktuálně používané vlastní ikony budou v aplikaci nahrazeny standardními ikonami.";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "Kroky čištění se provádějí v uvedeném pořadí a každá velikost odpovídá krokům, které jí předcházejí. Například vyprázdnění koše může také odstranit některé přílohy a zanechat více nepoužívaných ikon. Všechny uvedené velikosti se vztahují na nekomprimovaná data.";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "Odstranit data pluginů";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "Data pluginu";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "Může to mít vliv na pluginy KeePass, které ukládají svá nastavení do této databáze.";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "Doporučeno";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "Vyprázdnit koš";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "Koš";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "Přehled změn";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "Zálohovat databázi před čištěním";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "Starší než %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "Přehled změn";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "Celková úspora";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "%@ komprimováno";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "Uvedené velikosti se vztahují na nekomprimovaná data. Uložený soubor je komprimován, takže skutečná úspora může být menší.";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "Nic k odstranění";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "Ušetřete až %@";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "Velikost nekomprimovaných dat";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "Limit velikosti";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "Nad %@";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "Čištění databáze";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "Odstranit nepoužívané vlastní ikony";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "Nepoužívané vlastní ikony";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "Prosím, zadejte heslo nebo vyberte soubor s klíčem.";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "Skupina je prázdná";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "Přílohy";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "Záznamy";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "Skupiny";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "Záznamy z historie";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "Vlastní ikony";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "Data pluginu";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "Koš";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "%1$@ je považováno za slabé. Místo toho použijte %2$@.";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "Zvyšte nastavení, abyste dosáhli optimální ochrany dat.";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "MojeHesla";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "např. MojeHesla";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "Název databázového souboru";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "Pokročilé možnosti";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Hardwarový klíč vybrán";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Zobrazit podrobnosti hardwarového klíče";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "Soubor s klíčem vybrán";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Zobrazit název souboru s klíčem";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "Připraveno";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "Používá se uložený hlavní klíč";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "Zrušit hlavní klíč";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "Připraveno k odemknutí";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "Odemknout";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "Odemykání...";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "Pro řešení problémů";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "Hesla Apple (.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "Toto je další přístupový klíč pro „%@“, importovaný z Bitwardenu.";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@ (přístupový klíč)";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "Zdá se, že se jedná o šifrovaný export z Bitwardenu. Prosím, exportujte jej místo toho jako JSON v prostém textu.";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "Neplatný formát CSV na řádku %d.";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "Nepodařilo se analyzovat soubor JSON.";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "Poškozená data u přílohy „%1$@“ v položce „%2$@“.";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "Soubor 1Password neobsahuje žádné položky.";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "Neplatný formát souboru 1Password: %@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "Nepodařilo se zanalyzovat soubor 1Password: %@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "Vyberte ikonu";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "Přidat existující databázi";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ entropie)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "Synchronizovat s firemním úložištěm";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "Vytvářejte účty rychleji";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "Chraňte svá hesla pomocí hardwarového klíče, jako je YubiKey.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "Použijte hardwarové klíče";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "Otevřete jinou databázi v jednom kroku – pomocí přihlašovacích údajů uložených v záznamu.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "Otevírejte připojené databáze";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "Přidejte více databází a přepínejte se mezi nimi rychleji.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "Synchronizujte s týmem";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "Kontrolujte svá hesla";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "Koupit nyní";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "Upgradovat nyní";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "Příklad";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "Dnes";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "Správa předplatného";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "Trvalá licence";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "Již zakoupeno?";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "Pořiďte si roční předplatné a získejte trvalou licenci.";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "Budoucí prémiové funkce bude možné zakoupit samostatně.";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "Není součástí";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "Díky prémiovým uživatelům zůstává KeePassium skvělým programem s otevřeným zdrojovým kódem a bez reklam.";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "Jak to funguje";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "Zásady ochrany osobních údajů";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "Premium";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "Obchodní podmínky";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "Jeden rok e-mailové podpory";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "Všechny prémiové funkce";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "Zákaznická podpora: online fóra";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "Současné prémiové funkce";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "Rodinné sdílení";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "Připomenutí bezplatné verze";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "Budoucí prémiové funkce";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "Podpora přes e-mail";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Aktualizace a opravy chyb";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "Zdarma";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "Prémiové funkce z tohoto data vám zůstávají.";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "Doba předplatného do vlastnictví";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12 měsíců";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "Předplatné končí";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "Předplatné začíná";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "Pokud chcete získat trvalou licenci, musíte mít předplatné po dobu nejméně 12 po sobě jdoucích měsíců.";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "Předplaťte si na 12 a více měsíců";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "Vybrané prémiové funkce zůstávají aktivní i bez předplatného.";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "Při zrušení";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "Nedostupné budou pouze prémiové funkce, které byly přidány v posledních 12 měsících vašeho předplatného.";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "Ponechte si prémiové funkce z období před 12 měsíci";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "Pořiďte si roční předplatné a získejte trvalou licenci, i kdybyste předplatné zrušili.";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "Předplatné s následným vlastnictvím";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "Beta testování";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "Další obnovení dne %@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "Trvalá licence pro verzi %@";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "Prémiová verze";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "Platný navždy";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "Platba bude účtována na váš Apple účet při potvrzení koupě.\n\nPředplatné se automaticky obnoví, pokud nebude zrušeno nejméně 24 hodin před koncem aktuálního období. Platba za obnovení předplatného bude stržena až 24 hodin před vypršením aktuálního období.\n\nSvé předplatné můžete spravovat v nastavení účtu v App Store.";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ zdarma, pak %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Hmm, není k dispozici žádný upgrade. To by se nemělo stát, prosím kontaktujte podporu.";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "Zkontrolujte si prosím, zda nepotřebujete zrušit své staré předplatné.";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Děkujeme! KeePassium můžete používat, ale nákup čeká na schválení.";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@ / měsíc";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@ / rok";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "%@ jednorázově";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "Kontaktování AppStore...";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "Nakupování...";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Upgrade proběhl úspěšně, užijte si aplikaci!";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "Nákup obnoven";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Předchozí nákup nelze obnovit.";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "Děkujeme vám za nákup!";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "Aplikace používána %1$@/měsíc, což je %2$@/ročně.";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "Zakoupíte si dnešní prémiové funkce.";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "Později";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "Přidáme nové prémiové funkce. Můžete je přeskočit nebo si zakoupit plnou verzi za plnou cenu.";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "E-mailová podpora končí. Zakoupené prémiové funkce stále fungují.";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "Stejně jako u softwaru v krabici: zaplatíte jednou a získáte aktuální prémiové funkce. Verzi si můžete aktualizovat, kdykoli budete chtít.";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "Ukázat heslo";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "Automatické Vyplňování zobrazí relevantní položky vedle pole s heslem bez otevření KeePassium.";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "Režim prohlížení vyžaduje oprávnění s3:ListBucket pro vybranou předponu.";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "Předpona (volitelné)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "Procházet";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "Klíč přímého objektu";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "Režim";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "Režim cesty";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "Adresování";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "Virtuální hostování";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "Úložiště";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "ID přístupového klíče";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "Tajný přístupový klíč";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "Token relace (volitelné)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "URL koncového bodu";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "Region";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "Pokročilé";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "Koncový bod";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "Soubor";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "Názvy úložišť s tečkami vyžadují adresování ve formě cesty.";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "URL adresa koncového bodu je neplatná. Použijte http[s]://host[:port]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "URL koncového bodu musí obsahovat pouze schéma, hostitele a volitelný port.";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "Název úložiště je nesprávný. Podrobnosti najdete v diagnostickém protokolu.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "Nenalezeny žádné výsledky";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "Kopírovat jednorázové hesla";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "Záznamy s vypnutou funkcí automatického vyplňování";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "Záznamy s prošlou platností";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "Skupiny s vypnutou funkcí automatického vyplňování";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "Podle hostitele";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "Podle hostitele a cesty";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "KeePassium si zapamatuje, který záznam jste vybrali pro jednotlivé webové stránky, a poté jej automaticky navrhne.";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "Vypnuto";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "Zapamatovat vybrané záznamy";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "Zobrazit v automatickém vyplňování";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "Nastavení Automatického Vyplňování";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "Novinky";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "Chraňte svá cloudová data pomocí oprávnění pouze pro složky aplikací.";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "Zjistěte, co zabírá místo, a zbavte se toho, co už nepotřebujete.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "Bezpečnější přístup do cloudu";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "Čištění databáze";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "KeePassium si pamatuje záznam, který na každé webové stránce vyberete.";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "Spolehlivě synchronizujte data s AWS, Cloudflare nebo svým vlastním objektovým úložištěm.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "Chytřejší automatické vyplňování";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "Přímá připojení s S3";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "Přihlašujte se do jakékoli aplikace nebo webového prohlížeče rychleji díky emulaci stisknutí kláves.";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "Objevte zaoblený design nejnovějších verzí iOS a macOS.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "Automatické vyplňování hesla";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "Vytvářejte nové záznamy v Automatickém vyplňování s předem automaticky vyplněnými hlavními poli.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "Rychlejší registrace";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "Přetahujte, vybírejte více položek a procházejte abecedně.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "Více způsobů interakce";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "Zaoblené rohy";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "Podrobný výpis změn";

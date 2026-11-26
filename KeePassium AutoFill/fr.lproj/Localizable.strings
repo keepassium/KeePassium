@@ -1,3 +1,6 @@
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "Code d'accès";
+
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "Ce code d'accès est facile à deviner. Essayez d'en saisir un plus complexe.";
 
@@ -17,13 +20,13 @@
 "[AutoFill/InsertText/select]" = "Sélectionnez le champ";
 
 /* Section title for the recently used entry in AutoFill */
-"[AutoFill/RecentlyUsed/title]" = "Utilisés récemment";
+"[AutoFill/RecentlyUsed/title]" = "Entrées utilisées récemment";
 
 /* Not an action, but a button to activate the same-named setting */
-"[AutoFill/RememberContext/action]" = "Se souvenir des entrées sélectionnées";
+"[AutoFill/RememberContext/action]" = "Mémoriser les entrées sélectionnées";
 
 /* Call to action */
-"[AutoFill/RememberContext/callToAction]" = "Améliorer les suggestions de saisie automatique";
+"[AutoFill/RememberContext/callToAction]" = "Améliorer les suggestions de remplissage automatique";
 
 /* Description of the 'Remember Selected Entries` feature */
 "[AutoFill/RememberContext/description]" = "KeePassium se souviendra de l'entrée que vous sélectionnez pour chaque site web et la suggérera automatiquement.";
@@ -59,7 +62,7 @@
 "[Database/Item/SelectNamed/action]" = "Sélectionner « %@ »";
 
 /* Action: create a passkey and add it to existing entry */
-"[Database/Passkey/AddToExisting/action]" = "Ajouter une clé d'accès à l'entrée existante";
+"[Database/Passkey/AddToExisting/action]" = "Ajouter une clé d'accès à une entrée existante";
 
 /* Call to action: select an existing entry to add a new passkey to */
 "[Database/Passkey/AddToExisting/callToAction]" = "Choisissez une entrée pour la nouvelle clé d'accès";
@@ -69,6 +72,39 @@
 
 /* Title of an optional dialog for creating new passkeys */
 "[Database/Passkey/Create/title]" = "Créer une clé d'accès ?";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "Options avancées";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Clé matérielle sélectionnée";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Afficher les détails de la clé matérielle";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "Fichier clé sélectionné";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Afficher le nom du fichier clé";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "Prêt";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "Utilisation de la clé principale mémorisée";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "Oublier la clé principale";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "Déverrouillage possible";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "Déverrouiller";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "Déverrouillage…";
 
 /* Name of the Apple Passwords application, see https://support.apple.com/120758 */
 "[Generic/ApplePasswordsApp/title]" = "Mots de passe";
@@ -105,6 +141,69 @@
 
 /* Call to action, invites the user to enable the Quick AutoFill feature */
 "[QuickAutoFill/Activate/callToAction]" = "Activer la Saisie automatique rapide";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "Le mode Parcourir nécessite la permission s3:ListBucket sur le préfixe sélectionné.";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "Préfixe (facultatif)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "Parcourir";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "Accès direct par clé d'objet";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "Mode";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "Type chemin";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "Adressage";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "Type hébergement virtuel";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "Bucket";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "ID de clé d'accès";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "Clé d'accès secrète";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "Jeton de session (facultatif)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "URL du point de terminaison";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "Région";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "Avancé";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "Point de terminaison";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "Fichier";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "Les noms de bucket contenant des points nécessitent un adressage de type chemin.";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "L'URL du point de terminaison n'est pas valide. Utilisez le format http[s]://host[:port]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "L'URL du point de terminaison ne doit contenir qu'un schéma, un hôte et, éventuellement, un port.";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "Le nom du bucket est incorrect. Consultez le journal de diagnostic pour obtenir plus de détails.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "Aucun résultat pertinent trouvé";

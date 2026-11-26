@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "Über KeePassium";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "Mitwirkende";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "Feedback";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "App im App Store bewerten.";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "Gefällt Ihnen die App?";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "In Ihrer Lizenz enthalten.";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "App-Symbol";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "Neuheiten";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "Passcode";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "Dieser Passcode ist leicht zu erraten. Versuchen Sie es mit einem komplexeren.";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "Toast-Swift von Charles Scalesse";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "TPInAppReceipt von Pavel Tikhonenko";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "Deutsche Übersetzung von Lukas Wolfsteiner und @cpktmpkt";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "Twofish Implementierung von Niels Ferguson";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "WhatsNewKit von Sven Tiigi";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "Passwort-Wortlisten von EFF";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "Gemeinfrei (Public Domain)";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "Neues Passwort";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "Die Passwörter stimmen nicht überein.";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "Erweitert";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "Datenbank bereinigen";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "Abgelaufene Einträge löschen";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "Abgelaufen vor über";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "Abgelaufene Einträge";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "Abgelaufen am %@";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "Abgelaufen vor über %@";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "Eintragsverlauf löschen";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "Älter als";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "Eintragsverlauf";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "Löscht alte Revisionen von Einträgen. Wirkt sich nicht auf aktuelle Daten aus.";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "Verlaufsanhänge löschen";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "Verlaufsanhänge";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "Löscht Anhänge nur aus alten Revisionen von Einträgen. Aktuelle Anhänge bleiben davon unberührt.";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "Keine";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "Zu löschende Elemente";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "Große Anhänge löschen";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "Große Anhänge";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "Achtung! Die aktuellen Anhänge werden gelöscht. Bitte stellen Sie sicher, dass Sie eine Sicherungskopie haben.";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "Große benutzerdefinierte Symbole löschen";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "Große benutzerdefinierte Symbole";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "Derzeit verwendete benutzerdefinierte Symbole werden durch Standard-In-App-Symbole ersetzt.";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "Die Bereinigungsschritte werden in der angegebenen Reihenfolge ausgeführt, und die jeweilige Größe spiegelt die vorhergehenden Schritte wider. So kann beispielsweise das Leeren des Papierkorbs auch dazu führen, dass einige Anhänge gelöscht werden und mehr Symbole ungenutzt bleiben. Alle Größenangaben beziehen sich auf unkomprimierte Daten.";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "Daten von Plug-ins löschen";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "Daten von Plug-ins";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "Dies kann Auswirkungen auf KeePass-Plug-ins haben, die ihre Einstellungen in dieser Datenbank speichern.";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "Empfohlen";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "Papierkorb leeren";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "Papierkorb";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "Änderungen überprüfen";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "Datenbank vor Bereinigung sichern";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "Älter als %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "Änderungen überprüfen";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "Gesamteinsparung";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "%@ komprimiert";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "Die angegebenen Größen beziehen sich auf unkomprimierte Daten. Da die gespeicherte Datei komprimiert ist, kann die tatsächliche Platzersparnis geringer ausfallen.";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "Nichts zu löschen";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "Spart bis zu %@";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "Größe der unkomprimierten Daten";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "Größenlimit";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "Über %@";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "Datenbankbereinigung";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "Unbenutzte benutzerdefinierte Symbole löschen";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "Unbenutzte benutzerdefinierte Symbole";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "Bitte geben Sie ein Passwort ein oder wählen Sie eine Schlüsseldatei.";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "Diese Gruppe ist leer";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "Anhänge";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "Einträge";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "Gruppen";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "Verlaufseinträge";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "Benutzerdefinierte Symbole";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "Daten von Plug-ins";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "Papierkorb";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "%1$@ wird als schwach angesehen. Verwenden Sie stattdessen %2$@.";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "Erhöhen Sie die Einstellungen für einen optimalen Datenschutz.";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "MeinePasswörter";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "z. B. MeinePasswörter";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "Name der Datenbankdatei";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "Erweiterte Optionen";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Hardware-Schlüssel ausgewählt";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Details zum Hardware-Schlüssel anzeigen";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "Schlüsseldatei ausgewählt";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Name der Schlüsseldatei anzeigen";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "Bereit";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "Verwendet gespeicherten Hauptschlüssel";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "Hauptschlüssel vergessen";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "Bereit zum Entsperren";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "Entsperren";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "Wird entsperrt …";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "Fehlerbehebung (Expertenmodus)";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "Apple-Passwörter (.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "Dies ist ein zusätzlicher Passkey für „%@“, der aus Bitwarden importiert wurde.";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@ (Passkey)";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "Dies scheint ein verschlüsselter Bitwarden-Export zu sein. Bitte exportieren Sie die Daten stattdessen als JSON im Klartext.";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "Ungültiges CSV-Format in Zeile %d.";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "Fehler beim Parsen der JSON-Datei.";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "Beschädigte Daten für Anhang '%1$@' in Element '%2$@'.";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "Die 1Password-Datei enthält keine Einträge.";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "Ungültiges 1Password-Dateiformat: %@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "Die 1Password-Datei konnte nicht analysiert werden: %@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "Symbol auswählen";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "Vorhandene Datenbank hinzufügen";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ Entropie)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "Synchronisierung mit Unternehmensspeicher";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "Schnellere Kontoerstellung";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "Schützen Sie Ihre Passwörter mit einem Hardware-Schlüssel wie YubiKey.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "Hardware-Schlüssel verwenden";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "Öffnen Sie in einem Schritt eine andere Datenbank mit den Anmeldedaten eines Eintrags.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "Verknüpfte Datenbanken öffnen";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "Fügen Sie mehrere Datenbanken hinzu und wechseln Sie schnell zwischen ihnen.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "Innerhalb eines Teams synchronisieren";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "Passwörter prüfen";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "Jetzt kaufen";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "Jetzt upgraden";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "Beispiel";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "Heute";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "Abos verwalten";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "Unbefristete Lizenz";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "Bereits erworben?";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "Erwerben Sie ein Jahresabonnement und erhalten Sie eine unbefristete Lizenz.";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "Zukünftige Premium-Funktionen werden separat erworben.";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "Nicht enthalten";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "Premium-Benutzer sorgen dafür, dass KeePassium weiterhin auf dem neuesten Stand, Open Source und werbefrei bleibt.";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "So funktioniert es";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "Datenschutzerklärung";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "Premium";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "AGB";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "Ein Jahr E-Mail-Support";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "Alle Premiumfunktionen";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "Kundensupport: Online-Foren";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "Aktuelle Premiumfunktionen";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "Familienfreigabe";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "Freemium-Erinnerungen";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "Künftige Premiumfunktionen";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "Support per E-Mail";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Updates und Fehlerbehebungen";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "Kostenlos";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "Premium-Funktionen dieses Datums bleiben Ihnen erhalten.";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "Mietkaufzeitraum";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12 Monate";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "Abonnement endet";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "Abonnement beginnt";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "Um eine unbefristete Lizenz zu erhalten, müssen Sie ein bezahltes Abonnement für mindestens 12 aufeinanderfolgende Monate aufrechterhalten.";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "+12 Monate abonnieren";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "Bestimmte Premium-Funktionen bleiben auch ohne Abonnement aktiv.";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "Wenn Sie kündigen";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "Es stehen lediglich die Premium-Funktionen nicht mehr zur Verfügung, die in den letzten 12 Monaten Ihres Abonnements hinzugefügt wurden.";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "Premium-Funktionen von vor 12 Monaten behalten";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "Abonnieren Sie für ein Jahr und erhalten Sie eine unbefristete Lizenz, auch wenn Sie kündigen.";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "Mietkauf";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "Beta-Test";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "Nächste Erneuerung am %@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "Unbefristete Lizenz für Version %@";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "Premiumversion";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "Gültig für immer";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "Der Kaufpreis wird bei der Kaufbestätigung über Ihr Apple ID-Konto abgerechnet. \n\nDas Abonnement verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ablauf der aktuellen Laufzeit gekündigt wird. Die Verlängerungsgebühr wird innerhalb von 24 Stunden vor Ablauf der aktuellen Laufzeit über Ihr Konto abgerechnet. \n\nSie können Ihre Abonnements verwalten und kündigen, indem Sie nach dem Kauf Ihre Kontoeinstellungen im App Store aufrufen.";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ kostenlos, dann %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Hmm, es sind keine Upgrades verfügbar. Dies sollte nicht passieren, bitte kontaktieren Sie den Support.";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "Bitte überprüfen Sie, ob Sie Ihr altes Abonnement kündigen müssen.";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Vielen Dank! Sie können KeePassium verwenden, während auf die Kaufbestätigung gewartet wird.";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@ / Monat";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@ / Jahr";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "%@ einmalig";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "Verbindung zum AppStore...";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "Kaufvorgang...";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Upgrade erfolgreich, genieße die App!";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "Kauf wiederhergestellt";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Kein vorheriger Kauf konnte wiederhergestellt werden.";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "Vielen Dank für den Kauf!";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "App ist nützlich: %1$@/Monat, das sind etwa %2$@/Jahr.";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "Sie erwerben die heutigen Premium-Funktionen.";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "Später";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "Wir fügen neue Premium-Funktionen hinzu; Sie können diese überspringen oder ein Upgrade zum vollen Preis erwerben.";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "Der E-Mail-Support wird eingestellt. Bereits erworbene Premium-Funktionen funktionieren weiterhin.";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "Wie Software aus der Box: Sie zahlen einmal und erhalten sofort die aktuellen Premium-Funktionen. Ein Upgrade ist jederzeit möglich.";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "Passwort anzeigen";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "Schnelles autom. Ausfüllen zeigt relevante Einträge direkt neben dem Passwortfeld an, ohne KeePassium zu öffnen.";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "Für den Durchsuchen-Modus ist die Berechtigung „s3:ListBucket“ für das ausgewählte Präfix erforderlich.";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "Präfix (optional)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "Durchsuchen";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "Direkter Objektschlüssel";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "Modus";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "Pfadstil";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "Adressierung";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "Virtuell gehostet";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "Bucket";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "Zugriffsschlüssel-ID";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "Geheimer Zugriffsschlüssel";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "Sitzungstoken (optional)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "Endpunkt-URL";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "Region";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "Erweitert";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "Endpunkt";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "Datei";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "Bucket-Namen mit Punkten erfordern eine Adresse im Pfadstil.";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "Endpunkt-URL ist ungültig. Verwenden Sie http[s]://host[:port]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "Die Endpunkt-URL darf nur ein Schema, einen Host und einen optionalen Port enthalten.";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "Bucket-Name ist falsch. Siehe Diagnose-Protokoll für Details.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "Nichts passendes gefunden";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "OTP in die Zwischenablage kopieren";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "Einträge mit deaktiviertem autom. Ausfüllen";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "Abgelaufene Einträge";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "Gruppen mit deaktiviertem autom. Ausfüllen";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "Nach Hostname";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "Nach Hostname und Pfad";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "KeePassium merkt sich, welchen Eintrag Sie für jede Website auswählen, und schlägt ihn dann automatisch vor.";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "Aus";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "Ausgewählte Einträge merken";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "In autom. Ausfüllen anzeigen";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "Setup-Leitfaden für autom. Ausfüllen";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "Neuheiten";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "Schützen Sie Ihre Cloud-Daten mit Berechtigungen, die nur für App-Ordner gelten.";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "Finden Sie heraus, was Platz wegnimmt, und entfernen Sie alles, was nicht mehr benötigt wird.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "Sicherer Cloud-Zugriff";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "Datenbankbereinigung";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "KeePassium merkt sich den Eintrag, den Sie auf jeder Website auswählen.";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "Synchronisieren Sie Ihre Daten zuverlässig mit AWS, Cloudflare oder Ihrem eigenen Objektspeicher.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "Intelligenter automatisch ausfüllen";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "Direkte S3-Verbindungen";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "Melden Sie sich schnell bei jeder App oder jedem Webbrowser an, indem Sie die Tastendruck-Emulation verwenden.";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "Genießen Sie das ganzheitliche Design der neuesten iOS- und macOS-Versionen.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "Passwort-Auto-Type";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "Erstellen Sie automatisch neue Einträge für das automatische Ausfüllen mit vorausgefüllten Hauptfeldern.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "Schnellere Registrierung";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "Ziehen und Ablegen, mehrere Elemente auswählen und alphabetisch durchsuchen.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "Weitere Interaktionsmöglichkeiten";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "Abgerundeter Look";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "Detailliertes Änderungsprotokoll";

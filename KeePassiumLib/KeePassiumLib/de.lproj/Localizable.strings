@@ -19,6 +19,9 @@
 /* Accessibility notification for entries with a passkey */
 "[Accessibility/containsPasskey]" = "Enthält einen Passkey.";
 
+/* Accessibility notification for groups/entries beyond their expiry date. */
+"[Accessibility/isExpired]" = "Abgelaufen.";
+
 /* Action which resets the app as if it was just installed. */
 "[App/ResetEverything/action]" = "Zurücksetzen";
 
@@ -154,6 +157,9 @@
 /* Warning when trying to add a random file as a database. [fileName: String] */
 "[Database/Add] Selected file \"%@\" does not look like a database." = "Die ausgewählte Datei \"%@\" sieht nicht wie eine Datenbank aus.";
 
+/* Error message shown when a required database backup cannot be created */
+"[Database/Backup/Error] Failed to create a backup copy" = "Fehler beim Erstellen einer Sicherungskopie";
+
 /* Action/button to create a new database */
 "[Database/Create/action] Create Database" = "Neue Datenbank erstellen";
 
@@ -183,6 +189,12 @@
 
 /* Status message: a website favicon is being downloaded */
 "[Database/CustomIcon/DownloadOneFavicon/status]" = "Favicon wird heruntergeladen";
+
+/* Error message: selected file is not an image */
+"[Database/CustomIcon/Import/notAnImage]" = "Keine Bilddatei oder nicht unterstütztes Bildformat.";
+
+/* Status message: loading an image from a file */
+"[Database/CustomIcon/Import/status]" = "Wird geladen …";
 
 /* Notification when some custom icons are not used by any group or entry [iconCount: Int] */
 "[Database/CustomIcon/Unused/count]" = "Unbenutzte Symbole gefunden: %d";
@@ -285,9 +297,6 @@
 
 /* Error shown when both master password and key file are empty */
 "[Database/Load/Error] Please provide at least a password or a key file" = "Bitte nutzen Sie mindestens ein Passwort oder eine Schlüsseldatei";
-
-/* Error message */
-"[Database/Load/Error] Unrecognized database format" = "Unbekanntes Datenbankformat";
 
 /* Error message */
 "[Database/Load/Error/encryptedByIntune]" = "Diese Datenbank ist durch Ihre unternehmenseigenen IT-Richtlinien und Microsoft Intune geschützt.";
@@ -748,6 +757,9 @@
 /* Status message: loading file to be attached to an entry */
 "[Entry/Files/Add] Loading attachment file" = "Anhang hochladen";
 
+/* Error message: some files (to be attached to an entry) could not be loaded. */
+"[Entry/Files/Incoming/error]" = "Einige eingehende Anhänge konnten nicht geladen werden.";
+
 /* Title of a list with frequently used entry fields. */
 "[Entry/FrequentlyUsedFields/title]" = "Häufig Verwendet";
 
@@ -790,6 +802,9 @@
 /* Notification when user opens an in-app backup database. */
 "[File/TemporaryBackup/warning]" = "Dies ist eine temporäre Backup-Datenbank. Sie kann ohne Vorwarnung automatisch gelöscht werden. Verwenden Sie sie nicht als Ihre Hauptdatenbank.";
 
+/* Error message: the requested file does not exist on the remote storage. */
+"[FileAccessError/fileDoesNotExist]" = "Datei im Speicher nicht gefunden.";
+
 /* Error message: storage provider app was logged out or uninstalled. */
 "[FileAccessError/FileProvider/NotFound/generic]" = "Der Speicheranbieter ist nicht verfügbar. Bitte überprüfen Sie, ob er installiert und in Ihrem Konto angemeldet ist.";
 
@@ -829,8 +844,12 @@
 /* Error message for file with an expired access permission [fileName: String]. */
 "[FileAccessError/PermissionRequired/reason]" = "KeePassium benötigt Ihre Erlaubnis für den Zugriff auf '%@'.";
 
-/* Action/button for error recovery */
+/* Action/button for error recovery
+Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there. */
 "[FileAccessError/PermissionRequired/recoveryAction]" = "Wählen Sie die Datei erneut aus, um den Zugriff zu erlauben";
+
+/* Error message: a safe-create operation would overwrite an existing file. */
+"[FileAccessError/targetAlreadyExists]" = "Eine Datei mit diesem Namen existiert bereits.";
 
 /* Error message: storage provider app (e.g. Google Drive) does not respond to requests (quickly enough). */
 "[FileAccessError/Timeout/genericFileProvider]" = "Speicheranbieter reagiert nicht.";
@@ -1075,6 +1094,9 @@
 /* Action/button to open Finder (macOS file manager) and highlight a given file */
 "[Generic] Reveal in Finder" = "Im Finder zeigen";
 
+/* Action: select all items */
+"[Generic] Select All" = "Alle auswählen";
+
 /* Action/button to share an item with another app (AirDrop, send an email, etc) */
 "[Generic] Share" = "Teilen";
 
@@ -1095,6 +1117,9 @@
 
 /* Action/button to select some items in a list. */
 "[Generic/Action/SelectItems]" = "Auswählen";
+
+/* Action that proceeds despite a shown warning. */
+"[Generic/ContinueAnyway/action]" = "Trotzdem fortfahren";
 
 /* Number of entries found in an incoming file. For example: 'Found entries: 42' [itemCount: Int] */
 "[Generic/Count/ImportedEntries]" = "Einträge gefunden: %d";
@@ -1402,6 +1427,12 @@
 /* Suggestion/hint on how to fix an accompanying error. */
 "[Org/ContactYourAdmin]" = "Wenden Sie sich an Ihren IT-Administrator.";
 
+/* Status message for enterprise users with an expired license key */
+"[Org/LicenseExpired]" = "Unternehmenslizenz ist abgelaufen";
+
+/* Status message for enterprise users with a wrong license key */
+"[Org/LicenseInvalid]" = "Unternehmenslizenz ist ungültig";
+
 /* Error message, euphemism for missing corporate license */
 "[Org/LicenseMissing]" = "KeePassium konnte das Unternehmenskonto Ihrer Organisation nicht finden.";
 
@@ -1564,155 +1595,8 @@
 /* List of words to be used for a passphrase. */
 "[PasswordGenerator/Wordlist/title]" = "Wortliste";
 
-/* Title of a premium feature */
-"[Premium/Benefits/BusinessClouds/title]" = "Synchronisierung mit Unternehmensspeicher";
-
-/* Call to action / Title of a premium feature */
-"[Premium/Benefits/CreativeAutoFill/title]" = "Schnellere Kontoerstellung";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/HardwareKeys/details]" = "Schützen Sie Ihre Passwörter mit einem Hardware-Schlüssel wie YubiKey.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/HardwareKeys/title]" = "Hardware-Schlüssel verwenden";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/LinkedDatabases/details]" = "Öffnen Sie in einem Schritt eine andere Datenbank mit den Anmeldedaten eines Eintrags.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/LinkedDatabases/title]" = "Verknüpfte Datenbanken öffnen";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/MultiDB/details]" = "Fügen Sie mehrere Datenbanken hinzu und wechseln Sie schnell zwischen ihnen.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/MultiDB/title]" = "Innerhalb eines Teams synchronisieren";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Negative/header] " = "Nicht mit dabei";
-
-/* Title of a premium feature */
-"[Premium/Benefits/PasswordAudit/title]" = "Passwörter prüfen";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Positive/header] " = "Profitieren Sie von";
-
-/* Call to action */
-"[Premium/CallToAction/buyNow]" = "Jetzt kaufen";
-
-/* Call to action: continue using the free version */
-"[Premium/CallToAction/free]" = "Testphase fortsetzen";
-
-/* Call to action: start free trial */
-"[Premium/CallToAction/startTrial]" = "Kostenlos testen";
-
-/* Call to action: upgrade to premium */
-"[Premium/CallToAction/upgradeNow]" = "Jetzt upgraden";
-
-/* Action: open AppStore subscription management page */
-"[Premium/ManageSubscriptions/action]" = "Abos verwalten";
-
-/* Name of the permanent/never-ending license. */
-"[Premium/perpetualLicense]" = "Unbefristete Lizenz";
-
-/* [formattedDate: String] */
-"[Premium/PerpetualLicense/status]" = "Sie haben eine unbefristete Lizenz für alle Versionen vor %@.";
-
-/* What's included in a price plan: 1 year of support via email */
-"[Premium/Price Plan/Conditions/1 year email support]" = "Ein Jahr E-Mail-Support";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/all premium features]" = "Alle Premiumfunktionen";
-
-/* What's included in a free plan: support via forums (as opposed to email support) */
-"[Premium/Price Plan/Conditions/community support]" = "Kundensupport: Online-Foren";
-
-/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
-"[Premium/Price Plan/Conditions/current premium features]" = "Aktuelle Premiumfunktionen";
-
-/* What's included in a price plan: support via email */
-"[Premium/Price Plan/Conditions/email support]" = "Kundensupport: E-Mail";
-
-/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
-"[Premium/Price Plan/Conditions/family sharing]" = "Familienfreigabe";
-
-/* What's included in a free plan: reminders that the version is free */
-"[Premium/Price Plan/Conditions/freemium reminders]" = "Freemium-Erinnerungen";
-
-/* Upgrade conditions for current-version premium purchase. */
-"[Premium/Price Plan/Conditions/full price upgrade]" = "Premium-Funktionen, die in Zukunft hinzugefügt werden, erfordern einen Neukauf zum vollen Preis.";
-
-/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
-"[Premium/Price Plan/Conditions/future premium features]" = "Künftige Premiumfunktionen";
-
-/* What's included in a price plan. Please leave `perpetual fallback license` in English. */
-"[Premium/Price Plan/Conditions/perpetual fallback]" = "Mietkauf (Perpetual Fallback License)";
-
-/* What's included in a subscription plan. By subscribing for a certain period, the user receives a permanent license for a version of the app. More info: https://keepassium.com/articles/perpetual-fallback-license/ */
-"[Premium/Price Plan/Conditions/subscription as purchase]" = "Abonnement als Kauf";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Updates und Fehlerbehebungen";
-
-/* Price of the free pricing plan */
-"[Premium/Price Plan/Free/price]" = "Kostenlos";
-
-/* Name of the free pricing plan */
-"[Premium/Price Plan/Free/title]" = "Kostenlos";
-
-/* Marks the default pricing plan */
-"[Premium/Price Plan/popular]" = "Beliebt";
-
-/* Subscription conditions */
-"[Premium/Subscription/Legal/text]" = "Der Kaufpreis wird bei der Kaufbestätigung über Ihr Apple ID-Konto abgerechnet. \n\nDas Abonnement verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ablauf der aktuellen Laufzeit gekündigt wird. Die Verlängerungsgebühr wird innerhalb von 24 Stunden vor Ablauf der aktuellen Laufzeit über Ihr Konto abgerechnet. \n\nSie können Ihre Abonnements verwalten und kündigen, indem Sie nach dem Kauf Ihre Kontoeinstellungen im App Store aufrufen.";
-
-/* Trial conditions. For example `30 days free, then $1 per month` */
-"[Premium/Trial/trial then price]" = "%1$@ kostenlos, dann %2$@";
-
-/* Error message: AppStore returned no available in-app purchase options */
-"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Hmm, es sind keine Upgrades verfügbar. Dies sollte nicht passieren, bitte kontaktieren Sie den Support.";
-
 /* Action/button to start choosing premium versions and possibly buying one */
 "[Premium/Upgrade/action] Upgrade to Premium" = "Auf Premium aktualisieren";
-
-/* Message shown after buying a lifetime version. */
-"[Premium/Upgrade/cancelOngoingSubscription]" = "Bitte überprüfen Sie, ob Sie Ihr altes Abonnement kündigen müssen.";
-
-/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
-"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Vielen Dank! Sie können KeePassium verwenden, während auf die Kaufbestätigung gewartet wird.";
-
-/* Product price for monthly premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / month" = "%@ / Monat";
-
-/* Product price for annual premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / year" = "%@ / Jahr";
-
-/* Product price for once-and-forever premium. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ once" = "%@ einmalig";
-
-/* Equivalent monthly price for an annual subscription. For example: `$12/year ≈ $1 / month` */
-"[Premium/Upgrade/price] around %@ / month" = "≈ %@ / Monat";
-
-/* Status message when downloading available in-app purchases */
-"[Premium/Upgrade/Progress] Contacting AppStore..." = "Verbindung zum AppStore...";
-
-/* Status: in-app purchase started */
-"[Premium/Upgrade/Progress] Purchasing..." = "Kaufvorgang...";
-
-/* Text of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Upgrade erfolgreich, genieße die App!";
-
-/* Title of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/title] Purchase Restored" = "Kauf wiederhergestellt";
-
-/* Text of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Kein vorheriger Kauf konnte wiederhergestellt werden.";
-
-/* Title of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/title] Sorry" = "Sorry";
-
-/* Message shown after buying or subscribing. */
-"[Premium/Upgrade/Success/thankYou]" = "Vielen Dank für den Kauf!";
 
 /* Description/call to action for the `Business Cloud Storage` premium feature. */
 "[PremiumFeature/BusinessClouds/description]" = "Verbinden Sie sich direkt mit Speicherkonten von Unternehmen, wie etwa OneDrive for Business.";
@@ -1783,17 +1667,14 @@
 /* Network security setting */
 "[RemoteConnection/AllowUntrusted/title]" = "Nicht vertrauenswürdiges Zertifikat zulassen";
 
-/* Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`. */
-"[RemoteConnection/Connection/title]" = "Verbindung";
-
 /* Action: connect to a network server */
 "[RemoteConnection/connectToServer]" = "Mit Server verbinden";
 
 /* Title of a section: username, password, etc */
 "[RemoteConnection/Credentials]" = "Anmeldedaten";
 
-/* Description of the `Direct connection` sync method. */
-"[RemoteConnection/Direct/description]" = "KeePassium kommuniziert direkt mit Ihrem Online-Speicher. Dies gewährleistet eine zuverlässige Dateiübertragung.";
+/* Description of the `Direct connection` connection method. */
+"[RemoteConnection/Direct/description]" = "KeePassium stellt eine direkte Verbindung zu diesen Diensten her, um einen schnelleren und zuverlässigeren Dateizugriff zu gewährleisten.";
 
 /* Title of a list with online storage services like OneDrive, Dropbox, etc. */
 "[RemoteConnection/Direct/title]" = "Online-Dienste";
@@ -1803,6 +1684,9 @@
 
 /* Error message: user credentials rejected by the server */
 "[RemoteConnection/Error/AuthenticationFailed/title]" = "Anmeldung fehlgeschlagen";
+
+/* Call to action in a remote-connection error message. */
+"[RemoteConnection/ErrorRecovery/callToAction]" = "Verbindungseinstellungen prüfen.";
 
 /* Network address of a file */
 "[RemoteConnection/FileURL]" = "Datei-URL";
@@ -1816,11 +1700,32 @@
 /* Name of a predefined GoogleDrive folder which contains files shared with this user */
 "[RemoteConnection/GoogleDrive/Folder/sharedWithMe]" = "Für mich freigegeben";
 
+/* Title of a list with various file storage locations. Should match https://support.apple.com/102238 */
+"[RemoteConnection/Locations/title]" = "Speicherorte";
+
 /* Name of a predefined OneDrive folder which contains user's own files */
 "[RemoteConnection/OneDrive/Folder/files]" = "Dateien";
 
 /* Name of a predefined OneDrive folder which contains files shared with this user */
 "[RemoteConnection/OneDrive/Folder/sharedWithMe]" = "Geteilt";
+
+/* Error message: S3 server refused the request. */
+"[RemoteConnection/S3/Error/AccessDenied]" = "Der Server verweigerte den Zugriff auf dieses Objekt.";
+
+/* Error message: S3 prefix contains more objects than the app can list. 'Prefix' is an S3 term. */
+"[RemoteConnection/S3/Error/FolderTooLarge]" = "Es gibt zu viele Objekte mit diesem Präfix. Bitte versuchen Sie, die Suche einzugrenzen.";
+
+/* Error message: S3 endpoint/region/bucket combination cannot be resolved. */
+"[RemoteConnection/S3/Error/LocationNotFound]" = "Dieser S3-Bucket kann nicht erreicht werden.";
+
+/* Error message: request rejected due to client's time offset. */
+"[RemoteConnection/S3/Error/RequestTimeTooSkewed]" = "Die Uhr Ihres Geräts ist nicht synchron. Bitte überprüfen Sie die Einstellungen für Datum und Uhrzeit.";
+
+/* Error message: S3 response could not be parsed. [underlyingError: String] */
+"[RemoteConnection/S3/Error/UnexpectedResponse/template]" = "Der Server hat eine unerwartete Antwort zurückgegeben (%@).";
+
+/* Error message: tried to upload too large a file. */
+"[RemoteConnection/S3/Error/UploadTooLarge]" = "Die Datei überschreitet das Upload-Limit.";
 
 /* Network address of a WebDAV server */
 "[RemoteConnection/ServerURL]" = "Server-URL";
@@ -1843,17 +1748,11 @@
 /* Error description: the user should manually sign in to their OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/authorizationRequried]" = "Sie müssen sich erneut bei OneDrive anmelden.";
 
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/description]" = "Anmeldeseite im privaten Webbrowser-Modus öffnen";
-
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/title]" = "Privater Modus";
-
 /* Title: connection to a network storage */
 "[RemoteConnection/title]" = "Remote-Verbindung";
 
-/* Description of the `Integration via Files app` sync method. */
-"[RemoteConnection/ViaFilesApp/description]" = "KeePassium weist die Dateisynchronisierung der App Ihres Speicheranbieters zu. Einige Apps funktionieren besser als andere.";
+/* Description of the `Other Locations` connection method. */
+"[RemoteConnection/ViaFilesApp/description]" = "Diese Speicherorte werden von anderen Apps bereitgestellt, die die Kommunikation mit dem Speicherdienst übernehmen. Änderungen an Dateien werden möglicherweise nicht sofort oder gar nicht angezeigt.";
 
 /* Link to a help page for an online storage service. The parameter is the service name in fixed neutral form. Example: 'Nextcloud Setup Guide' or 'Synology NAS Setup Guide'. */
 "[RemoteConnection/WebDAVService/SetupGuide]" = "%@-Einrichtungsanleitung";
@@ -1972,11 +1871,23 @@
 /* Name of a cloud storage service */
 "[StorageService/GoogleWorkspace/title]" = "Google Workspace";
 
+/* Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…) */
+"[StorageService/LocalStorage/title]" = "Lokaler Speicher";
+
+/* Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services) */
+"[StorageService/MoreServices/title]" = "Mehr Dienste";
+
 /* Name of a cloud storage service. Must match Microsoft's translation, see  https://partner.microsoft.com/solutions/onedrive-for-business */
 "[StorageService/OneDriveForBusiness/title]" = "OneDrive for Business";
 
-/* Title of a file storage service option (for example: Dropbox, OneDrive, Other Services) */
-"[StorageService/OtherServices/title]" = "Sonstige Dienste";
+/* Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations) */
+"[StorageService/OtherLocations/title]" = "Andere Speicherorte";
+
+/* Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is. */
+"[StorageService/S3/Custom/title]" = "Eigener S3-Speicher";
+
+/* Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is. */
+"[StorageService/S3Compatible/title]" = "S3-kompatibler Speicher";
 
 /* Template text of a bug report email */
 "[Support/template] (Please describe the problem here)" = "(Bitte beschreiben Sie das Problem hier)";
@@ -2034,9 +1945,6 @@
 
 /* Call for action: touch the sides of YubiKey 5Ci to continue */
 "[YubiKey] Touch the key" = "Taste berühren";
-
-/* Action/button to add database to the app */
-"Add Database" = "Datenbank hinzufügen";
 
 /* Warning message when the user tries to use a database as a key file */
 "KeePass database should not be used as key file. Please pick a different file." = "Eine KeePass Datenbank sollte nicht als Schlüsseldatei verwendet werden. Bitte wählen Sie eine andere Datei.";

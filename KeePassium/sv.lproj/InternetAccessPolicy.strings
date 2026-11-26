@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium är en lösenordshanterare som skyddar dina lösenord.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Utan dessa anslutningar kan inte lösenordsintrång kontrolleras.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Kontrollera om dina lösenord dyker upp i kända dataintrång (Have I Been Pwned). Endast en partiell hash av varje lösenord skickas för att bibehålla integriteten.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Utan dessa anslutningar måste du använda program från tredje part för att synkronisera databasfiler.";
+
+/* (No Comment) */
+"StoragePurpose" = "Synkronisera dina databaser med onlinelagring.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Logga in på ditt onlinelagringskonto.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Behandla köp i appen och prenumerationer via Apples App Store.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Utan dessa anslutningar kan du inte synkronisera med dina egna servrar eller ladda ned favoritikoner.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Anslut endast till servrar och webbplatser som du lagt till: WebDAV/S3-lagring och webbplatser i dina poster (för att få deras favoritikoner).";
+

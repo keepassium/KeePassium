@@ -1,3 +1,6 @@
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "解锁密码";
+
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "此解锁密码很容易被猜到。请尝试输入一个更强的解锁密码。";
 
@@ -70,6 +73,39 @@
 /* Title of an optional dialog for creating new passkeys */
 "[Database/Passkey/Create/title]" = "创建一个通行密钥？";
 
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "高级选项";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "已选择硬件密钥";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "显示硬件密钥详情";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "已选择密钥文件";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "显示密钥文件名";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "就绪";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "正在使用已记住的主密钥";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "忘记主密钥";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "可解锁";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "解锁";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "正在解锁…";
+
 /* Name of the Apple Passwords application, see https://support.apple.com/120758 */
 "[Generic/ApplePasswordsApp/title]" = "密码";
 
@@ -105,6 +141,69 @@
 
 /* Call to action, invites the user to enable the Quick AutoFill feature */
 "[QuickAutoFill/Activate/callToAction]" = "激活快速自动填充";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "浏览模式需要对所选前缀拥有 s3:ListBucket 权限。";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "前缀（可选）";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "浏览";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "直接输入对象键";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "模式";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "路径样式";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "寻址方式";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "虚拟托管样式";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "存储桶";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "访问密钥 ID";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "秘密访问密钥";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "会话令牌（可选）";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "端点 URL";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "区域";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "高级选项";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "端点";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "文件";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "包含点号的存储桶名称需要使用路径样式寻址。";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "端点 URL 无效。请使用 http[s]://host[:port]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "端点 URL 只能包含协议方案、主机和可选端口。";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "存储桶名称不正确。请参阅诊断日志了解详情。";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "没有找到适合的东西";

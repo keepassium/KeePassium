@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "Over KeePassium";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "Met dank aan";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "Feedback";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "Laat een review achter in de App Store.";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "Vindt u de app goed?";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "Inbegrepen in uw licentie.";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "Appsymbool";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "Wijzigingslog";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "toegangscode";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "Deze toegangscode is makkelijk te raden. Probeer een sterkere in te voeren.";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "Toast-Swift door Charles Schalen";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "TPInAppReceipt door Pavel Tikhonenko";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "Nederlandse vertaling door Heimen Stoffels (@Vistaus)";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "Twovis-implementatie door Niels Ferguson";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "WhatsNewKit door Sven Tiigi";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "Wachtzin-woordenlijsten door EFF";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "Publiek domein";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "Nieuw wachtwoord";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "Wachtwoorden komen niet overeen.";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "Geavanceerd";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "Database opschonen";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "Verlopen items wissen";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "Verlopen, meer dan";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "Verlopen items";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "Verlopen op %@";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "Meer dan %@ verlopen";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "Itemgeschiedenis wissen";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "Ouder dan";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "Itemgeschiedenis";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "Wist oude revisies van items. Dit heeft geen invloed op de huidige gegevens.";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "Geschiedenisbijlagen wissen";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "Geschiedenisbijlagen";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "Wist alleen bijlagen van oude revisies van items. Huidige bijlagen blijven intact.";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "Geen";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "Te wissen items";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "Grote bijlagen wissen";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "Grote bijlagen";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "Waarschuwing! Wist huidige bijlagen. Zorg dat u een back-up hebt.";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "Grote aangepaste pictogrammen wissen";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "Grote aangepaste pictogrammen";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "Momenteel gebruikte aangepaste pictogrammen worden vervangen door standaard in-app pictogrammen.";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "Opschoonstappen worden uitgevoerd in de vermelde volgorde en elke grootte weerspiegelt de stappen ervoor. Het leegmaken van de prullenbak kan bijvoorbeeld ook sommige bijlagen wissen en meer pictogrammen ongebruikt laten. Alle groottes verwijzen naar ongecomprimeerde gegevens.";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "Plug-ingegevens wissen";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "Plug-ingegevens";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "Kan invloed hebben op KeePass-plug-ins die hun instellingen opslaan in deze database.";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "Aanbevolen";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "Prullenbak legen";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "Prullenbak";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "Wijzigingen bekijken";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "Back-up van database maken voor opschonen";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "Ouder dan %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "Wijzigingen bekijken";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "Totale besparing";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "%@ gecomprimeerd";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "Groottes weerspiegelen niet-gecomprimeerde gegevens. Het opgeslagen bestand wordt gecomprimeerd, dus de werkelijke besparing kan kleiner zijn.";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "Niets te wissen";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "Bespaar tot %@";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "Niet-gecomprimeerde gegevensgrootte";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "Groottelimiet";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "Meer dan %@";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "Databaseopschoning";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "Ongebruikte aangepaste pictogrammen wissen";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "Ongebruikte aangepaste pictogrammen";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "Voer een wachtwoord in of kies een sleutelbestand.";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "Deze groep is leeg";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "Bijlagen";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "Items";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "Groepen";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "Geschiedenisitems";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "Aangepaste pictogrammen";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "Plug-ingegevens";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "Prullenbak";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "%1$@ wordt als zwak beschouwd. Gebruik %2$@ in plaats daarvan.";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "Verhoog de instellingen voor optimale gegevensbescherming.";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "MijnWachtwoorden";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "bijvoorbeeld MijnWachtwoorden";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "Naam databasebestand";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "Geavanceerde opties";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Hardwarematige sleutel geselecteerd";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Details van hardwarematige sleutel weergeven";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "Sleutelbestand geselecteerd";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Naam van sleutelbestand weergeven";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "Klaar";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "Onthouden hoofdsleutel wordt gebruikt";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "Hoofdsleutel vergeten";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "Klaar om te ontgrendelen";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "Ontgrendel";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "Ontgrendelen…";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "Voor probleemoplossing van deskundigen";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "Apple Wachtwoorden (.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "Dit is een extra passkey voor \"%@\", geïmporteerd van Bitwarden.";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@ (passkey)";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "Dit lijkt een versleutelde Bitwarden-export te zijn. Exporteer in plaats daarvan als JSON in leesbare tekst.";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "Ongeldige csv-indeling op regel %d.";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "Kan JSON-bestand niet parseren.";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "Beschadigde gegevens voor bijlage '%1$@' in item '%2$@'.";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "1Password-bestand bevat geen items.";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "Ongeldige indeling 1Password-bestand: %@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "Kon 1Password-bestand niet verwerken: %@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "Kies pictogram";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "Voeg bestaande database toe";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ van entropie)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "Synchroniseer met bedrijfsopslag";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "Maak sneller accounts";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "Bescherm je geheimen met een hardwarematige sleutel, zoals YubiKey.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "Gebruik hardwarematige sleutels";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "Open een andere database in één stap, met inloggegevens opgeslagen in een item.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "Gekoppelde database openen";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "Voeg meerdere databases toe en schakel snel over.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "Synchroniseer met het team";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "Controleer uw wachtwoorden";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "Nu kopen";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "Upgrade nu";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "Voorbeeld";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "Vandaag";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "Abonnementen beheren";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "Eeuwigdurende licentie";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "Al gekocht?";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "Abonneer u voor een jaar en ontvang een permanente licentie.";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "Toekomstige premiumfuncties zijn een afzonderlijke aankoop.";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "Niet inbegrepen";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "Premium-gebruikers houden KeePassium glanzend, open source en vrij van advertenties.";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "Hoe het werkt";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "Privacybeleid";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "Premium";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "Voorwaarden";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "Eén jaar e-mailondersteuning";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "Alle premium-functies";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "Klantenondersteuning: online-fora";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "Huidige premium-functies";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "Delen met gezin";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "Freemium-herinneringen";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "Toekomstige premium-functies";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "Ondersteuning via e-mail";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Updates en foutoplossingen";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "Gratis";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "Premiumfuncties van deze datum behoud je.";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "Huurkoopperiode";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12 maanden";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "Abonnement eindigt";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "Abonnement begint";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "Behoud een betaald abonnement gedurende ten minste 12 aaneengesloten maanden om een permanente licentie te verdienen.";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "Abonneer voor 12+ maanden";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "In aanmerking komende premiumfuncties blijven actief, ook zonder abonnement.";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "Wanneer u opzegt";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "Alleen premiumfuncties die in de laatste 12 maanden van uw abonnement zijn toegevoegd, zijn niet meer beschikbaar.";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "Behoud de premiumfuncties vanaf 12 maanden terug";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "Abonneer u voor een jaar en ontvang een permanente licentie, ook als u opzegt.";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "Huurkoop";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "Bètatesten";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "Volgende vernieuwing op %@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "Eeuwige licentie voor versie %@";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "Premium-versie";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "Permanent geldig";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "De betaling wordt in rekening gebracht op je Apple ID-account bij de bevestiging van de aankoop. \n\nHet abonnement wordt automatisch verlengd, tenzij het ten minste 24 uur voor het einde van de huidige periode wordt geannuleerd. Je account wordt binnen 24 uur voor het einde van de huidige periode belast. \n\nJe kunt je abonnementen beheren en annuleren door na aankoop naar je accountinstellingen te gaan in de App Store.";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ gratis, daarna %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Hmm, er zijn geen upgrades beschikbaar. Dit mag niet gebeuren; neem contact op met ons ondersteuningsteam.";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "Controleer of u uw oude abonnement moet opzeggen.";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Bedankt! U kunt KeePassium gebruiken terwijl de aankoop wordt goedgekeurd.";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@/maand";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@/jaar";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "eenmalig %@";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "Bezig met openen van App Store...";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "Bezig met aanschaffen...";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Upgrade geslaagd; geniet van de app!";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "Aankoop hersteld";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Geen te herstellen aankoop.";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "Bedankt voor uw aankoop!";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "App is nuttig: %1$@/maand - dat is ongeveer %2$@/jaar.";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "U koopt de premiumfuncties van vandaag.";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "Later";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "We voegen nieuwe premiumfuncties toe. U kunt deze overslaan of upgraden tegen de volledige prijs.";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "E-mailondersteuning eindigt. Gekochte premiumfuncties blijven werken.";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "Net als software uit een doos: betaal één keer en krijg toegang tot alle premiumfuncties van nu. Upgrade wanneer u maar wilt.";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "Toon wachtwoord";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "Deze functie toont relevante items naast het wachtwoordveld zonder KeePassium te openen.";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "Bladermodus vereist de machtiging s3:ListBucket voor het geselecteerde voorvoegsel.";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "Voorvoegsel (optioneel)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "Bladeren";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "Rechtstreekse objectsleutel";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "Modus";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "Padstijl";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "Adressering";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "Virtueel gehost";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "Bucket";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "Toegangssleutel-ID";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "Geheime toegangssleutel";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "Sessietoken (optioneel)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "Endpoint-URL";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "Regio";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "Geavanceerd";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "Endpoint";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "Bestand";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "Bucketnamen met stippen vereisen een adres in padstijl.";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "Endpoint-URL is ongeldig. Gebruik http[s]://host[:poort]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "Endpoint-URL mag alleen een schema, host en optionele poort bevatten.";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "Bucketnaam is onjuist. Zie de diagnostische log voor informatie.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "Niets geschikts gevonden";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "Kopieer OTP naar klembord";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "Items met automatisch invullen uitgeschakeld";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "Verlopen items";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "Groepen met automatisch invullen uitgeschakeld";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "Op hostnaam";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "Op hostnaam en pad";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "KeePassium onthoudt welk item je selecteert voor elke website en stelt het dan automatisch voor.";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "Uit";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "Onthoud geselecteerde items";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "Weergeven in automatisch vullen";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "Gids voor automatisch invullen";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "Wijzigingslog";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "Bescherm je cloudgegevens met machtigingen voor alleen de appmap.";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "Ontdek wat ruimte in beslag neemt en verwijder wat niet meer nodig is.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "Veiligere cloudtoegang";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "Databaseopschoning";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "KeePassium onthoudt het item dat je kiest op elke website.";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "Synchroniseer betrouwbaar met AWS, Cloudflare of uw eigen objectenopslag.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "Slimmer automatisch invullen";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "Rechtstreekse S3-koppelingen";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "Snel aanmelden bij elke app of webbrowser met toetsaanslagemulatie.";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "Omarm het afgeronde ontwerp van de nieuwste iOS en macOS.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "Wachtwoord automatisch invullen";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "Maak nieuwe items in Automatisch invullen, met de belangrijkste velden vooraf automatisch ingevuld.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "Snellere registraties";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "Sleep en zet neer, selecteer meerdere items en blader alfabetisch.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "Meer manieren voor interactie";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "Afgeronde hoeken";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "Gedetailleerde wijzigingslog";

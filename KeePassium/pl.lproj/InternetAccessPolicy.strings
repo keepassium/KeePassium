@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium to menadżer haseł, który zabezpiecza Twoje hasła.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Bez tych połączeń sprawdzanie ujawnienia hasła nie zadziała.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Sprawdź, czy Twoje hasła pojawiają się w znanych wyciekach danych (Have I Been Pwned). Wysłany jest tylko częściowy skrót każdego hasła, aby zachować prywatność.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Bez tych połączeń trzeba będzie użyć aplikacji innych firm do synchronizacji plików bazy danych.";
+
+/* (No Comment) */
+"StoragePurpose" = "Synchronizuj swoje bazy danych z magazynem online.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Zaloguj się na swoje konto magazynu online.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Przetwórz zakupy w aplikacji i subskrypcje w sklepie Apple App Store.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Bez tych połączeń nie możesz synchronizować danych z własnymi serwerami ani pobierać ikon favicon.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Łącz się tylko z serwerami i witrynami dodanymi przez ciebie: Twoim magazynem WebDAV/S3 oraz witrynami z Twoich wpisów (aby pobrać ich ikony favicon).";
+

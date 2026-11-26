@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium 是一款用于保障您密码安全的密码管理器。";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "如果没有这些连接，密码泄露检查将无法工作。";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "检查您的密码是否出现在已知数据泄露中 (Have I Been Pwned)。为保护隐私，仅发送每个密码的部分哈希值。";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "如果没有这些连接，您将需要使用第三方应用程序来同步数据库文件。";
+
+/* (No Comment) */
+"StoragePurpose" = "将您的数据库与在线存储同步。";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "登录您的在线存储账户。";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "通过 Apple App Store 处理应用内购买和订阅。";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "如果没有这些连接，您将无法与自己的服务器同步或下载网站图标。";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "仅连接到您已添加的服务器和网站：您的 WebDAV/S3 存储，以及您条目中的网站（以获取其网站图标）。";
+

@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "Про KeePassium";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "Подяки";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "Зворотний зв’язок";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "Залиште відгук в App Store.";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "Подобається додаток?";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "Включено до вашої ліцензії.";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "Значок програми";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "Що нового";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "код доступу";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "Цей код доступу легко вгадати. Спробуйте ввести складніший.";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "Toast-Swift, автор Charles Scalesse";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "TPInAppReceipt, автор Павел Тихоненко";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "Переклад Українською - Максим Пономаренко";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "Реалізація алгоритму Twofish, автор Niels Ferguson";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "WhatsNewKit від Свена Тігі";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "Списки слів для кодових фраз від EFF";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "Суспільне надбання";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "Новий пароль";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "Паролі не збігаються.";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "Додатково";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "Очистити базу паролів";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "Видалити протерміновані записи";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "Термін дії минув більш ніж";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "Протерміновані записи";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "Термін дії минув %@";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "Термін дії минув більш ніж %@ тому";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "Видалити історію записів";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "Старіші за";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "Історія записів";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "Буде видалено старі версії записів. Не впливає на поточні дані.";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "Видалити старі прикріплені файли";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "Старі прикріплені файли";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "Видаляє прикріплені файли лише зі старих версій записів. Це не впливає на поточні прикріплені файли.";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "Нічого";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "Елементи для видалення";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "Видалити великі прикріплені файли";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "Великі прикріплені файли";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "Увага! Видаляє поточні прикріплені файли. Переконайтесь, що у вас є резервна копія.";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "Видалити великі свої іконки";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "Великі свої іконки";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "Свої іконки, які використовуються зараз, будуть замінені на стандартні іконки додатка.";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "Очищення виконується в зазначеному порядку, а розмір кожного етапу враховує результати попередніх. Наприклад, під час очищення кошика може бути видалено деякі прикріплені файли та звільнено додаткові іконки. Усі розміри вказано для нестиснених даних.";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "Видалити дані плагінів";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "Дані плагіна";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "Може вплинути на плагіни KeePass, які зберігають свої налаштування в цій базі паролів.";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "Рекомендовано";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "Очистити кошик";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "Смітник";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "Переглянути зміни";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "Створити резервну копію бази паролів перед очищенням";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "Старіші ніж %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "Переглянути зміни";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "Усього зекономлено";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "%@ стиснено";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "Розміри вказано для нестиснених даних. Збережений файл стиснуто, тому фактичне зменшення розміру може бути меншим.";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "Немає даних для видалення";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "Зекономити до %@";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "Розмір нестиснених даних";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "Обмеження розміру";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "Понад %@";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "Очищення бази паролів";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "Видалити невикористані свої іконки";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "Невикористані свої іконки";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "Введіть пароль або виберіть файл-ключ.";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "Ця група порожня";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "Прикріплені файли";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "Записи";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "Групи";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "Старі версії записів";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "Свої іконки";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "Дані плагіна";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "Смітник";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "%1$@ вважається слабким. Натомість використайте %2$@.";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "Змініть налаштування для покращення захисту даних.";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "МоїПаролі";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "наприклад, МоїПаролі";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "Назва файлу бази паролів";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "Розширені параметри";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Вибрано апаратний ключ";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Показати деталі апаратного ключа";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "Вибрано файл-ключ";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Показати назву файлу-ключа";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "Готово";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "Використовується збережений майстер-ключ";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "Забути майстер-ключ";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "Готово до розблокування";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "Розблокувати";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "Розблоковуємо...";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "Для вирішення проблем";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "Паролі Apple (.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "Це додатковий ключ допуску для «%@», імпортований з Bitwarden.";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@ (ключ допуску)";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "Схоже, це зашифрований файл експорту Bitwarden. Експортуйте дані у форматі звичайного JSON.";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "Неприпустимий формат CSV у рядку %d.";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "Не вдалося розібрати JSON файл.";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "Пошкоджені дані для прикріпленого файлу '%1$@' в елементі '%2$@'.";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "Файл 1Password не містить елементів.";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "Недійсний формат файлу 1Password: %@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "Не вдалось обробити файл 1Password: %@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "Виберіть значок";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "Додати свою базу паролів";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ ентропії)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "Синхронізувати з корпоративним сховищем";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "Швидше створення облікових записів";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "Захистіть свої секрети апаратним ключем YubiKey.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "Використовуйте апаратні ключі";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "Відкрийте іншу базу паролів за один крок, використовуючи облікові дані, збережені в записі.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "Відкриття прив’язаних баз паролів";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "Додайте кілька баз паролів і перемикайтеся між ними за декілька натискань.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "Синхронізація з іншими";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "Перевірте паролі";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "Придбати";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "Увімкнути Преміум";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "Приклад";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "Сьогодні";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "Керування підписками";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "Постійна ліцензія";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "Уже придбано?";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "Підпишіться на рік й отримайте безстрокову ліцензію.";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "Майбутні преміумфункції купуватимуться окремо.";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "Не включено";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "Преміумкористувачі допомагають KeePassium залишатись у чудовому стані, з відкритим кодом і без реклами.";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "Як це працює";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "Політика конфіденційності";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "Преміум";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "Правила та умови";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "Рік підтримки по електронній пошті";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "Усі преміум-функції";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "Підтримка: онлайн-форуми";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "Поточні преміум-функції";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "Сімейний доступ";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "Нагадування про безкоштовну версію";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "Майбутні преміум-функції";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "Підтримка ел. поштою";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Оновлення та виправлення помилок";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "Безкоштовно";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "Преміумфункції, доступні на цю дату, залишаться у вас.";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "Період оренди з правом викупу";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12 місяців";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "Кінець підписки";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "Початок підписки";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "Щоб заробити безстрокову ліцензію, потрібно мати платну підписку щонайменше 12 місяців поспіль.";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "Підпишіться щонайменше на 12 місяців";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "Преміумфункції, що відповідають умовам, залишаться активними навіть без підписки.";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "Коли ви скасуєте";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "Недоступними стануть лише ті преміумфункції, які було додано протягом останніх 12 місяців вашої підписки.";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "Збережіть преміумфункції, отримані 12 місяців тому";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "Підпишіться на рік й отримайте безстрокову ліцензію, навіть якщо згодом скасуєте підписку.";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "Оренда з правом викупу";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "Бета-тестування";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "Наступне відновлення підписки %@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "Безстрокова ліцензія для версії %@";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "Преміум-версія";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "Назавжди";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "Оплата буде знята з вашого облікового запису Apple ID після підтвердження покупки.\n\nПідписка автоматично поновлюється, якщо не скасована мінімум за 24 години до кінця поточного періоду. Плата за продовження підписки буде знята з вашого облікового запису протягом доби до закінчення поточного періоду.\n\nВи можете змінити або скасувати підписки, зайшовши в налаштування свого облікового запису в App Store після покупки.";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ безкоштовно, потім %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Немає доступних покупок. Такого бути не повинно, зв'яжіться зі службою підтримки.";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "Перевірте, чи не потрібно скасувати попередню підписку.";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Щиро дякуємо! Ви можете використовувати KeePassium, доки покупка очікує підтвердження.";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@ / місяць";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@ / рік";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "%@ одноразово";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "Зв'язок із App Store...";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "Купуємо...";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Оновлення пройшло вдало, приємної роботи!";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "Покупки відновлені";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Не знайшлося покупок, які можуть бути відновлені.";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "Дякую за покупку!";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "Додаток корисно %1$@ на місяць, тобто близько %2$@ в рік.";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "Ви купуєте сьогоднішні преміумфункції.";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "Пізніше";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "Ми додаємо нові преміумфункції, ви можете відмовитися від них або купити повну версію за повною ціною.";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "Підтримка ел. поштою більше не надається. Придбані преміумфункції продовжують працювати.";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "Як із програмним забезпеченням, яке купували в коробці: сплатіть один раз і отримайте всі преміумфункції, доступні на сьогодні. Оновлюйтеся, коли забажаєте.";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "Показати пароль";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "Швидке автозаповнення показує потрібні записи поруч із полями введення, не відкриваючи KeePassium.";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "Для режиму перегляду потрібен дозвіл s3:ListBucket на вибраний префікс.";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "Префікс (необов’язково)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "Перегляд";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "Прямий ключ об’єкта";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "Режим";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "Через шлях";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "Адресація";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "Віртуальний хостинг";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "Бакет";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "ID ключа доступу";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "Секретний ключ доступу";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "Токен сеансу (необов’язково)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "URL кінцевої точки";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "Регіон";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "Додатково";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "Кінцева точка";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "Файл";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "Для бакетів, у назвах яких є крапки, потрібна адресація через шлях (path-style).";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "URL кінцевої точки недійсний. Використайте http[s]://host[:port]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "URL кінцевої точки має містити лише схему, хост і порт (необов’язково).";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "Неправильна назва бакета. Детальну інформацію наведено в журналі діагностики.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "Нічого не знайдено";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "Скопіювати одноразовий пароль";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "Записи з вимкненим автозаповненням";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "Протерміновані записи";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "Групи з вимкненим автозаповненням";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "За ім’ям хоста";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "За ім’ям хоста та шляхом";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "KeePassium запам’ятає, який запис ви вибрали для кожного вебсайту й запропонує його автоматично.";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "Вимк.";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "Запам’ятати вибрані записи";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "Показати в автозаповненні";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "Інструкція з налаштування Автозаповнення";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "Що нового";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "Захистіть дані в сховищі, надаючи доступ лише до папок у додатку.";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "Дізнайтеся, що займає місце й видаліть усе, що вам не потрібно.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "Безпечніший доступ до хмари";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "Очищення бази паролів";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "KeePassium запам’ятовує запис, який ви вибираєте на кожному вебсайті.";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "Надійно синхронізуйте дані з AWS, Cloudflare або власним сховищем об’єктів.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "Розумніше автозаповнення";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "Прямі підключення S3";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "Швидко входьте в будь-який додаток або веббраузер, використовуючи емуляцію натискання клавіш.";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "Оцініть заокруглений дизайн найновіших версій для iOS і macOS.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "Автозаповнення пароля";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "Створюйте нові записи в автозаповненні з попередньо заповненими основними полями автоматично.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "Швидша реєстрація";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "Перетягуйте, вибирайте декілька елементів і переглядайте за алфавітом.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "Більше способів взаємодії";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "Заокругленіші кути";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "Детальний журнал змін";

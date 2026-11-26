@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium is een wachtwoordbeheerder die uw wachtwoorden veilig houdt.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Zonder deze koppelingen werken de controles op wachtwoordlekken niet.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Controleer of uw wachtwoorden voorkomen in bekende datalekken (Have I Been Pwned). Er wordt slechts een gedeeltelijke hash van elk wachtwoord verzonden, om de privacy te bewaren.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Zonder deze koppelingen moet u toepassingen van derden gebruiken om databasebestanden te synchroniseren.";
+
+/* (No Comment) */
+"StoragePurpose" = "Synchroniseer uw databases met online opslag.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Meld u aan bij uw online opslagaccount.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Verwerk in-app aankopen en abonnementen via de App Store.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Zonder deze koppeling kunt u niet synchroniseren met uw eigen servers of favicons downloaden.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Koppel alleen met servers en websites die u hebt toegevoegd: uw WebDAV/S3-opslag, plus websites in uw items (om hun favicons te krijgen).";
+

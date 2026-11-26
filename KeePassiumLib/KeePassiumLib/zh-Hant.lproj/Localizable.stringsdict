@@ -75,7 +75,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>other</key>
-			<string>%d threads</string>
+			<string>%d 個執行緒</string>
 			<key>zero</key>
 			<string>%d threads</string>
 		</dict>

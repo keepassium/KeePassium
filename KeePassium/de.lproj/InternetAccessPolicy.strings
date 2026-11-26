@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium ist ein Passwort-Manager, der Ihre Passwörter sicher aufbewahrt.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Ohne diese Verbindungen funktionieren die Überprüfungen auf Passwortlecks nicht.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Überprüfen Sie, ob Ihre Passwörter in bekannten Datenlecks auftauchen (Have I Been Pwned). Zum Schutz Ihrer Daten wird von jedem Passwort nur ein Teil-Hash übermittelt.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Ohne diese Verbindungen müssen Sie Anwendungen von Drittanbietern verwenden, um Datenbankdateien zu synchronisieren.";
+
+/* (No Comment) */
+"StoragePurpose" = "Synchronisieren Sie Ihre Datenbanken mit einem Online-Speicher.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Melden Sie sich bei Ihrem Online-Speicher-Konto an.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Wickeln Sie In-App-Käufe und Abonnements über den App Store von Apple ab.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Ohne diese Verbindungen können Sie keine Synchronisierung mit Ihren eigenen Servern vornehmen oder Favicons herunterladen.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Stellen Sie eine Verbindung ausschließlich zu Servern und Websites her, die Sie hinzugefügt haben: Ihrem WebDAV-/S3-Speicher sowie den Websites in Ihren Einträgen (um deren Favicons abzurufen).";
+

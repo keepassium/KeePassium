@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "حَول KeePassium";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "شكر وتقدير";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "التواصل والتقييم";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "شاركنا رأيك على App Store.";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "هل أعجبك التطبيق؟";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "مشمول ضمن ترخيصك.";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "أيقونة التطبيق";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "ما هو الجديد";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "رمز المرور";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "رمز المرور المختار سهل التخمين. حاول إدخال واحد أقوى.";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "Toast-Swift بواسطة Charles Scalesse";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "TPInAppReceipt بواسطة Pavel Tikhonenko";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "تعريب التطبيق بواسطة: Abdallah Barakat";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "تنفيذ Twofish بواسطة Niels Ferguson";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "WhatsNewKit بواسطة Sven Tiigi";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "قوائم كلمات عبارات المرور بواسطة EFF";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "نطاق عام";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "كلمة المرور الجديدة";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "كلمتا المرور غير متطابقتين.";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "مُتقدِم";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "تنظيف قاعدة البيانات";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "حذف الإدخالات منتهية الصلاحية";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "منتهية الصلاحية منذ أكثر من";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "الإدخالات منتهية الصلاحية";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "انتهت صلاحيتها منذ %@";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "منتهية الصلاحية منذ أكثر من %@";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "حذف سجل الإدخال";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "أقدم من";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "سجل الإدخال";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "يحذف الإصدارات القديمة من الإدخالات دون التأثير في البيانات الحالية.";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "حذف الملفات المرفقة بالسجل";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "الملفات المرفقة بالسجل";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "يحذف الملفات المرفقة بالإصدارات القديمة من الإدخالات فقط، مع الاحتفاظ بالملفات المرفقة بالإصدارات الحالية.";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "لا شيء";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "العناصر المراد حذفها";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "حذف الملفات المرفقة الكبيرة";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "الملفات المرفقة كبيرة الحجم";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "تحذير! سيؤدي هذا الإجراء إلى حذف الملفات المرفقة الحالية. تأكد من وجود نسخة احتياطية.";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "حذف الأيقونات المخصّصة الكبيرة";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "الأيقونات المخصّصة كبيرة الحجم";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "تُستبدل الأيقونات المخصّصة المستخدمة حاليًا بأيقونات التطبيق الافتراضية.";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "تُنفَّذ خطوات التنظيف بالترتيب الموضّح، ويعكس حجم البيانات في كل خطوة تأثير الخطوات السابقة عليها. فعلى سبيل المثال، قد يؤدي إفراغ سلة المحذوفات إلى حذف بعض الملفات المرفقة، ما يجعل المزيد من الأيقونات غير مستخدم. جميع الأحجام محسوبة وفق حجم البيانات قبل ضغطها.";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "حذف بيانات المكوّنات الإضافية";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "بيانات المكوّن الإضافي";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "قد يؤثر ذلك في مكوّنات KeePass الإضافية التي تخزّن إعداداتها في قاعدة البيانات هذه.";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "موصى به";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "إفراغ سلة المحذوفات";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "سلَّة المحذوفات";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "مراجعة التغييرات";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "إنشاء نسخة احتياطية من قاعدة البيانات قبل تنظيفها";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "أقدم من %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "مراجعة التغييرات";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "إجمالي المساحة الموفَّرة";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "%@ بعد الضغط";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "الأحجام المعروضة محسوبة قبل ضغط البيانات. وبما أن الملف المحفوظ مضغوط، فقد تكون المساحة الموفَّرة فعليًا أقل من ذلك.";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "لا توجد عناصر لحذفها";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "وفّر ما يصل إلى %@";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "حجم البيانات قبل الضغط";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "حد الحجم";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "أكثر من %@";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "تنظيف قاعدة البيانات";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "حذف الأيقونات المخصّصة غير المستخدمة";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "الأيقونات المخصّصة غير المستخدمة";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "يُرجى إدخال كلمة مرور أو اختيار ملف مفتاح.";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "هذه المجموعة فارغة";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "الملفات المـُرفقة";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "الإدخالات";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "المجموعات";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "إدخالات السجل";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "أيقونات مُخصصة";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "بيانات المكوّن الإضافي";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "سلَّة المحذوفات";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "الخيار %1$@ يُعتبر ضعيفًا. استخدم الخيار %2$@ بدلًا منه.";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "يمكنك زيادة الإعدادات لتوفير الحماية المُثلى للبيانات.";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "كلماتي المرورية";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "مثل كلماتي المرورية";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "اسم ملف قاعدة البيانات";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "خيارات متقدمة";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "تم اختيار جهاز المفتاح";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "عرض تفاصيل جهاز المفتاح";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "تم اختيار ملف المفتاح";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "عرض اسم ملف المفتاح";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "جاهز";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "استخدام المفتاح الرئيس المحفوظ";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "حذف المفتاح الرئيس المحفوظ";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "جاهز لفتح قاعدة البيانات";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "فتح القفل";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "جارٍ فتح القاعدة…";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "اصلاح المشاكل للمستخدمين المتقدمين";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "كلمات سر Apple ‫(‎.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "مفتاح مرور إضافي لـ «%@»، تم استيراده من Bitwarden.";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@ (مفتاح مرور)";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "يبدو أن هذا الملف تصدير مشفّر من Bitwarden. يُرجى تصدير البيانات بصيغة JSON نصية غير مشفّرة بدلًا من ذلك.";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "التنسيق CSV غير صالح في السطر %d.";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "تعذر تحليل ملف JSON.";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "البيانات تالفة في الملف المرفق '%1$@' في العنصر '%2$@'.";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "لا يحتوي ملف 1Password على أي عناصر.";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "تنسيق ملف 1Password غير صالح: %@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "تعذّر تحليل ملف 1Password: %@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "اختر أيقونة";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "إضافة قاعدة بيانات موجودة";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ من العشوائية)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "المزامنة مع وحدات التخزين في الشركات";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "إنشاء الحسابات أسرع";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "قم بحماية أسرارك بمفتاح الأجهزة، مثل YubiKey.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "استخدام أجهزة المفاتيح";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "افتح قاعدة بيانات أخرى بخطوة واحدة، باستخدام بيانات الاعتماد المخزنة في إحدى الإدخالات.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "فتح قواعد البيانات المرتبطة";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "إضافة قواعد بيانات متعددة والتنقل بسرعة بينهم.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "المُزامنة مع الفريق";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "التحقق من كلمات مرورك";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "إشتري الآن";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "قم بالترقية الان";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "مثال";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "اليوم";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "إدارة الإشتراكات";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "الترخيص الدائم";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "هل سبق لك الشراء؟";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "اشترك لمدة عام واحصل على ترخيص دائم.";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "ستكون الميزات المدفوعة التي تُضاف مستقبلًا متاحة للشراء بشكل منفصل.";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "غير مشمول";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "يساعد المستخدمون المشتركون في إبقاء KeePassium متألقًا ومفتوح المصدر وخاليًا من الإعلانات.";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "كيف يعمل ذلك";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "سياسة الخصوصية";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "المميز";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "الشروط والاحكام";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "سنة واحدة من الدعم بالبريد الإلكتروني";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "جميع المزايا المدفوعة";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "دعم العملاء: المُنتديات على الإنترنت";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "الميزات الحالية";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "مُشاركة العائلة";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "تذكير فريميوم(Freemium)";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "مزايا مميزة للمستقبل";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "الدعم عبر البريد الإلكتروني";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "التحديثات وإصلاح الأخطاء";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "مجاناً";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "الميزات المدفوعة المشمولة في هذا التاريخ ستظل متاحة لك دائمًا.";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "فترة الاشتراك المؤهلة للحصول على ترخيص دائم";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12 شهرًا";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "انتهاء الاشتراك";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "بدء الاشتراك";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "للحصول على ترخيص دائم، حافظ على اشتراك مدفوع لمدة 12 شهرًا متواصلة على الأقل.";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "اشترك لمدة 12 شهرًا أو أكثر";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "تظل الميزات المدفوعة المستوفية للشروط مفعّلة، حتى دون اشتراك.";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "عند إلغاء الاشتراك";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "تصبح الميزات المدفوعة التي أُضيفت خلال آخر 12 شهرًا من اشتراكك وحدها غير متاحة.";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "احتفظ بالميزات المدفوعة التي أُضيفت قبل 12 شهرًا";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "اشترك لمدة عام واحصل على ترخيص دائم، حتى لو ألغيت اشتراكك.";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "الاشتراك الذي يمنحك ترخيصًا دائمًا";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "اختبار إصدار البيتا";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "التجديد التالي في %@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "ترخيص دائم للإصدار %@";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "النُسخة المُمَيَزة";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "صالحة للأبد";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "سوف يتم اقتطاع المبلغ من حساب Apple ID عند تأكيد الشراء. \n\nيتجدد الاشتراك تلقائيًا إلا إذا قمت بالإلغاء في غضون 24 ساعة على الأقل قبل انتهاء فترة الاشتراك الحالية. وسوف يتم خصم المبلغ من حسابك نظير التجديد في غضون فترة 24 ساعة قبل نهاية الفترة الحالية. \n\nيمكنك إدارة اشتراكاتك وإلغائها بالذهاب إلى إعدادات الحساب في متجر التطبيقات بعد الشراء.";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ مجاناً، ثم %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "همم، لا تُوجد ترقيات مُتوفرة. هذا يجب ألا يحدث، يُرجى الاتصال بالدعم.";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "الرجاء التحقُّق مما إذا كنتَ بحاجة إلى إلغاء اشتراكك القديم.";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "شكرًا لك! يُمكنك استخدام KeePassium أثناء انتظار الموافقة على عملية الشراء.";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@ / شهر";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@/ سنة";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "%@ مرة واحدة";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "جاري الاتصال بـ AppStore...";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "جاري الشراء...";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "تمَّت الترقية بنجاح، استمتع بالتطبيق!";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "تم استعادة عملية الشراء";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "لا توجد أي عملية شراء سابقة يمكن استعادتها.";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "شكرا لك على الشراء!";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "التطبيق كان مفيد: %1$@ في الشهر، أي حوالي %2$@ في السنة.";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "أنت تشتري الميزات المدفوعة المتوفرة اليوم.";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "لاحقًا";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "سنضيف ميزات مدفوعة جديدة مستقبلًا، ويمكنك عدم شرائها أو الترقية إليها بالسعر الكامل.";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "ينتهي الدعم عبر البريد الإلكتروني، مع استمرار عمل الميزات المدفوعة التي اشتريتها.";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "بنظام شراء البرامج التقليدية: ادفع مرة واحدة واحصل على الميزات المدفوعة المتوفرة وقت الشراء، ورقِّ ترخيصك متى شئت.";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "إظهار كلمة المرور";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "التعبئة التلقائية السريعة تظهر المُدخلات ذات الصلة بجانب حقل رمز المرور، دون فتح KeePassium.";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "يتطلب وضع التصفح منح إذن s3:ListBucket للوصول إلى العناصر ضمن المسار المحدد.";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "المسار (اختياري)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "التصفّح";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "مفتاح العنصر المباشر";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "النَّمَط";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "نمط المسار";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "طريقة العنونة";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "نمط الاستضافة الافتراضية";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "حاوية";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "معرّف مفتاح الوصول";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "المفتاح السري للوصول";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "رمز الجلسة (اختياري)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "عنوان نقطة النهاية";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "المنطقة";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "مُتقدِم";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "نقطة النهاية";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "ملف";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "تتطلب أسماء حاويات التخزين التي تحتوي على نقاط استخدام نمط المسار في العنونة.";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "عنوان نقطة النهاية غير صالح. استخدم الصيغة http[s]://host[:port]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "يجب أن يقتصر عنوان نقطة النهاية على المخطط واسم المضيف ورقم المنفذ (اختياري).";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "اسم حاوية التخزين غير صحيح. راجع سجل التشخيص لمعرفة التفاصيل.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "لا توجد نتائج مُناسبة";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "نسخ OTP إلى الحافظة";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "الإدخالات التي تم تعطيل التعبئة التلقائية لها";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "الإدخالات منتهية الصلاحية";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "المجموعات التي تم تعطيل التعبئة التلقائية لها";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "حسب اسم المضيف";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "حسب اسم المضيف والمسار";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "سوف يتذكّر تطبيق KeePassium أي إدخال تختاره لأي موقع إلكتروني ثم يقترحه تلقائيًا.";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "إيقاف";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "تذكّر الإدخالات المحددة";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "إظهار في التعبئة التلقائية";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "دليل إعداد الملء التلقائي";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "ما هو الجديد";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "احم بياناتك المتوفرة عبر الخدمة السحابية باستخدام الأذونات في مجلد التطبيق فقط.";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "تعرّف على العناصر التي تشغل مساحة، واحذف ما لم تعد بحاجة إليه.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "الوصول الآمن إلى الخدمة السحابية";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "تنظيف قاعدة البيانات";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "يتذكر تطبيق KeePassium الإدخال الذي تختاره في كل موقع إلكتروني.";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "زامن بياناتك بسهولة وموثوقية باستخدام AWS أو Cloudflare أو مساحة التخزين السحابي الخاصة بك.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "التعبئة التلقائية الذكية";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "اتصالات مباشرة بخدمة S3";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "سجّل الدخول بسرعة إلى أي تطبيق أو متصفح ويب باستخدام محاكاة ضغطات المفاتيح.";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "اكتشف التصميم المتكامل ذي الزوايا المستديرة في أحدث إصدارات iOS وmacOS.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "الكتابة التلقائية لكلمة المرور";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "أنشئ إدخالات جديدة في ميزة التعبئة التلقائية عن طريق تعبئة الحقول الأساسية تلقائيًا بشكل مُسبق.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "سرعة في عمليات التسجيل";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "إمكانية السحب والإفلات، واختيار عدة عناصر، والتنقل حسب الترتيب الأبجدي.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "طرق أكثر للتفاعل";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "زوايا أكثر استدارة";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "سجل التغييرات التفصيلي";

@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium je správca hesiel, ktorý zabezpečuje ochranu vašich hesiel.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Bez týchto prepojení nebudú kontroly úniku hesiel fungovať.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Skontrolujte, či sa vaše heslá nachádzajú v zozname známych únikov údajov (Have I Been Pwned). V záujme ochrany súkromia sa odosiela len čiastočný hash každého hesla.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Bez týchto prepojení budete musieť na synchronizáciu databázových súborov používať aplikácie tretích strán.";
+
+/* (No Comment) */
+"StoragePurpose" = "Synchronizujte svoje databázy s online úložiskom.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Prihláste sa do svojho účtu v online úložisku.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Nákupy v aplikácii a predplatné spracúvajte prostredníctvom obchodu Apple App Store.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Bez týchto prepojení nemôžete synchronizovať so svojimi vlastnými servermi ani sťahovať obľúbené ikony.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Pripájajte sa len k serverom a webovým stránkam, ktoré ste pridali: k vášmu úložisku WebDAV/S3 a k webovým stránkam vo vašich záznamoch (aby ste získali ich obľúbené ikony).";
+

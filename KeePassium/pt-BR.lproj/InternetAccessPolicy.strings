@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "O KeePassium é um gerenciador de senhas que mantém suas senhas seguras.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Sem essas conexões, as verificações de violação de senha não funcionarão.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Verifique se suas senhas aparecem em violações de dados conhecidas (Sofri Pwned). Apenas um hash parcial de cada senha é enviado, para manter sua privacidade.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Sem essas conexões, você precisará usar aplicativos de terceiros para sincronizar arquivos de banco de dados.";
+
+/* (No Comment) */
+"StoragePurpose" = "Sincronize seus bancos de dados com armazenamento online.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Entre na sua conta de armazenamento online.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Processar compras e assinaturas dentro do aplicativo através da App Store da Apple.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Sem essas conexões, você não pode sincronizar com seus próprios servidores ou baixar os favicons.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Conecte-se somente aos servidores e sites que você adicionou: seu armazenamento WebDAV/S3, mais sites em suas entradas (para obter seus favicons).";
+

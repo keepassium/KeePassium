@@ -19,6 +19,9 @@
 /* Accessibility notification for entries with a passkey */
 "[Accessibility/containsPasskey]" = "包含一个通行密钥。";
 
+/* Accessibility notification for groups/entries beyond their expiry date. */
+"[Accessibility/isExpired]" = "已过期。";
+
 /* Action which resets the app as if it was just installed. */
 "[App/ResetEverything/action]" = "重置";
 
@@ -154,6 +157,9 @@
 /* Warning when trying to add a random file as a database. [fileName: String] */
 "[Database/Add] Selected file \"%@\" does not look like a database." = "您选定的文件 \"%@\" 看起来不像是个数据库文件。";
 
+/* Error message shown when a required database backup cannot be created */
+"[Database/Backup/Error] Failed to create a backup copy" = "创建备份副本失败";
+
 /* Action/button to create a new database */
 "[Database/Create/action] Create Database" = "创建新的数据库";
 
@@ -183,6 +189,12 @@
 
 /* Status message: a website favicon is being downloaded */
 "[Database/CustomIcon/DownloadOneFavicon/status]" = "正在下载图标";
+
+/* Error message: selected file is not an image */
+"[Database/CustomIcon/Import/notAnImage]" = "非图像文件，或图像格式不受支持。";
+
+/* Status message: loading an image from a file */
+"[Database/CustomIcon/Import/status]" = "正在加载…";
 
 /* Notification when some custom icons are not used by any group or entry [iconCount: Int] */
 "[Database/CustomIcon/Unused/count]" = "找到未使用的图标： %d";
@@ -285,9 +297,6 @@
 
 /* Error shown when both master password and key file are empty */
 "[Database/Load/Error] Please provide at least a password or a key file" = "请至少输入一个密码或者选择一个密钥文件";
-
-/* Error message */
-"[Database/Load/Error] Unrecognized database format" = "未知的数据库格式";
 
 /* Error message */
 "[Database/Load/Error/encryptedByIntune]" = "这个数据库受您企业 IT 条例和 Microsoft Intune 保护。";
@@ -748,6 +757,9 @@
 /* Status message: loading file to be attached to an entry */
 "[Entry/Files/Add] Loading attachment file" = "加载附件";
 
+/* Error message: some files (to be attached to an entry) could not be loaded. */
+"[Entry/Files/Incoming/error]" = "部分传入附件加载失败。";
+
 /* Title of a list with frequently used entry fields. */
 "[Entry/FrequentlyUsedFields/title]" = "常用";
 
@@ -790,6 +802,9 @@
 /* Notification when user opens an in-app backup database. */
 "[File/TemporaryBackup/warning]" = "这是一个临时备份数据库。它可以在没有警告的情况下自动删除。不要使用它作为您的主数据库。";
 
+/* Error message: the requested file does not exist on the remote storage. */
+"[FileAccessError/fileDoesNotExist]" = "存储中找不到文件。";
+
 /* Error message: storage provider app was logged out or uninstalled. */
 "[FileAccessError/FileProvider/NotFound/generic]" = "存储提供商不可用。请检查是否已安装并登录到您的帐户。";
 
@@ -829,8 +844,12 @@
 /* Error message for file with an expired access permission [fileName: String]. */
 "[FileAccessError/PermissionRequired/reason]" = "KeePassium 需要您的权限访问 '%@'。";
 
-/* Action/button for error recovery */
+/* Action/button for error recovery
+Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there. */
 "[FileAccessError/PermissionRequired/recoveryAction]" = "再次选择文件以访问";
+
+/* Error message: a safe-create operation would overwrite an existing file. */
+"[FileAccessError/targetAlreadyExists]" = "已存在同名文件。";
 
 /* Error message: storage provider app (e.g. Google Drive) does not respond to requests (quickly enough). */
 "[FileAccessError/Timeout/genericFileProvider]" = "存储提供商没有响应。";
@@ -1075,6 +1094,9 @@
 /* Action/button to open Finder (macOS file manager) and highlight a given file */
 "[Generic] Reveal in Finder" = "在“访达”中查看";
 
+/* Action: select all items */
+"[Generic] Select All" = "全选";
+
 /* Action/button to share an item with another app (AirDrop, send an email, etc) */
 "[Generic] Share" = "分享";
 
@@ -1095,6 +1117,9 @@
 
 /* Action/button to select some items in a list. */
 "[Generic/Action/SelectItems]" = "选择";
+
+/* Action that proceeds despite a shown warning. */
+"[Generic/ContinueAnyway/action]" = "仍然继续";
 
 /* Number of entries found in an incoming file. For example: 'Found entries: 42' [itemCount: Int] */
 "[Generic/Count/ImportedEntries]" = "找到的条目数：%d";
@@ -1402,6 +1427,12 @@
 /* Suggestion/hint on how to fix an accompanying error. */
 "[Org/ContactYourAdmin]" = "请联系 IT 管理员。";
 
+/* Status message for enterprise users with an expired license key */
+"[Org/LicenseExpired]" = "商业许可证已过期";
+
+/* Status message for enterprise users with a wrong license key */
+"[Org/LicenseInvalid]" = "商业许可证无效";
+
 /* Error message, euphemism for missing corporate license */
 "[Org/LicenseMissing]" = "KeePassium无法找到您组织的企业账户。";
 
@@ -1564,155 +1595,8 @@
 /* List of words to be used for a passphrase. */
 "[PasswordGenerator/Wordlist/title]" = "词表";
 
-/* Title of a premium feature */
-"[Premium/Benefits/BusinessClouds/title]" = "与企业存储同步";
-
-/* Call to action / Title of a premium feature */
-"[Premium/Benefits/CreativeAutoFill/title]" = "创建账户速度更快";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/HardwareKeys/details]" = "使用硬件密钥保护您的资料，比如 YubiKey 等。";
-
-/* Title of a premium feature */
-"[Premium/Benefits/HardwareKeys/title]" = "使用硬件密钥";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/LinkedDatabases/details]" = "使用存储在条目中的凭据，一步打开其他数据库。";
-
-/* Title of a premium feature */
-"[Premium/Benefits/LinkedDatabases/title]" = "打开链接的数据库";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/MultiDB/details]" = "添加多个数据库并快速切换它们。";
-
-/* Title of a premium feature */
-"[Premium/Benefits/MultiDB/title]" = "与团队同步";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Negative/header] " = "您缺少的内容";
-
-/* Title of a premium feature */
-"[Premium/Benefits/PasswordAudit/title]" = "检查您的密码";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Positive/header] " = "您得到的内容";
-
-/* Call to action */
-"[Premium/CallToAction/buyNow]" = "立即购买";
-
-/* Call to action: continue using the free version */
-"[Premium/CallToAction/free]" = "继续测试";
-
-/* Call to action: start free trial */
-"[Premium/CallToAction/startTrial]" = "免费试用";
-
-/* Call to action: upgrade to premium */
-"[Premium/CallToAction/upgradeNow]" = "立即升级";
-
-/* Action: open AppStore subscription management page */
-"[Premium/ManageSubscriptions/action]" = "管理订阅";
-
-/* Name of the permanent/never-ending license. */
-"[Premium/perpetualLicense]" = "终生订阅";
-
-/* [formattedDate: String] */
-"[Premium/PerpetualLicense/status]" = "在 %@ 之前，您拥有一个所有功能的终身订阅。";
-
-/* What's included in a price plan: 1 year of support via email */
-"[Premium/Price Plan/Conditions/1 year email support]" = "一年的电子邮件支持";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/all premium features]" = "高级版所有功能";
-
-/* What's included in a free plan: support via forums (as opposed to email support) */
-"[Premium/Price Plan/Conditions/community support]" = "用户支持：在线论坛";
-
-/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
-"[Premium/Price Plan/Conditions/current premium features]" = "当前高级版功能";
-
-/* What's included in a price plan: support via email */
-"[Premium/Price Plan/Conditions/email support]" = "用户支持：电子邮件";
-
-/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
-"[Premium/Price Plan/Conditions/family sharing]" = "家人共享";
-
-/* What's included in a free plan: reminders that the version is free */
-"[Premium/Price Plan/Conditions/freemium reminders]" = "免费版提醒";
-
-/* Upgrade conditions for current-version premium purchase. */
-"[Premium/Price Plan/Conditions/full price upgrade]" = "将来添加的高级功能需要全额购买。";
-
-/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
-"[Premium/Price Plan/Conditions/future premium features]" = "高级版未来功能";
-
-/* What's included in a price plan. Please leave `perpetual fallback license` in English. */
-"[Premium/Price Plan/Conditions/perpetual fallback]" = "共享许可证(Perpetual backbacking licse)";
-
-/* What's included in a subscription plan. By subscribing for a certain period, the user receives a permanent license for a version of the app. More info: https://keepassium.com/articles/perpetual-fallback-license/ */
-"[Premium/Price Plan/Conditions/subscription as purchase]" = "视为购买的订阅";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/updates and bug fixes]" = "更新和漏洞修复";
-
-/* Price of the free pricing plan */
-"[Premium/Price Plan/Free/price]" = "免费";
-
-/* Name of the free pricing plan */
-"[Premium/Price Plan/Free/title]" = "免费";
-
-/* Marks the default pricing plan */
-"[Premium/Price Plan/popular]" = "人气";
-
-/* Subscription conditions */
-"[Premium/Subscription/Legal/text]" = "在确认购买时，将会从您的Apple ID账户中收取付款。 \n\n除非在到期前至少24小时取消，否则订阅会自动续订。您的账户将在到期前24小时内收取续订费用。 \n\n您可以在购买后转到App Store上的账户设置来管理和取消订阅。";
-
-/* Trial conditions. For example `30 days free, then $1 per month` */
-"[Premium/Trial/trial then price]" = "%1$@ 免费，然后 %2$@";
-
-/* Error message: AppStore returned no available in-app purchase options */
-"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "没有可用的升级, 这不应该发生, 请联系技术支持。";
-
 /* Action/button to start choosing premium versions and possibly buying one */
 "[Premium/Upgrade/action] Upgrade to Premium" = "升级到高级版";
-
-/* Message shown after buying a lifetime version. */
-"[Premium/Upgrade/cancelOngoingSubscription]" = "请检查您是否需要取消您的旧订阅。";
-
-/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
-"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "谢谢！您可以在 KeePassium 等待批准时使用。";
-
-/* Product price for monthly premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / month" = "%@ / 月";
-
-/* Product price for annual premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / year" = "%@ / 年";
-
-/* Product price for once-and-forever premium. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ once" = "%@ 一次性付费";
-
-/* Equivalent monthly price for an annual subscription. For example: `$12/year ≈ $1 / month` */
-"[Premium/Upgrade/price] around %@ / month" = "≈ %@ / 月";
-
-/* Status message when downloading available in-app purchases */
-"[Premium/Upgrade/Progress] Contacting AppStore..." = "联系 AppStore...";
-
-/* Status: in-app purchase started */
-"[Premium/Upgrade/Progress] Purchasing..." = "购买中…";
-
-/* Text of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "升级成功, 享受它!";
-
-/* Title of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/title] Purchase Restored" = "恢复购买";
-
-/* Text of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "没有可以还原的内购。";
-
-/* Title of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/title] Sorry" = "很抱歉";
-
-/* Message shown after buying or subscribing. */
-"[Premium/Upgrade/Success/thankYou]" = "感谢您的购买";
 
 /* Description/call to action for the `Business Cloud Storage` premium feature. */
 "[PremiumFeature/BusinessClouds/description]" = "直接连接到企业存储账户，如 OneDrive for Business。";
@@ -1783,17 +1667,14 @@
 /* Network security setting */
 "[RemoteConnection/AllowUntrusted/title]" = "允许不受信任的证书";
 
-/* Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`. */
-"[RemoteConnection/Connection/title]" = "连接";
-
 /* Action: connect to a network server */
 "[RemoteConnection/connectToServer]" = "连接到服务器";
 
 /* Title of a section: username, password, etc */
 "[RemoteConnection/Credentials]" = "凭据";
 
-/* Description of the `Direct connection` sync method. */
-"[RemoteConnection/Direct/description]" = "KeePassium 将直接与您的在线存储进行通信。这可以确保可靠的文件传输。";
+/* Description of the `Direct connection` connection method. */
+"[RemoteConnection/Direct/description]" = "KeePassium 会直接连接这些服务，以实现更快、更可靠的文件访问。";
 
 /* Title of a list with online storage services like OneDrive, Dropbox, etc. */
 "[RemoteConnection/Direct/title]" = "在线服务";
@@ -1803,6 +1684,9 @@
 
 /* Error message: user credentials rejected by the server */
 "[RemoteConnection/Error/AuthenticationFailed/title]" = "身份验证失败";
+
+/* Call to action in a remote-connection error message. */
+"[RemoteConnection/ErrorRecovery/callToAction]" = "请检查连接设置。";
 
 /* Network address of a file */
 "[RemoteConnection/FileURL]" = "文件 URL";
@@ -1816,11 +1700,32 @@
 /* Name of a predefined GoogleDrive folder which contains files shared with this user */
 "[RemoteConnection/GoogleDrive/Folder/sharedWithMe]" = "共享给我";
 
+/* Title of a list with various file storage locations. Should match https://support.apple.com/102238 */
+"[RemoteConnection/Locations/title]" = "位置";
+
 /* Name of a predefined OneDrive folder which contains user's own files */
 "[RemoteConnection/OneDrive/Folder/files]" = "文件";
 
 /* Name of a predefined OneDrive folder which contains files shared with this user */
 "[RemoteConnection/OneDrive/Folder/sharedWithMe]" = "共享";
+
+/* Error message: S3 server refused the request. */
+"[RemoteConnection/S3/Error/AccessDenied]" = "服务器拒绝访问此对象。";
+
+/* Error message: S3 prefix contains more objects than the app can list. 'Prefix' is an S3 term. */
+"[RemoteConnection/S3/Error/FolderTooLarge]" = "此前缀下的对象过多，请尝试缩小范围。";
+
+/* Error message: S3 endpoint/region/bucket combination cannot be resolved. */
+"[RemoteConnection/S3/Error/LocationNotFound]" = "无法访问此 S3 存储桶。";
+
+/* Error message: request rejected due to client's time offset. */
+"[RemoteConnection/S3/Error/RequestTimeTooSkewed]" = "设备时钟不同步。请检查日期和时间设置。";
+
+/* Error message: S3 response could not be parsed. [underlyingError: String] */
+"[RemoteConnection/S3/Error/UnexpectedResponse/template]" = "服务器返回了意外响应 (%@)。";
+
+/* Error message: tried to upload too large a file. */
+"[RemoteConnection/S3/Error/UploadTooLarge]" = "文件超出上传限制。";
 
 /* Network address of a WebDAV server */
 "[RemoteConnection/ServerURL]" = "服务器 URL";
@@ -1843,17 +1748,11 @@
 /* Error description: the user should manually sign in to their OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/authorizationRequried]" = "OneDrive 需要您重新登录。";
 
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/description]" = "在私密网页浏览器模式中打开登录页面";
-
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/title]" = "私密模式";
-
 /* Title: connection to a network storage */
 "[RemoteConnection/title]" = "远程连接";
 
-/* Description of the `Integration via Files app` sync method. */
-"[RemoteConnection/ViaFilesApp/description]" = "KeePassium 会将文件同步分配给存储提供商的应用。有些应用会比其他应用运行得更好。";
+/* Description of the `Other Locations` connection method. */
+"[RemoteConnection/ViaFilesApp/description]" = "这些位置由其他应用提供，这些应用负责与存储服务通信。文件更改可能不会立即显示，甚至完全无法显示。";
 
 /* Link to a help page for an online storage service. The parameter is the service name in fixed neutral form. Example: 'Nextcloud Setup Guide' or 'Synology NAS Setup Guide'. */
 "[RemoteConnection/WebDAVService/SetupGuide]" = "%@ 设置指南";
@@ -1972,11 +1871,23 @@
 /* Name of a cloud storage service */
 "[StorageService/GoogleWorkspace/title]" = "Google Workspace";
 
+/* Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…) */
+"[StorageService/LocalStorage/title]" = "本地存储";
+
+/* Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services) */
+"[StorageService/MoreServices/title]" = "更多服务";
+
 /* Name of a cloud storage service. Must match Microsoft's translation, see  https://partner.microsoft.com/solutions/onedrive-for-business */
 "[StorageService/OneDriveForBusiness/title]" = "OneDrive 商业版";
 
-/* Title of a file storage service option (for example: Dropbox, OneDrive, Other Services) */
-"[StorageService/OtherServices/title]" = "其他服务";
+/* Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations) */
+"[StorageService/OtherLocations/title]" = "其他位置";
+
+/* Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is. */
+"[StorageService/S3/Custom/title]" = "自定义 S3 存储";
+
+/* Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is. */
+"[StorageService/S3Compatible/title]" = "兼容 S3 的存储";
 
 /* Template text of a bug report email */
 "[Support/template] (Please describe the problem here)" = "(请在此处描述问题)";
@@ -2034,9 +1945,6 @@
 
 /* Call for action: touch the sides of YubiKey 5Ci to continue */
 "[YubiKey] Touch the key" = "触摸密钥";
-
-/* Action/button to add database to the app */
-"Add Database" = "添加数据库";
 
 /* Warning message when the user tries to use a database as a key file */
 "KeePass database should not be used as key file. Please pick a different file." = "KeePass数据库文件不应该当作密钥文件使用。 请选择其他文件。";

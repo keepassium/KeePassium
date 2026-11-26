@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium, şifrelerinizi güvende tutan bir şifre yöneticisidir.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Bu bağlantılar olmadan şifre ihlali kontrolleri çalışmaz.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Şifrelerinizin bilinen veri ihlallerinde (Have I Been Pwned) görünüp görünmediğini kontrol edin. Gizliliği korumak için her bir şifrenin yalnızca kısmi hash'i gönderilir.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Bu bağlantılar olmadan, veri tabanı dosyalarını senkronize etmek için üçüncü taraf uygulamaları kullanmanız gerekir.";
+
+/* (No Comment) */
+"StoragePurpose" = "Veri tabanlarınızı çevrimiçi depolama alanıyla senkronize edin.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Çevrimiçi depolama hesabınıza giriş yapın.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Uygulama içi satın alma ve abonelik işlemlerini Apple'ın App Store'u aracılığıyla gerçekleştirin.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Bu bağlantılar olmadan, kendi sunucularınızla senkronize edemez ve kısayol simgelerini indiremezsiniz.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Yalnızca eklediğiniz sunucu ve web sitelerine bağlanın: WebDAV/S3 depolama alanınız ve girdilerinizdeki web siteleri (kısayol simgelerini almak için).";
+

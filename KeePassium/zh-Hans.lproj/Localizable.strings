@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "关于 KeePassium";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "致谢";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "反馈";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "在 App Store 上留下评价。";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "您是否喜欢本应用？";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "已包含在您的许可证中。";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "应用图标";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "更新了什么";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "解锁密码";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "此解锁密码很容易被猜到。请尝试输入一个更强的解锁密码。";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "由Charles Scalesse提供Toast-Swift";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "TPInApprecipt 来自 Pavel Tikhonenko";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "简体中文翻译 由 社群 与 3374575857 贡献";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "Twofish 由 Niels Ferguson 实现";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "WhatsNewKit，作者：Sven Tiigi";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "EFF 密码词列表";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "公共领域";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "新密码";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "密码不一致。";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "高级选项";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "清理数据库";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "删除已过期条目";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "已过期超过";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "过期条目";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "已于 %@过期";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "已过期超过 %@";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "删除条目历史";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "早于";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "条目历史";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "删除条目的旧修订版本。不影响当前数据。";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "删除历史附件";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "历史附件";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "仅删除条目旧修订版本中的附件。当前附件将保持不变。";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "无";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "要删除的项目";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "删除大型附件";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "大型附件";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "警告！将删除当前附件。请确保已做好备份。";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "删除大型自定义图标";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "大型自定义图标";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "当前使用的自定义图标将替换为标准的应用内图标。";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "清理步骤按所列顺序执行，每项大小均为执行前序步骤之后的结果。例如，清空回收站也可能删除一些附件，从而使更多图标变为未使用状态。所有大小均指未压缩的数据。";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "删除插件数据";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "插件数据";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "可能会影响在此数据库中存储其设置的 KeePass 插件。";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "推荐";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "清空回收站";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "回收站";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "审核更改";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "清理前备份数据库";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "早于 %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "审核更改";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "总共节省";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "压缩后 %@";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "大小按未压缩数据计算。保存的文件经过压缩，因此实际节省的空间可能会更小。";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "没有可删除的内容";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "最多可节省 %@";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "未压缩的数据大小";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "大小限制";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "超过 %@";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "数据库清理";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "删除未使用的自定义图标";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "未使用的自定义图标";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "请输入一个密码或者选择一个密钥文件。";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "这个群组是空的";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "附件";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "条目";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "群组";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "历史条目";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "自定义图标";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "插件数据";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "回收站";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "%1$@ 被认为不够安全。建议改用 %2$@。";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "提高设置以获得最佳的数据保护。";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "我的密码";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "例如：我的密码";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "数据库文件名";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "高级选项";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "已选择硬件密钥";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "显示硬件密钥详情";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "已选择密钥文件";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "显示密钥文件名";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "就绪";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "正在使用已记住的主密钥";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "忘记主密钥";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "可解锁";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "解锁";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "正在解锁…";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "用于给作者排除故障";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "Apple 密码 (.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "这是从 Bitwarden 导入的“%@”的额外通行密钥。";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@（通行密钥）";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "这似乎是加密的 Bitwarden 导出文件。请改用明文 JSON 格式导出。";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "第 %d 行的 CSV 格式无效。";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "无法解析 JSON 文件。";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "项目“%2$@”中的附件“%1$@”数据已损坏。";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "1Password 文件不包含任何项目。";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "1Password 文件格式无效：%@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "1Password 文件解析失败：%@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "选择图标";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "添加现有数据库";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ 熵值)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "与企业存储同步";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "创建账户速度更快";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "使用硬件密钥保护您的资料，比如 YubiKey 等。";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "使用硬件密钥";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "使用存储在条目中的凭据，一步打开其他数据库。";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "打开链接的数据库";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "添加多个数据库并快速切换它们。";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "与团队同步";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "检查您的密码";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "立即购买";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "立即升级";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "示例";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "今天";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "管理订阅";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "终生订阅";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "已经购买？";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "订阅满一年即可获得永久许可证。";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "未来的高级功能需单独购买。";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "不包含";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "高级版用户让 KeePassium 持续完善、保持开源且无广告。";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "方案说明";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "隐私权政策";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "高级版";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "条款与条件";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "一年的电子邮件支持";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "高级版所有功能";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "用户支持：在线论坛";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "当前高级版功能";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "家人共享";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "免费版提醒";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "高级版未来功能";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "电子邮件支持";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "更新和漏洞修复";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "免费";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "截至此日期的高级功能将可永久保留。";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "先租后买期限";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12 个月";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "订阅结束";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "订阅开始";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "要获得永久许可证，需保持至少 12 个月的连续付费订阅。";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "订阅 12 个月及以上";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "符合条件的高级功能即使在取消订阅后仍可继续使用。";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "取消订阅后";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "仅订阅最后 12 个月内新增的高级功能将无法使用。";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "保留 12 个月前推出的高级功能";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "订阅满一年即可获得永久许可证，即使日后取消订阅也依然有效。";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "先租后买";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "测试版本";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "下次续订时间: %@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "版本 %@ 的永久许可证";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "高级版本";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "永远有效";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "在确认购买时，将会从您的Apple ID账户中收取付款。 \n\n除非在到期前至少24小时取消，否则订阅会自动续订。您的账户将在到期前24小时内收取续订费用。 \n\n您可以在购买后转到App Store上的账户设置来管理和取消订阅。";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ 免费，然后 %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "没有可用的升级, 这不应该发生, 请联系技术支持。";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "请检查您是否需要取消您的旧订阅。";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "谢谢！您可以在 KeePassium 等待批准时使用。";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@ / 月";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@ / 年";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "%@ 一次性付费";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "联系 AppStore...";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "购买中…";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "升级成功, 享受它!";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "恢复购买";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "没有可以还原的内购。";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "感谢您的购买";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "程序已使用: %1$@/月, 大约%2$@/年";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "您购买的是当前已有的高级功能。";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "日后";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "当我们新增高级功能时，您可以选择跳过，或以全价升级。";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "电子邮件支持结束，但已购买的高级功能仍可正常使用。";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "类似盒装软件：一次付费，获得当前所有高级功能；日后可按需升级。";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "显示密码";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "快速自动填充会在密码字段旁显示相关条目，无需打开 KeePassium。";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "浏览模式需要对所选前缀拥有 s3:ListBucket 权限。";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "前缀（可选）";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "浏览";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "直接输入对象键";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "模式";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "路径样式";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "寻址方式";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "虚拟托管样式";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "存储桶";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "访问密钥 ID";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "秘密访问密钥";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "会话令牌（可选）";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "端点 URL";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "区域";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "高级选项";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "端点";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "文件";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "包含点号的存储桶名称需要使用路径样式寻址。";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "端点 URL 无效。请使用 http[s]://host[:port]";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "端点 URL 只能包含协议方案、主机和可选端口。";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "存储桶名称不正确。请参阅诊断日志了解详情。";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "没有找到适合的东西";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "复制 一次性密码OTP 到剪贴板";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "已停用支持自动填充的条目";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "过期条目";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "已停用支持自动填充的群组";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "按主机名";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "按主机名和路径";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "KeePassium 会记住您为每个网站选择的条目，然后自动建议该条目。";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "关闭";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "记住所选条目";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "在自动填充中显示";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "自动填充设置指南";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "更新了什么";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "使用“仅限应用文件夹”权限来保护您的云端数据。";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "找出占用空间的内容，并移除不再需要的数据。";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "更安全的云端访问";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "数据库清理";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "KeePassium 会记住您在每个网站选择的条目。";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "与 AWS、Cloudflare 或您自己的对象存储可靠同步。";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "更智能的自动填充";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "S3 直连";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "使用按键模拟，快速登录任何应用或网页浏览器。";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "融入 iOS 和 macOS 最新的圆角设计理念。";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "自动输入密码";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "在自动填充中自动创建新条目，并自动预填主要字段。";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "注册速度更快";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "拖放、选择多个项目，并按字母顺序浏览。";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "更多交互方式";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "更圆润的边角";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "详细更新日志";

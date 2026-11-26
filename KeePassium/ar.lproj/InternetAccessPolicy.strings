@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium مدير كلمات مرور يحافظ على أمان كلمات مرورك.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "لن تعمل ميزة التحقق من تسرّب كلمات المرور دون إعداد هذه الاتصالات.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "تحقّق مما إذا كانت كلمات مرورك قد كُشفت ضمن تسريبات البيانات المعروفة عبر خدمة (Have I Been Pwned). ولحماية خصوصيتك، لا يُرسل سوى جزء من البصمة الرقمية لكل كلمة مرور.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "في حال عدم إعداد هذه الاتصالات، سيتعين عليك الاستعانة بتطبيقات أخرى لمزامنة ملفات قواعد البيانات.";
+
+/* (No Comment) */
+"StoragePurpose" = "مزامنة قواعد البيانات مع خدمات التخزين السحابي.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "تسجيل الدخول إلى حسابك في خدمة التخزين السحابي.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "معالجة عمليات الشراء والاشتراكات داخل التطبيق عبر App Store من Apple.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "بدون إعداد هذه الاتصالات، لن تتمكن من مزامنة بياناتك مع خوادمك الخاصة أو تنزيل أيقونات المواقع.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "لن يتصل التطبيق إلا بالخوادم والمواقع الإلكترونية التي تحددها بنفسك، وتشمل خدمات التخزين عبر WebDAV وS3، والمواقع الإلكترونية المرتبطة بإدخالاتك (لتنزيل أيقوناتها).";
+

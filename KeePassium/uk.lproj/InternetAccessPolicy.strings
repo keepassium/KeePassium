@@ -1,0 +1,27 @@
+/* Top-level application description */
+"ApplicationDescription" = "KeePassium — це менеджер паролів, який надійно зберігає ваші паролі.";
+
+/* (No Comment) */
+"HIBPDenyConsequences" = "Без цих підключень перевірка на витік паролів не працюватиме.";
+
+/* HIBP Password Breach Check */
+"HIBPPurpose" = "Перевіряйте, чи фігурують ваші паролі у відомих витоках даних (Have I Been Pwned). Для збереження конфіденційності надсилається лише частковий хеш кожного пароля.";
+
+/* (No Comment) */
+"StorageDenyConsequences" = "Без цих підключень для синхронізації файлів бази паролів вам знадобляться сторонні додатки.";
+
+/* (No Comment) */
+"StoragePurpose" = "Синхронізуйте свої бази паролів з онлайн-сховищем.";
+
+/* Known online storage services (Dropbox, OneDrive, Google Drive, WebDAV and S3 providers) */
+"StorageSignInPurpose" = "Увійдіть у свій обліковий запис в онлайн-сховищі.";
+
+/* StoreKit Service */
+"StoreKitPurpose" = "Обробляйте покупки в додатку й підписки через App Store від Apple.";
+
+/* (No Comment) */
+"UserServersDenyConsequences" = "Без цих підключень ви не зможете синхронізуватися з власними серверами або завантажувати значки сайтів.";
+
+/* User-configured servers (WebDAV, S3) and favicons */
+"UserServersPurpose" = "Підключайтеся лише до тих серверів і вебсайтів, які ви додали: ваше сховище WebDAV/S3, а також вебсайти у ваших записах (щоб отримати їхні значки сайтів).";
+

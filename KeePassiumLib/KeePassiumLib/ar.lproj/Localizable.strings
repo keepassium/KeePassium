@@ -19,6 +19,9 @@
 /* Accessibility notification for entries with a passkey */
 "[Accessibility/containsPasskey]" = "تحتوي على مفتاح مرور.";
 
+/* Accessibility notification for groups/entries beyond their expiry date. */
+"[Accessibility/isExpired]" = "منتهي الصلاحية.";
+
 /* Action which resets the app as if it was just installed. */
 "[App/ResetEverything/action]" = "إعادة ضبط";
 
@@ -154,6 +157,9 @@
 /* Warning when trying to add a random file as a database. [fileName: String] */
 "[Database/Add] Selected file \"%@\" does not look like a database." = "الملف المُحدد \"%@\" لا يبدو كقاعدة بيانات.";
 
+/* Error message shown when a required database backup cannot be created */
+"[Database/Backup/Error] Failed to create a backup copy" = "تعذّر إنشاء نسخة احتياطية";
+
 /* Action/button to create a new database */
 "[Database/Create/action] Create Database" = "إنشاء قاعدة بيانات";
 
@@ -183,6 +189,12 @@
 
 /* Status message: a website favicon is being downloaded */
 "[Database/CustomIcon/DownloadOneFavicon/status]" = "جارٍ تنزيل الأيقونة المفضلة";
+
+/* Error message: selected file is not an image */
+"[Database/CustomIcon/Import/notAnImage]" = "الملف المحدد ليس صورة أو أن تنسيق الصورة غير مدعوم.";
+
+/* Status message: loading an image from a file */
+"[Database/CustomIcon/Import/status]" = "جارٍ التحميل…";
 
 /* Notification when some custom icons are not used by any group or entry [iconCount: Int] */
 "[Database/CustomIcon/Unused/count]" = "الأيقونات غير المستخدمة: %d";
@@ -285,9 +297,6 @@
 
 /* Error shown when both master password and key file are empty */
 "[Database/Load/Error] Please provide at least a password or a key file" = "يُرجى تعيِّين كلمة مرور أو ملف مفتاح على الأقل";
-
-/* Error message */
-"[Database/Load/Error] Unrecognized database format" = "صيغة قاعدة البيانات غير معترف بها";
 
 /* Error message */
 "[Database/Load/Error/encryptedByIntune]" = "قاعدة البيانات هذه محمية بواسطة سياسات تكنولوجيا المعلومات الخاصة بالشركة وMicrosoft Intune.";
@@ -748,6 +757,9 @@
 /* Status message: loading file to be attached to an entry */
 "[Entry/Files/Add] Loading attachment file" = "إضافة ملف مرفق";
 
+/* Error message: some files (to be attached to an entry) could not be loaded. */
+"[Entry/Files/Incoming/error]" = "تعذّر تحميل بعض الملفات المرفقة الواردة.";
+
 /* Title of a list with frequently used entry fields. */
 "[Entry/FrequentlyUsedFields/title]" = "المستخدمة بشكل متكرر";
 
@@ -790,6 +802,9 @@
 /* Notification when user opens an in-app backup database. */
 "[File/TemporaryBackup/warning]" = "هذه عِبارة عن قاعدة بيانات احتياطية مؤقتة. يُمكن أن تُحذَف تلقائيًا دون سابق إنذار. لا تستخدمها كقاعدة بياناتك الرئيسة.";
 
+/* Error message: the requested file does not exist on the remote storage. */
+"[FileAccessError/fileDoesNotExist]" = "لم يتم العثور على الملف في مساحة التخزين.";
+
 /* Error message: storage provider app was logged out or uninstalled. */
 "[FileAccessError/FileProvider/NotFound/generic]" = "خدمة التخزين غير متوفرة. الرجاء التحقُّق مما إذا كانت مثبَّتة وقد تمَّ تسجيل الدخول إلى حسابك.";
 
@@ -829,8 +844,12 @@
 /* Error message for file with an expired access permission [fileName: String]. */
 "[FileAccessError/PermissionRequired/reason]" = "يحتاج تطبيق KeePassium الحصول على إذنك للوصول إلى '%@'.";
 
-/* Action/button for error recovery */
+/* Action/button for error recovery
+Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there. */
 "[FileAccessError/PermissionRequired/recoveryAction]" = "حدد الملف مرة أخرى للسماح بالوصول";
+
+/* Error message: a safe-create operation would overwrite an existing file. */
+"[FileAccessError/targetAlreadyExists]" = "يوجد ملف بهذا الاسم بالفعل.";
 
 /* Error message: storage provider app (e.g. Google Drive) does not respond to requests (quickly enough). */
 "[FileAccessError/Timeout/genericFileProvider]" = "مزود خدمة التخزين لا يستجيب.";
@@ -1075,6 +1094,9 @@
 /* Action/button to open Finder (macOS file manager) and highlight a given file */
 "[Generic] Reveal in Finder" = "الكشف في الباحِث";
 
+/* Action: select all items */
+"[Generic] Select All" = "تحديد الكل";
+
 /* Action/button to share an item with another app (AirDrop, send an email, etc) */
 "[Generic] Share" = "مُشاركة";
 
@@ -1095,6 +1117,9 @@
 
 /* Action/button to select some items in a list. */
 "[Generic/Action/SelectItems]" = "تحديد";
+
+/* Action that proceeds despite a shown warning. */
+"[Generic/ContinueAnyway/action]" = "متابعة على أي حال";
 
 /* Number of entries found in an incoming file. For example: 'Found entries: 42' [itemCount: Int] */
 "[Generic/Count/ImportedEntries]" = "الإدخالات التي تم العثور عليها: %d";
@@ -1402,6 +1427,12 @@
 /* Suggestion/hint on how to fix an accompanying error. */
 "[Org/ContactYourAdmin]" = "يرجى التواصل مع مسؤول تكنولوجيا المعلومات.";
 
+/* Status message for enterprise users with an expired license key */
+"[Org/LicenseExpired]" = "انتهت صلاحية الترخيص التجاري";
+
+/* Status message for enterprise users with a wrong license key */
+"[Org/LicenseInvalid]" = "الترخيص التجاري غير صالح";
+
 /* Error message, euphemism for missing corporate license */
 "[Org/LicenseMissing]" = "لم يتمكن تطبيق KeePassium من العثور على حساب المؤسسة لمنظمتك.";
 
@@ -1564,155 +1595,8 @@
 /* List of words to be used for a passphrase. */
 "[PasswordGenerator/Wordlist/title]" = "قَائِمَةُ الكَلِمات";
 
-/* Title of a premium feature */
-"[Premium/Benefits/BusinessClouds/title]" = "المزامنة مع وحدات التخزين في الشركات";
-
-/* Call to action / Title of a premium feature */
-"[Premium/Benefits/CreativeAutoFill/title]" = "إنشاء الحسابات أسرع";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/HardwareKeys/details]" = "قم بحماية أسرارك بمفتاح الأجهزة، مثل YubiKey.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/HardwareKeys/title]" = "استخدام أجهزة المفاتيح";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/LinkedDatabases/details]" = "افتح قاعدة بيانات أخرى بخطوة واحدة، باستخدام بيانات الاعتماد المخزنة في إحدى الإدخالات.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/LinkedDatabases/title]" = "فتح قواعد البيانات المرتبطة";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/MultiDB/details]" = "إضافة قواعد بيانات متعددة والتنقل بسرعة بينهم.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/MultiDB/title]" = "المُزامنة مع الفريق";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Negative/header] " = "ما الذي تفقده";
-
-/* Title of a premium feature */
-"[Premium/Benefits/PasswordAudit/title]" = "التحقق من كلمات مرورك";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Positive/header] " = "ما تحصل عليه";
-
-/* Call to action */
-"[Premium/CallToAction/buyNow]" = "إشتري الآن";
-
-/* Call to action: continue using the free version */
-"[Premium/CallToAction/free]" = "الاستمرار في التجريب";
-
-/* Call to action: start free trial */
-"[Premium/CallToAction/startTrial]" = "جرب مجاناً";
-
-/* Call to action: upgrade to premium */
-"[Premium/CallToAction/upgradeNow]" = "قم بالترقية الان";
-
-/* Action: open AppStore subscription management page */
-"[Premium/ManageSubscriptions/action]" = "إدارة الإشتراكات";
-
-/* Name of the permanent/never-ending license. */
-"[Premium/perpetualLicense]" = "الترخيص الدائم";
-
-/* [formattedDate: String] */
-"[Premium/PerpetualLicense/status]" = "لديك ترخيص دائم لجميع الإصدارات قبل %@.";
-
-/* What's included in a price plan: 1 year of support via email */
-"[Premium/Price Plan/Conditions/1 year email support]" = "سنة واحدة من الدعم بالبريد الإلكتروني";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/all premium features]" = "جميع المزايا المدفوعة";
-
-/* What's included in a free plan: support via forums (as opposed to email support) */
-"[Premium/Price Plan/Conditions/community support]" = "دعم العملاء: المُنتديات على الإنترنت";
-
-/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
-"[Premium/Price Plan/Conditions/current premium features]" = "الميزات الحالية";
-
-/* What's included in a price plan: support via email */
-"[Premium/Price Plan/Conditions/email support]" = "دعم العملاء: البريد الإلكتروني";
-
-/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
-"[Premium/Price Plan/Conditions/family sharing]" = "مُشاركة العائلة";
-
-/* What's included in a free plan: reminders that the version is free */
-"[Premium/Price Plan/Conditions/freemium reminders]" = "تذكير فريميوم(Freemium)";
-
-/* Upgrade conditions for current-version premium purchase. */
-"[Premium/Price Plan/Conditions/full price upgrade]" = "قد تتطلب الميزات المميزة المضافة في المستقبل عملية شراء جديدة بالسعر الكامل.";
-
-/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
-"[Premium/Price Plan/Conditions/future premium features]" = "مزايا مميزة للمستقبل";
-
-/* What's included in a price plan. Please leave `perpetual fallback license` in English. */
-"[Premium/Price Plan/Conditions/perpetual fallback]" = "رخصة الإيجار المنتهي بالتملك (رخصة احتياطية دائمة)";
-
-/* What's included in a subscription plan. By subscribing for a certain period, the user receives a permanent license for a version of the app. More info: https://keepassium.com/articles/perpetual-fallback-license/ */
-"[Premium/Price Plan/Conditions/subscription as purchase]" = "الاشتراك عن طريق الشراء";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/updates and bug fixes]" = "التحديثات وإصلاح الأخطاء";
-
-/* Price of the free pricing plan */
-"[Premium/Price Plan/Free/price]" = "مجاناً";
-
-/* Name of the free pricing plan */
-"[Premium/Price Plan/Free/title]" = "مجاناً";
-
-/* Marks the default pricing plan */
-"[Premium/Price Plan/popular]" = "رائج";
-
-/* Subscription conditions */
-"[Premium/Subscription/Legal/text]" = "سوف يتم اقتطاع المبلغ من حساب Apple ID عند تأكيد الشراء. \n\nيتجدد الاشتراك تلقائيًا إلا إذا قمت بالإلغاء في غضون 24 ساعة على الأقل قبل انتهاء فترة الاشتراك الحالية. وسوف يتم خصم المبلغ من حسابك نظير التجديد في غضون فترة 24 ساعة قبل نهاية الفترة الحالية. \n\nيمكنك إدارة اشتراكاتك وإلغائها بالذهاب إلى إعدادات الحساب في متجر التطبيقات بعد الشراء.";
-
-/* Trial conditions. For example `30 days free, then $1 per month` */
-"[Premium/Trial/trial then price]" = "%1$@ مجاناً، ثم %2$@";
-
-/* Error message: AppStore returned no available in-app purchase options */
-"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "همم، لا تُوجد ترقيات مُتوفرة. هذا يجب ألا يحدث، يُرجى الاتصال بالدعم.";
-
 /* Action/button to start choosing premium versions and possibly buying one */
 "[Premium/Upgrade/action] Upgrade to Premium" = "الترقية للمميز";
-
-/* Message shown after buying a lifetime version. */
-"[Premium/Upgrade/cancelOngoingSubscription]" = "الرجاء التحقُّق مما إذا كنتَ بحاجة إلى إلغاء اشتراكك القديم.";
-
-/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
-"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "شكرًا لك! يُمكنك استخدام KeePassium أثناء انتظار الموافقة على عملية الشراء.";
-
-/* Product price for monthly premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / month" = "%@ / شهر";
-
-/* Product price for annual premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / year" = "%@/ سنة";
-
-/* Product price for once-and-forever premium. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ once" = "%@ مرة واحدة";
-
-/* Equivalent monthly price for an annual subscription. For example: `$12/year ≈ $1 / month` */
-"[Premium/Upgrade/price] around %@ / month" = "≈ %@ / شهر";
-
-/* Status message when downloading available in-app purchases */
-"[Premium/Upgrade/Progress] Contacting AppStore..." = "جاري الاتصال بـ AppStore...";
-
-/* Status: in-app purchase started */
-"[Premium/Upgrade/Progress] Purchasing..." = "جاري الشراء...";
-
-/* Text of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "تمَّت الترقية بنجاح، استمتع بالتطبيق!";
-
-/* Title of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/title] Purchase Restored" = "تم استعادة عملية الشراء";
-
-/* Text of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "لا توجد أي عملية شراء سابقة يمكن استعادتها.";
-
-/* Title of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/title] Sorry" = "نآسف";
-
-/* Message shown after buying or subscribing. */
-"[Premium/Upgrade/Success/thankYou]" = "شكرا لك على الشراء!";
 
 /* Description/call to action for the `Business Cloud Storage` premium feature. */
 "[PremiumFeature/BusinessClouds/description]" = "الاتصال مباشرةً بحسابات وحدات التخزين في الشركات، مثل OneDrive for Business.";
@@ -1783,17 +1667,14 @@
 /* Network security setting */
 "[RemoteConnection/AllowUntrusted/title]" = "السماح بالشهادات غير الموثوق بها";
 
-/* Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`. */
-"[RemoteConnection/Connection/title]" = "الاتصال";
-
 /* Action: connect to a network server */
 "[RemoteConnection/connectToServer]" = "الاتصال بالخادم";
 
 /* Title of a section: username, password, etc */
 "[RemoteConnection/Credentials]" = "بيانات الاعتماد";
 
-/* Description of the `Direct connection` sync method. */
-"[RemoteConnection/Direct/description]" = "سيكون هناك تواصل مباشر بين تطبيق KeePassium وذاكرة التخزين الخاصة بك عبر الإنترنت. يضمن لك ذلك نقل الملفات بشكل موثوق.";
+/* Description of the `Direct connection` connection method. */
+"[RemoteConnection/Direct/description]" = "يتصل KeePassium بهذه الخدمات مباشرةً لتوفير وصول أسرع إلى الملفات وأكثر موثوقية.";
 
 /* Title of a list with online storage services like OneDrive, Dropbox, etc. */
 "[RemoteConnection/Direct/title]" = "الخدمات عبر الإنترنت";
@@ -1803,6 +1684,9 @@
 
 /* Error message: user credentials rejected by the server */
 "[RemoteConnection/Error/AuthenticationFailed/title]" = "فشلت المصادقة";
+
+/* Call to action in a remote-connection error message. */
+"[RemoteConnection/ErrorRecovery/callToAction]" = "تحقّق من إعدادات الاتصال.";
 
 /* Network address of a file */
 "[RemoteConnection/FileURL]" = "عنوان URL للملف";
@@ -1816,11 +1700,32 @@
 /* Name of a predefined GoogleDrive folder which contains files shared with this user */
 "[RemoteConnection/GoogleDrive/Folder/sharedWithMe]" = "الملفات المشتركة معي";
 
+/* Title of a list with various file storage locations. Should match https://support.apple.com/102238 */
+"[RemoteConnection/Locations/title]" = "مواقع التخزين";
+
 /* Name of a predefined OneDrive folder which contains user's own files */
 "[RemoteConnection/OneDrive/Folder/files]" = "الملفات";
 
 /* Name of a predefined OneDrive folder which contains files shared with this user */
 "[RemoteConnection/OneDrive/Folder/sharedWithMe]" = "تمت مشاركتها";
+
+/* Error message: S3 server refused the request. */
+"[RemoteConnection/S3/Error/AccessDenied]" = "رفض خادم التخزين الوصول إلى هذا العنصر.";
+
+/* Error message: S3 prefix contains more objects than the app can list. 'Prefix' is an S3 term. */
+"[RemoteConnection/S3/Error/FolderTooLarge]" = "عدد العناصر ضمن هذا المسار كبير جدًا. حاول تحديد مسار أكثر دقة.";
+
+/* Error message: S3 endpoint/region/bucket combination cannot be resolved. */
+"[RemoteConnection/S3/Error/LocationNotFound]" = "تعذّر الاتصال بحاوية S3 هذه.";
+
+/* Error message: request rejected due to client's time offset. */
+"[RemoteConnection/S3/Error/RequestTimeTooSkewed]" = "ساعة جهازك غير مضبوطة. تحقّق من إعدادات التاريخ والوقت.";
+
+/* Error message: S3 response could not be parsed. [underlyingError: String] */
+"[RemoteConnection/S3/Error/UnexpectedResponse/template]" = "أرسل الخادم استجابة غير متوقعة (%@).";
+
+/* Error message: tried to upload too large a file. */
+"[RemoteConnection/S3/Error/UploadTooLarge]" = "حجم الملف يتجاوز الحد الأقصى المسموح به للرفع.";
 
 /* Network address of a WebDAV server */
 "[RemoteConnection/ServerURL]" = "عنوان URL للخادم";
@@ -1843,17 +1748,11 @@
 /* Error description: the user should manually sign in to their OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/authorizationRequried]" = "يطلب منك OneDrive تسجيل الدخول مجددًا.";
 
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/description]" = "افتح صفحة تسجيل الدخول في وضع المتصفح الخاص";
-
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/title]" = "الوضع الخاص";
-
 /* Title: connection to a network storage */
 "[RemoteConnection/title]" = "الاتصال عن بُعد";
 
-/* Description of the `Integration via Files app` sync method. */
-"[RemoteConnection/ViaFilesApp/description]" = "سوف يُسند تطبيق KeePassium مهمة مزامنة الملفات إلى تطبيق مقدم خدمة التخزين. علمًا بأن أداء بعض التطبيقات أفضل من غيرها.";
+/* Description of the `Other Locations` connection method. */
+"[RemoteConnection/ViaFilesApp/description]" = "توفر هذه المواقع تطبيقات أخرى تتولى الاتصال بخدمة التخزين. وقد لا تظهر التغييرات التي تُجرى على الملفات فورًا، أو قد لا تظهر على الإطلاق.";
 
 /* Link to a help page for an online storage service. The parameter is the service name in fixed neutral form. Example: 'Nextcloud Setup Guide' or 'Synology NAS Setup Guide'. */
 "[RemoteConnection/WebDAVService/SetupGuide]" = "دليل إعداد %@";
@@ -1972,11 +1871,23 @@
 /* Name of a cloud storage service */
 "[StorageService/GoogleWorkspace/title]" = "Google Workspace";
 
+/* Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…) */
+"[StorageService/LocalStorage/title]" = "التخزين المحلي";
+
+/* Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services) */
+"[StorageService/MoreServices/title]" = "خدمات أخرى";
+
 /* Name of a cloud storage service. Must match Microsoft's translation, see  https://partner.microsoft.com/solutions/onedrive-for-business */
 "[StorageService/OneDriveForBusiness/title]" = "OneDrive for Business";
 
-/* Title of a file storage service option (for example: Dropbox, OneDrive, Other Services) */
-"[StorageService/OtherServices/title]" = "خدمات أخرى";
+/* Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations) */
+"[StorageService/OtherLocations/title]" = "مواقع تخزين أخرى";
+
+/* Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is. */
+"[StorageService/S3/Custom/title]" = "خدمة تخزين S3 مخصّصة";
+
+/* Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is. */
+"[StorageService/S3Compatible/title]" = "خدمات التخزين المتوافقة مع S3";
 
 /* Template text of a bug report email */
 "[Support/template] (Please describe the problem here)" = "(يُرجى وصف المُشكلة هُنا)";
@@ -2034,9 +1945,6 @@
 
 /* Call for action: touch the sides of YubiKey 5Ci to continue */
 "[YubiKey] Touch the key" = "المَس المفتاح";
-
-/* Action/button to add database to the app */
-"Add Database" = "إضافة قاعدة بيانات";
 
 /* Warning message when the user tries to use a database as a key file */
 "KeePass database should not be used as key file. Please pick a different file." = "لا ينبغي استخدام ملف قاعدة بيانات KeePass كملف مفتاح. الرجاء اختيار ملف مختلف.";

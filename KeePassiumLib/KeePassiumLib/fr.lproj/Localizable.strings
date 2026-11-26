@@ -19,6 +19,9 @@
 /* Accessibility notification for entries with a passkey */
 "[Accessibility/containsPasskey]" = "Contient une clé d'accès.";
 
+/* Accessibility notification for groups/entries beyond their expiry date. */
+"[Accessibility/isExpired]" = "Date d'expiration dépassée.";
+
 /* Action which resets the app as if it was just installed. */
 "[App/ResetEverything/action]" = "Réinitialiser";
 
@@ -53,7 +56,7 @@
 "[AppLock/Passcode/KeyboardType/title] Numeric" = "Numérique";
 
 /* Notification for business users when they set up too weak app protection passcode. */
-"[AppLock/Passcode/orgRequiresStonger]" = "Votre organisation a besoin d'un code d'accès plus complexe.";
+"[AppLock/Passcode/orgRequiresStonger]" = "Votre organisation exige un code d'accès plus complexe.";
 
 /* Hint/call to action about keyboard shortcut */
 "[AppLock/Passcode/pressEscForTouchID]" = "Appuyer sur Échap. pour le Touch ID";
@@ -74,10 +77,10 @@
 "[AutoFill/Premium/Upgrade/Manual/title] Premium Upgrade" = "Mise à niveau Premium";
 
 /* Call to action / instruction on how to enable accessibility permission */
-"[AutoType/AccessibilityPrompt/callToAction]" = "Ouvrez les paramètres système → Confidentialité et sécurité → Accessibilité et activez KeePassium.";
+"[AutoType/AccessibilityPrompt/callToAction]" = "Ouvrez Réglages Système → Confidentialité et sécurité → Accessibilité, puis activez KeePassium.";
 
 /* Message explaining why accessibility permission is needed */
-"[AutoType/AccessibilityPrompt/message]" = "KeePassium a besoin de votre permission pour envoyer des frappes de touches à d'autres applications.";
+"[AutoType/AccessibilityPrompt/message]" = "KeePassium a besoin de votre permission pour envoyer des frappes au clavier à d'autres applications.";
 
 /* Title of a dialog asking user to provide a security permission */
 "[AutoType/AccessibilityPrompt/title]" = "KeePassium a besoin de votre permission";
@@ -86,7 +89,7 @@
 "[AutoType/action]" = "Effectuer la saisie automatique";
 
 /* Button to open system settings (accessibility, permissions, etc) */
-"[AutoType/Action/OpenSettings]" = "Ouvrir les paramètres";
+"[AutoType/Action/OpenSettings]" = "Ouvrir Réglages Système";
 
 /* Title for error when auto-type fails */
 "[AutoType/Error/Title]" = "Échec de la saisie automatique";
@@ -154,6 +157,9 @@
 /* Warning when trying to add a random file as a database. [fileName: String] */
 "[Database/Add] Selected file \"%@\" does not look like a database." = "Le fichier sélectionné \"%@\" ne ressemble pas à une base de données.";
 
+/* Error message shown when a required database backup cannot be created */
+"[Database/Backup/Error] Failed to create a backup copy" = "Impossible de créer une copie de sauvegarde";
+
 /* Action/button to create a new database */
 "[Database/Create/action] Create Database" = "Créer base de données";
 
@@ -183,6 +189,12 @@
 
 /* Status message: a website favicon is being downloaded */
 "[Database/CustomIcon/DownloadOneFavicon/status]" = "Téléchargement de la favoricône";
+
+/* Error message: selected file is not an image */
+"[Database/CustomIcon/Import/notAnImage]" = "Ce fichier n'est pas une image, ou son format n'est pas pris en charge.";
+
+/* Status message: loading an image from a file */
+"[Database/CustomIcon/Import/status]" = "Chargement…";
 
 /* Notification when some custom icons are not used by any group or entry [iconCount: Int] */
 "[Database/CustomIcon/Unused/count]" = "Icônes inutilisées trouvées : %d";
@@ -287,9 +299,6 @@
 "[Database/Load/Error] Please provide at least a password or a key file" = "Veuillez fournir au moins un mot de passe ou un fichier clé";
 
 /* Error message */
-"[Database/Load/Error] Unrecognized database format" = "Format de la base de données non reconnu";
-
-/* Error message */
 "[Database/Load/Error/encryptedByIntune]" = "Cette base de données est protégée par les politiques informatiques de votre entreprise et par Microsoft Intune.";
 
 /* Message shown after we show a cached local database instead of the (unavailable) original database. */
@@ -353,7 +362,7 @@
 "[Database/Progress] Loading key file..." = "Chargement du fichier clé...";
 
 /* Database loading/saving status: checking whether our database was modified from another device. */
-"[Database/Progress/checkingDatabaseForModifications]" = "Vérification des modifications dans la base de données…";
+"[Database/Progress/checkingDatabaseForModifications]" = "Recherche de modifications dans la base de données…";
 
 /* Database loading status: fetching the database file from disk/cloud */
 "[Database/Progress/downloading]" = "Téléchargement du fichier de la base de données...";
@@ -476,19 +485,19 @@
 "[Database/Unlock/wrongPassword/question]" = "Mot de passe oublié ?";
 
 /* Notification message */
-"[Database/UnsavedChanges/autoFillCrashed]" = "La saisie automatique n'a pas pu enregistrer certaines modifications en raison d'une limitation technique.";
+"[Database/UnsavedChanges/autoFillCrashed]" = "Le remplissage automatique n'a pas pu enregistrer certaines modifications en raison d'une limitation technique.";
 
 /* Notification message */
-"[Database/UnsavedChanges/cannotModifyYet]" = "Malheureusement, la saisie automatique ne peut pas encore modifier les grandes bases de données. Nous travaillons pour résoudre ce problème.";
+"[Database/UnsavedChanges/cannotModifyYet]" = "Malheureusement, le remplissage automatique ne peut pas encore modifier les grandes bases de données. Nous travaillons à résoudre ce problème.";
 
 /* Notification message */
-"[Database/UnsavedChanges/couldNotApply]" = "Certaines modifications en attente n'ont pas pu être appliquées automatiquement. Les modifications récentes peuvent être manquantes.";
+"[Database/UnsavedChanges/couldNotApply]" = "Certaines modifications en attente n'ont pas pu être appliquées automatiquement. Il se peut que des modifications récentes manquent.";
 
 /* Call to action shown in AutoFill module. */
 "[Database/UnsavedChanges/OpenAppCallToAction]" = "Pour enregistrer les modifications, ouvrez l'application principale KeePassium.";
 
 /* Notification message about a problem with unsaved/pending changes. */
-"[Database/UnsavedChanges/Problematic/info]" = "Des modifications en attente se réfèrent à des entrées ou groupes manquants. KeePassium créera ces éléments dans un groupe séparé et y appliquera les modifications.";
+"[Database/UnsavedChanges/Problematic/info]" = "Certaines modifications en attente concernent des entrées ou des groupes manquants. KeePassium créera ces éléments dans un groupe distinct et y appliquera les modifications.";
 
 /* Title of a group where problematic pending changes are saved. %@ is the date of recovery. */
 "[Database/UnsavedChanges/RecoveredEntriesGroup/name]" = "Modifications récupérées (%@)";
@@ -497,10 +506,10 @@
 "[Database/UnsavedChanges/saveAction]" = "Enregistrer les modifications";
 
 /* Notification message */
-"[Database/UnsavedChanges/someDatabases]" = "Une ou plusieurs bases de données ont des modifications non enregistrées effectuées avec la saisie automatique.";
+"[Database/UnsavedChanges/someDatabases]" = "Une ou plusieurs bases de données contiennent des modifications non enregistrées effectuées avec le remplissage automatique.";
 
 /* Notification message */
-"[Database/UnsavedChanges/thisDatabase]" = "Cette base de données contient des modifications non enregistrées effectuées avec la saisie automatique.";
+"[Database/UnsavedChanges/thisDatabase]" = "Cette base de données contient des modifications non enregistrées effectuées avec le remplissage automatique.";
 
 /* Title: there are temporary changes to be saved */
 "[Database/UnsavedChanges/title]" = "Modifications non enregistrées";
@@ -710,7 +719,7 @@
 "[Entry/Field/Custom/title]" = "Champ personnalisé";
 
 /* Action: display text using large font */
-"[Entry/Field/LargeType/action]" = "Afficher en grande taille";
+"[Entry/Field/LargeType/action]" = "Afficher en grands caractères";
 
 /* Name of an entry field */
 "[Entry/Field/name] Icon" = "Icône";
@@ -737,7 +746,7 @@
 "[Entry/Field/Protected/title]" = "Champ protégé";
 
 /* Action: display text using QR code */
-"[Entry/Field/QRCode/action]" = "Afficher comme code QR";
+"[Entry/Field/QRCode/action]" = "Afficher sous forme de code QR";
 
 /* Name of an entry field */
 "[Entry/Field/tags] Tags" = "Étiquettes";
@@ -748,8 +757,11 @@
 /* Status message: loading file to be attached to an entry */
 "[Entry/Files/Add] Loading attachment file" = "Chargement du fichier joint";
 
+/* Error message: some files (to be attached to an entry) could not be loaded. */
+"[Entry/Files/Incoming/error]" = "Certaines pièces jointes ajoutées n'ont pas pu être chargées.";
+
 /* Title of a list with frequently used entry fields. */
-"[Entry/FrequentlyUsedFields/title]" = "Utilisé fréquemment";
+"[Entry/FrequentlyUsedFields/title]" = "Champs fréquemment utilisés";
 
 /* Title of a field with entry creation date and time */
 "[Entry/History] Creation Date" = "Date de création";
@@ -790,6 +802,9 @@
 /* Notification when user opens an in-app backup database. */
 "[File/TemporaryBackup/warning]" = "Il s'agit d'une base de données de sauvegarde temporaire. Elle peut être automatiquement supprimée sans avertissement. Ne l'utilisez pas comme base de données principale.";
 
+/* Error message: the requested file does not exist on the remote storage. */
+"[FileAccessError/fileDoesNotExist]" = "Fichier introuvable dans l'espace de stockage.";
+
 /* Error message: storage provider app was logged out or uninstalled. */
 "[FileAccessError/FileProvider/NotFound/generic]" = "Le fournisseur de stockage n'est pas disponible. Veuillez vérifier s'il est installé et connecté à votre compte.";
 
@@ -806,7 +821,7 @@
 "[FileAccessError/internalError]" = "Erreur interne KeePassium. Veuillez nous en dire plus à son sujet.";
 
 /* Error message: organization's IT administrator has forbidden access to a data storage location. */
-"[FileAccessError/ManagedAccessDenied/title]" = "L'accès à cet espace de stockage est désactivé par votre organisation.";
+"[FileAccessError/ManagedAccessDenied/title]" = "Votre organisation a désactivé l'accès à cet espace de stockage.";
 
 /* Error message: network access is forbidden by system or app settings. */
 "[FileAccessError/NetworkAccessDenied/generic]" = "L'accès au réseau est bloqué par les paramètres.";
@@ -829,8 +844,12 @@
 /* Error message for file with an expired access permission [fileName: String]. */
 "[FileAccessError/PermissionRequired/reason]" = "KeePassium a besoin de votre permission pour accéder à '%@'.";
 
-/* Action/button for error recovery */
+/* Action/button for error recovery
+Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there. */
 "[FileAccessError/PermissionRequired/recoveryAction]" = "Sélectionnez à nouveau le fichier pour autoriser l'accès";
+
+/* Error message: a safe-create operation would overwrite an existing file. */
+"[FileAccessError/targetAlreadyExists]" = "Un fichier portant ce nom existe déjà.";
 
 /* Error message: storage provider app (e.g. Google Drive) does not respond to requests (quickly enough). */
 "[FileAccessError/Timeout/genericFileProvider]" = "Le fournisseur de stockage ne répond pas.";
@@ -845,7 +864,7 @@
 "[FileInfo/Attributes/Hidden/title]" = "Caché";
 
 /* Warning message for 'hidden' files. */
-"[FileInfo/Attributes/Hidden/warning]" = "Les fichiers cachés sont moins visibles pour un utilisateur occasionnel, mais n'améliorent pas la sécurité des données.";
+"[FileInfo/Attributes/Hidden/warning]" = "Les fichiers cachés sont moins visibles pour un utilisateur non averti, mais n'améliorent pas la sécurité des données.";
 
 /* Section header: file backup settings */
 "[FileInfo/Backup/header]" = "Sauvegarde";
@@ -992,7 +1011,7 @@
 "[General/FileList/Empty/title]" = "Le dossier est vide";
 
 /* Info message for keyboard-assisted selection */
-"[General/MultiSelectionKeys/hint]" = "Appuyez et maintenez la touche Cmd ou Shift pour sélectionner plusieurs éléments.";
+"[General/MultiSelectionKeys/hint]" = "Maintenez la touche Commande ou Maj enfoncée pour sélectionner plusieurs éléments.";
 
 /* Action/button to cancel whatever is going on */
 "[Generic] Cancel" = "Annuler";
@@ -1075,6 +1094,9 @@
 /* Action/button to open Finder (macOS file manager) and highlight a given file */
 "[Generic] Reveal in Finder" = "Afficher dans le Finder";
 
+/* Action: select all items */
+"[Generic] Select All" = "Tout sélectionner";
+
 /* Action/button to share an item with another app (AirDrop, send an email, etc) */
 "[Generic] Share" = "Partager";
 
@@ -1096,6 +1118,9 @@
 /* Action/button to select some items in a list. */
 "[Generic/Action/SelectItems]" = "Sélectionner";
 
+/* Action that proceeds despite a shown warning. */
+"[Generic/ContinueAnyway/action]" = "Continuer quand même";
+
 /* Number of entries found in an incoming file. For example: 'Found entries: 42' [itemCount: Int] */
 "[Generic/Count/ImportedEntries]" = "Entrées trouvées : %d";
 
@@ -1115,7 +1140,7 @@
 "[Generic/File/Export/title]" = "Exportation de fichier";
 
 /* Action to save data, when we ignore minor problems in the process. */
-"[Generic/File/ForceSave]" = "Forcer Ia sauvegarde";
+"[Generic/File/ForceSave]" = "Forcer l'enregistrement";
 
 /* Action/button to save data to a different file */
 "[Generic/File/Save as]" = "Enregistrer sous…";
@@ -1172,7 +1197,7 @@
 "[Group/Edit/title] Edit Group" = "Éditer le groupe";
 
 /* VoiceOver description of a menu with group-related actions */
-"[Group/Menu/a11y/title]" = "Menu de groupe";
+"[Group/Menu/a11y/title]" = "Menu du groupe";
 
 /* Default name of a new group */
 "[Group/New/defaultName] New Group" = "Nouveau groupe";
@@ -1217,7 +1242,7 @@
 "[Group/Smart/Preset/passkeyEntries]" = "Entrées avec des clés d'accès";
 
 /* Title for the Smart Group search conditions in group editor */
-"[Group/Smart/Query/title]" = "Filtre de groupe intelligent";
+"[Group/Smart/Query/title]" = "Filtre du groupe intelligent";
 
 /* Glossary term: noun, a smart group in database. */
 "[Group/Smart/title]" = "Groupe intelligent";
@@ -1232,7 +1257,7 @@
 "[HardwareKey/AutoFill/NotAvailable] Hardware keys are not available in AutoFill." = "Les clés matérielles ne sont pas disponibles dans la Saisie automatique.";
 
 /* Information notice for a list of hardware keys. */
-"[HardwareKey/AutoFill/TheseNotAvailable]" = "Ces clés matérielles ne sont pas disponibles dans la Saisie automatique.";
+"[HardwareKey/AutoFill/TheseNotAvailable]" = "Ces clés matérielles ne sont pas disponibles pour le remplissage automatique.";
 
 /* Name of an input field which shows selected hardware key */
 "[HardwareKey/Field/title]" = "Clé matérielle";
@@ -1241,7 +1266,7 @@
 "[HardwareKey/Interface/LightningViaUSBAdapter]" = "Lightning (via un adaptateur USB)";
 
 /* A notice for hardware keys that need an adapter for physical connection to device. */
-"[HardwareKey/LightningOverUSB/RequiresAdapter]" = "Nécessite l'adaptateur Apple USB-C à Lightning";
+"[HardwareKey/LightningOverUSB/RequiresAdapter]" = "Nécessite l'adaptateur USB-C vers Lightning d'Apple";
 
 /* Master key/unlock option: don't use hardware keys */
 "[HardwareKey/None] No Hardware Key" = "Aucune clé matérielle";
@@ -1250,7 +1275,7 @@
 "[HardwareKey/Picker/title]" = "Clés matérielles";
 
 /* Title of a slot of a hardware key. For example: `YubiKey Slot 1`. */
-"[HardwareKey/Slot/title]" = "Emplacement %1$@ %2$d";
+"[HardwareKey/Slot/title]" = "%1$@, emplacement %2$d";
 
 /* Hardware key slot number. [slotNumber: Int] */
 "[HardwareKey/SlotN]" = "Emplacement %d";
@@ -1259,10 +1284,10 @@
 "[HardwareKey/SlotTitle]" = "Emplacement";
 
 /* Information notice. 'Challenge-response' is a glossary term. */
-"[HardwareKey/USB/chalRespNotSupported]" = "Cet appareil ne prend pas en charge la fonction question-réponse via une connexion USB.";
+"[HardwareKey/USB/chalRespNotSupported]" = "Cet appareil ne prend pas en charge la fonction défi-réponse via une connexion USB.";
 
 /* Information notice */
-"[HardwareKey/USB/iPadAppOnMac]" = "L'USB n'est pas disponible, car il s'agit d'une application iPad fonctionnant sur macOS. Utilisez l'application Mac native à la place.";
+"[HardwareKey/USB/iPadAppOnMac]" = "La connexion USB n'est pas disponible, car il s'agit d'une application iPad exécutée sur macOS. Utilisez plutôt l'application Mac native.";
 
 /* Generic title of in-app help article */
 "[Help Viewer/title]" = "Aide";
@@ -1343,7 +1368,7 @@
 "[KeyFile/Create/action]" = "Créer un fichier clé";
 
 /* Default name for new key files. Should match the `key file` term in the glossary. */
-"[KeyFile/Create/defaultName]" = "fichierclé.dat";
+"[KeyFile/Create/defaultName]" = "fichier_cle.dat";
 
 /* Message to confirm deletion of a key file. */
 "[KeyFile/Delete/Confirm/text] Delete key file?\n Make sure you have a backup." = "Supprimer le fichier clé ?\n Assurez-vous d'avoir une sauvegarde.";
@@ -1401,6 +1426,12 @@
 
 /* Suggestion/hint on how to fix an accompanying error. */
 "[Org/ContactYourAdmin]" = "Contactez votre administrateur informatique.";
+
+/* Status message for enterprise users with an expired license key */
+"[Org/LicenseExpired]" = "La licence Business a expiré";
+
+/* Status message for enterprise users with a wrong license key */
+"[Org/LicenseInvalid]" = "La licence Business n'est pas valide";
 
 /* Error message, euphemism for missing corporate license */
 "[Org/LicenseMissing]" = "KeePassium ne retrouve pas le compte d'entreprise de votre organisation.";
@@ -1564,155 +1595,8 @@
 /* List of words to be used for a passphrase. */
 "[PasswordGenerator/Wordlist/title]" = "Liste de mots";
 
-/* Title of a premium feature */
-"[Premium/Benefits/BusinessClouds/title]" = "Synchronisation avec stockage d'entreprise";
-
-/* Call to action / Title of a premium feature */
-"[Premium/Benefits/CreativeAutoFill/title]" = "Créer des comptes plus rapidement";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/HardwareKeys/details]" = "Protégez vos mots de passe avec une clé matérielle, comme YubiKey.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/HardwareKeys/title]" = "Utiliser des clés materielles";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/LinkedDatabases/details]" = "Ouvrez une autre base de données en une seule étape à l'aide des identifiants stockés dans une entrée.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/LinkedDatabases/title]" = "Ouvrir les bases de données liées";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/MultiDB/details]" = "Ajoutez plusieurs bases de données et basculez rapidement entre elles.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/MultiDB/title]" = "Synchroniser avec l'équipe";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Negative/header] " = "Ce qui vous manque";
-
-/* Title of a premium feature */
-"[Premium/Benefits/PasswordAudit/title]" = "Vérifiez vos mots de passe";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Positive/header] " = "Ce que vous obtenez";
-
-/* Call to action */
-"[Premium/CallToAction/buyNow]" = "Acheter maintenant";
-
-/* Call to action: continue using the free version */
-"[Premium/CallToAction/free]" = "Poursuivre les tests";
-
-/* Call to action: start free trial */
-"[Premium/CallToAction/startTrial]" = "L'essayer gratuitement";
-
-/* Call to action: upgrade to premium */
-"[Premium/CallToAction/upgradeNow]" = "Mettre à niveau maintenant";
-
-/* Action: open AppStore subscription management page */
-"[Premium/ManageSubscriptions/action]" = "Gérer les abonnements";
-
-/* Name of the permanent/never-ending license. */
-"[Premium/perpetualLicense]" = "Licence permanente";
-
-/* [formattedDate: String] */
-"[Premium/PerpetualLicense/status]" = "Vous avez une licence perpétuelle pour toutes les versions publiées avant le %@.";
-
-/* What's included in a price plan: 1 year of support via email */
-"[Premium/Price Plan/Conditions/1 year email support]" = "Un an d'assistance par e-mail";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/all premium features]" = "Toutes les fonctionnalités Premium";
-
-/* What's included in a free plan: support via forums (as opposed to email support) */
-"[Premium/Price Plan/Conditions/community support]" = "Support client : forums en ligne";
-
-/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
-"[Premium/Price Plan/Conditions/current premium features]" = "Fonctionnalités Premium actuelles";
-
-/* What's included in a price plan: support via email */
-"[Premium/Price Plan/Conditions/email support]" = "Support client : E-mail";
-
-/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
-"[Premium/Price Plan/Conditions/family sharing]" = "Partage familial";
-
-/* What's included in a free plan: reminders that the version is free */
-"[Premium/Price Plan/Conditions/freemium reminders]" = "Rappels Freemium";
-
-/* Upgrade conditions for current-version premium purchase. */
-"[Premium/Price Plan/Conditions/full price upgrade]" = "Les fonctionnalités premium ajoutées à l'avenir nécessiteront un nouvel achat au prix fort.";
-
-/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
-"[Premium/Price Plan/Conditions/future premium features]" = "Fonctionnalités Premium futures";
-
-/* What's included in a price plan. Please leave `perpetual fallback license` in English. */
-"[Premium/Price Plan/Conditions/perpetual fallback]" = "Licence en location avec option d'achat (licence supplétive perpétuelle)";
-
-/* What's included in a subscription plan. By subscribing for a certain period, the user receives a permanent license for a version of the app. More info: https://keepassium.com/articles/perpetual-fallback-license/ */
-"[Premium/Price Plan/Conditions/subscription as purchase]" = "Abonnement en tant qu'achat";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Mises à jour et correctifs";
-
-/* Price of the free pricing plan */
-"[Premium/Price Plan/Free/price]" = "Gratuit";
-
-/* Name of the free pricing plan */
-"[Premium/Price Plan/Free/title]" = "Gratuit";
-
-/* Marks the default pricing plan */
-"[Premium/Price Plan/popular]" = "Populaire";
-
-/* Subscription conditions */
-"[Premium/Subscription/Legal/text]" = "Le paiement sera prélevé sur votre compte Apple au moment de la confirmation de l’achat.\n\nL’abonnement est renouvelé automatiquement à moins qu’il ne soit annulé au moins 24 heures avant la fin de la période en cours. Le renouvellement sera prélevé sur votre compte dans les 24 heures précédant la fin de la période en cours. \n\nVous pouvez gérer et annuler vos abonnements depuis les paramètres du compte dans l’App Store, une fois l’achat réalisé.";
-
-/* Trial conditions. For example `30 days free, then $1 per month` */
-"[Premium/Trial/trial then price]" = "%1$@ gratuit, puis %2$@";
-
-/* Error message: AppStore returned no available in-app purchase options */
-"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Hmm, il n'y a aucune mise à jour disponible. Cela ne devrait pas se produire, veuillez contacter le support.";
-
 /* Action/button to start choosing premium versions and possibly buying one */
 "[Premium/Upgrade/action] Upgrade to Premium" = "Passer à la version Premium";
-
-/* Message shown after buying a lifetime version. */
-"[Premium/Upgrade/cancelOngoingSubscription]" = "Veuillez vérifier si vous devez annuler votre ancien abonnement.";
-
-/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
-"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Merci ! Vous pouvez utiliser KeePassium pendant que l'achat est en cours de validation.";
-
-/* Product price for monthly premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / month" = "%@ / mois";
-
-/* Product price for annual premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / year" = "%@ / an";
-
-/* Product price for once-and-forever premium. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ once" = "%@ une fois";
-
-/* Equivalent monthly price for an annual subscription. For example: `$12/year ≈ $1 / month` */
-"[Premium/Upgrade/price] around %@ / month" = "≈ %@/mois";
-
-/* Status message when downloading available in-app purchases */
-"[Premium/Upgrade/Progress] Contacting AppStore..." = "Contacter l'App Store...";
-
-/* Status: in-app purchase started */
-"[Premium/Upgrade/Progress] Purchasing..." = "Achat en cours...";
-
-/* Text of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Mise à niveau réussie, profitez de l'application !";
-
-/* Title of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/title] Purchase Restored" = "Achat restauré";
-
-/* Text of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Aucun achat précédent n'a pu être restauré.";
-
-/* Title of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/title] Sorry" = "Désolé";
-
-/* Message shown after buying or subscribing. */
-"[Premium/Upgrade/Success/thankYou]" = "Merci pour votre achat !";
 
 /* Description/call to action for the `Business Cloud Storage` premium feature. */
 "[PremiumFeature/BusinessClouds/description]" = "Connectez-vous directement aux comptes de stockage d'entreprise, tels que OneDrive Entreprise.";
@@ -1721,7 +1605,7 @@
 "[PremiumFeature/BusinessClouds/title]" = "Stockage dans le cloud d'entreprise";
 
 /* Description/advertisement for the `Faster Sign-Ups` premium feature */
-"[PremiumFeature/CreativeAutoFill/description]" = "Créez de nouvelles entrées dans la saisie automatique avec les champs principaux préremplis.";
+"[PremiumFeature/CreativeAutoFill/description]" = "Créez de nouvelles entrées depuis le remplissage automatique, avec les champs principaux préremplis.";
 
 /* Title of a premium feature: easier registration of new accounts, directly in AutoFill dialog */
 "[PremiumFeature/CreativeAutoFill/title]" = "Inscriptions plus rapides";
@@ -1783,17 +1667,14 @@
 /* Network security setting */
 "[RemoteConnection/AllowUntrusted/title]" = "Autoriser un certificat qui n'est pas de confiance";
 
-/* Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`. */
-"[RemoteConnection/Connection/title]" = "Connexion";
-
 /* Action: connect to a network server */
 "[RemoteConnection/connectToServer]" = "Connecter au serveur";
 
 /* Title of a section: username, password, etc */
 "[RemoteConnection/Credentials]" = "Identifiants";
 
-/* Description of the `Direct connection` sync method. */
-"[RemoteConnection/Direct/description]" = "KeePassium communiquera directement avec votre stockage en ligne. Cela garantira un transfert de fichiers fiable.";
+/* Description of the `Direct connection` connection method. */
+"[RemoteConnection/Direct/description]" = "KeePassium se connecte directement à ces services pour un accès aux fichiers plus rapide et plus fiable.";
 
 /* Title of a list with online storage services like OneDrive, Dropbox, etc. */
 "[RemoteConnection/Direct/title]" = "Services en ligne";
@@ -1803,6 +1684,9 @@
 
 /* Error message: user credentials rejected by the server */
 "[RemoteConnection/Error/AuthenticationFailed/title]" = "Authentification échouée";
+
+/* Call to action in a remote-connection error message. */
+"[RemoteConnection/ErrorRecovery/callToAction]" = "Vérifiez les paramètres de connexion.";
 
 /* Network address of a file */
 "[RemoteConnection/FileURL]" = "Adresse URL du fichier";
@@ -1816,11 +1700,32 @@
 /* Name of a predefined GoogleDrive folder which contains files shared with this user */
 "[RemoteConnection/GoogleDrive/Folder/sharedWithMe]" = "Partagés avec moi";
 
+/* Title of a list with various file storage locations. Should match https://support.apple.com/102238 */
+"[RemoteConnection/Locations/title]" = "Emplacements";
+
 /* Name of a predefined OneDrive folder which contains user's own files */
 "[RemoteConnection/OneDrive/Folder/files]" = "Fichiers";
 
 /* Name of a predefined OneDrive folder which contains files shared with this user */
 "[RemoteConnection/OneDrive/Folder/sharedWithMe]" = "Partagé";
+
+/* Error message: S3 server refused the request. */
+"[RemoteConnection/S3/Error/AccessDenied]" = "Le serveur a refusé l'accès à cet objet.";
+
+/* Error message: S3 prefix contains more objects than the app can list. 'Prefix' is an S3 term. */
+"[RemoteConnection/S3/Error/FolderTooLarge]" = "Trop d'objets correspondent à ce préfixe. Essayez un préfixe plus précis.";
+
+/* Error message: S3 endpoint/region/bucket combination cannot be resolved. */
+"[RemoteConnection/S3/Error/LocationNotFound]" = "Impossible de joindre ce bucket S3.";
+
+/* Error message: request rejected due to client's time offset. */
+"[RemoteConnection/S3/Error/RequestTimeTooSkewed]" = "L'horloge de votre appareil n'est pas synchronisée. Vérifiez les réglages de date et d'heure.";
+
+/* Error message: S3 response could not be parsed. [underlyingError: String] */
+"[RemoteConnection/S3/Error/UnexpectedResponse/template]" = "Le serveur a renvoyé une réponse inattendue (%@).";
+
+/* Error message: tried to upload too large a file. */
+"[RemoteConnection/S3/Error/UploadTooLarge]" = "Le fichier dépasse la taille maximale d'envoi.";
 
 /* Network address of a WebDAV server */
 "[RemoteConnection/ServerURL]" = "URL du serveur";
@@ -1829,13 +1734,13 @@
 "[RemoteConnection/SignIn/Dropbox/action]" = "Se connecter à Dropbox";
 
 /* Error description: the user should manually sign in to their Dropbox account */
-"[RemoteConnection/SignIn/Dropbox/authorizationRequried]" = "Dropbox a besoin que vous vous connectiez à nouveau.";
+"[RemoteConnection/SignIn/Dropbox/authorizationRequried]" = "Vous devez vous reconnecter à Dropbox.";
 
 /* Action: authenticate to Google Drive account */
 "[RemoteConnection/SignIn/GoogleDrive/action]" = "Se connecter à Google Drive";
 
 /* Error description: the user should manually sign in to their Google Drive account */
-"[RemoteConnection/SignIn/GoogleDrive/authorizationRequried]" = "Google Drive a besoin que vous vous connectiez à nouveau.";
+"[RemoteConnection/SignIn/GoogleDrive/authorizationRequried]" = "Vous devez vous reconnecter à Google Drive.";
 
 /* Action: authenticate to OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/action]" = "Connectez-vous à OneDrive";
@@ -1843,17 +1748,11 @@
 /* Error description: the user should manually sign in to their OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/authorizationRequried]" = "OneDrive a besoin que vous vous reconnectiez.";
 
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/description]" = "Ouvrir la page de connexion en mode de navigation web privée";
-
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/title]" = "Mode privé";
-
 /* Title: connection to a network storage */
 "[RemoteConnection/title]" = "Connexion à distance";
 
-/* Description of the `Integration via Files app` sync method. */
-"[RemoteConnection/ViaFilesApp/description]" = "KeePassium attribuera la synchronisation des fichiers à l'application de votre fournisseur de stockage. Certaines applications fonctionnent mieux que d'autres.";
+/* Description of the `Other Locations` connection method. */
+"[RemoteConnection/ViaFilesApp/description]" = "Ces emplacements sont fournis par d'autres applications, qui gèrent la communication avec le service de stockage. Il se peut que les modifications apportées aux fichiers n'apparaissent pas immédiatement, voire pas du tout.";
 
 /* Link to a help page for an online storage service. The parameter is the service name in fixed neutral form. Example: 'Nextcloud Setup Guide' or 'Synology NAS Setup Guide'. */
 "[RemoteConnection/WebDAVService/SetupGuide]" = "Guide de configuration de %@";
@@ -1865,7 +1764,7 @@
 "[Settings/AutoDownloadFavicons/description]" = "Télécharger automatiquement l'icône du site web après la modification d'une entrée.";
 
 /* Settings option: automatically download website icons/favicons */
-"[Settings/AutoDownloadFavicons/title]" = "Télécharger automatiquement les favoricônes";
+"[Settings/AutoDownloadFavicons/title]" = "Télécharger automatiquement les icônes des sites web";
 
 /* Title of AutoFill settings screen */
 "[Settings/AutoFill/title]" = "Préremplir les mots de passe";
@@ -1925,7 +1824,7 @@
 "[Settings/RestoreDefaults/action]" = "Restaurer les paramètres par défaut";
 
 /* Call to action (explains why a setting is disabled) */
-"[Settings/ShakeGestureAction/LockApp/disabledTitle]" = "Activer la protection de l'application en premier";
+"[Settings/ShakeGestureAction/LockApp/disabledTitle]" = "Activez d'abord la protection de l'application";
 
 /* An option in Settings. Will be shown as 'When Shaken: Lock App' */
 "[Settings/ShakeGestureAction/LockApp/shortTitle]" = "Verrouiller l'application";
@@ -1961,7 +1860,7 @@
 "[SortOrder/Custom]" = "Personnalisé";
 
 /* Subtitle for a storage service: the app will have access only to its own dedicated folder. */
-"[StorageService/DedicatedAppFolder/title]" = "Dossier d'application seulement";
+"[StorageService/DedicatedAppFolder/title]" = "Dossier de l'application uniquement";
 
 /* Name of a cloud storage service */
 "[StorageService/DropboxBusiness/title]" = "Dropbox Business";
@@ -1972,11 +1871,23 @@
 /* Name of a cloud storage service */
 "[StorageService/GoogleWorkspace/title]" = "Google Workspace";
 
+/* Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…) */
+"[StorageService/LocalStorage/title]" = "Stockage local";
+
+/* Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services) */
+"[StorageService/MoreServices/title]" = "Plus de services";
+
 /* Name of a cloud storage service. Must match Microsoft's translation, see  https://partner.microsoft.com/solutions/onedrive-for-business */
 "[StorageService/OneDriveForBusiness/title]" = "OneDrive Entreprise";
 
-/* Title of a file storage service option (for example: Dropbox, OneDrive, Other Services) */
-"[StorageService/OtherServices/title]" = "Autres services";
+/* Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations) */
+"[StorageService/OtherLocations/title]" = "Autres emplacements";
+
+/* Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is. */
+"[StorageService/S3/Custom/title]" = "Stockage S3 personnalisé";
+
+/* Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is. */
+"[StorageService/S3Compatible/title]" = "Stockage compatible avec S3";
 
 /* Template text of a bug report email */
 "[Support/template] (Please describe the problem here)" = "(Veuillez décrire le problème ici)";
@@ -2034,9 +1945,6 @@
 
 /* Call for action: touch the sides of YubiKey 5Ci to continue */
 "[YubiKey] Touch the key" = "Toucher la clé";
-
-/* Action/button to add database to the app */
-"Add Database" = "Ajouter base de données";
 
 /* Warning message when the user tries to use a database as a key file */
 "KeePass database should not be used as key file. Please pick a different file." = "La base de données KeePass ne devrait pas être utilisée comme fichier clé. Veuillez choisir un autre fichier.";

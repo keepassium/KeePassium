@@ -19,6 +19,9 @@
 /* Accessibility notification for entries with a passkey */
 "[Accessibility/containsPasskey]" = "Содержит ключ доступа.";
 
+/* Accessibility notification for groups/entries beyond their expiry date. */
+"[Accessibility/isExpired]" = "Истек срок действия.";
+
 /* Action which resets the app as if it was just installed. */
 "[App/ResetEverything/action]" = "Сбросить";
 
@@ -154,6 +157,9 @@
 /* Warning when trying to add a random file as a database. [fileName: String] */
 "[Database/Add] Selected file \"%@\" does not look like a database." = "Выбранный файл \"%@\" не похож на базу паролей.";
 
+/* Error message shown when a required database backup cannot be created */
+"[Database/Backup/Error] Failed to create a backup copy" = "Не удалось создать резервную копию";
+
 /* Action/button to create a new database */
 "[Database/Create/action] Create Database" = "Создать базу паролей";
 
@@ -183,6 +189,12 @@
 
 /* Status message: a website favicon is being downloaded */
 "[Database/CustomIcon/DownloadOneFavicon/status]" = "Загрузка значка сайта";
+
+/* Error message: selected file is not an image */
+"[Database/CustomIcon/Import/notAnImage]" = "Не изображение или неподдерживаемый формат изображения.";
+
+/* Status message: loading an image from a file */
+"[Database/CustomIcon/Import/status]" = "Загрузка…";
 
 /* Notification when some custom icons are not used by any group or entry [iconCount: Int] */
 "[Database/CustomIcon/Unused/count]" = "Найдено неиспользуемых значков: %d";
@@ -285,9 +297,6 @@
 
 /* Error shown when both master password and key file are empty */
 "[Database/Load/Error] Please provide at least a password or a key file" = "Укажите пароль или ключевой файл";
-
-/* Error message */
-"[Database/Load/Error] Unrecognized database format" = "Неизвестный формат базы";
 
 /* Error message */
 "[Database/Load/Error/encryptedByIntune]" = "Эта база данных защищена вашей корпоративной политикой в области ИТ и Microsoft Intune.";
@@ -748,6 +757,9 @@
 /* Status message: loading file to be attached to an entry */
 "[Entry/Files/Add] Loading attachment file" = "Загрузка прикреплённого файла";
 
+/* Error message: some files (to be attached to an entry) could not be loaded. */
+"[Entry/Files/Incoming/error]" = "Не удалось загрузить некоторые входящие файлы.";
+
 /* Title of a list with frequently used entry fields. */
 "[Entry/FrequentlyUsedFields/title]" = "Часто используемые";
 
@@ -790,6 +802,9 @@
 /* Notification when user opens an in-app backup database. */
 "[File/TemporaryBackup/warning]" = "Это временная копия базы данных. Она может быть автоматически удалена без предупреждения. Не используйте её как основную базу.";
 
+/* Error message: the requested file does not exist on the remote storage. */
+"[FileAccessError/fileDoesNotExist]" = "Файл не найден в хранилище.";
+
 /* Error message: storage provider app was logged out or uninstalled. */
 "[FileAccessError/FileProvider/NotFound/generic]" = "Хранилище файлов недоступно. Убедитесь, что соответствующее приложение установлено и подключено к вашему аккаунту.";
 
@@ -829,8 +844,12 @@
 /* Error message for file with an expired access permission [fileName: String]. */
 "[FileAccessError/PermissionRequired/reason]" = "KeePassium требуется разрешение на доступ к '%@'.";
 
-/* Action/button for error recovery */
+/* Action/button for error recovery
+Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there. */
 "[FileAccessError/PermissionRequired/recoveryAction]" = "Выберите файл заново, чтобы разрешить доступ";
+
+/* Error message: a safe-create operation would overwrite an existing file. */
+"[FileAccessError/targetAlreadyExists]" = "Файл с таким именем уже существует.";
 
 /* Error message: storage provider app (e.g. Google Drive) does not respond to requests (quickly enough). */
 "[FileAccessError/Timeout/genericFileProvider]" = "Хранилище файлов не отвечает.";
@@ -1075,6 +1094,9 @@
 /* Action/button to open Finder (macOS file manager) and highlight a given file */
 "[Generic] Reveal in Finder" = "Показать в Finder";
 
+/* Action: select all items */
+"[Generic] Select All" = "Выбрать все";
+
 /* Action/button to share an item with another app (AirDrop, send an email, etc) */
 "[Generic] Share" = "Поделиться";
 
@@ -1095,6 +1117,9 @@
 
 /* Action/button to select some items in a list. */
 "[Generic/Action/SelectItems]" = "Выбрать";
+
+/* Action that proceeds despite a shown warning. */
+"[Generic/ContinueAnyway/action]" = "Всё равно продолжить";
 
 /* Number of entries found in an incoming file. For example: 'Found entries: 42' [itemCount: Int] */
 "[Generic/Count/ImportedEntries]" = "Найдено записей: %d";
@@ -1402,6 +1427,12 @@
 /* Suggestion/hint on how to fix an accompanying error. */
 "[Org/ContactYourAdmin]" = "Обратитесь к своему ИТ-администратору.";
 
+/* Status message for enterprise users with an expired license key */
+"[Org/LicenseExpired]" = "Срок действия лицензии истек";
+
+/* Status message for enterprise users with a wrong license key */
+"[Org/LicenseInvalid]" = "Неверная лицензия";
+
 /* Error message, euphemism for missing corporate license */
 "[Org/LicenseMissing]" = "KeePassium не удалось найти учётную запись вашей организации.";
 
@@ -1564,155 +1595,8 @@
 /* List of words to be used for a passphrase. */
 "[PasswordGenerator/Wordlist/title]" = "Список слов";
 
-/* Title of a premium feature */
-"[Premium/Benefits/BusinessClouds/title]" = "Синхронизация с корпоративным хранилищем";
-
-/* Call to action / Title of a premium feature */
-"[Premium/Benefits/CreativeAutoFill/title]" = "Создавайте аккаунты быстрее";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/HardwareKeys/details]" = "Защитите свои секреты аппаратным ключом YubiKey.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/HardwareKeys/title]" = "Используйте аппаратные ключи";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/LinkedDatabases/details]" = "Откройте другую базу в одно касание — используя данные, сохранённые в записи.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/LinkedDatabases/title]" = "Откройте связанные базы";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/MultiDB/details]" = "Добавьте несколько баз и переключайтесь между ними за пару нажатий.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/MultiDB/title]" = "Синхронизация с другими";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Negative/header] " = "Что вы упускаете";
-
-/* Title of a premium feature */
-"[Premium/Benefits/PasswordAudit/title]" = "Проверьте пароли";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Positive/header] " = "Что вы получите";
-
-/* Call to action */
-"[Premium/CallToAction/buyNow]" = "Купить";
-
-/* Call to action: continue using the free version */
-"[Premium/CallToAction/free]" = "Продолжить тестирование";
-
-/* Call to action: start free trial */
-"[Premium/CallToAction/startTrial]" = "Попробовать бесплатно";
-
-/* Call to action: upgrade to premium */
-"[Premium/CallToAction/upgradeNow]" = "Включить Премиум";
-
-/* Action: open AppStore subscription management page */
-"[Premium/ManageSubscriptions/action]" = "Управление подписками";
-
-/* Name of the permanent/never-ending license. */
-"[Premium/perpetualLicense]" = "Постоянная лицензия";
-
-/* [formattedDate: String] */
-"[Premium/PerpetualLicense/status]" = "У вас постоянная лицензия для всех версий, выпущенных до %@.";
-
-/* What's included in a price plan: 1 year of support via email */
-"[Premium/Price Plan/Conditions/1 year email support]" = "Год поддержки по электронной почте";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/all premium features]" = "Все премиум-функции";
-
-/* What's included in a free plan: support via forums (as opposed to email support) */
-"[Premium/Price Plan/Conditions/community support]" = "Поддержка: онлайн-форумы";
-
-/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
-"[Premium/Price Plan/Conditions/current premium features]" = "Текущие премиум-функции";
-
-/* What's included in a price plan: support via email */
-"[Premium/Price Plan/Conditions/email support]" = "Поддержка: электронная почта";
-
-/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
-"[Premium/Price Plan/Conditions/family sharing]" = "Семейный доступ";
-
-/* What's included in a free plan: reminders that the version is free */
-"[Premium/Price Plan/Conditions/freemium reminders]" = "Напоминания о бесплатной версии";
-
-/* Upgrade conditions for current-version premium purchase. */
-"[Premium/Price Plan/Conditions/full price upgrade]" = "Будущие премиум-функции потребуют новой покупки по полной цене.";
-
-/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
-"[Premium/Price Plan/Conditions/future premium features]" = "Будущие премиум-функции";
-
-/* What's included in a price plan. Please leave `perpetual fallback license` in English. */
-"[Premium/Price Plan/Conditions/perpetual fallback]" = "Лицензия \"Аренда с выкупом\" (Резервная бессрочная лицензия)";
-
-/* What's included in a subscription plan. By subscribing for a certain period, the user receives a permanent license for a version of the app. More info: https://keepassium.com/articles/perpetual-fallback-license/ */
-"[Premium/Price Plan/Conditions/subscription as purchase]" = "Подписка как покупка";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Обновления и исправления ошибок";
-
-/* Price of the free pricing plan */
-"[Premium/Price Plan/Free/price]" = "Бесплатно";
-
-/* Name of the free pricing plan */
-"[Premium/Price Plan/Free/title]" = "Бесплатно";
-
-/* Marks the default pricing plan */
-"[Premium/Price Plan/popular]" = "Популярный";
-
-/* Subscription conditions */
-"[Premium/Subscription/Legal/text]" = "Оплата будет снята с вашего аккаунта Apple ID после подтверждения покупки. \n\nПодписка автоматически возобновляется, если не отменена минимум за 24 часа до конца текущего периода. Плата за продление подписки будет снята с вашего аккаунта в течение суток до окончания текущего периода. \n\nВы можете изменить или отменить подписки, зайдя в настройки своего аккаунта в App Store после покупки.";
-
-/* Trial conditions. For example `30 days free, then $1 per month` */
-"[Premium/Trial/trial then price]" = "%1$@ бесплатно, затем %2$@";
-
-/* Error message: AppStore returned no available in-app purchase options */
-"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Нет доступных покупок. Такого быть не должно, свяжитесь со службой поддержки.";
-
 /* Action/button to start choosing premium versions and possibly buying one */
 "[Premium/Upgrade/action] Upgrade to Premium" = "Купить полную версию";
-
-/* Message shown after buying a lifetime version. */
-"[Premium/Upgrade/cancelOngoingSubscription]" = "Проверьте, не нужно ли отменить старую подписку.";
-
-/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
-"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Спасибо! Вы можете использовать KeePassium, пока покупка ожидает подтверждения.";
-
-/* Product price for monthly premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / month" = "%@ / месяц";
-
-/* Product price for annual premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / year" = "%@ / год";
-
-/* Product price for once-and-forever premium. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ once" = "%@ однократно";
-
-/* Equivalent monthly price for an annual subscription. For example: `$12/year ≈ $1 / month` */
-"[Premium/Upgrade/price] around %@ / month" = "≈ %@ в месяц";
-
-/* Status message when downloading available in-app purchases */
-"[Premium/Upgrade/Progress] Contacting AppStore..." = "Связываемся с App Store...";
-
-/* Status: in-app purchase started */
-"[Premium/Upgrade/Progress] Purchasing..." = "Покупка...";
-
-/* Text of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Обновление прошло успешно, приятной работы!";
-
-/* Title of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/title] Purchase Restored" = "Покупки восстановлены";
-
-/* Text of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Не нашлось покупок, которые могут быть восстановлены.";
-
-/* Title of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/title] Sorry" = "Извините";
-
-/* Message shown after buying or subscribing. */
-"[Premium/Upgrade/Success/thankYou]" = "Спасибо за покупку!";
 
 /* Description/call to action for the `Business Cloud Storage` premium feature. */
 "[PremiumFeature/BusinessClouds/description]" = "Подключайтесь напрямую к учётным записям корпоративного хранилища, таким как OneDrive for Business.";
@@ -1783,17 +1667,14 @@
 /* Network security setting */
 "[RemoteConnection/AllowUntrusted/title]" = "Разрешить ненадёжный сертификат";
 
-/* Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`. */
-"[RemoteConnection/Connection/title]" = "Соединение";
-
 /* Action: connect to a network server */
 "[RemoteConnection/connectToServer]" = "Подключиться к серверу";
 
 /* Title of a section: username, password, etc */
 "[RemoteConnection/Credentials]" = "Учётные данные";
 
-/* Description of the `Direct connection` sync method. */
-"[RemoteConnection/Direct/description]" = "KeePassium будет напрямую общаться с вашим онлайн-хранилищем. Это обеспечивает надёжную передачу файлов.";
+/* Description of the `Direct connection` connection method. */
+"[RemoteConnection/Direct/description]" = "KeePassium соединяется с этими сервисами напрямую, что обеспечивает быстрый и надежный доступ к файлам.";
 
 /* Title of a list with online storage services like OneDrive, Dropbox, etc. */
 "[RemoteConnection/Direct/title]" = "Онлайн-сервисы";
@@ -1803,6 +1684,9 @@
 
 /* Error message: user credentials rejected by the server */
 "[RemoteConnection/Error/AuthenticationFailed/title]" = "Ошибка авторизации";
+
+/* Call to action in a remote-connection error message. */
+"[RemoteConnection/ErrorRecovery/callToAction]" = "Проверьте настройки соединения.";
 
 /* Network address of a file */
 "[RemoteConnection/FileURL]" = "URL файла";
@@ -1816,11 +1700,32 @@
 /* Name of a predefined GoogleDrive folder which contains files shared with this user */
 "[RemoteConnection/GoogleDrive/Folder/sharedWithMe]" = "Доступные мне";
 
+/* Title of a list with various file storage locations. Should match https://support.apple.com/102238 */
+"[RemoteConnection/Locations/title]" = "Места";
+
 /* Name of a predefined OneDrive folder which contains user's own files */
 "[RemoteConnection/OneDrive/Folder/files]" = "Файлы";
 
 /* Name of a predefined OneDrive folder which contains files shared with this user */
 "[RemoteConnection/OneDrive/Folder/sharedWithMe]" = "Общие";
+
+/* Error message: S3 server refused the request. */
+"[RemoteConnection/S3/Error/AccessDenied]" = "Сервер запретил доступ к этому объекту.";
+
+/* Error message: S3 prefix contains more objects than the app can list. 'Prefix' is an S3 term. */
+"[RemoteConnection/S3/Error/FolderTooLarge]" = "Слишком много объектов с этим префиксом, попробуйте уточнить его.";
+
+/* Error message: S3 endpoint/region/bucket combination cannot be resolved. */
+"[RemoteConnection/S3/Error/LocationNotFound]" = "Не удается найти этот бакет.";
+
+/* Error message: request rejected due to client's time offset. */
+"[RemoteConnection/S3/Error/RequestTimeTooSkewed]" = "Часы вашего устройства не синхронизированы. Проверьте настройки даты и времени.";
+
+/* Error message: S3 response could not be parsed. [underlyingError: String] */
+"[RemoteConnection/S3/Error/UnexpectedResponse/template]" = "Сервер вернул неожиданный ответ (%@).";
+
+/* Error message: tried to upload too large a file. */
+"[RemoteConnection/S3/Error/UploadTooLarge]" = "Слишком большой файл для загрузки.";
 
 /* Network address of a WebDAV server */
 "[RemoteConnection/ServerURL]" = "URL сервера";
@@ -1843,17 +1748,11 @@
 /* Error description: the user should manually sign in to their OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/authorizationRequried]" = "Необходимо повторно войти в OneDrive.";
 
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/description]" = "Открыть страницу входа в браузере в режиме инкогнито";
-
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/title]" = "Режим инкогнито";
-
 /* Title: connection to a network storage */
 "[RemoteConnection/title]" = "Удалённое соединение";
 
-/* Description of the `Integration via Files app` sync method. */
-"[RemoteConnection/ViaFilesApp/description]" = "KeePassium поручит синхронизацию файлов приложению вашего хранилища. Некоторые приложения работают лучше других.";
+/* Description of the `Other Locations` connection method. */
+"[RemoteConnection/ViaFilesApp/description]" = "Эти хранилища предоставляются другими приложениями, которые отвечают за синхронизацию с сервисом хранения. Файлы могут синхронизироваться с задержкой или не обновляться вообще.";
 
 /* Link to a help page for an online storage service. The parameter is the service name in fixed neutral form. Example: 'Nextcloud Setup Guide' or 'Synology NAS Setup Guide'. */
 "[RemoteConnection/WebDAVService/SetupGuide]" = "Руководство по настройке %@";
@@ -1972,11 +1871,23 @@
 /* Name of a cloud storage service */
 "[StorageService/GoogleWorkspace/title]" = "Google Workspace";
 
+/* Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…) */
+"[StorageService/LocalStorage/title]" = "Локальное хранилище";
+
+/* Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services) */
+"[StorageService/MoreServices/title]" = "Другие сервисы";
+
 /* Name of a cloud storage service. Must match Microsoft's translation, see  https://partner.microsoft.com/solutions/onedrive-for-business */
 "[StorageService/OneDriveForBusiness/title]" = "OneDrive для бизнеса";
 
-/* Title of a file storage service option (for example: Dropbox, OneDrive, Other Services) */
-"[StorageService/OtherServices/title]" = "Другие сервисы";
+/* Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations) */
+"[StorageService/OtherLocations/title]" = "Другие места";
+
+/* Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is. */
+"[StorageService/S3/Custom/title]" = "Своё S3-хранилище";
+
+/* Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is. */
+"[StorageService/S3Compatible/title]" = "S3-совместимое хранилище";
 
 /* Template text of a bug report email */
 "[Support/template] (Please describe the problem here)" = "(Опишите проблему)";
@@ -2034,9 +1945,6 @@
 
 /* Call for action: touch the sides of YubiKey 5Ci to continue */
 "[YubiKey] Touch the key" = "Коснитесь ключа";
-
-/* Action/button to add database to the app */
-"Add Database" = "Добавить базу паролей";
 
 /* Warning message when the user tries to use a database as a key file */
 "KeePass database should not be used as key file. Please pick a different file." = "База паролей KeePass не должна использоваться в качестве ключевого файла. Выберите другой файл.";

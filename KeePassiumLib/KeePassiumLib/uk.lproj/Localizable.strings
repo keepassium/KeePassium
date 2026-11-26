@@ -19,6 +19,9 @@
 /* Accessibility notification for entries with a passkey */
 "[Accessibility/containsPasskey]" = "Містить ключ допуску.";
 
+/* Accessibility notification for groups/entries beyond their expiry date. */
+"[Accessibility/isExpired]" = "Минув термін дії.";
+
 /* Action which resets the app as if it was just installed. */
 "[App/ResetEverything/action]" = "Скинути";
 
@@ -154,6 +157,9 @@
 /* Warning when trying to add a random file as a database. [fileName: String] */
 "[Database/Add] Selected file \"%@\" does not look like a database." = "Обраний файл \"%@\" не схожий на базу паролів.";
 
+/* Error message shown when a required database backup cannot be created */
+"[Database/Backup/Error] Failed to create a backup copy" = "Не вдалося створити резервну копію";
+
 /* Action/button to create a new database */
 "[Database/Create/action] Create Database" = "Створити базу паролів";
 
@@ -183,6 +189,12 @@
 
 /* Status message: a website favicon is being downloaded */
 "[Database/CustomIcon/DownloadOneFavicon/status]" = "Завантаження значка сайту";
+
+/* Error message: selected file is not an image */
+"[Database/CustomIcon/Import/notAnImage]" = "Файл не є зображенням або має непідтримуваний формат.";
+
+/* Status message: loading an image from a file */
+"[Database/CustomIcon/Import/status]" = "Завантаження…";
 
 /* Notification when some custom icons are not used by any group or entry [iconCount: Int] */
 "[Database/CustomIcon/Unused/count]" = "Знайдено невикористані значки: %d";
@@ -285,9 +297,6 @@
 
 /* Error shown when both master password and key file are empty */
 "[Database/Load/Error] Please provide at least a password or a key file" = "Будь ласка, вкажіть пароль або файл-ключ";
-
-/* Error message */
-"[Database/Load/Error] Unrecognized database format" = "Невідомий формат бази паролів";
 
 /* Error message */
 "[Database/Load/Error/encryptedByIntune]" = "Ця база даних захищена корпоративними IT-політиками й Microsoft Intune.";
@@ -748,6 +757,9 @@
 /* Status message: loading file to be attached to an entry */
 "[Entry/Files/Add] Loading attachment file" = "Завантаження прикріпленого файлу";
 
+/* Error message: some files (to be attached to an entry) could not be loaded. */
+"[Entry/Files/Incoming/error]" = "Не вдалося завантажити деякі вхідні прикріплені файли.";
+
 /* Title of a list with frequently used entry fields. */
 "[Entry/FrequentlyUsedFields/title]" = "Часто використовувані";
 
@@ -790,6 +802,9 @@
 /* Notification when user opens an in-app backup database. */
 "[File/TemporaryBackup/warning]" = "Це тимчасова копія бази даних. Вона може бути автоматично видалена без попередження. Не використовуйте її як основну базу паролів.";
 
+/* Error message: the requested file does not exist on the remote storage. */
+"[FileAccessError/fileDoesNotExist]" = "Файл не знайдено в сховищі.";
+
 /* Error message: storage provider app was logged out or uninstalled. */
 "[FileAccessError/FileProvider/NotFound/generic]" = "Сховище файлів недоступно. Переконайтеся, що відповідну програму встановлено і підключено до вашого облікового запису.";
 
@@ -829,8 +844,12 @@
 /* Error message for file with an expired access permission [fileName: String]. */
 "[FileAccessError/PermissionRequired/reason]" = "KeePassium потрібен дозвіл на доступ до «%@».";
 
-/* Action/button for error recovery */
+/* Action/button for error recovery
+Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there. */
 "[FileAccessError/PermissionRequired/recoveryAction]" = "Виберіть файл знову, щоб надати доступ";
+
+/* Error message: a safe-create operation would overwrite an existing file. */
+"[FileAccessError/targetAlreadyExists]" = "Файл з таким ім’ям уже існує.";
 
 /* Error message: storage provider app (e.g. Google Drive) does not respond to requests (quickly enough). */
 "[FileAccessError/Timeout/genericFileProvider]" = "Сховище файлів не відповідає.";
@@ -1075,6 +1094,9 @@
 /* Action/button to open Finder (macOS file manager) and highlight a given file */
 "[Generic] Reveal in Finder" = "Показати в Finder";
 
+/* Action: select all items */
+"[Generic] Select All" = "Вибрати все";
+
 /* Action/button to share an item with another app (AirDrop, send an email, etc) */
 "[Generic] Share" = "Поділитися";
 
@@ -1095,6 +1117,9 @@
 
 /* Action/button to select some items in a list. */
 "[Generic/Action/SelectItems]" = "Вибрати";
+
+/* Action that proceeds despite a shown warning. */
+"[Generic/ContinueAnyway/action]" = "Усе одно продовжити";
 
 /* Number of entries found in an incoming file. For example: 'Found entries: 42' [itemCount: Int] */
 "[Generic/Count/ImportedEntries]" = "Знайдено записів: %d";
@@ -1402,6 +1427,12 @@
 /* Suggestion/hint on how to fix an accompanying error. */
 "[Org/ContactYourAdmin]" = "Зв'яжіться з системним адміністратором за допомогою.";
 
+/* Status message for enterprise users with an expired license key */
+"[Org/LicenseExpired]" = "Термін дії бізнес-ліцензії минув";
+
+/* Status message for enterprise users with a wrong license key */
+"[Org/LicenseInvalid]" = "Недійсна бізнес-ліцензія";
+
 /* Error message, euphemism for missing corporate license */
 "[Org/LicenseMissing]" = "KeePassium не вдалося знайти корпоративний обліковий запис вашої організації.";
 
@@ -1564,155 +1595,8 @@
 /* List of words to be used for a passphrase. */
 "[PasswordGenerator/Wordlist/title]" = "Список слів";
 
-/* Title of a premium feature */
-"[Premium/Benefits/BusinessClouds/title]" = "Синхронізувати з корпоративним сховищем";
-
-/* Call to action / Title of a premium feature */
-"[Premium/Benefits/CreativeAutoFill/title]" = "Швидше створення облікових записів";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/HardwareKeys/details]" = "Захистіть свої секрети апаратним ключем YubiKey.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/HardwareKeys/title]" = "Використовуйте апаратні ключі";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/LinkedDatabases/details]" = "Відкрийте іншу базу паролів за один крок, використовуючи облікові дані, збережені в записі.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/LinkedDatabases/title]" = "Відкриття прив’язаних баз паролів";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/MultiDB/details]" = "Додайте кілька баз паролів і перемикайтеся між ними за декілька натискань.";
-
-/* Title of a premium feature */
-"[Premium/Benefits/MultiDB/title]" = "Синхронізація з іншими";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Negative/header] " = "Що ви втрачаєте";
-
-/* Title of a premium feature */
-"[Premium/Benefits/PasswordAudit/title]" = "Перевірте паролі";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Positive/header] " = "Що ви отримаєте";
-
-/* Call to action */
-"[Premium/CallToAction/buyNow]" = "Придбати";
-
-/* Call to action: continue using the free version */
-"[Premium/CallToAction/free]" = "Продовжити тестування";
-
-/* Call to action: start free trial */
-"[Premium/CallToAction/startTrial]" = "Спробувати безкоштовно";
-
-/* Call to action: upgrade to premium */
-"[Premium/CallToAction/upgradeNow]" = "Увімкнути Преміум";
-
-/* Action: open AppStore subscription management page */
-"[Premium/ManageSubscriptions/action]" = "Керування підписками";
-
-/* Name of the permanent/never-ending license. */
-"[Premium/perpetualLicense]" = "Постійна ліцензія";
-
-/* [formattedDate: String] */
-"[Premium/PerpetualLicense/status]" = "У вас постійна ліцензія для всіх версій, випущених до %@.";
-
-/* What's included in a price plan: 1 year of support via email */
-"[Premium/Price Plan/Conditions/1 year email support]" = "Рік підтримки по електронній пошті";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/all premium features]" = "Усі преміум-функції";
-
-/* What's included in a free plan: support via forums (as opposed to email support) */
-"[Premium/Price Plan/Conditions/community support]" = "Підтримка: онлайн-форуми";
-
-/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
-"[Premium/Price Plan/Conditions/current premium features]" = "Поточні преміум-функції";
-
-/* What's included in a price plan: support via email */
-"[Premium/Price Plan/Conditions/email support]" = "Підтримка: електронна пошта";
-
-/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
-"[Premium/Price Plan/Conditions/family sharing]" = "Сімейний доступ";
-
-/* What's included in a free plan: reminders that the version is free */
-"[Premium/Price Plan/Conditions/freemium reminders]" = "Нагадування про безкоштовну версію";
-
-/* Upgrade conditions for current-version premium purchase. */
-"[Premium/Price Plan/Conditions/full price upgrade]" = "Майбутні преміум-функції вимагатимуть нової покупки за повною ціною.";
-
-/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
-"[Premium/Price Plan/Conditions/future premium features]" = "Майбутні преміум-функції";
-
-/* What's included in a price plan. Please leave `perpetual fallback license` in English. */
-"[Premium/Price Plan/Conditions/perpetual fallback]" = "Ліцензія \"Оренда з викупом\" (Резервна безстрокова ліцензія)";
-
-/* What's included in a subscription plan. By subscribing for a certain period, the user receives a permanent license for a version of the app. More info: https://keepassium.com/articles/perpetual-fallback-license/ */
-"[Premium/Price Plan/Conditions/subscription as purchase]" = "Підписка як покупка";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Оновлення та виправлення помилок";
-
-/* Price of the free pricing plan */
-"[Premium/Price Plan/Free/price]" = "Безкоштовно";
-
-/* Name of the free pricing plan */
-"[Premium/Price Plan/Free/title]" = "Безкоштовно";
-
-/* Marks the default pricing plan */
-"[Premium/Price Plan/popular]" = "Популярний";
-
-/* Subscription conditions */
-"[Premium/Subscription/Legal/text]" = "Оплата буде знята з вашого облікового запису Apple ID після підтвердження покупки.\n\nПідписка автоматично поновлюється, якщо не скасована мінімум за 24 години до кінця поточного періоду. Плата за продовження підписки буде знята з вашого облікового запису протягом доби до закінчення поточного періоду.\n\nВи можете змінити або скасувати підписки, зайшовши в налаштування свого облікового запису в App Store після покупки.";
-
-/* Trial conditions. For example `30 days free, then $1 per month` */
-"[Premium/Trial/trial then price]" = "%1$@ безкоштовно, потім %2$@";
-
-/* Error message: AppStore returned no available in-app purchase options */
-"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Немає доступних покупок. Такого бути не повинно, зв'яжіться зі службою підтримки.";
-
 /* Action/button to start choosing premium versions and possibly buying one */
 "[Premium/Upgrade/action] Upgrade to Premium" = "Придбати повну версію";
-
-/* Message shown after buying a lifetime version. */
-"[Premium/Upgrade/cancelOngoingSubscription]" = "Перевірте, чи не потрібно скасувати попередню підписку.";
-
-/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
-"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Щиро дякуємо! Ви можете використовувати KeePassium, доки покупка очікує підтвердження.";
-
-/* Product price for monthly premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / month" = "%@ / місяць";
-
-/* Product price for annual premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / year" = "%@ / рік";
-
-/* Product price for once-and-forever premium. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ once" = "%@ одноразово";
-
-/* Equivalent monthly price for an annual subscription. For example: `$12/year ≈ $1 / month` */
-"[Premium/Upgrade/price] around %@ / month" = "≈ %@ / на місяць";
-
-/* Status message when downloading available in-app purchases */
-"[Premium/Upgrade/Progress] Contacting AppStore..." = "Зв'язок із App Store...";
-
-/* Status: in-app purchase started */
-"[Premium/Upgrade/Progress] Purchasing..." = "Купуємо...";
-
-/* Text of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Оновлення пройшло вдало, приємної роботи!";
-
-/* Title of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/title] Purchase Restored" = "Покупки відновлені";
-
-/* Text of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Не знайшлося покупок, які можуть бути відновлені.";
-
-/* Title of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/title] Sorry" = "Вибачте";
-
-/* Message shown after buying or subscribing. */
-"[Premium/Upgrade/Success/thankYou]" = "Дякую за покупку!";
 
 /* Description/call to action for the `Business Cloud Storage` premium feature. */
 "[PremiumFeature/BusinessClouds/description]" = "Підключіться безпосередньо до облікових записів корпоративного сховища, як-от OneDrive для бізнесу.";
@@ -1783,17 +1667,14 @@
 /* Network security setting */
 "[RemoteConnection/AllowUntrusted/title]" = "Дозволити ненадійний сертифікат";
 
-/* Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`. */
-"[RemoteConnection/Connection/title]" = "Підключення";
-
 /* Action: connect to a network server */
 "[RemoteConnection/connectToServer]" = "Підключитися до сервера";
 
 /* Title of a section: username, password, etc */
 "[RemoteConnection/Credentials]" = "Облікові дані";
 
-/* Description of the `Direct connection` sync method. */
-"[RemoteConnection/Direct/description]" = "KeePassium безпосередньо зв’яжеться з вашим онлайновим сховищем. Це гарантує надійну передачу файлу. ";
+/* Description of the `Direct connection` connection method. */
+"[RemoteConnection/Direct/description]" = "KeePassium підключається безпосередньо до цих сервісів, забезпечуючи швидший і надійніший доступ до файлів.";
 
 /* Title of a list with online storage services like OneDrive, Dropbox, etc. */
 "[RemoteConnection/Direct/title]" = "Онлайнові служби";
@@ -1803,6 +1684,9 @@
 
 /* Error message: user credentials rejected by the server */
 "[RemoteConnection/Error/AuthenticationFailed/title]" = "Помилка автентифікації";
+
+/* Call to action in a remote-connection error message. */
+"[RemoteConnection/ErrorRecovery/callToAction]" = "Перевірте параметри підключення.";
 
 /* Network address of a file */
 "[RemoteConnection/FileURL]" = "URL-адреса файлу";
@@ -1816,11 +1700,32 @@
 /* Name of a predefined GoogleDrive folder which contains files shared with this user */
 "[RemoteConnection/GoogleDrive/Folder/sharedWithMe]" = "Доступні мені";
 
+/* Title of a list with various file storage locations. Should match https://support.apple.com/102238 */
+"[RemoteConnection/Locations/title]" = "Розташування";
+
 /* Name of a predefined OneDrive folder which contains user's own files */
 "[RemoteConnection/OneDrive/Folder/files]" = "Файли";
 
 /* Name of a predefined OneDrive folder which contains files shared with this user */
 "[RemoteConnection/OneDrive/Folder/sharedWithMe]" = "Спільні";
+
+/* Error message: S3 server refused the request. */
+"[RemoteConnection/S3/Error/AccessDenied]" = "Сервер відмовив у доступі до цього об’єкта.";
+
+/* Error message: S3 prefix contains more objects than the app can list. 'Prefix' is an S3 term. */
+"[RemoteConnection/S3/Error/FolderTooLarge]" = "Забагато об’єктів із таким префіксом. Спробуйте звузити пошук.";
+
+/* Error message: S3 endpoint/region/bucket combination cannot be resolved. */
+"[RemoteConnection/S3/Error/LocationNotFound]" = "Не вдалося підключитися до цього бакета S3.";
+
+/* Error message: request rejected due to client's time offset. */
+"[RemoteConnection/S3/Error/RequestTimeTooSkewed]" = "Годинник пристрою не синхронізований. Перевірте дату й параметри часу.";
+
+/* Error message: S3 response could not be parsed. [underlyingError: String] */
+"[RemoteConnection/S3/Error/UnexpectedResponse/template]" = "Сервер повернув неочікувану відповідь (%@).";
+
+/* Error message: tried to upload too large a file. */
+"[RemoteConnection/S3/Error/UploadTooLarge]" = "Файл завеликий для завантаження.";
 
 /* Network address of a WebDAV server */
 "[RemoteConnection/ServerURL]" = "URL-адреса сервера";
@@ -1843,17 +1748,11 @@
 /* Error description: the user should manually sign in to their OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/authorizationRequried]" = "Необхідно повторно ввійти у OneDrive.";
 
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/description]" = "Відкрити сторінку входу в браузері в режимі інкогніто";
-
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/title]" = "Режим інкогніто";
-
 /* Title: connection to a network storage */
 "[RemoteConnection/title]" = "Віддалене підключення";
 
-/* Description of the `Integration via Files app` sync method. */
-"[RemoteConnection/ViaFilesApp/description]" = "KeePassium доручить синхронізацію файлу застосунку постачальника вашого сховища. Деякі застосунки функціонують краще за інші.";
+/* Description of the `Other Locations` connection method. */
+"[RemoteConnection/ViaFilesApp/description]" = "Ці розташування надаються іншими додатками, які забезпечують зв’язок із сервісом зберігання даних. Зміни у файлах можуть відображатись із затримкою або не відображатися взагалі.";
 
 /* Link to a help page for an online storage service. The parameter is the service name in fixed neutral form. Example: 'Nextcloud Setup Guide' or 'Synology NAS Setup Guide'. */
 "[RemoteConnection/WebDAVService/SetupGuide]" = "Інструкція з налаштування %@";
@@ -1972,11 +1871,23 @@
 /* Name of a cloud storage service */
 "[StorageService/GoogleWorkspace/title]" = "Google Workspace";
 
+/* Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…) */
+"[StorageService/LocalStorage/title]" = "Локальне сховище";
+
+/* Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services) */
+"[StorageService/MoreServices/title]" = "Більше сервісів";
+
 /* Name of a cloud storage service. Must match Microsoft's translation, see  https://partner.microsoft.com/solutions/onedrive-for-business */
 "[StorageService/OneDriveForBusiness/title]" = "OneDrive для бізнесу";
 
-/* Title of a file storage service option (for example: Dropbox, OneDrive, Other Services) */
-"[StorageService/OtherServices/title]" = "Інші служби";
+/* Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations) */
+"[StorageService/OtherLocations/title]" = "Інші розташування";
+
+/* Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is. */
+"[StorageService/S3/Custom/title]" = "Користувацьке сховище S3";
+
+/* Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is. */
+"[StorageService/S3Compatible/title]" = "Cховище сумісне з S3";
 
 /* Template text of a bug report email */
 "[Support/template] (Please describe the problem here)" = "(Опишіть проблему)";
@@ -2034,9 +1945,6 @@
 
 /* Call for action: touch the sides of YubiKey 5Ci to continue */
 "[YubiKey] Touch the key" = "Торкніться ключа";
-
-/* Action/button to add database to the app */
-"Add Database" = "Додати базу паролів";
 
 /* Warning message when the user tries to use a database as a key file */
 "KeePass database should not be used as key file. Please pick a different file." = "База паролів KeePass не повинна використовуватися в якості файл-ключа. Виберіть інший файл.";

@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "KeePassiumについて";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "クレジット";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "フィードバック";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "App Storeにレビューをご投稿ください。";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "気に入っていただけましたか？";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "ライセンスに含まれています。";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "Appのアイコン";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "バージョン履歴";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "パスコード";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "このパスコードは簡単に推測できます。より強力なパスコードを入力してみてください。";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "Toast-Swift by Charles Scalese";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "TPInAppReceipt by Pavel Tikhonenko";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "Translation by KeePassium contributors";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "Twofish implementation by Niels Ferguson";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "WhatsNewKit by Sven Tiigi";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "Passphrase wordlists by EFF";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "パブリック・ドメイン";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "新しいパスワード";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "パスワードが一致しません。";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "高度な設定";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "データベースをクリーンアップ";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "期限切れのエントリーを削除";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "期限切れからの経過時間";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "期限切れのエントリー";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "%@に期限切れ";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "期限切れからの経過時間: %@";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "エントリーの履歴を削除";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "次より古いもの";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "エントリーの履歴";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "エントリーの古いリビジョンを削除します。現在のデータには影響しません。";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "履歴の添付ファイルを削除";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "履歴の添付ファイル";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "古いリビジョンのエントリーの添付ファイルのみを削除します。現在の添付ファイルはそのまま残ります。";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "なし";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "削除対象項目";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "大きな添付ファイルを削除";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "大きな添付ファイル";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "警告！現在の添付ファイルを削除します。バックアップがあることを確認してください。";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "大きなカスタムアイコンを削除";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "大きなカスタムアイコン";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "現在使用されているカスタムアイコンは標準のアプリ内アイコンに置き換えられます。";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "クリーンアップステップは登録されている順序で実行され、各サイズにはその前のステップが反映されます。たとえば、ゴミ箱を空にすると一部の添付ファイルも削除され、より多くのアイコンが未使用状態になります。すべてのサイズは未圧縮データを参照しています。";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "プラグインデータを削除";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "プラグインデータ";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "このデータベースに設定を保存するKeePassプラグインに影響する可能性があります。";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "推奨";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "ゴミ箱を空にする";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "ゴミ箱";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "変更を確認";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "クリーンアップ前にデータベースをバックアップ";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "次より古いもの: %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "変更を確認";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "合計節約容量";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "%@圧縮済み";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "サイズには未圧縮データが反映されています。保存されたファイルは圧縮されているため、実際の節約容量は小さくなる可能性があります。";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "削除するものがありません";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "最大節約容量: %@";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "未圧縮データサイズ";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "サイズ制限";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "%@超";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "データベースのクリーンアップ";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "未使用のカスタムアイコンを削除";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "未使用のカスタムアイコン";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "パスワードを入力するか、キーファイルを選択してください。";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "このグループは空です";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "添付ファイル";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "エントリー";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "グループ";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "履歴エントリー";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "カスタムアイコン";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "プラグインデータ";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "ゴミ箱";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "%1$@は脆弱であると考えられます。代わりに%2$@を使用してください。";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "設定を強化してデータを最適に保護します。";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "マイパスワード";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "例: マイパスワード";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "データベースファイル名";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "高度なオプション";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "ハードウェアキーを選択中";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "ハードウェアキーの詳細を表示";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "キーファイルを選択中";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "キーファイル名を表示";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "準備完了";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "登録済みのマスターキーを使用中";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "マスターキーを登録解除";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "ロック解除準備完了";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "ロックを解除";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "ロック解除中…";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "障害対応のための情報";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "Appleパスワード (.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "これはBitwardenからインポートされた \"%@\" の追加パスキーです。";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@ (パスキー)";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "これは暗号化されたBitwardenのエクスポートデータです。代わりにプレーンテキストのJSON形式でエクスポートしてください。";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "%d行目のCSV形式が無効です。";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "JSONファイルの解析に失敗しました。";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "項目 '%2$@' の添付ファイル '%1$@' のデータが破損しています。";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "1Passwordファイルに項目が含まれていません。";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "1Passwordファイルの形式が無効です: %@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "1Passwordファイルの解析に失敗しました: %@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "アイコンの選択";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "既存のデータベースを追加";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ のエントロピー)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "企業ストレージと同期";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "迅速なアカウント作成";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "YubiKeyなどのハードウェアの鍵を使って秘密を守ります。";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "ハードウェアキーを使う";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "エントリに保存されている資格情報を使用して、別のデータベースを1ステップで開きます。";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "リンクされたデータベースを開く";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "複数のデータベースを作って、素速く切り替えます。";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "チームと同期";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "パスワードを確認";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "今すぐ購入";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "今すぐアップグレード";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "例";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "今日";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "サブスクリプションを管理";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "永久ライセンス";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "購入済みですか？";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "1年間サブスクリプションを継続した後、永久ライセンスを取得できます。";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "今後のプレミアム機能は別途購入する必要があります。";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "含まれていません";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "KeePassiumが卓越性、オープンソース、広告なしの状態を維持できているのはプレミアムユーザーのおかげです。";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "プランの説明";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "プライバシーポリシー";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "プレミアム";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "利用規約";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "1年間のEメールサポート";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "プレミアム版のすべての機能";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "カスタマーサポート: オンラインフォーラム";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "現在のプレミアム機能";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "Apple ファミリー共有";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "無料版のリマインダー";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "今後のプレミアム機能";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "メールでのサポート";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "更新とバグ修正";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "無料";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "この日付時点のプレミアム機能が自分のものになります。";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "レンタル後所有の期間";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12か月";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "サブスクリプション終了";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "サブスクリプション開始";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "永久ライセンスを取得するには、有料サブスクリプションを少なくとも12か月間以上継続してください。";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "12か月以上サブスクリプションを継続する";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "プレミアム機能の利用資格はサブスクリプションがなくても有効に維持されます。";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "解約した場合";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "過去12か月のサブスクリプション期間に追加されたプレミアム機能のみが利用できなくなります。";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "12か月より前から提供されているプレミアム機能は維持されます";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "1年間サブスクリプションを継続すると、解約した場合でも永久ライセンスを取得できます。";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "レンタル後所有";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "ベータテスト";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "次回の更新は%@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "バージョン%@の永久ライセンス";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "プレミアム版";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "永久に有効";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "お支払いは、Apple IDのアカウントに対し購入確定時に請求いたします。\n\nサブスクリプション（期限付きの使用）は、期限が切れる24時間前までにキャンセルされなければ、自動的に更新されます。更新する場合の請求は、期限終了前の24時間以内に行われます。\n\nサブスクリプションの管理やキャンセルは、購入後にApp Storeのアカウント設定で可能です。";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ 無料、その後 %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "アップグレードがありません。サポートにお問い合わせください。";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "古いサブスクリプションの解約が必要ないかご確認ください。";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "ありがとうございます！購入が承認されるまでの間も、KeePassiumを使用できます。";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@ / 月";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@ / 年";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "%@ １回";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "App Storeに接続中…";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "購入中...";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "アップグレードに成功しました。Appをお楽しみください！";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "購入が復元されました";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "以前の購入は復元できませんでした。";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "ご購入ありがとうございます！";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "Appの使用実績: %1$@/月、約%2$@/年";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "今日時点のプレミアム機能を購入します。";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "後日";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "新しいプレミアム機能が追加されます。新機能はスキップすることも、通常価格でアップグレードすることもできます。";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "メールでのサポートが終了します。購入したプレミアム機能は引き続き使用できます。";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "箱売りのソフトウェアと同様に、一度支払いを行えば今日時点のプレミアム機能を入手できます。必要に応じてアップグレードできます。";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "パスワードを表示";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "クイック自動入力は、KeePassiumを開くことなく関連エントリをパスワード入力時に表示します。";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "参照モードでは選択したプレフィックスに対してs3:ListBucket権限が必要です。";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "プレフィックス (オプション)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "参照";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "オブジェクトキーの直接指定";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "モード";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "パス形式";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "アドレス指定";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "仮想ホスト形式";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "バケット";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "アクセスキーID";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "シークレットアクセスキー";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "セッショントークン (オプション)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "エンドポイントURL";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "リージョン";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "高度な設定";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "エンドポイント";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "ファイル";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "ドット付きのバケット名にはパス形式のアドレス指定が必要です。";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "エンドポイントURLが無効です。http[s]//ホスト[:ポート番号] を使用してください";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "エンドポイントURLには、スキーム、ホスト、オプションのポートのみを含める必要があります。";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "バケット名が正しくありません。詳細は診断ログを参照してください。";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "該当するものはありません";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "OTPをクリップボードにコピー";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "自動入力のサポートが無効なエントリー";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "期限切れのエントリー";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "自動入力のサポートが無効なグループ";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "ホスト名ごと";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "ホスト名とパスごと";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "KeePassiumは各ウェブサイトで選択したエントリーを記憶し、自動的に提案します。";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "オフ";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "選択したエントリーを記憶する";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "自動入力に表示";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "自動入力設定ガイド";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "バージョン履歴";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "アプリフォルダ限定のアクセス許可を使用してクラウドデータを保護します。";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "容量を占有しているものを確認して不要になったものを削除できます。";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "安全性の高いクラウドアクセス";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "データベースのクリーンアップ";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "KeePassiumは各ウェブサイトで選択したエントリーを記憶します。";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "AWS、Cloudflare、または独自のオブジェクトストレージと確実に同期できます。";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "洗練された自動入力";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "S3の直接接続";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "キー入力のエミュレーションを使用して任意のアプリやウェブブラウザに素早くサインインできます。";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "最新のiOSとmacOSの角丸デザインを取り入れています。";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "パスワードの自動タイプ";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "自動入力に新しいエントリーを作成し、主なフィールドに自動的に事前入力できます。";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "登録の高速化";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "ドラッグアンドドロップで複数の項目を選択し、アルファベット順に参照できます。";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "操作方法の拡充";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "さらなる角丸化";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "詳細な変更履歴";

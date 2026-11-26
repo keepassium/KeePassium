@@ -19,6 +19,9 @@
 /* Accessibility notification for entries with a passkey */
 "[Accessibility/containsPasskey]" = "パスキーが含まれています。";
 
+/* Accessibility notification for groups/entries beyond their expiry date. */
+"[Accessibility/isExpired]" = "期限切れです。";
+
 /* Action which resets the app as if it was just installed. */
 "[App/ResetEverything/action]" = "リセット";
 
@@ -154,6 +157,9 @@
 /* Warning when trying to add a random file as a database. [fileName: String] */
 "[Database/Add] Selected file \"%@\" does not look like a database." = "ファイル \"%@\" はデータベースではないようです。";
 
+/* Error message shown when a required database backup cannot be created */
+"[Database/Backup/Error] Failed to create a backup copy" = "バックアップコピーの作成に失敗しました";
+
 /* Action/button to create a new database */
 "[Database/Create/action] Create Database" = "データベースを作成";
 
@@ -183,6 +189,12 @@
 
 /* Status message: a website favicon is being downloaded */
 "[Database/CustomIcon/DownloadOneFavicon/status]" = "FavIconをダウンロード中";
+
+/* Error message: selected file is not an image */
+"[Database/CustomIcon/Import/notAnImage]" = "画像ファイルでないか、サポートされていない画像形式です。";
+
+/* Status message: loading an image from a file */
+"[Database/CustomIcon/Import/status]" = "読み込み中…";
 
 /* Notification when some custom icons are not used by any group or entry [iconCount: Int] */
 "[Database/CustomIcon/Unused/count]" = "未使用のアイコンが見つかりました：%d";
@@ -285,9 +297,6 @@
 
 /* Error shown when both master password and key file are empty */
 "[Database/Load/Error] Please provide at least a password or a key file" = "パスワードまたはキーファイルを入力してください";
-
-/* Error message */
-"[Database/Load/Error] Unrecognized database format" = "不明なデータベース形式です";
 
 /* Error message */
 "[Database/Load/Error/encryptedByIntune]" = "このデータベースは、企業の IT ポリシーと Microsoft Intune によって保護されています。";
@@ -748,6 +757,9 @@
 /* Status message: loading file to be attached to an entry */
 "[Entry/Files/Add] Loading attachment file" = "添付ファイルを読み込み中";
 
+/* Error message: some files (to be attached to an entry) could not be loaded. */
+"[Entry/Files/Incoming/error]" = "受信した添付ファイルの一部の読み込みに失敗しました。";
+
 /* Title of a list with frequently used entry fields. */
 "[Entry/FrequentlyUsedFields/title]" = "よく使用するエントリー";
 
@@ -790,6 +802,9 @@
 /* Notification when user opens an in-app backup database. */
 "[File/TemporaryBackup/warning]" = "これは一時的なバックアップのデータベースです。警告なく自動的に削除されますので、メインのデータベースとして使用しないでください。";
 
+/* Error message: the requested file does not exist on the remote storage. */
+"[FileAccessError/fileDoesNotExist]" = "ストレージ上にファイルが見つかりません。";
+
 /* Error message: storage provider app was logged out or uninstalled. */
 "[FileAccessError/FileProvider/NotFound/generic]" = "ストレージが利用できません。アプリがインストールされログインしているか確認してください。";
 
@@ -829,8 +844,12 @@
 /* Error message for file with an expired access permission [fileName: String]. */
 "[FileAccessError/PermissionRequired/reason]" = "KeePassiumが '%@' にアクセスするには認証が必要です。";
 
-/* Action/button for error recovery */
+/* Action/button for error recovery
+Call to action in the 'permission required' error message. The user should open a file selection dialog and tap the target file there. */
 "[FileAccessError/PermissionRequired/recoveryAction]" = "アクセスを許可するファイルをもう一度選択してください";
+
+/* Error message: a safe-create operation would overwrite an existing file. */
+"[FileAccessError/targetAlreadyExists]" = "この名前のファイルはすでに存在します。";
 
 /* Error message: storage provider app (e.g. Google Drive) does not respond to requests (quickly enough). */
 "[FileAccessError/Timeout/genericFileProvider]" = "ストレージが応答しません。";
@@ -1075,6 +1094,9 @@
 /* Action/button to open Finder (macOS file manager) and highlight a given file */
 "[Generic] Reveal in Finder" = "Finderで表示";
 
+/* Action: select all items */
+"[Generic] Select All" = "すべて選択";
+
 /* Action/button to share an item with another app (AirDrop, send an email, etc) */
 "[Generic] Share" = "共有";
 
@@ -1095,6 +1117,9 @@
 
 /* Action/button to select some items in a list. */
 "[Generic/Action/SelectItems]" = "選択";
+
+/* Action that proceeds despite a shown warning. */
+"[Generic/ContinueAnyway/action]" = "そのまま続ける";
 
 /* Number of entries found in an incoming file. For example: 'Found entries: 42' [itemCount: Int] */
 "[Generic/Count/ImportedEntries]" = "見つかったエントリー数: %d";
@@ -1402,6 +1427,12 @@
 /* Suggestion/hint on how to fix an accompanying error. */
 "[Org/ContactYourAdmin]" = "IT 管理者にお問い合わせください。";
 
+/* Status message for enterprise users with an expired license key */
+"[Org/LicenseExpired]" = "ビジネスライセンスの期限が切れています";
+
+/* Status message for enterprise users with a wrong license key */
+"[Org/LicenseInvalid]" = "ビジネスライセンスが無効です";
+
 /* Error message, euphemism for missing corporate license */
 "[Org/LicenseMissing]" = "KeePassiumはあなたの組織の企業アカウントを見つけられませんでした。";
 
@@ -1564,155 +1595,8 @@
 /* List of words to be used for a passphrase. */
 "[PasswordGenerator/Wordlist/title]" = "ワードリスト";
 
-/* Title of a premium feature */
-"[Premium/Benefits/BusinessClouds/title]" = "企業ストレージと同期";
-
-/* Call to action / Title of a premium feature */
-"[Premium/Benefits/CreativeAutoFill/title]" = "迅速なアカウント作成";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/HardwareKeys/details]" = "YubiKeyなどのハードウェアの鍵を使って秘密を守ります。";
-
-/* Title of a premium feature */
-"[Premium/Benefits/HardwareKeys/title]" = "ハードウェアキーを使う";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/LinkedDatabases/details]" = "エントリに保存されている資格情報を使用して、別のデータベースを1ステップで開きます。";
-
-/* Title of a premium feature */
-"[Premium/Benefits/LinkedDatabases/title]" = "リンクされたデータベースを開く";
-
-/* Explanation of the premium feature */
-"[Premium/Benefits/MultiDB/details]" = "複数のデータベースを作って、素速く切り替えます。";
-
-/* Title of a premium feature */
-"[Premium/Benefits/MultiDB/title]" = "チームと同期";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Negative/header] " = "できないこと";
-
-/* Title of a premium feature */
-"[Premium/Benefits/PasswordAudit/title]" = "パスワードを確認";
-
-/* List of premium benefits/advantages */
-"[Premium/Benefits/Positive/header] " = "できること";
-
-/* Call to action */
-"[Premium/CallToAction/buyNow]" = "今すぐ購入";
-
-/* Call to action: continue using the free version */
-"[Premium/CallToAction/free]" = "テストを続ける";
-
-/* Call to action: start free trial */
-"[Premium/CallToAction/startTrial]" = "無料で試す";
-
-/* Call to action: upgrade to premium */
-"[Premium/CallToAction/upgradeNow]" = "今すぐアップグレード";
-
-/* Action: open AppStore subscription management page */
-"[Premium/ManageSubscriptions/action]" = "サブスクリプションを管理";
-
-/* Name of the permanent/never-ending license. */
-"[Premium/perpetualLicense]" = "永久ライセンス";
-
-/* [formattedDate: String] */
-"[Premium/PerpetualLicense/status]" = "%@ 以前のすべてのバージョンの永久ライセンスをお持ちです。";
-
-/* What's included in a price plan: 1 year of support via email */
-"[Premium/Price Plan/Conditions/1 year email support]" = "1年間のEメールサポート";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/all premium features]" = "プレミアム版のすべての機能";
-
-/* What's included in a free plan: support via forums (as opposed to email support) */
-"[Premium/Price Plan/Conditions/community support]" = "カスタマーサポート: オンラインフォーラム";
-
-/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
-"[Premium/Price Plan/Conditions/current premium features]" = "現在のプレミアム機能";
-
-/* What's included in a price plan: support via email */
-"[Premium/Price Plan/Conditions/email support]" = "カスタマーサポート: Eメール";
-
-/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
-"[Premium/Price Plan/Conditions/family sharing]" = "Apple ファミリー共有";
-
-/* What's included in a free plan: reminders that the version is free */
-"[Premium/Price Plan/Conditions/freemium reminders]" = "無料版のリマインダー";
-
-/* Upgrade conditions for current-version premium purchase. */
-"[Premium/Price Plan/Conditions/full price upgrade]" = "今後追加されるプレミアム機能には、新たな購入が必要になります。";
-
-/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
-"[Premium/Price Plan/Conditions/future premium features]" = "今後のプレミアム機能";
-
-/* What's included in a price plan. Please leave `perpetual fallback license` in English. */
-"[Premium/Price Plan/Conditions/perpetual fallback]" = "購入選択権付リース (perpetual fallback license)";
-
-/* What's included in a subscription plan. By subscribing for a certain period, the user receives a permanent license for a version of the app. More info: https://keepassium.com/articles/perpetual-fallback-license/ */
-"[Premium/Price Plan/Conditions/subscription as purchase]" = "サブスクリプションを購入";
-
-/* What's included in a price plan */
-"[Premium/Price Plan/Conditions/updates and bug fixes]" = "更新とバグ修正";
-
-/* Price of the free pricing plan */
-"[Premium/Price Plan/Free/price]" = "無料";
-
-/* Name of the free pricing plan */
-"[Premium/Price Plan/Free/title]" = "無料";
-
-/* Marks the default pricing plan */
-"[Premium/Price Plan/popular]" = "人気";
-
-/* Subscription conditions */
-"[Premium/Subscription/Legal/text]" = "お支払いは、Apple IDのアカウントに対し購入確定時に請求いたします。\n\nサブスクリプション（期限付きの使用）は、期限が切れる24時間前までにキャンセルされなければ、自動的に更新されます。更新する場合の請求は、期限終了前の24時間以内に行われます。\n\nサブスクリプションの管理やキャンセルは、購入後にApp Storeのアカウント設定で可能です。";
-
-/* Trial conditions. For example `30 days free, then $1 per month` */
-"[Premium/Trial/trial then price]" = "%1$@ 無料、その後 %2$@";
-
-/* Error message: AppStore returned no available in-app purchase options */
-"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "アップグレードがありません。サポートにお問い合わせください。";
-
 /* Action/button to start choosing premium versions and possibly buying one */
 "[Premium/Upgrade/action] Upgrade to Premium" = "プレミアム版にアップグレード";
-
-/* Message shown after buying a lifetime version. */
-"[Premium/Upgrade/cancelOngoingSubscription]" = "古いサブスクリプションの解約が必要ないかご確認ください。";
-
-/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
-"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "ありがとうございます！購入が承認されるまでの間も、KeePassiumを使用できます。";
-
-/* Product price for monthly premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / month" = "%@ / 月";
-
-/* Product price for annual premium subscription. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ / year" = "%@ / 年";
-
-/* Product price for once-and-forever premium. [localizedPrice: String] */
-"[Premium/Upgrade/price] %@ once" = "%@ １回";
-
-/* Equivalent monthly price for an annual subscription. For example: `$12/year ≈ $1 / month` */
-"[Premium/Upgrade/price] around %@ / month" = "≒ %@ / 月";
-
-/* Status message when downloading available in-app purchases */
-"[Premium/Upgrade/Progress] Contacting AppStore..." = "App Storeに接続中…";
-
-/* Status: in-app purchase started */
-"[Premium/Upgrade/Progress] Purchasing..." = "購入中...";
-
-/* Text of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "アップグレードに成功しました。Appをお楽しみください！";
-
-/* Title of the message shown after in-app purchase was successfully restored */
-"[Premium/Upgrade/Restored/title] Purchase Restored" = "購入が復元されました";
-
-/* Text of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "以前の購入は復元できませんでした。";
-
-/* Title of an error message: there were no in-app purchases that can be restored */
-"[Premium/Upgrade/RestoreFailed/title] Sorry" = "申し訳ありません";
-
-/* Message shown after buying or subscribing. */
-"[Premium/Upgrade/Success/thankYou]" = "ご購入ありがとうございます！";
 
 /* Description/call to action for the `Business Cloud Storage` premium feature. */
 "[PremiumFeature/BusinessClouds/description]" = "OneDrive for Businessなどの企業ストレージに直接接続します。";
@@ -1783,17 +1667,14 @@
 /* Network security setting */
 "[RemoteConnection/AllowUntrusted/title]" = "信頼されていない証明書を許可";
 
-/* Network connection. For example `Connection: WebDAV` or `Connection: MyCloud`. */
-"[RemoteConnection/Connection/title]" = "接続";
-
 /* Action: connect to a network server */
 "[RemoteConnection/connectToServer]" = "サーバーに接続";
 
 /* Title of a section: username, password, etc */
 "[RemoteConnection/Credentials]" = "アカウント";
 
-/* Description of the `Direct connection` sync method. */
-"[RemoteConnection/Direct/description]" = "KeePassiumはオンラインストレージと直接通信します。これにより信頼性の高いファイル転送が保証されます。";
+/* Description of the `Direct connection` connection method. */
+"[RemoteConnection/Direct/description]" = "KeePassiumはこれらのサービスに直接接続し、より高速で信頼性の高いファイルアクセスを実現します。";
 
 /* Title of a list with online storage services like OneDrive, Dropbox, etc. */
 "[RemoteConnection/Direct/title]" = "オンラインサービス";
@@ -1803,6 +1684,9 @@
 
 /* Error message: user credentials rejected by the server */
 "[RemoteConnection/Error/AuthenticationFailed/title]" = "認証失敗";
+
+/* Call to action in a remote-connection error message. */
+"[RemoteConnection/ErrorRecovery/callToAction]" = "接続設定を確認してください。";
 
 /* Network address of a file */
 "[RemoteConnection/FileURL]" = "ファイルのURL";
@@ -1816,11 +1700,32 @@
 /* Name of a predefined GoogleDrive folder which contains files shared with this user */
 "[RemoteConnection/GoogleDrive/Folder/sharedWithMe]" = "共有ドライブ";
 
+/* Title of a list with various file storage locations. Should match https://support.apple.com/102238 */
+"[RemoteConnection/Locations/title]" = "場所";
+
 /* Name of a predefined OneDrive folder which contains user's own files */
 "[RemoteConnection/OneDrive/Folder/files]" = "ファイル";
 
 /* Name of a predefined OneDrive folder which contains files shared with this user */
 "[RemoteConnection/OneDrive/Folder/sharedWithMe]" = "共有";
+
+/* Error message: S3 server refused the request. */
+"[RemoteConnection/S3/Error/AccessDenied]" = "サーバーがこのオブジェクトへのアクセスを拒否しました。";
+
+/* Error message: S3 prefix contains more objects than the app can list. 'Prefix' is an S3 term. */
+"[RemoteConnection/S3/Error/FolderTooLarge]" = "このプレフィックスを持つオブジェクトが多すぎます。絞り込んでみてください。";
+
+/* Error message: S3 endpoint/region/bucket combination cannot be resolved. */
+"[RemoteConnection/S3/Error/LocationNotFound]" = "このS3バケットに到達できません。";
+
+/* Error message: request rejected due to client's time offset. */
+"[RemoteConnection/S3/Error/RequestTimeTooSkewed]" = "デバイスの時計が同期していません。日付と時刻の設定を確認してください。";
+
+/* Error message: S3 response could not be parsed. [underlyingError: String] */
+"[RemoteConnection/S3/Error/UnexpectedResponse/template]" = "サーバーが予期しない応答 (%@) を返しました。";
+
+/* Error message: tried to upload too large a file. */
+"[RemoteConnection/S3/Error/UploadTooLarge]" = "ファイルがアップロード制限を超えています。";
 
 /* Network address of a WebDAV server */
 "[RemoteConnection/ServerURL]" = "サーバーのURL";
@@ -1843,17 +1748,11 @@
 /* Error description: the user should manually sign in to their OneDrive account */
 "[RemoteConnection/SignIn/OneDrive/authorizationRequried]" = "OneDriveには再度サインインする必要があります。";
 
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/description]" = "プライベートウェブブラウザモードでサインインページを開く";
-
-/* No comment provided by engineer. */
-"[RemoteConnection/SignIn/PrivateMode/title]" = "プライベートモード";
-
 /* Title: connection to a network storage */
 "[RemoteConnection/title]" = "リモート接続";
 
-/* Description of the `Integration via Files app` sync method. */
-"[RemoteConnection/ViaFilesApp/description]" = "KeePassium は、ストレージプロバイダーのアプリにファイル同期を委ねます。一部のアプリは他のアプリよりもうまく動作します。";
+/* Description of the `Other Locations` connection method. */
+"[RemoteConnection/ViaFilesApp/description]" = "これらの場所はストレージサービスとの通信を処理する他のアプリが提供するものです。ファイルの変更はすぐには反映されないか、まったく反映されない場合があります。";
 
 /* Link to a help page for an online storage service. The parameter is the service name in fixed neutral form. Example: 'Nextcloud Setup Guide' or 'Synology NAS Setup Guide'. */
 "[RemoteConnection/WebDAVService/SetupGuide]" = "%@ の設定ガイド";
@@ -1972,11 +1871,23 @@
 /* Name of a cloud storage service */
 "[StorageService/GoogleWorkspace/title]" = "Google Workspace";
 
+/* Title of on-device file storage location (e.g. Local Storage, Dropbox, OneDrive…) */
+"[StorageService/LocalStorage/title]" = "ローカルストレージ";
+
+/* Title of an 'etc' online file storage option (e.g. Dropbox, OneDrive, More Services) */
+"[StorageService/MoreServices/title]" = "その他のサービス";
+
 /* Name of a cloud storage service. Must match Microsoft's translation, see  https://partner.microsoft.com/solutions/onedrive-for-business */
 "[StorageService/OneDriveForBusiness/title]" = "OneDrive for Business";
 
-/* Title of a file storage service option (for example: Dropbox, OneDrive, Other Services) */
-"[StorageService/OtherServices/title]" = "その他のサービス";
+/* Title of a file storage location option (e.g. Local Storage, Online Services, Other Locations) */
+"[StorageService/OtherLocations/title]" = "その他の場所";
+
+/* Title of a storage provider: a user-configured S3-compatible endpoint. Keep `S3` as-is. */
+"[StorageService/S3/Custom/title]" = "カスタムS3ストレージ";
+
+/* Title of a group of cloud storage services: Amazon S3 and compatible services. Keep `S3` as-is. */
+"[StorageService/S3Compatible/title]" = "S3互換ストレージ";
 
 /* Template text of a bug report email */
 "[Support/template] (Please describe the problem here)" = "（トラブルの内容を記述してください）";
@@ -2034,9 +1945,6 @@
 
 /* Call for action: touch the sides of YubiKey 5Ci to continue */
 "[YubiKey] Touch the key" = "キーにタッチしてください";
-
-/* Action/button to add database to the app */
-"Add Database" = "データベースを追加";
 
 /* Warning message when the user tries to use a database as a key file */
 "KeePass database should not be used as key file. Please pick a different file." = "KeePassのデータベースをキーファイルとして使用しないでください。別のファイルを選択してください。";

@@ -1,6 +1,21 @@
 /* Menu item that shows info about KeePassium app */
 "[About/altTitle]" = "KeePassium hakkında";
 
+/* Title of the list with acknowledgements. */
+"[About/Credits/title]" = "Katkıda Bulunanlar";
+
+/* Title of a section for contacting support and reviewing the app. */
+"[About/Feedback/title]" = "Geri Bildirim";
+
+/* Call to action to review the app. Shown below 'Do you like what you see?' */
+"[About/WriteReview/subtitle]" = "AppStore'da bizi değerlendirin.";
+
+/* Call to action to review the app. Is followed by 'Leave an App Store review.' */
+"[About/WriteReview/title]" = "Gördükleriniz hoşunuza gitti mi?";
+
+/* Accessibility notification for premium items enabled by user's license. */
+"[Accessibility/AppHistory/includedItem]" = "Lisansınıza dâhil.";
+
 /* Section in settings: icon for the app */
 "[Appearance/AppIcon/title]" = "Uygulama Simgesi";
 
@@ -30,6 +45,9 @@
 
 /* Title of the app history (changelog) screen */
 "[AppHistory/title]" = "Neler Değişti?";
+
+/* Placeholder for the app protection passcode field. */
+"[AppLock/passcodePlaceholder]" = "Şifre kodu";
 
 /* Notification when user tries to set up too weak an app protection passcode. */
 "[AppLock/weakPasscodeWarning]" = "Bu şifre kodunun tahmin edilmesi çok kolay. Daha güçlü bir şifre kodu girmeyi deneyin.";
@@ -89,16 +107,10 @@
 "[Credits/Item/toastSwift]" = "Charles Scalesse'den Toast-Swift";
 
 /* Item in the credits list */
-"[Credits/Item/tpInappReceipt]" = "Pavel Tikhonenko'dan TPInAppReceipt";
-
-/* Item in the credits list */
 "[Credits/Item/translations]" = "KeePassium'a katkıda bulunanların çevirileri";
 
 /* Item in the credits list */
 "[Credits/Item/twoFish]" = "Niels Ferguson'dan Twofish uygulaması";
-
-/* Item in the credits list */
-"[Credits/Item/whatsNewKit]" = "Sven Tiigi'den WhatsNewKit";
 
 /* Item in the credits list */
 "[Credits/Item/wordlists]" = "EFF'den geçiş ifadesi kelime listeleri";
@@ -138,6 +150,144 @@
 
 /* License name for credits */
 "[Credits/License/publicDomain]" = "Herkese Açık Etki Alanı";
+
+/* Placeholder for entering the new master password of the database. */
+"[Database/ChangeKey/newPassword/placeholder]" = "Yeni Şifre";
+
+/* Error shown when the new database password and its repeated entry differ. */
+"[Database/ChangeKey/passwordMismatch]" = "Şifreler eşleşmiyor.";
+
+/* Section header: expert-level actions in the database cleanup tool */
+"[Database/Cleanup/Advanced/header]" = "Gelişmiş";
+
+/* Action: confirm database clean up operation */
+"[Database/Cleanup/Confirm/action]" = "Veri Tabanını Temizle";
+
+/* Database cleanup action */
+"[Database/Cleanup/ExpiredEntries/action]" = "Süresi Dolmuş Girdileri Sil";
+
+/* Expired entry age threshold. Example: 'Delete Expired Entries / Expired More Than: 30 days' */
+"[Database/Cleanup/ExpiredEntries/age]" = "Süresi Dolalı Geçen Süre En Az";
+
+/* Database cleanup category */
+"[Database/Cleanup/ExpiredEntries/category]" = "Süresi Dolmuş Girdiler";
+
+/* Expired entry date [date: String] */
+"[Database/Cleanup/ExpiredEntries/date]" = "%@ tarihinde süresi doldu";
+
+/* Description of expired entries (plural only). Example: 'Expired Entries / Expired more than 30 days' [relativeDate: String] */
+"[Database/Cleanup/ExpiredEntries/description]" = "En az %@ önce süresi dolanlar";
+
+/* Database cleanup action */
+"[Database/Cleanup/History/action]" = "Girdi Geçmişini Sil";
+
+/* Entry history age threshold. Context: 'Delete entry history / Older than: 30 days' */
+"[Database/Cleanup/History/age]" = "Şundan Daha Eski";
+
+/* Database cleanup category */
+"[Database/Cleanup/History/cateogry]" = "Girdi Geçmişi";
+
+/* Description of the 'Delete Entry History' action */
+"[Database/Cleanup/History/description]" = "Girdilerin eski revizyonlarını siler. Mevcut verileri etkilemez.";
+
+/* Database cleanup action */
+"[Database/Cleanup/HistoryAttachments/action]" = "Geçmiş Eklerini Sil";
+
+/* Database cleanup category */
+"[Database/Cleanup/HistoryAttachments/category]" = "Geçmiş Ekleri";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/HistoryAttachments/description]" = "Ekleri yalnızca girdilerin eski revizyonlarından siler. Mevcut ekler aynı kalır.";
+
+/* Title for 'zero items' to be affected by database cleanup. Example: 'Items To Be Deleted: None' */
+"[Database/Cleanup/ItemsToBeDeleted/none]" = "Yok";
+
+/* Title for items to be affected by database cleanup. Example: 'Items To Be Deleted: 1 item' */
+"[Database/Cleanup/ItemsToBeDeleted/title]" = "Silinecek Ögeler";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeAttachments/action]" = "Büyük Ekleri Sil";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeAttachments/category]" = "Büyük Ekler";
+
+/* Description of a database cleanup action */
+"[Database/Cleanup/LargeAttachments/description]" = "Uyarı! Mevcut ekleri siler. Yedeklediğinizden emin olun.";
+
+/* Database cleanup action */
+"[Database/Cleanup/LargeIcons/action]" = "Büyük Özel Simgeleri Sil";
+
+/* Database cleanup category */
+"[Database/Cleanup/LargeIcons/category]" = "Büyük Özel Simgeler";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/LargeIcons/description]" = "Şu anda kullanılan özel simgeler, standart uygulama içi simgelerle değiştirilir.";
+
+/* Explanation on the database cleanup review screen */
+"[Database/Cleanup/Overlap/footnote]" = "Temizleme adımları listelenen sırada çalışır ve her bir boyut, kendisinden önceki adımları yansıtır. Örneğin, Çöp Kutusunu boşaltmak bazı ekleri de silebilir ve daha fazla simgenin kullanılmamasına neden olur. Tüm boyutlar, sıkıştırılmamış verileri işaret eder.";
+
+/* Database cleanup action */
+"[Database/Cleanup/PluginData/action]" = "Eklenti Verilerini Sil";
+
+/* Database cleanup category */
+"[Database/Cleanup/PluginData/category]" = "Eklenti Verileri";
+
+/* Description of database cleanup option */
+"[Database/Cleanup/PluginData/description]" = "Ayarlarını bu veri tabanında saklayan KeePass eklentilerini etkileyebilir.";
+
+/* Section header: recommended actions in the database cleanup tool */
+"[Database/Cleanup/Recommended/header]" = "Önerilen";
+
+/* Database cleanup action */
+"[Database/Cleanup/RecycleBin/action]" = "Geri Dönüşüm Kutusunu boşalt";
+
+/* Database cleanup category */
+"[Database/Cleanup/RecycleBin/category]" = "Geri Dönüşüm Kutusu";
+
+/* Action to review selected database cleanup operations */
+"[Database/Cleanup/Review/action]" = "Değişiklikleri İncele";
+
+/* Toggle to create a backup copy of the database before cleanup */
+"[Database/Cleanup/Review/backupToggle]" = "Temizlemeden Önce Veri Tabanını Yedekle";
+
+/* Entry history cleanup threshold. Example: 'Delete Entry History / Older than 30 days' [duration: String] */
+"[Database/Cleanup/Review/olderThan]" = "En fazla %@";
+
+/* Title of database cleanup review screen */
+"[Database/Cleanup/Review/title]" = "Değişiklikleri İncele";
+
+/* Title: projected database size after cleanup [current size, resulting size] */
+"[Database/Cleanup/Review/totalSavings]" = "Toplam Tasarruf";
+
+/* Current compressed database file size [size: String] */
+"[Database/Cleanup/Size/compressed]" = "%@ sıkıştırıldı";
+
+/* Explanation of database cleanup size estimates */
+"[Database/Cleanup/Size/footnote]" = "Boyutlar, sıkıştırılmamış verileri yansıtır. Kaydedilen dosya sıkıştırılır, dolayısıyla asıl tasarruf daha az olabilir.";
+
+/* Status: potential cleanup savings are zero */
+"[Database/Cleanup/Size/nothing]" = "Silinecek bir şey yok";
+
+/* Status: potential database cleanup savings (example: 'Save up to 2.5 MB') [size: String] */
+"[Database/Cleanup/Size/saveUpTo]" = "%@'ye varan tasarruf";
+
+/* Title for uncompressed database file contents */
+"[Database/Cleanup/Size/uncompressed]" = "Sıkıştırılmamış veri boyutu";
+
+/* Database cleanup size threshold. Example: 'Delete Large Attachments / Size Limit: 100 KB' */
+"[Database/Cleanup/SizeLimit/title]" = "Boyut Limiti";
+
+/* Database cleanup size threshold [size: String] */
+"[Database/Cleanup/SizeLimit/value]" = "%@ üstü";
+
+/* Title of the database cleanup tool */
+"[Database/Cleanup/title]" = "Veri Tabanı Temizleme";
+
+/* Database cleanup action */
+"[Database/Cleanup/UnusedIcons/action]" = "Kullanılmayan Özel Simgeleri Sil";
+
+/* Database cleanup category */
+"[Database/Cleanup/UnusedIcons/category]" = "Kullanılmayan Özel Simgeler";
 
 /* Hint shown when both password and key file are empty. */
 "[Database/Create] Please enter a password or choose a key file." = "Lütfen bir şifre girin ya da anahtar dosyası seçin.";
@@ -187,6 +337,27 @@
 /* Placeholder text in an empty group */
 "[Database/Group/empty]" = "Bu grup boş";
 
+/* Database content type: files attached to an entry */
+"[Database/Inventory/ContentType/attachments]" = "Ekler";
+
+/* Database content type */
+"[Database/Inventory/ContentType/entries]" = "Girdiler";
+
+/* Database content type */
+"[Database/Inventory/ContentType/groups]" = "Gruplar";
+
+/* Database content type: old revisions of an entry */
+"[Database/Inventory/ContentType/history]" = "Geçmiş Girdileri";
+
+/* Database content type */
+"[Database/Inventory/ContentType/icons]" = "Özel Simgeler";
+
+/* Database content type: data from third-party plugins */
+"[Database/Inventory/ContentType/pluginData]" = "Eklenti Verileri";
+
+/* Database content type: items in Recycle Bin group */
+"[Database/Inventory/ContentType/recycleBin]" = "Geri Dönüşüm Kutusu";
+
 /* Warning that one key derivation function (KDF) should be preferred to another. Example: 'AES-KDF is considered weak. Use Argon2id instead.' */
 "[Database/KDF/consideredWeak]" = "%1$@ zayıf kabul ediliyor. Bunun yerine %2$@ kullanın.";
 
@@ -195,6 +366,48 @@
 
 /* Call to action when encryption settings are too weak. */
 "[Database/KDF/tooWeak]" = "Veri korumasını en iyi hâle getirmek için ayarları artırın.";
+
+/* Default name for a new database. */
+"[DatabaseCreator/FileName/default]" = "Şifrelerim";
+
+/* Placeholder for the file name of a new database. */
+"[DatabaseCreator/FileName/placeholder]" = "ör.: Şifrelerim";
+
+/* Title of an input field: name of the database file */
+"[DatabaseCreator/FileName/title]" = "Veri Tabanı Dosyası Adı";
+
+/* Title of a menu with database master key options intended for expert users. */
+"[DatabaseUnlocker/AdvancedOptions/title]" = "Gelişmiş seçenekler";
+
+/* Status message, shown in place of the hardware key name when the latter is hidden. */
+"[DatabaseUnlocker/HardwareKey/Hidden/title]" = "Donanım anahtarı seçildi";
+
+/* On/off toggle that reveals/hides details of the selected hardware key. */
+"[DatabaseUnlocker/HardwareKey/ShowName/action]" = "Donanım anahtarı bilgilerini göster";
+
+/* Status message, shown in place of the key file name when the latter is hidden. */
+"[DatabaseUnlocker/KeyFile/Hidden/title]" = "Anahtar dosyası seçildi";
+
+/* On/off toggle that reveals/hides the name of the selected key file. */
+"[DatabaseUnlocker/KeyFile/ShowName/action]" = "Anahtar dosyası adını göster";
+
+/* Notification shown when the database has been successfully opened. */
+"[DatabaseUnlocker/Ready/status]" = "Hazır";
+
+/* Shown under 'Ready to unlock': the database will open using a previously saved master key. */
+"[DatabaseUnlocker/RememberedKey/description]" = "Hatırlanan ana anahtar kullanılır";
+
+/* Action that erases the remembered master key. */
+"[DatabaseUnlocker/RememberedKey/Forget/action]" = "Ana anahtarı unut";
+
+/* Status message: the database can be unlocked with a previously stored master key. */
+"[DatabaseUnlocker/RememberedKey/title]" = "Kilidi açılmaya hazır";
+
+/* Action that opens the database using the provided master key. */
+"[DatabaseUnlocker/Unlock/action]" = "Kilidi aç";
+
+/* Status message: the database is being opened. */
+"[DatabaseUnlocker/Unlocking/status]" = "Kilit açılıyor...";
 
 /* Subtitle for `Diagnostic Log`. Keep it short. */
 "[DiagLog/subtitle]" = "Uzman hata giderme için";
@@ -223,8 +436,14 @@
 /* Name of Apple Passwords' CSV file format */
 "[Format/ApplePasswordsCSV]" = "Apple Şifreleri (.csv)";
 
-/* Name of Enpass' JSON file format */
-"[Format/EnpassJSON]" = "Enpass (.json)";
+/* Notes for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/notes]" = "Bu, Bitwarden'dan içe aktarılan \"%@\" için ek bir geçiş kodudur.";
+
+/* Title for an additional passkey entry imported from Bitwarden [originalEntryTitleReference: String] */
+"[Import/Bitwarden/AdditionalPasskey/title]" = "%@ (geçiş kodu)";
+
+/* Error message when trying to import an encrypted Bitwarden export */
+"[Import/Bitwarden/Error/EncryptedExport]" = "Bu, şifrelenmiş bir Bitwarden dışa aktarımı gibi görünüyor. Lütfen bunun yerine açık belge JSON olarak dışa aktarın.";
 
 /* Error message when CSV parsing fails [lineNumber: Int] */
 "[Import/CSV/Error/InvalidFormat]" = "%d. satırda geçersiz CSV formatı.";
@@ -240,6 +459,21 @@
 
 /* Error message when JSON parsing fails */
 "[Import/JSON/ParsingError]" = "JSON dosyası ayrıştırılamadı.";
+
+/* Error message when 1Password import fails due to corrupted attachment data [attachmentName: String, itemName: String] */
+"[Import/OnePassword/Error/CorruptedAttachment]" = "\"%2$@\" ögesinde \"%1$@\" eki için bozulmuş veriler.";
+
+/* Error message when 1Password import file is empty or contains no items */
+"[Import/OnePassword/Error/EmptyFile]" = "1Password dosyası öge içermiyor.";
+
+/* Error message when 1Password import fails due to invalid ZIP format [reason: String] */
+"[Import/OnePassword/Error/InvalidZIPFormat]" = "Geçersiz 1Password dosya formatı: %@";
+
+/* Error message when 1Password import fails during JSON parsing [reason: String] */
+"[Import/OnePassword/Error/ParsingFailed]" = "1Password dosyası ayrıştırılamadı: %@";
+
+/* Title of the screen for choosing an icon of an entry or group. */
+"[ItemIconPicker/title]" = "Simge Seç";
 
 /* Action/button */
 "[Onboarding/AddExistingDatabase/action]" = "Mevcut Veri Tabanı ekle";
@@ -352,6 +586,147 @@
 /* Password quality description. For example: `Very good (234 bits of entropy)`. [level: String, formattedBitCount: String] */
 "[PasswordQuality/LevelWithEntropy/description]" = "%1$@ (%2$@ entropi)";
 
+/* Title of a premium feature */
+"[Premium/Benefits/BusinessClouds/title]" = "Kurumsal depolama ile senkronize edin";
+
+/* Call to action / Title of a premium feature */
+"[Premium/Benefits/CreativeAutoFill/title]" = "Daha hızlı hesap oluşturun";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/HardwareKeys/details]" = "Sırlarınızı YubiKey gibi bir donanım anahtarıyla koruyun.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/HardwareKeys/title]" = "Donanım anahtarları kullanın";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/LinkedDatabases/details]" = "Bir girdide saklanan giriş bilgileriyle başka bir veri tabanını tek bir adımda açın.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/LinkedDatabases/title]" = "Bağlantılı veri tabanlarını açın";
+
+/* Explanation of the premium feature */
+"[Premium/Benefits/MultiDB/details]" = "Birden fazla veri tabanı ekleyin ve aralarında kolayca geçiş yapın.";
+
+/* Title of a premium feature */
+"[Premium/Benefits/MultiDB/title]" = "Ekibinizle senkronize olun";
+
+/* Title of a premium feature */
+"[Premium/Benefits/PasswordAudit/title]" = "Şifrelerinizi kontrol edin";
+
+/* Call to action */
+"[Premium/CallToAction/buyNow]" = "Hemen Satın Al";
+
+/* Call to action: upgrade to premium */
+"[Premium/CallToAction/upgradeNow]" = "Hemen Yükselt";
+
+/* Title of a table with an example of the license timing */
+"[Premium/InfoSheet/Example/header]" = "Örnek";
+
+/* First date of the example timeline: the day of the purchase or subscription start */
+"[Premium/InfoSheet/Example/today]" = "Bugün";
+
+/* Action: open AppStore subscription management page */
+"[Premium/ManageSubscriptions/action]" = "Abonelikleri yönet";
+
+/* Name of the permanent/never-ending license. */
+"[Premium/perpetualLicense]" = "Süresiz lisans";
+
+/* Action that restores previous in-app purchases */
+"[Premium/PlanPicker/alreadyPurchased]" = "Zaten satın aldınız mı?";
+
+/* Call to action/notice about subscriptions: after a year of subscribing, the license becomes permanent */
+"[Premium/PlanPicker/Banner/RentToOwn/text]" = "Yıllık abone olun ve kalıcı lisans edinin.";
+
+/* Text of a notice about the one-time purchase */
+"[Premium/PlanPicker/Banner/VersionPurchase/text]" = "Gelecekteki premium özellikler ayrı bir satın alım olur.";
+
+/* Read by the screen reader for a feature that is not part of the selected plan */
+"[Premium/PlanPicker/Condition/notIncluded]" = "Dâhil değil";
+
+/* Subtitle under the premium upgrade title. The no-break spaces keep `open source and ad-free` on one line; preserve them in translation where applicable. */
+"[Premium/PlanPicker/Hero/subtitle]" = "Premium kullanıcılar KeePassium'un sorunsuz, açık kaynaklı ve reklamsız olmasını sağlar.";
+
+/* Action that opens an explanation of the selected pricing plan */
+"[Premium/PlanPicker/howItWorks]" = "Nasıl çalışır?";
+
+/* Action that opens the Privacy Policy web page */
+"[Premium/PlanPicker/privacyPolicy]" = "Gizlilik Politikası";
+
+/* Title of the premium purchase screen. `Premium` names the paid tier of the app. */
+"[Premium/PlanPicker/screenTitle]" = "Premium";
+
+/* Action that opens the Terms and Conditions web page */
+"[Premium/PlanPicker/termsAndConditions]" = "Hüküm ve Koşullar";
+
+/* What's included in a price plan: 1 year of support via email */
+"[Premium/Price Plan/Conditions/1 year email support]" = "Bir yıl e-posta desteği";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/all premium features]" = "Tüm premium özellikler";
+
+/* What's included in a free plan: support via forums (as opposed to email support) */
+"[Premium/Price Plan/Conditions/community support]" = "Müşteri desteği: Çevrimiçi forumlar";
+
+/* What's included in a price plan: existing premium features only (as opposed to `current + future`) */
+"[Premium/Price Plan/Conditions/current premium features]" = "Mevcut premium özellikler";
+
+/* Family Sharing programme. Translation must match Apple's: https://www.apple.com/family-sharing/ */
+"[Premium/Price Plan/Conditions/family sharing]" = "Aile Paylaşımı";
+
+/* What's included in a free plan: reminders that the version is free */
+"[Premium/Price Plan/Conditions/freemium reminders]" = "Freemium hatırlatıcıları";
+
+/* What's included in a price plan: upcoming premium features (as opposed to `current only`) */
+"[Premium/Price Plan/Conditions/future premium features]" = "Gelecekteki premium özellikler";
+
+/* What's included in a price plan: support via email */
+"[Premium/Price Plan/Conditions/supportViaEmail]" = "E-posta yoluyla destek";
+
+/* What's included in a price plan */
+"[Premium/Price Plan/Conditions/updates and bug fixes]" = "Güncellemeler ve hata düzeltmeleri";
+
+/* Price of the free pricing plan */
+"[Premium/Price Plan/Free/price]" = "Ücretsiz";
+
+/* Conclusion of the rent-to-own example timeline, next to the computed date */
+"[Premium/RentToOwn/Example/keep]" = "Bu tarihin premium özelliklerini saklayabilirsiniz.";
+
+/* Shown next to `−12 months` in the rent-to-own example timeline */
+"[Premium/RentToOwn/Example/periodName]" = "Kiralama yoluyla sahip olma periyodu";
+
+/* Offset in the rent-to-own example timeline: counting back from the subscription end. Keep the minus sign. */
+"[Premium/RentToOwn/Example/periodValue]" = "−12 ay";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionEnds]" = "Abonelik sonu";
+
+/* Event in the rent-to-own example timeline, next to its date */
+"[Premium/RentToOwn/Example/subscriptionStarts]" = "Abonelik başlangıcı";
+
+/* Explanation of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/text]" = "Kalıcı lisans kazanmak için ücretli aboneliği arka arkaya en az 12 ay koruyun.";
+
+/* Call to action / title of the first rent-to-own step */
+"[Premium/RentToOwn/Step1/title]" = "12+ aylığına abone olun";
+
+/* Explanation of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/text]" = "Geçerli premium özellikler abonelik olmasa bile aktif kalır.";
+
+/* Title of the second rent-to-own step */
+"[Premium/RentToOwn/Step2/title]" = "İptal ettiğinizde";
+
+/* Explanation of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/text]" = "Yalnızca aboneliğinizin son 12 ayında eklenen premium özellikler kullanılamaz.";
+
+/* Title of the third rent-to-own step */
+"[Premium/RentToOwn/Step3/title]" = "12 ay öncesindeki premium özellikleri koruyun";
+
+/* Subtitle of the sheet explaining the rent-to-own subscription license */
+"[Premium/RentToOwn/subtitle]" = "Bir yıllığına abone olun ve iptal etseniz bile kalıcı lisans kazanın.";
+
+/* Title of the rent-to-own license info screen. A noun: rent payments accumulate into ownership. */
+"[Premium/RentToOwn/title]" = "Kiralama yoluyla sahip olma";
+
 /* Status: special premium for beta-testing environment is active */
 "[Premium/Status/BetaTesting/title]" = "Beta testi";
 
@@ -367,14 +742,74 @@
 /* Status: scheduled renewal date of a premium subscription. For example: `Next renewal on 1 Jan 2050`. [expiryDateString: String] */
 "[Premium/Status/nextRenewal]" = "Sonraki yenileme tarihi: %@";
 
+/* Status: the user owns a license for specific app version. For example: `Perpetual license for version 1.23`. [version: String] */
+"[Premium/Status/perpetualLicenseVersion]" = "%@ sürümü için süresiz lisans";
+
 /* Status when the user has a premium version */
 "[Premium/Status/title]" = "Premium Sürüm";
 
 /* Status: validity period of once-and-forever premium */
 "[Premium/Status/ValidForever/title]" = "Sonsuza dek geçerli";
 
+/* Subscription conditions */
+"[Premium/Subscription/Legal/text]" = "Satın alma işlemi onaylanırken ödeme, Apple kimliği hesabınızdan alınır.\n\nAbonelik, mevcut dönem sona ermeden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. Mevcut dönem sona ermeden önceki 24 saat içinde hesabınızdan yenileme için ücret alınır.\n\nSatın alma işleminden sonra App Store'da hesap ayarlarınıza giderek aboneliklerinizi yönetebilir ve iptal edebilirsiniz.";
+
+/* Trial conditions. For example `30 days free, then $1 per month` */
+"[Premium/Trial/trial then price]" = "%1$@ ücretsiz, ardından %2$@";
+
+/* Error message: AppStore returned no available in-app purchase options */
+"[Premium/Upgrade] Hmm, there are no upgrades available. This should not happen, please contact support." = "Hmm, kullanılabilir yükseltme yok. Bu olmamalıydı, lütfen destekle iletişime geçin.";
+
+/* Message shown after buying a lifetime version. */
+"[Premium/Upgrade/cancelOngoingSubscription]" = "Eski aboneliğinizi iptal etmenizin gerekip gerekmediğini lütfen kontrol edin.";
+
+/* Message shown when in-app purchase is deferred until approval (parental or corporate). */
+"[Premium/Upgrade/Deferred/text] Thank you! You can use KeePassium while purchase is awaiting approval." = "Teşekkürler! Satın alma onayı beklenirken KeePassium'u kullanabilirsiniz.";
+
+/* Product price for monthly premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / month" = "%@ / ay";
+
+/* Product price for annual premium subscription. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ / year" = "%@ / yıl";
+
+/* Product price for once-and-forever premium. [localizedPrice: String] */
+"[Premium/Upgrade/price] %@ once" = "Tek seferlik %@";
+
+/* Status message when downloading available in-app purchases */
+"[Premium/Upgrade/Progress] Contacting AppStore..." = "AppStore'a bağlanılıyor...";
+
+/* Status: in-app purchase started */
+"[Premium/Upgrade/Progress] Purchasing..." = "Satın alınıyor...";
+
+/* Text of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/text] Upgrade successful, enjoy the app!" = "Yükseltme başarılı, uygulamanın keyfini çıkarın!";
+
+/* Title of the message shown after in-app purchase was successfully restored */
+"[Premium/Upgrade/Restored/title] Purchase Restored" = "Satın Alma İşlemi Geri Yüklendi";
+
+/* Text of an error message: there were no in-app purchases that can be restored */
+"[Premium/Upgrade/RestoreFailed/text] No previous purchase could be restored." = "Önceki satın alma işlemi geri yüklenemedi.";
+
+/* Message shown after buying or subscribing. */
+"[Premium/Upgrade/Success/thankYou]" = "Satın alma işleminiz için teşekkürler!";
+
 /* Status: how long the app has been used during some time period. For example: `App being useful: 1hr/month, about 12hr/year`. [monthlyUsage: String, annualUsage: String — already include the time unit (hours, minutes)] */
 "[Premium/usage] App being useful: %@/month, that is around %@/year." = "Uygulamanın kullanışlı olması: %1$@/ay, yani yaklaşık %2$@/yıl.";
+
+/* First event of the one-time purchase example timeline, next to `Today` */
+"[Premium/VersionPurchase/Example/buy]" = "Bugünkü premium özellikleri satın alırsınız.";
+
+/* Indicates an unspecified future date in the one-time purchase example timeline */
+"[Premium/VersionPurchase/Example/laterOn]" = "Daha sonra";
+
+/* Event in the one-time purchase example timeline, next to `Later on` */
+"[Premium/VersionPurchase/Example/laterText]" = "Yeni premium özellikler ekleriz, bunları atlayabilir veya tam fiyattan yükseltebilirsiniz.";
+
+/* Conclusion of the one-time purchase example timeline, next to the computed date */
+"[Premium/VersionPurchase/Example/supportEnds]" = "E-posta desteği sona erer. Satın alınan premium özellikler çalışmaya devam eder.";
+
+/* Subtitle of the version purchase info sheet; follows the 'How it works' title */
+"[Premium/VersionPurchase/subtitle]" = "Kutu yazılımlar gibidir; bir kez ücret ödersiniz ve bugünkü premium özellikleri elde edersiniz. Dilediğiniz zaman yükseltin.";
 
 /* Action/button to make password visible as plain-text */
 "[ProtectedTextField] Show Password" = "Şifreyi göster";
@@ -402,6 +837,69 @@
 
 /* Description of the Quick AutoFill feature. */
 "[QuickAutoFill/description]" = "Hızlı Otomatik Doldurma, KeePassium'u açmadan, şifre alanının hemen yanında ilgili girdileri gösterir.";
+
+/* Description for S3 'Browse' mode. Keep `s3:ListBucket` as-is. 'Prefix' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Browse/description]" = "Göz at modu, seçili ön ekte s3:ListBucket izni gerektirir.";
+
+/* Placeholder for S3 browse mode. 'Prefix' is S3 terminology (folder-like path). */
+"[RemoteConnection/S3/AccessMode/Browse/placeholder]" = "Ön ek (isteğe bağlı)";
+
+/* Title of a picker value: the user will navigate folders to select a file. In context: 'Mode: Browse'. */
+"[RemoteConnection/S3/AccessMode/Browse/title]" = "Göz at";
+
+/* Title of a picker value: the user will enter the precise file location. In context: 'Mode: Direct Object Key'. 'Object key' is S3 terminology. */
+"[RemoteConnection/S3/AccessMode/Direct/title]" = "Doğrudan Nesne Anahtarı";
+
+/* Title of a picker: 'Browse' vs 'Direct Object Key' mode for opening an S3 file. */
+"[RemoteConnection/S3/AccessMode/title]" = "Mod";
+
+/* Title of a picker value: bucket in the URL path. In context: 'Addressing: Path-style'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access */
+"[RemoteConnection/S3/Addressing/PathStyle/title]" = "Yol stili";
+
+/* Title of a picker: how to format S3 URLs. */
+"[RemoteConnection/S3/Addressing/title]" = "Adresleme";
+
+/* Title of a picker value: bucket in the subdomain. In context: 'Addressing: Virtual-hosted'. https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access */
+"[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "Sanal ana bilgisayar tabanlı";
+
+/* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
+"[RemoteConnection/S3/Bucket/title]" = "Bucket";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
+"[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "Erişim Anahtarı Kimliği";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#SecretAccessKey */
+"[RemoteConnection/S3/Credentials/SecretAccessKey/title]" = "Gizli Erişim Anahtarı";
+
+/* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#temp_security_creds */
+"[RemoteConnection/S3/Credentials/SessionToken/title]" = "Oturum Token'ı (isteğe bağlı)";
+
+/* Title of an S3 connection parameter: server endpoint URL. */
+"[RemoteConnection/S3/EndpointURL/title]" = "Uç nokta URL’si";
+
+/* Title of an S3 connection parameter: datacenter region. For example: `Region: us-east-1`. */
+"[RemoteConnection/S3/Region/title]" = "Bölge";
+
+/* Title of a section: expert-level settings. */
+"[RemoteConnection/S3/Section/Advanced/title]" = "Gelişmiş";
+
+/* Title of a section: S3 server address, port, region. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#endpoint */
+"[RemoteConnection/S3/Section/Endpoint/title]" = "Uç nokta";
+
+/* Title of a section: which remote file to open. */
+"[RemoteConnection/S3/Section/File/title]" = "Dosya";
+
+/* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
+"[RemoteConnection/S3/Validation/DottedBucket]" = "Noktalı bucket adları yol stili adresleme gerektirir.";
+
+/* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
+"[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "Uç nokta URL'si geçersiz. http[s]://host[:port] kullanın";
+
+/* Validation error under the S3 endpoint URL field. Scheme/host/port are standard URL component names. */
+"[RemoteConnection/S3/Validation/EndpointRootURL]" = "Uç nokta URL'si yalnızca protokol, ana bilgisayar ve isteğe bağlı bağlantı noktası içermelidir.";
+
+/* Validation error under the S3 bucket name field. */
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "Bucket adı yanlış. Ayrıntılar için tanılama günlüğüne bakın.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "Uygun bir şey bulunamadı";
@@ -496,11 +994,32 @@
 /* Title of a yes/no setting: copy one-time password to clipboard when using AutoFill */
 "[Settings/AutoFill/CopyOTP/title]" = "Tek Kullanımlık Şifreyi Panoya kopyala";
 
+/* Title of a yes/no setting: whether to show entries with AutoFill explicitly disabled */
+"[Settings/AutoFill/IncludeEntriesWithAutoFillDisabled/title]" = "Otomatik Doldurmanın Devre Dışı Olduğu Girdiler";
+
+/* Title of a yes/no setting: whether to show expired entries in AutoFill */
+"[Settings/AutoFill/IncludeExpiredEntries/title]" = "Süresi Dolmuş Girdiler";
+
+/* Title of a yes/no setting: whether to process groups with AutoFill disabled */
+"[Settings/AutoFill/IncludeGroupsWithAutoFillDisabled/title]" = "Otomatik Doldurmanın Devre Dışı Olduğu Gruplar";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember only the website's hostname (e.g. `example.com`). */
+"[Settings/AutoFill/RememberContext/byHostname]" = "Ana Bilgisayar Adına Göre";
+
+/* Selectable value for 'Remember Selected Entries' setting: remember hostname together with the page path (e.g. `example.com/signin`). */
+"[Settings/AutoFill/RememberContext/byHostnameAndPath]" = "Ana Bilgisayar Adı ve Yola Göre";
+
 /* Description of the 'Remember Selected Entries' setting. */
 "[Settings/AutoFill/RememberContext/description]" = "KeePassium her bir web sitesi için seçtiğiniz girdiyi hatırlar ve otomatik olarak önerir.";
 
-/* Title of a yes/no setting: remember which entry was used for AutoFill on which website. */
+/* Selectable value for 'Remember Selected Entries' setting: disabled. */
+"[Settings/AutoFill/RememberContext/disabled]" = "Kapalı";
+
+/* Title of a setting: remember which entry was used for AutoFill on which website. */
 "[Settings/AutoFill/RememberContext/title]" = "Seçilen Girdileri hatırla";
+
+/* Title of a settings section: types of entries to include in AutoFill */
+"[Settings/AutoFill/SearchScope/title]" = "Otomatik Doldurmada Göster";
 
 /* Title of a help article on how to activate AutoFill. */
 "[Settings/AutoFill/Setup Guide/title]" = "Otomatik Doldurma Kurulum Rehberi";
@@ -731,34 +1250,22 @@
 "[WhatsNew/Announcement/button]" = "Neler Değişti?";
 
 /* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AppScopedConnections/description]" = "Bulut verilerinizi sadece uygulama klasörü izinlerini kullanarak koruyun.";
+"[WhatsNew/Feature/DatabaseCleanup/description]" = "Nelerin yer kapladığını öğrenin ve artık gerekli olmayanları kaldırın.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AppScopedConnections/title]" = "Daha Güvenli Bulut Erişimi";
+/* Title of a feature highlight, a noun phrase. Cleanup of a database. */
+"[WhatsNew/Feature/DatabaseCleanup/title]" = "Veri Tabanı Temizleme";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoFillWithMemory/description]" = "KeePassium, her bir web sitesinde seçtiğiniz girdiyi hatırlar.";
+/* Description of a feature highlight, a call to action. Keep 'AWS' and 'Cloudflare' as-is. */
+"[WhatsNew/Feature/DirectS3/description]" = "AWS, Cloudflare ve kendi nesne depolama alanınızla güvenilir şekilde senkronize edin.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoFillWithMemory/title]" = "Daha Akıllı Otomatik Doldurma";
+/* Title of a feature highlight, a noun phrase. Refers to connections to online storage directly from teh app, via S3 protocol. Keep 'S3' as-is. */
+"[WhatsNew/Feature/DirectS3/title]" = "Doğrudan S3 Bağlantıları";
 
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/AutoType/description]" = "Hızlıca herhangi bir uygulamaya veya web tarayıcısına giriş yapın. Şifre girişi için tuş simülasyonu kullanılır.";
+/* Description of a feature highlight, a call to action. 'All-around' is wordplay, meaning 'comprehensive' and 'rounded everywhere'; if untranslatable, use 'rounded'. 'Embrace' is a subtle joke: some users hate the new round design; if untranslatable, use 'meet' or 'discover'. */
+"[WhatsNew/Feature/RounderCorners/description]" = "En yeni iOS ve macOS sürümlerinin daha yuvarlak tasarımını keşfedin.";
 
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/AutoType/title]" = "Otomatik Şifre Yazma";
-
-/* Description of a feature highlight, a call to action. */
-"[WhatsNew/Feature/CreativeAutoFill/description]" = "Otomatik Doldurma'da ana alanların otomatik olarak önceden doldurulduğu yeni girdiler oluşturun.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/CreativeAutoFill/title]" = "Daha Hızlı Kaydolma";
-
-/* Description of a feature highlight, a call to action. `Browse alphabetically` refers to a phonebook-like index with letters. */
-"[WhatsNew/Feature/MoreInteractions/description]" = "Kaydırın ve bırakın, birden çok öge seçin ve alfabetik olarak göz atın.";
-
-/* Title of a feature highlight, a noun phrase. */
-"[WhatsNew/Feature/MoreInteractions/title]" = "Daha Fazla Etkileşim Kurma Yolu";
+/* Title of a feature highlight, a noun phrase. Refers to the even-more-rounded look of the latest iOS and macOS. */
+"[WhatsNew/Feature/RounderCorners/title]" = "Daha Yuvarlak Köşeler";
 
 /* Title of the detailed history of app changes over time. */
 "[WhatsNew/FullChangelog/title]" = "Ayrıntılı Değişiklik Günlüğü";

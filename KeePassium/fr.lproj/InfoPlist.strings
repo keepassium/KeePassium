@@ -17,5 +17,5 @@
 "NSPhotoLibraryAddUsageDescription" = "KeePassium a besoin d'une autorisation pour exporter des fichiers vers votre bibliothèque Photos.";
 
 /* Privacy - Photo Library Usage Description */
-"NSPhotoLibraryUsageDescription" = "KeePassium a besoin d'accéder aux images pour sélectionner des icônes personnalisées et pour scanner des codes QR lors de la configuration OTP.";
+"NSPhotoLibraryUsageDescription" = "KeePassium a besoin d'accéder à vos photos pour sélectionner des icônes personnalisées et pour scanner des codes QR lors de la configuration d'un mot de passe à usage unique.";
 

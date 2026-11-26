@@ -17,5 +17,5 @@
 "NSPhotoLibraryAddUsageDescription" = "KeePassium ha bisogno del permesso per esportare file in Foto.";
 
 /* Privacy - Photo Library Usage Description */
-"NSPhotoLibraryUsageDescription" = "Per configurare OTP, KeePassium necessita dell'accesso per selezionare immagini per le icone personalizzate e per eseguire la scansione di codici QR.";
+"NSPhotoLibraryUsageDescription" = "Per configurare il codice di verifica, KeePassium necessita dell'accesso per selezionare immagini per le icone personalizzate e per eseguire la scansione di codici QR.";
 
