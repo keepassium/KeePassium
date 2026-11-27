@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/keepassium/microsoft-authentication-library-for-objc/",
       "state" : {
-        "branch" : "keepassium-166",
-        "revision" : "8d4b948242ab2b9a4ad035a0a0005a4200ccec7a"
+        "branch" : "keepassium-177",
+        "revision" : "7eba2116b99ff3b3323574e00de92d60ba556be8"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/keepassium/ms-intune-app-sdk-ios",
       "state" : {
-        "branch" : "keepassium-168",
-        "revision" : "c03fd5d2d9537e5b148aecdbb2b1e41339027fa1"
+        "branch" : "keepassium-177",
+        "revision" : "a0960d009755489b0abef82590c08b71a7e79847"
       }
     },
     {

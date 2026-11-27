@@ -2358,7 +2358,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/keepassium/ms-intune-app-sdk-ios";
 			requirement = {
-				branch = "keepassium-168";
+				branch = "keepassium-177";
 				kind = branch;
 			};
 		};
@@ -2382,7 +2382,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/keepassium/microsoft-authentication-library-for-objc/";
 			requirement = {
-				branch = "keepassium-166";
+				branch = "keepassium-177";
 				kind = branch;
 			};
 		};
