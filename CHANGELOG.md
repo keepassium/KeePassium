@@ -1,5 +1,28 @@
 #CHANGELOG
 
+## [2.6.177] - 2026-11-27
+
+### Improved
+
+- UI refresh to iOS 26/27 design: app history, icon pickers, about, tip box, app history, announcements, macOS AutoFill setup
+- Updated translations
+
+### Changed
+
+- This version requires at least iOS 18 / macOS 15
+- Org: Updated to Intune SDK 22.2.0 and MSAL 2.18.1
+
+### Fixed
+
+- Crash on DB reload on iOS 27.2 (#552, regression in 2.6.176) [thanks, everyone]
+- False-positive detection of external DB changes [thanks, everyone]
+- macOS: included S3 to the internet access policy
+- macOS: manual app reset was unreachable on macOS 27
+- macOS: adding a custom field scrolled the entry editor (#517) [thanks, freppair, everyone]
+- macOS: main toolbar disappearing at times
+- Minor UI fixes here and there
+
+
 ## [2.6.176] - 2026-11-16
 
 ### Improved

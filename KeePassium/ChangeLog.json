@@ -5,6 +5,9 @@
             "releaseDate": "2026-11-16T00:00:00Z",
             "items": [
                 {
+                    "title": "This version requires at least iOS 18 / macOS 15."
+                },
+                {
                     "title": "Added: Direct in-app support for S3-compatible storage",
                     "github": "#500",
                     "credits": "everyone"
@@ -29,7 +32,7 @@
                     "credits": "Iiro"
                 },
                 {
-                    "title": "Improved: UI updated to iOS 26/27 design language (partially)"
+                    "title": "Improved: Ongoing UI update to iOS 26/27 design language"
                 },
                 {
                     "title": "Improved: File picker dialogs unified to include both system picker and direct connections"
@@ -82,9 +85,14 @@
                 {
                     "title": "Improved: Org: Added `allowCredentialImport` to managed AppConfig",
                     "edition": "org"
+                } ,
+                {
+                    "title": "Changed: Org: Updated to Intune SDK 22.2.0 and MSAL 2.18.1",
+                    "edition": "org"
                 },
                 {
-                    "title": "Changed: Switched to StoreKit 2"
+                    "title": "Changed: Switched to StoreKit 2",
+                    "edition": "free"
                 },
                 {
                     "title": "Fixed: Possible attachment corruption",
@@ -171,7 +179,7 @@
                     "edition": "pro,free"
                 },
                 {
-                    "title": "Fixed: AutoFill: Add URL normalization",
+                    "title": "Fixed: AutoFill: Added URL normalization",
                     "github": "#495",
                     "credits": "BenK885",
                     "edition": "pro,free"
@@ -200,6 +208,10 @@
                     "credits": "Wolfgang"
                 },
                 {
+                    "title": "Fixed: False-positive detection of external DB changes",
+                    "credits": "everyone"
+                },
+                {
                     "title": "Fixed: Exporting of attachments without file extension",
                     "credits": "Stefan"
                 },
@@ -208,9 +220,19 @@
                     "edition": "pro,free"
                 },
                 {
+                    "title": "Fixed: macOS: Adding a custom field scrolled the entry editor",
+                    "os": "macos",
+                    "github": "#517",
+                    "credits": "freppair, everyone"
+                },
+                {
                     "title": "Fixed: macOS: Group selection in move/copy dialog on macOS",
                     "os": "macos",
                     "credits": "Dirk"
+                },
+                {
+                    "title": "Fixed: macOS: Manual app reset was unreachable on macOS 27",
+                    "os": "macos"
                 },
                 {
                     "title": "Fixed: Import of duplicate fields from Enpass",
@@ -438,7 +460,7 @@
                 },
                 {
                     "title": "Improved: AutoFill: Added support for RS256 passkeys added by other apps",
-                    "edition": "free,pro",
+                    "edition": "free,pro"
                 },
                 {
                     "title": "Improved: Press Cmd+E to edit selected entry",
