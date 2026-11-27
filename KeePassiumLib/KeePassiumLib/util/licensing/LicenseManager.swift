@@ -71,8 +71,10 @@ public final class LicenseManager {
 extension LicenseManager {
     private static let proofListFileName = "v1-proofs.sha256"
 
-    // swiftlint:disable:next comma
-    private static let expiredIndices = Set<Int>([0,1,2,5,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22])
+    private static let expiredIndices = Set<Int>(
+        // swiftlint:disable:next comma
+        [0,1,2,5,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,28,29,31,32]
+    )
 
     private enum LicenseV1 {
         static let keyLength = 32
