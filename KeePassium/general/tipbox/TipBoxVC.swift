@@ -51,6 +51,11 @@ final class TipBoxVC: BaseListViewController<TipBoxVC.Section, TipBoxVC.Item> {
         fatalError("Not implemented")
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        _moveAccessibilityFocus(to: .description)
+    }
+
     override func _makeLayout() -> UICollectionViewLayout {
         var layoutConfig = UICollectionLayoutListConfiguration(appearance: .plain)
         layoutConfig.headerMode = .none

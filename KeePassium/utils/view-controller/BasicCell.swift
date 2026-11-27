@@ -77,7 +77,9 @@ class BasicCell: UICollectionViewListCell {
             accessibilityTraits.insert(.notEnabled)
         }
         if itemConfig.handler != nil {
-            self.accessibilityTraits.insert(.button)
+            accessibilityTraits.insert(.button)
+        } else {
+            accessibilityTraits.remove(.button)
         }
     }
 }
