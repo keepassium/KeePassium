@@ -1,5 +1,5 @@
 # (Un)related files
-.related/
+.*
 
 # Auto-generated fastlane stuff
 fastlane/screenshots/*
@@ -10,7 +10,6 @@ fastlane/Preview.html
 
 # User settings
 xcuserdata/
-.s3-integration.env
 
 # Xcode stuff
 *.xcodeproj/*
