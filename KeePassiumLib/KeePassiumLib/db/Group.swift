@@ -75,8 +75,8 @@ public class Group: DatabaseItem, Eraseable {
         erase()
     }
     public func erase() {
-        entries.removeAll() 
-        groups.removeAll() 
+        entries.removeAll()
+        groups.removeAll()
 
         uuid = UUID.ZERO
         iconID = Group.defaultIconID
@@ -100,7 +100,7 @@ public class Group: DatabaseItem, Eraseable {
     }
 
     public func deepClone(makeNewUUIDs: Bool) -> Group {
-        let selfCopy = clone(makeNewUUID: makeNewUUIDs) 
+        let selfCopy = clone(makeNewUUID: makeNewUUIDs)
         groups.forEach {
             let subgroupDeepCopy = $0.deepClone(makeNewUUIDs: makeNewUUIDs)
             selfCopy.add(group: subgroupDeepCopy)
@@ -123,7 +123,6 @@ public class Group: DatabaseItem, Eraseable {
         target.notes = notes
         target.canExpire = canExpire
         target.isDeleted = isDeleted
-
 
         target.creationTime = creationTime
         target.lastModificationTime = lastModificationTime

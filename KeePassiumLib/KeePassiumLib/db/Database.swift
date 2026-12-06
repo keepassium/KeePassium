@@ -136,7 +136,7 @@ public class Database: Eraseable, AttachmentMaking {
                 resolvingProgress.completedUnitCount = Int64(entriesProcessed)
             }
         }
-        resolvingProgress.completedUnitCount = resolvingProgress.totalUnitCount 
+        resolvingProgress.completedUnitCount = resolvingProgress.totalUnitCount
         Diag.debug("References resolved OK")
     }
 }

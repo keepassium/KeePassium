@@ -84,16 +84,16 @@ public final class DatabaseLoadingWarnings {
                     databaseGenerator)
             case .missingBinaries(let attachmentNames):
                 let attachmentNamesFormatted = attachmentNames
-                    .map { "\"\($0)\"" } 
-                    .joined(separator: "\n ") 
+                    .map { "\"\($0)\"" }
+                    .joined(separator: "\n ")
                 return String.localizedStringWithFormat(
                     LString.Warning.missingBinariesTemplate,
                     databaseGenerator,
                     attachmentNamesFormatted)
             case .namelessAttachments(let entryNames):
                 let entryNamesFormatted = entryNames
-                    .map { "\"\($0)\"" } 
-                    .joined(separator: "\n ") 
+                    .map { "\"\($0)\"" }
+                    .joined(separator: "\n ")
                 return String.localizedStringWithFormat(
                     LString.Warning.namelessAttachmentsTemplate,
                     entryNamesFormatted)

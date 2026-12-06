@@ -45,7 +45,7 @@ public extension Synchronizable {
             case .success:
                 onSuccess(result!)
             case .timedOut:
-                workItem.cancel() 
+                workItem.cancel()
                 onTimeout()
             }
         }

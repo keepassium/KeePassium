@@ -57,7 +57,7 @@ extension URLReference {
                 return url.path
             }
             guard let fileProvider = self.fileProvider else {
-                return location.description 
+                return location.description
             }
             components.append(fileProvider.localizedName)
             let isInTrash = getCachedInfoSync(canFetch: false)?.isInTrash

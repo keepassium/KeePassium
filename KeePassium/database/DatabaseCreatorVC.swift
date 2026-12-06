@@ -251,11 +251,11 @@ extension DatabaseCreatorVC: UITextFieldDelegate {
         case keyFileField:
             hideErrorMessage(animated: true)
             delegate?.didPressPickKeyFile(in: self, at: popoverAnchor)
-            return false 
+            return false
         case hardwareKeyField:
             hideErrorMessage(animated: true)
             delegate?.didPressPickHardwareKey(in: self, at: popoverAnchor)
-            return false 
+            return false
         default:
             break
         }

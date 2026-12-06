@@ -52,7 +52,6 @@ class FirstSetupVC: UIViewController {
     }
 }
 
-
 extension LString {
     // swiftlint:disable line_length
     public static let autoFillSetupFooterMessage = NSLocalizedString(

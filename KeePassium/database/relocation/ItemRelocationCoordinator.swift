@@ -111,7 +111,6 @@ extension ItemRelocationCoordinator {
         }
     }
 
-
     private func relocateWithinDatabase(to destinationGroup: Group) {
         assert(sourceDatabase === targetDatabase)
         switch mode {
@@ -121,7 +120,7 @@ extension ItemRelocationCoordinator {
             copyItemsWithinDatabase(to: destinationGroup)
         }
         Diag.info("Saving the database")
-        postSavingPhase = nil 
+        postSavingPhase = nil
         saveDatabase(sourceDatabaseFile)
     }
 
@@ -155,7 +154,6 @@ extension ItemRelocationCoordinator {
         }
     }
 
-
     private func relocateAcrossDatabases(to destinationGroup: Group) {
         assert(sourceDatabase !== targetDatabase)
         switch mode {
@@ -171,7 +169,7 @@ extension ItemRelocationCoordinator {
         case .copy:
             crossDatabaseCopyItems(to: destinationGroup)
             Diag.info("Saving target database")
-            postSavingPhase = nil 
+            postSavingPhase = nil
             saveDatabase(targetDatabaseFile)
         }
     }
@@ -207,7 +205,7 @@ extension ItemRelocationCoordinator {
     private func crossDatabaseCopy(entry: Entry, to destinationGroup: Group) {
         let cloneEntry = entry.clone(makeNewUUID: true)
         destinationGroup.add(entry: cloneEntry)
-        cloneEntry.touch(.modified, updateParents: false) 
+        cloneEntry.touch(.modified, updateParents: false)
 
         guard let sourceDatabase2 = sourceDatabase as? Database2,
               let targetDatabase2 = targetDatabase as? Database2,
@@ -227,7 +225,7 @@ extension ItemRelocationCoordinator {
     private func crossDatabaseCopy(group: Group, to destinationGroup: Group) {
         let cloneGroup = group.deepClone(makeNewUUIDs: true)
         destinationGroup.add(group: cloneGroup)
-        cloneGroup.touch(.modified, updateParents: false) 
+        cloneGroup.touch(.modified, updateParents: false)
 
         guard let sourceDatabase2 = sourceDatabase as? Database2,
               let targetDatabase2 = targetDatabase as? Database2,
@@ -473,7 +471,7 @@ extension ItemRelocationCoordinator: DatabaseUnlockerCoordinatorDelegate {
         for fileRef: URLReference,
         in coordinator: DatabaseUnlockerCoordinator
     ) -> UnreachableFileFallbackStrategy {
-        return .showError 
+        return .showError
     }
 
     func didUnlockDatabase(

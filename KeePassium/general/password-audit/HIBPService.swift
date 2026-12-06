@@ -16,9 +16,7 @@ final class HIBPService {
         static let hibpRangeURL = URL(string: "https://api.pwnedpasswords.com/range/")!
     }
 
-
     typealias PasswordRangeResult = Result<[PasswordRange], PasswordRangeError>
-
 
     enum PasswordRangeError: LocalizedError {
         case invalidHash
@@ -36,12 +34,10 @@ final class HIBPService {
         }
     }
 
-
     struct PasswordRange {
         let hash: String
         let count: Int
     }
-
 
     private lazy var urlSession: URLSession = {
         var config = URLSessionConfiguration.default
@@ -54,7 +50,6 @@ final class HIBPService {
             configuration: config
         )
     }()
-
 
     func passwordRange(hashPrefix: String, completionHandler: @escaping (PasswordRangeResult) -> Void) {
         guard hashPrefix.count == Constants.hashPrefixLength else {

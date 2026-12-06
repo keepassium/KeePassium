@@ -127,8 +127,8 @@ extension DatabaseSaving {
                 completion(.cancel)
             case .saveAs:
                 completion(.considerExported)
-                self.databaseSaver = nil 
-                self.saveToAnotherFile(databaseFile: local) 
+                self.databaseSaver = nil
+                self.saveToAnotherFile(databaseFile: local)
             }
         }
 

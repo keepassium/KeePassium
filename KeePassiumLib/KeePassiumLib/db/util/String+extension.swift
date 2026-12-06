@@ -16,7 +16,7 @@ extension String {
     }
 
     var utf8data: ByteArray {
-        return ByteArray(data: self.data(using: .utf8)!) 
+        return ByteArray(data: self.data(using: .utf8)!)
     }
 
     public func localizedContains<T: StringProtocol>(

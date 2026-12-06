@@ -156,7 +156,7 @@ final public class URLReference:
         attributes: [.concurrent])
     private let resolveQueue = DispatchQueue(
         label: "com.keepassium.URLReference.resolve",
-        attributes: [], 
+        attributes: [],
         target: URLReference.backgroundQueue
     )
 
@@ -188,9 +188,9 @@ final public class URLReference:
             location: location,
             allowOptimization: allowOptimization
         ) {
-            data = try URLReference.makeBookmarkData(for: url, location: location) 
+            data = try URLReference.makeBookmarkData(for: url, location: location)
         } else {
-            data = Data() 
+            data = Data()
         }
         self.location = location
         processReference()
@@ -198,7 +198,7 @@ final public class URLReference:
 
     private static func shouldMakeBookmark(url: URL, location: Location, allowOptimization: Bool) -> Bool {
         guard url.scheme == "file" else {
-            return false 
+            return false
         }
         guard allowOptimization else {
             return true
@@ -219,15 +219,15 @@ final public class URLReference:
             result = try url.bookmarkData(
                 options: options,
                 includingResourceValuesForKeys: nil,
-                relativeTo: nil) 
+                relativeTo: nil)
         } else {
             if location.isInternal {
-                result = Data() 
+                result = Data()
             } else {
                 result = try url.bookmarkData(
                     options: options,
                     includingResourceValuesForKeys: nil,
-                    relativeTo: nil) 
+                    relativeTo: nil)
             }
         }
         return result
@@ -274,7 +274,6 @@ final public class URLReference:
             " ‣ data: \(data.count) bytes"
     }
 
-
     public typealias CreateCallback = (Result<URLReference, FileAccessError>) -> Void
 
     public static func create(
@@ -317,7 +316,6 @@ final public class URLReference:
             completion: completion
         )
     }
-
 
     public typealias ResolveCallback = (Result<URL, FileAccessError>) -> Void
 
@@ -364,7 +362,7 @@ final public class URLReference:
             case .success:
                 break
             case .timedOut:
-                resolver.cancel() 
+                resolver.cancel()
                 let fileAccessError = FileAccessError.timeout(fileProvider: fileProvider)
                 self.error = fileAccessError
                 callbackQueue.addOperation {
@@ -373,7 +371,6 @@ final public class URLReference:
             }
         }
     }
-
 
     public typealias InfoCallback = (Result<FileInfo, FileAccessError>) -> Void
 
@@ -467,10 +464,9 @@ final public class URLReference:
         )
     }
 
-
     public func resolveSync() throws -> URL {
         guard data.count > 0 else {
-            return resolvedURL ?? cachedURL ?? bookmarkedURL! 
+            return resolvedURL ?? cachedURL ?? bookmarkedURL!
         }
         if FileKeeper.platformSupportsSharedReferences {
         } else {
@@ -539,7 +535,6 @@ final public class URLReference:
         }
         return nil
     }
-
 
     fileprivate func processReference() {
         guard !data.isEmpty else {
@@ -615,17 +610,17 @@ final public class URLReference:
             switch recordID {
             case 0x2002:
                 _volumePath = getRecordValue(data: data, fpOffset: contentOffset + Int(offset))
-            case 0x2070: 
+            case 0x2070:
                 guard let fullFileProviderString =
                     getRecordValue(data: data, fpOffset: contentOffset + Int(offset))
                     else { continue }
                 _fileProviderID = extractFileProviderID(fullFileProviderString)
-            case 0xF080: 
+            case 0xF080:
                 guard let sandboxInfoString =
                     getRecordValue(data: data, fpOffset: contentOffset + Int(offset))
                     else { continue }
                 _sandboxBookmarkedURLString = extractBookmarkedURLString(sandboxInfoString)
-            case 0x800003E8: 
+            case 0x800003E8:
                 _hackyBookmarkedURLString =
                     getRecordValue(data: data, fpOffset: contentOffset + Int(offset))
             default:

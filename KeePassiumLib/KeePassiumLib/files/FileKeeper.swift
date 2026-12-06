@@ -105,7 +105,7 @@ public class FileKeeper {
     private static func getDocumentsDirectoryURL() -> URL {
         let dirFromFileManager = FileManager.default
             .urls(for: .documentDirectory, in: .userDomainMask)
-            .first!  
+            .first!
             .standardizedFileURL
         if AppGroup.isMainApp {
             storeURL(
@@ -169,7 +169,7 @@ public class FileKeeper {
         }
 
         do {
-            let url = try urlReference.resolveSync() 
+            let url = try urlReference.resolveSync()
             return url
         } catch {
             Diag.error("Failed to resolve URL [message: \(error.localizedDescription)]")
@@ -249,7 +249,7 @@ public class FileKeeper {
     public func deleteFile(_ urlRef: URLReference, fileType: FileType, ignoreErrors: Bool) throws {
         Diag.debug("Will trash local file [fileType: \(fileType)]")
         do {
-            let url = try urlRef.resolveSync() 
+            let url = try urlRef.resolveSync()
             try FileManager.default.removeItem(at: url)
             Diag.info("Local file deleted")
             FileKeeperNotifier.notifyFileRemoved(urlRef: urlRef, fileType: fileType)
@@ -357,7 +357,6 @@ public class FileKeeper {
 
         Diag.debug("Will add file [mode: \(openMode)]")
 
-
         let location = getLocation(for: url)
         let fileType = fileType ?? FileType(for: url)
         switch location {
@@ -454,13 +453,13 @@ public class FileKeeper {
         assert(operationQueue.isCurrent)
         guard let existingRef = findStoredExternalReferenceFor(url: sourceURL, fileType: fileType)
         else {
-            return false 
+            return false
         }
 
         guard existingRef.error == nil else {
             Diag.debug("Removing the old broken reference.")
             removeExternalReference(existingRef, fileType: fileType)
-            return false 
+            return false
         }
 
         Diag.info("Added already known external file, deduplicating.")
@@ -468,7 +467,7 @@ public class FileKeeper {
         completionQueue.addOperation {
             completion(.success(existingRef))
         }
-        return true 
+        return true
     }
 
     private func processExternalOrRemoteFile(
@@ -644,7 +643,6 @@ public class FileKeeper {
         }
     }
 
-
     public func copyToInboxSync(from sourceURL: URL) -> URL? {
         let targetURL = inboxDirURL.appendingPathComponent(sourceURL.lastPathComponent)
         do {
@@ -666,7 +664,7 @@ public class FileKeeper {
         assert(operationQueue.isCurrent)
         let fileName = sourceURL.lastPathComponent
         let targetURL = docDirURL.appendingPathComponent(fileName)
-        let sourceDirs = sourceURL.deletingLastPathComponent() 
+        let sourceDirs = sourceURL.deletingLastPathComponent()
 
         if sourceDirs.path == docDirURL.path {
             Diag.info("Tried to import a file already in Documents, nothing to do")
@@ -682,7 +680,7 @@ public class FileKeeper {
             fileProvider: fileProvider,
             timeout: Timeout(duration: FileDataProvider.defaultTimeoutDuration),
             completionQueue: operationQueue
-        ) { [self] result in 
+        ) { [self] result in
             assert(operationQueue.isCurrent)
             switch result {
             case .success(let docData):
@@ -733,7 +731,7 @@ public class FileKeeper {
                     )
                 }
             }
-            DispatchQueue.main.async { [self] in 
+            DispatchQueue.main.async { [self] in
                 self.delegate?.shouldResolveImportConflict(
                     target: targetURL,
                     handler: conflictResolutionHandler
@@ -800,7 +798,7 @@ public class FileKeeper {
             includingPropertiesForKeys: nil,
             options: [])
         inboxFiles?.forEach {
-            try? fileManager.removeItem(at: $0) 
+            try? fileManager.removeItem(at: $0)
         }
     }
 
@@ -811,7 +809,7 @@ public class FileKeeper {
             includingPropertiesForKeys: nil,
             options: [])
         tmpFiles?.forEach {
-            try? fileManager.removeItem(at: $0) 
+            try? fileManager.removeItem(at: $0)
         }
     }
 
@@ -1007,8 +1005,8 @@ public class FileKeeper {
         let baseFileName = nameTemplateURL
             .deletingPathExtension()
             .absoluteString
-            .removingPercentEncoding  
-            ?? nameTemplate           
+            .removingPercentEncoding
+            ?? nameTemplate
         let backupFileURL = backupDirURL
             .appendingPathComponent(baseFileName + fileNameSuffix, isDirectory: false)
             .appendingPathExtension(nameTemplateURL.pathExtension)
@@ -1241,7 +1239,6 @@ internal extension FileKeeper {
         return docDirURL.appendingPathComponent("Debug mode", isDirectory: true)
     }
 }
-
 
 private class ReferenceCache {
     private struct FileTypeExternalKey: Hashable {

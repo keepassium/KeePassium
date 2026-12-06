@@ -60,8 +60,8 @@ public final class Argon2 {
             }
         )
 
-        let progressCallback: progress_fptr!   
-        let progressObject: UnsafeRawPointer?  
+        let progressCallback: progress_fptr!
+        let progressObject: UnsafeRawPointer?
 
         if let progress {
             progressObject = UnsafeRawPointer(Unmanaged.passUnretained(progress).toOpaque())
@@ -85,18 +85,18 @@ public final class Argon2 {
         let statusCode = pwd.withDecryptedBytes { pwdBytes in
             return params.salt.withBytes { saltBytes -> Int32 in
                 return argon2_hash(
-                    params.iterations,  
-                    params.memoryKiB,   
-                    params.parallelism, 
-                    pwdBytes, pwdBytes.count,   
-                    saltBytes, saltBytes.count, 
-                    &outBytes, outBytes.count,  
-                    nil, 0,             
-                    type.rawValue,      
-                    params.version,     
-                    progressCallback,   
-                    progressObject,     
-                    &isAbortProcessing  
+                    params.iterations,
+                    params.memoryKiB,
+                    params.parallelism,
+                    pwdBytes, pwdBytes.count,
+                    saltBytes, saltBytes.count,
+                    &outBytes, outBytes.count,
+                    nil, 0,
+                    type.rawValue,
+                    params.version,
+                    progressCallback,
+                    progressObject,
+                    &isAbortProcessing
                 )
             }
         }

@@ -136,7 +136,6 @@ class PricingPlanFactory {
     }
 }
 
-
 class PricingPlan {
     fileprivate(set) var title: String
     fileprivate(set) var isFree: Bool
@@ -253,7 +252,7 @@ class PricingPlanPremiumMonthly: RealPricingPlan {
             PricingPlanBenefit.linkedDatabases,
         ]
         self.smallPrint = LString.subscriptionConditions
-        self.maybeOfferTrial() 
+        self.maybeOfferTrial()
     }
 }
 
@@ -283,7 +282,7 @@ class PricingPlanPremiumYearly: RealPricingPlan {
             PricingPlanBenefit.linkedDatabases,
         ]
         self.smallPrint = LString.subscriptionConditions
-        self.maybeOfferTrial() 
+        self.maybeOfferTrial()
     }
 }
 

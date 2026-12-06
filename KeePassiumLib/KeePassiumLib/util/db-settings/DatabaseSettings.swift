@@ -157,7 +157,6 @@ final public class DatabaseSettings: Eraseable {
     }
 }
 
-
 extension DatabaseSettings: Codable {
 
     private enum CodingKeys: String, CodingKey {

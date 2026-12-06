@@ -9,7 +9,7 @@
 import Foundation
 
 public class Binary2: Eraseable {
-    public typealias ID = Int 
+    public typealias ID = Int
 
     private(set) var id: Binary2.ID
 
@@ -65,7 +65,7 @@ extension Binary2 {
 
         if isProtected {
             Diag.verbose("Decrypting binary")
-            data = try streamCipher.decrypt(data: data, progress: nil) 
+            data = try streamCipher.decrypt(data: data, progress: nil)
         }
 
         return Binary2(id: id, data: data, isCompressed: isCompressed, isProtected: isProtected)
@@ -81,7 +81,7 @@ extension Binary2 {
         let value: ByteArray
         if isProtected {
             Diag.verbose("Encrypting binary")
-            value = try streamCipher.encrypt(data: data, progress: nil) 
+            value = try streamCipher.encrypt(data: data, progress: nil)
             attributes[Xml2.protected] = Xml2._true
         } else {
             value = data

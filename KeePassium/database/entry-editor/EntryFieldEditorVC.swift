@@ -65,7 +65,6 @@ final class EntryFieldEditorVC: UITableViewController, Refreshable {
 
     private weak var iconButton: UIButton?
 
-
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.rowHeight = UITableView.automaticDimension
@@ -236,12 +235,11 @@ final class EntryFieldEditorVC: UITableViewController, Refreshable {
         return UIMenu(title: LString.fieldOTP, image: .symbol(.oneTimePassword), children: actions)
     }
 
-
     private func confirmOverwritingOTPConfig(completion: @escaping () -> Void) {
         guard let otpField = fields.first(where: { $0.internalName == EntryField.otp }),
               let value = otpField.value,
               !value.isEmpty
-        else { 
+        else {
             completion()
             return
         }
@@ -398,7 +396,7 @@ extension EntryFieldEditorVC {
             cell = configureNonFixedFieldCell(field: field, tableView: tableView, at: indexPath)
         }
         cell.delegate = self
-        cell.validate() 
+        cell.validate()
         return cell
     }
 

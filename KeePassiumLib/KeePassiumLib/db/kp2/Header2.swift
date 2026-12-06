@@ -25,8 +25,8 @@ final class Header2: Eraseable {
         case unsupportedKDF(uuid: UUID)
         case unknownCompressionAlgorithm
         case binaryUncompressionError(reason: String)
-        case hashMismatch 
-        case hmacMismatch 
+        case hashMismatch
+        case hmacMismatch
         case corruptedField(fieldName: String)
 
         public var errorDescription: String? {
@@ -119,14 +119,14 @@ final class Header2: Eraseable {
         case cipherID            = 2
         case compressionFlags    = 3
         case masterSeed          = 4
-        case transformSeed       = 5 
-        case transformRounds     = 6 
+        case transformSeed       = 5
+        case transformRounds     = 6
         case encryptionIV        = 7
-        case protectedStreamKey  = 8 
-        case streamStartBytes    = 9 
-        case innerRandomStreamID = 10 
-        case kdfParameters       = 11 
-        case publicCustomData    = 12 
+        case protectedStreamKey  = 8
+        case streamStartBytes    = 9
+        case innerRandomStreamID = 10
+        case kdfParameters       = 11
+        case publicCustomData    = 12
         public var name: String {
             switch self {
             case .end:      return "End"
@@ -168,7 +168,7 @@ final class Header2: Eraseable {
 
     private unowned let database: Database2
     private var initialized: Bool
-    private var data: ByteArray 
+    private var data: ByteArray
 
     private(set) var formatVersion: Database2.FormatVersion
     internal var size: Int { return data.count }
@@ -178,7 +178,7 @@ final class Header2: Eraseable {
     private(set) var kdf: KeyDerivationFunction
     private(set) var kdfParams: KDFParams
     private(set) var streamCipher: StreamCipher
-    private(set) var publicCustomData: VarDict 
+    private(set) var publicCustomData: VarDict
 
     var masterSeed: ByteArray { return fields[.masterSeed]! }
     var streamStartBytes: ByteArray? { return fields[.streamStartBytes] }
@@ -249,7 +249,6 @@ final class Header2: Eraseable {
         self.formatVersion = version
         applyEncryptionSettings(settings: EncryptionSettings.defaultSettings())
 
-
         initialized = true
     }
 
@@ -319,13 +318,13 @@ final class Header2: Eraseable {
         assert(!initialized, "Tried to read already initialized header")
 
         Diag.verbose("Will read header")
-        var headerSize = 0 
+        var headerSize = 0
         let stream = inputData.asInputStream()
         stream.open()
         defer { stream.close() }
 
-        try verifyFileSignature(stream: stream, headerSize: &headerSize) 
-        try readFormatVersion(stream: stream, headerSize: &headerSize) 
+        try verifyFileSignature(stream: stream, headerSize: &headerSize)
+        try readFormatVersion(stream: stream, headerSize: &headerSize)
         Diag.verbose("Header signatures OK")
 
         while true {
@@ -356,7 +355,7 @@ final class Header2: Eraseable {
             if fieldID == .end {
                 self.initialized = true
                 fields.updateValue(fieldValueData, forKey: fieldID)
-                break 
+                break
             }
 
             switch fieldID {
@@ -395,7 +394,7 @@ final class Header2: Eraseable {
                     throw HeaderError.corruptedField(fieldName: fieldID.name)
                 }
                 Diag.verbose("\(fieldID.name) read OK")
-            case .transformSeed: 
+            case .transformSeed:
                 guard formatVersion == .v3 else {
                     Diag.error("Found \(fieldID.name) in non-V3 header. Database corrupted?")
                     throw HeaderError.corruptedField(fieldName: fieldID.name)
@@ -413,7 +412,7 @@ final class Header2: Eraseable {
                 kdfParams.setValue(key: AESKDF.transformSeedParam,
                                    value: VarDict.TypedValue(value: fieldValueData))
                 Diag.verbose("\(fieldID.name) read OK")
-            case .transformRounds: 
+            case .transformRounds:
                 guard formatVersion == .v3 else {
                     Diag.error("Found \(fieldID.name) in non-V3 header. Database corrupted?")
                     throw HeaderError.corruptedField(fieldName: fieldID.name)
@@ -432,7 +431,7 @@ final class Header2: Eraseable {
                 Diag.verbose("\(fieldID.name) read OK")
             case .encryptionIV:
                 Diag.verbose("\(fieldID.name) read OK")
-            case .protectedStreamKey: 
+            case .protectedStreamKey:
                 guard formatVersion == .v3 else {
                     Diag.error("Found \(fieldID.name) in non-V3 header. Database corrupted?")
                     throw HeaderError.corruptedField(fieldName: fieldID.name)
@@ -443,13 +442,13 @@ final class Header2: Eraseable {
                 }
                 self.protectedStreamKey = SecureBytes.from(fieldValueData)
                 Diag.verbose("\(fieldID.name) read OK")
-            case .streamStartBytes: 
+            case .streamStartBytes:
                 guard formatVersion == .v3 else {
                     Diag.error("Found \(fieldID.name) in non-V3 header. Database corrupted?")
                     throw HeaderError.corruptedField(fieldName: fieldID.name)
                 }
                 Diag.verbose("\(fieldID.name) read OK")
-            case .innerRandomStreamID: 
+            case .innerRandomStreamID:
                 guard formatVersion == .v3 else {
                     Diag.error("Found \(fieldID.name) in non-V3 header. Database corrupted?")
                     throw HeaderError.corruptedField(fieldName: fieldID.name)
@@ -464,7 +463,7 @@ final class Header2: Eraseable {
                 }
                 self.innerStreamAlgorithm = protectedStreamAlgorithm
                 Diag.verbose("\(fieldID.name) read OK [name: \(innerStreamAlgorithm.name)]")
-            case .kdfParameters: 
+            case .kdfParameters:
                 guard formatVersion >= .v4 else {
                     Diag.error("Found \(fieldID.name) in non-V4 header. Database corrupted?")
                     throw HeaderError.corruptedField(fieldName: fieldID.name)
@@ -501,7 +500,7 @@ final class Header2: Eraseable {
         try verifyImportantFields()
         Diag.verbose("All important fields are in place")
 
-        if formatVersion == .v3 { 
+        if formatVersion == .v3 {
             initStreamCipher()
             Diag.verbose("V3 stream cipher init OK")
         }
@@ -555,7 +554,6 @@ final class Header2: Eraseable {
         return CryptoManager.hmacSHA256(data: data, key: blockKey)
     }
 
-
     func readInner(data: ByteArray) throws -> Int {
         let stream = data.asInputStream()
         stream.open()
@@ -605,9 +603,9 @@ final class Header2: Eraseable {
                 let newBinaryID = database.binaries.count
                 let binary = Binary2(
                     id: newBinaryID,
-                    data: fieldData.suffix(from: 1), 
+                    data: fieldData.suffix(from: 1),
                     isCompressed: false,
-                    isProtected: isProtected) 
+                    isProtected: isProtected)
                 database.binaries[newBinaryID] = binary
                 Diag.verbose("\(fieldID.name) read OK [size: \(fieldData.count) bytes]")
             case .end:
@@ -721,12 +719,12 @@ final class Header2: Eraseable {
         guard let protectedStreamKey else { fatalError() }
 
         Diag.verbose("Writing kdbx4 inner header")
-        stream.write(value: InnerFieldID.innerRandomStreamID.rawValue) 
-        stream.write(value: UInt32(MemoryLayout.size(ofValue: innerStreamAlgorithm.rawValue))) 
-        stream.write(value: innerStreamAlgorithm.rawValue) 
+        stream.write(value: InnerFieldID.innerRandomStreamID.rawValue)
+        stream.write(value: UInt32(MemoryLayout.size(ofValue: innerStreamAlgorithm.rawValue)))
+        stream.write(value: innerStreamAlgorithm.rawValue)
 
-        stream.write(value: InnerFieldID.innerRandomStreamKey.rawValue) 
-        stream.write(value: UInt32(protectedStreamKey.count)) 
+        stream.write(value: InnerFieldID.innerRandomStreamKey.rawValue)
+        stream.write(value: UInt32(protectedStreamKey.count))
         protectedStreamKey.withDecryptedByteArray {
             stream.write(data: $0)
             #if DEBUG
@@ -736,12 +734,12 @@ final class Header2: Eraseable {
 
         for binaryID in database.binaries.keys.sorted() {
             Diag.verbose("Writing a binary")
-            let binary = database.binaries[binaryID]! 
+            let binary = database.binaries[binaryID]!
 
             let data: ByteArray
             if binary.isCompressed {
                 do {
-                    data = try binary.data.gunzipped() 
+                    data = try binary.data.gunzipped()
                 } catch {
                     Diag.error("Failed to uncompress attachment data [message: \(error.localizedDescription)]")
                     throw HeaderError.binaryUncompressionError(reason: error.localizedDescription)
@@ -749,14 +747,14 @@ final class Header2: Eraseable {
             } else {
                 data = binary.data
             }
-            stream.write(value: InnerFieldID.binary.rawValue) 
-            stream.write(value: UInt32(1 + data.count)) 
+            stream.write(value: InnerFieldID.binary.rawValue)
+            stream.write(value: UInt32(1 + data.count))
             stream.write(value: UInt8(binary.flags))
-            stream.write(data: data) 
+            stream.write(data: data)
             print("  binary: \(data.count + 1) bytes")
         }
-        stream.write(value: InnerFieldID.end.rawValue) 
-        stream.write(value: UInt32(0)) 
+        stream.write(value: InnerFieldID.end.rawValue)
+        stream.write(value: UInt32(0))
         Diag.verbose("Inner header written OK")
     }
 
@@ -764,13 +762,13 @@ final class Header2: Eraseable {
         Diag.verbose("Randomizing the seeds")
         fields[.masterSeed] = try CryptoManager.getRandomBytes(count: SHA256_SIZE)
         fields[.encryptionIV] = try CryptoManager.getRandomBytes(count: dataCipher.initialVectorSize)
-        try kdf.randomize(params: &kdfParams) 
+        try kdf.randomize(params: &kdfParams)
         switch formatVersion {
         case .v3:
-            protectedStreamKey = try CryptoManager.getRandomSecureBytes(count: 32) 
+            protectedStreamKey = try CryptoManager.getRandomSecureBytes(count: 32)
             fields[.streamStartBytes] = try CryptoManager.getRandomBytes(count: SHA256_SIZE)
         case .v4, .v4_1:
-            protectedStreamKey = try CryptoManager.getRandomSecureBytes(count: 64) 
+            protectedStreamKey = try CryptoManager.getRandomSecureBytes(count: 64)
         }
         initStreamCipher()
     }

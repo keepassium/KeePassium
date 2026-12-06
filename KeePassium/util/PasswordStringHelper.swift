@@ -31,7 +31,6 @@ public class PasswordStringHelper {
             ? [.foregroundColor: Color.letter, .font: baseFont]
             : [.foregroundColor: Color.symbol, .font: baseFont]
 
-
         password.forEach { character in
             if character.isNumber {
                 result.append(

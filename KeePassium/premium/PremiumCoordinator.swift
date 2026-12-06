@@ -73,7 +73,7 @@ class PremiumCoordinator: BaseCoordinator {
             var availablePlans = products.compactMap { product in
                 return PricingPlanFactory.make(for: product)
             }
-            availablePlans.append(FreePricingPlan()) 
+            availablePlans.append(FreePricingPlan())
             self.isProductsRefreshed = true
             self.availablePricingPlans = availablePlans
             self.planPicker.refresh(animated: true)

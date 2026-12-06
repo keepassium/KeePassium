@@ -10,10 +10,10 @@ import Foundation
 
 public class CompositeKey: Codable {
     public enum State: Int, Comparable, Codable {
-        case empty               = 0 
-        case rawComponents       = 1 
-        case processedComponents = 2 
-        case combinedComponents  = 3 
+        case empty               = 0
+        case rawComponents       = 1
+        case processedComponents = 2
+        case combinedComponents  = 3
         case final = 4
 
         public static func < (lhs: CompositeKey.State, rhs: CompositeKey.State) -> Bool {
@@ -27,7 +27,7 @@ public class CompositeKey: Codable {
 
     internal private(set) var password: String = ""
     internal private(set) var keyFileRef: URLReference?
-    public var challengeHandler: ChallengeHandler? 
+    public var challengeHandler: ChallengeHandler?
 
     internal private(set) var passwordData: SecureBytes?
     internal private(set) var keyFileData: SecureBytes?
@@ -75,7 +75,6 @@ public class CompositeKey: Codable {
         state = .empty
     }
 
-
     private enum CodingKeys: String, CodingKey {
         case state
         case passwordData
@@ -84,7 +83,6 @@ public class CompositeKey: Codable {
         case cipherKey
         case finalKey
     }
-
 
     public func clone() -> CompositeKey {
         let clone = CompositeKey(
@@ -153,7 +151,6 @@ public class CompositeKey: Codable {
             return SecureBytes.empty()
         }
 
-
         var response: SecureBytes?
         var challengeError: ChallengeResponseError?
         let responseReadySemaphore = DispatchSemaphore(value: 0)
@@ -175,7 +172,7 @@ public class CompositeKey: Codable {
             case .cancelled:
                 throw ProgressInterruption.cancelled(reason: ProgressEx.CancellationReason.userRequest)
             default:
-                throw challengeError 
+                throw challengeError
             }
         }
         if let response {

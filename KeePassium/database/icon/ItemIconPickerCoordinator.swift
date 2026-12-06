@@ -69,7 +69,6 @@ class ItemIconPickerCoordinator: BaseCoordinator {
         iconPicker.refresh()
     }
 
-
     private func addCustomIcon(_ image: UIImage) {
         guard let db2 = database as? Database2 else {
             assertionFailure()
@@ -80,7 +79,7 @@ class ItemIconPickerCoordinator: BaseCoordinator {
             Diag.warning("New custom icon has no data, ignoring")
             return
         }
-        refresh() 
+        refresh()
 
         saveDatabase(databaseFile, onSuccess: { [weak self] in
             guard let self else { return }
@@ -97,7 +96,7 @@ class ItemIconPickerCoordinator: BaseCoordinator {
         db2.deleteCustomIcon(uuid: uuid)
         saveDatabase(databaseFile)
         delegate?.didDeleteIcon(customIcon: uuid, in: self)
-        refresh() 
+        refresh()
     }
 
     private func findUnusedCustomIcons() -> Set<UUID> {

@@ -48,7 +48,7 @@ class DiagnosticsViewerVC: UITableViewController, Refreshable {
         refresh()
         if items.count > 0 {
             let lastRowIndexPath = IndexPath(row: items.count - 1, section: 0)
-            DispatchQueue.main.async { 
+            DispatchQueue.main.async {
                 self.tableView.scrollToRow(at: lastRowIndexPath, at: .none, animated: true)
             }
         }
@@ -81,7 +81,6 @@ class DiagnosticsViewerVC: UITableViewController, Refreshable {
         tableView.reloadData()
     }
 
-
     private func didPressCopy(_ sender: Any) {
         Watchdog.shared.restart()
         let logText = Diag.toString()
@@ -96,7 +95,6 @@ class DiagnosticsViewerVC: UITableViewController, Refreshable {
             at: contactSupportButtonItem.asPopoverAnchor,
             in: self)
     }
-
 
     override func numberOfSections(in tableView: UITableView) -> Int {
         return 1

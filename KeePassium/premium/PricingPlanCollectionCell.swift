@@ -9,7 +9,6 @@
 import KeePassiumLib
 import StoreKit
 
-
 class PricingPlanTitleCell: UITableViewCell {
     static let storyboardID = "TitleCell"
 
@@ -57,7 +56,6 @@ class PricingPlanConditionCell: UITableViewCell {
     }
 }
 
-
 protocol PricingPlanCollectionCellDelegate: AnyObject {
     func didSelectCell(_ cell: PricingPlanCollectionCell)
     func didPressPurchaseButton(in cell: PricingPlanCollectionCell, with pricePlan: PricingPlan)
@@ -91,7 +89,6 @@ class PricingPlanCollectionCell: UICollectionViewCell {
     var pricingPlan: PricingPlan! {
         didSet { refresh() }
     }
-
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -127,7 +124,6 @@ class PricingPlanCollectionCell: UICollectionViewCell {
         tableView.reloadData()
     }
 
-
     @IBAction private func didPressPurchaseButton(_ sender: Any) {
         delegate?.didPressPurchaseButton(in: self, with: pricingPlan)
     }
@@ -137,14 +133,13 @@ class PricingPlanCollectionCell: UICollectionViewCell {
     }
 }
 
-
 extension PricingPlanCollectionCell: UITableViewDelegate {
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         switch Section(rawValue: section)! {
         case .title:
-            return 0.1 
+            return 0.1
         case .conditions:
-            return 0.1 
+            return 0.1
         case .benefits:
             return UITableView.automaticDimension
         case .smallprint:
@@ -154,17 +149,16 @@ extension PricingPlanCollectionCell: UITableViewDelegate {
     func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
         switch Section(rawValue: section)! {
         case .title:
-            return 0.1 
+            return 0.1
         case .conditions:
-            return 8 
+            return 8
         case .benefits:
-            return 0.1 
+            return 0.1
         case .smallprint:
             return UITableView.automaticDimension
         }
     }
 }
-
 
 extension PricingPlanCollectionCell: UITableViewDataSource {
     func numberOfSections(in tableView: UITableView) -> Int {
@@ -180,7 +174,7 @@ extension PricingPlanCollectionCell: UITableViewDataSource {
         case .benefits:
             return pricingPlan.benefits.count
         case .smallprint:
-            return 0 
+            return 0
         }
     }
 
@@ -202,7 +196,6 @@ extension PricingPlanCollectionCell: UITableViewDataSource {
         }
         return pricingPlan.smallPrint
     }
-
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch Section(rawValue: indexPath.section)! {
@@ -286,7 +279,6 @@ extension PricingPlanCollectionCell: UITableViewDataSource {
         cell.contentConfiguration = content
         return cell
     }
-
 
     private func makeAttributedPrice(for pricingPlan: PricingPlan) -> NSAttributedString {
         let priceWithPeriod = pricingPlan.localizedPriceWithPeriod ?? pricingPlan.localizedPrice

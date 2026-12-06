@@ -21,7 +21,7 @@ public class Attachment: Eraseable {
     public var size: Int {
         if uncompressedSize < 0 {
             if isCompressed {
-                let uncompressedData = try? data.gunzipped() 
+                let uncompressedData = try? data.gunzipped()
                 uncompressedSize = uncompressedData?.count ?? 0
             } else {
                 uncompressedSize = data.count

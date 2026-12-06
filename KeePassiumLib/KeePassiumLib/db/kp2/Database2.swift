@@ -47,8 +47,8 @@ public class Database2: Database {
         case negativeBlockSize(blockIndex: Int)
         case parsingError(reason: String)
         case blockIDMismatch
-        case blockHashMismatch(blockIndex: Int) 
-        case blockHMACMismatch(blockIndex: Int) 
+        case blockHashMismatch(blockIndex: Int)
+        case blockHMACMismatch(blockIndex: Int)
         case compressionError(reason: String)
         public var errorDescription: String? {
             // swiftlint:disable line_length
@@ -233,7 +233,7 @@ public class Database2: Database {
         progress.totalUnitCount = ProgressSteps.all
         progress.localizedDescription = LString.Progress.database2LoadingDatabase
         do {
-            try header.read(data: dbFileData) 
+            try header.read(data: dbFileData)
             Diag.debug("Header read OK [format: \(header.formatVersion)]")
             Diag.verbose("== DB2 progress CP1: \(progress.completedUnitCount)")
 
@@ -263,7 +263,7 @@ public class Database2: Database {
             if header.isCompressed {
                 progress.localizedDescription = LString.Progress.database2DecompressingDatabase
                 Diag.debug("Inflating Gzip data")
-                decryptedData = try decryptedData.gunzipped() 
+                decryptedData = try decryptedData.gunzipped()
             } else {
                 Diag.debug("Data not compressed")
             }
@@ -275,12 +275,12 @@ public class Database2: Database {
             case .v3:
                 xmlData = decryptedData
             case .v4, .v4_1:
-                let innerHeaderSize = try header.readInner(data: decryptedData) 
+                let innerHeaderSize = try header.readInner(data: decryptedData)
                 xmlData = decryptedData.suffix(from: innerHeaderSize)
                 Diag.debug("Inner header read OK")
             }
 
-            try removeGarbageAfterXML(data: xmlData) 
+            try removeGarbageAfterXML(data: xmlData)
 
             try load(xmlData: xmlData, useStreams: useStreams, warnings: warnings)
             if let backupGroup = getBackupGroup(createIfMissing: false) {
@@ -291,10 +291,10 @@ public class Database2: Database {
 
             assert(root != nil)
             var allCurrentEntries = [Entry]()
-            root?.collectAllEntries(to: &allCurrentEntries) 
+            root?.collectAllEntries(to: &allCurrentEntries)
 
             var allEntriesPlusHistory = [Entry]()
-            allEntriesPlusHistory.reserveCapacity(allCurrentEntries.count * 4) 
+            allEntriesPlusHistory.reserveCapacity(allCurrentEntries.count * 4)
             allCurrentEntries.forEach { entry in
                 allEntriesPlusHistory.append(entry)
                 guard let entry2 = entry as? Entry2 else { assertionFailure(); return }
@@ -432,7 +432,7 @@ public class Database2: Database {
             cipherText: allBlocksData,
             key: cipherKey,
             iv: SecureBytes.from(header.initialVector)
-        ) 
+        )
         Diag.verbose("Decrypted \(decryptedData.count) bytes")
 
         return decryptedData
@@ -444,7 +444,7 @@ public class Database2: Database {
         let decryptedData = try cipher.decrypt(
             cipherText: data,
             key: cipherKey,
-            iv: SecureBytes.from(header.initialVector)) 
+            iv: SecureBytes.from(header.initialVector))
         Diag.verbose("Decrypted \(decryptedData.count) bytes")
 
         let decryptedStream = decryptedData.asInputStream()
@@ -545,7 +545,7 @@ public class Database2: Database {
 
         if canUseFinalKey,
            compositeKey.state == .final,
-           let _cipherKey = compositeKey.cipherKey, 
+           let _cipherKey = compositeKey.cipherKey,
            let _hmacKey = compositeKey.finalKey
         {
             self.cipherKey = _cipherKey
@@ -558,12 +558,12 @@ public class Database2: Database {
         var combinedComponents: SecureBytes
         if compositeKey.state == .processedComponents {
             combinedComponents = try keyHelper.combineComponents(
-                passwordData: compositeKey.passwordData!, 
-                keyFileData: compositeKey.keyFileData!    
-            ) 
+                passwordData: compositeKey.passwordData!,
+                keyFileData: compositeKey.keyFileData!
+            )
             compositeKey.setCombinedStaticComponents(combinedComponents)
         } else if compositeKey.state >= .combinedComponents {
-            combinedComponents = compositeKey.combinedStaticComponents! 
+            combinedComponents = compositeKey.combinedStaticComponents!
         } else {
             preconditionFailure("Unexpected key state")
         }
@@ -579,14 +579,14 @@ public class Database2: Database {
                 key: keyToTransform,
                 params: header.kdfParams)
 
-            let challengeResponse = try compositeKey.getResponse(challenge: secureMasterSeed) 
+            let challengeResponse = try compositeKey.getResponse(challenge: secureMasterSeed)
             joinedKey = SecureBytes.concat(secureMasterSeed, challengeResponse, transformedKey)
         case .v4, .v4_1:
 
-            let challenge = try header.kdf.getChallenge(header.kdfParams) 
+            let challenge = try header.kdf.getChallenge(header.kdfParams)
             let secureChallenge = SecureBytes.from(challenge)
 
-            let challengeResponse = try compositeKey.getResponse(challenge: secureChallenge) 
+            let challengeResponse = try compositeKey.getResponse(challenge: secureChallenge)
             combinedComponents = SecureBytes.concat(combinedComponents, challengeResponse)
 
             let keyToTransform = keyHelper.getKey(fromCombinedComponents: combinedComponents)
@@ -641,7 +641,6 @@ public class Database2: Database {
         return nil
     }
 
-
     func checkAttachmentsIntegrity(allEntries: [Entry], warnings: DatabaseLoadingWarnings) {
         func mapAttachmentNamesByID(of entry: Entry2, nameByID: inout [Binary2.ID: String]) {
             (entry.attachments as! [Attachment2]).forEach { attachment in
@@ -662,11 +661,11 @@ public class Database2: Database {
 
         maybeFixAttachmentNames(entries: allEntries, warnings: warnings)
 
-        var usedIDs = Set<Binary2.ID>() 
+        var usedIDs = Set<Binary2.ID>()
         allEntries.forEach { entry in
             insertAllAttachmentIDs(of: entry as! Entry2, into: &usedIDs)
         }
-        let knownIDs = Set(binaries.keys) 
+        let knownIDs = Set(binaries.keys)
 
         if knownIDs == usedIDs {
             Diag.debug("Attachments integrity OK")
@@ -706,7 +705,7 @@ public class Database2: Database {
             var isSomethingFixed = false
             entry.attachments.forEach {
                 if $0.name.isEmpty {
-                    $0.name = "?" 
+                    $0.name = "?"
                     isSomethingFixed = true
                 }
             }
@@ -824,7 +823,7 @@ public class Database2: Database {
         let formatVersion = header.formatVersion
         Diag.debug("Format version: \(formatVersion)")
         do {
-            try header.randomizeSeeds() 
+            try header.randomizeSeeds()
             Diag.debug("Seeds randomized OK")
             try deriveMasterKey(
                 compositeKey: compositeKey,
@@ -842,7 +841,6 @@ public class Database2: Database {
             throw DatabaseError.saveError(reason: error.localizedDescription)
         }
 
-
         updateBinaries(root: root! as! Group2)
         Diag.verbose("Binaries updated OK")
 
@@ -851,7 +849,7 @@ public class Database2: Database {
         defer { outStream.close() }
         progress.completedUnitCount += ProgressSteps.packing
 
-        header.write(to: outStream) 
+        header.write(to: outStream)
 
         meta.headerHash = header.hash
         let timeFormatter = getTimeFormatter(for: formatVersion)
@@ -861,9 +859,9 @@ public class Database2: Database {
 
         switch formatVersion {
         case .v3:
-            try encryptBlocksV3(to: outStream, xmlData: xmlData) 
+            try encryptBlocksV3(to: outStream, xmlData: xmlData)
         case .v4, .v4_1:
-            try encryptBlocksV4(to: outStream, xmlData: xmlData) 
+            try encryptBlocksV4(to: outStream, xmlData: xmlData)
         }
         Diag.debug("Content encryption OK")
 
@@ -884,13 +882,12 @@ public class Database2: Database {
         outStream.write(data: header.hash)
         outStream.write(data: header.getHMAC(key: hmacKey))
 
-
         let contentStream = ByteArray.makeOutputStream()
         contentStream.open()
         defer { contentStream.close() }
 
         do {
-            try header.writeInner(to: contentStream) 
+            try header.writeInner(to: contentStream)
             Diag.verbose("Header written OK")
             contentStream.write(data: xmlData)
             guard let contentData = contentStream.data else { fatalError() }
@@ -911,10 +908,10 @@ public class Database2: Database {
             let encData = try header.dataCipher.encrypt(
                 plainText: dataToEncrypt,
                 key: cipherKey,
-                iv: SecureBytes.from(header.initialVector)) 
+                iv: SecureBytes.from(header.initialVector))
             Diag.verbose("Encrypted \(encData.count) bytes")
 
-            try writeAsBlocksV4(to: outStream, data: encData) 
+            try writeAsBlocksV4(to: outStream, data: encData)
             Diag.verbose("Blocks written OK")
         } catch let error as Header2.HeaderError {
             Diag.error("Header error [message: \(error.localizedDescription)]")
@@ -944,7 +941,7 @@ public class Database2: Database {
 
     internal func writeAsBlocksV4(to blockStream: ByteArray.OutputStream, data: ByteArray) throws {
         Diag.debug("Writing kdbx4 blocks")
-        let defaultBlockSize = 1024 * 1024 
+        let defaultBlockSize = 1024 * 1024
         var blockStart: Int = 0
         var blockIndex: UInt64 = 0
 
@@ -977,7 +974,7 @@ public class Database2: Database {
             data: ByteArray.concat(blockIndex.data, endBlockSize.data),
             key: endBlockKey)
         blockStream.write(data: endBlockHMAC)
-        blockStream.write(value: endBlockSize) 
+        blockStream.write(value: endBlockSize)
 
         writeProgress.completedUnitCount = writeProgress.totalUnitCount
     }
@@ -1009,8 +1006,8 @@ public class Database2: Database {
         let blockStream = ByteArray.makeOutputStream()
         blockStream.open()
         defer { blockStream.close() }
-        blockStream.write(data: header.streamStartBytes!) 
-        try splitToBlocksV3(to: blockStream, data: dataToSplit) 
+        blockStream.write(data: header.streamStartBytes!)
+        try splitToBlocksV3(to: blockStream, data: dataToSplit)
         guard let blocksData = blockStream.data else { fatalError() }
         Diag.verbose("Blocks split OK")
 
@@ -1021,7 +1018,7 @@ public class Database2: Database {
             let encryptedData = try header.dataCipher.encrypt(
                 plainText: blocksData,
                 key: cipherKey,
-                iv: SecureBytes.from(header.initialVector)) 
+                iv: SecureBytes.from(header.initialVector))
             outStream.write(data: encryptedData)
             Diag.verbose("Encryption OK")
         } catch let error as CryptoError {
@@ -1040,7 +1037,7 @@ public class Database2: Database {
 
     internal func splitToBlocksV3(to stream: ByteArray.OutputStream, data inData: ByteArray) throws {
         Diag.verbose("Will split to kdbx3 blocks")
-        let defaultBlockSize = 1024 * 1024 
+        let defaultBlockSize = 1024 * 1024
         var blockStart: Int = 0
         var blockID: UInt32 = 0
         let writingProgress = ProgressEx()
@@ -1084,7 +1081,7 @@ public class Database2: Database {
                 formatVersion: header.formatVersion,
                 timeFormatter: timeFormatter
             )
-        ) 
+        )
         Diag.verbose("XML generation: Meta OK")
 
         let xmlRoot = xmlMain.addChild(name: Xml2.root)
@@ -1093,7 +1090,7 @@ public class Database2: Database {
             formatVersion: header.formatVersion,
             streamCipher: header.streamCipher,
             timeFormatter: timeFormatter
-        ) 
+        )
         xmlRoot.addChild(rootXML)
         Diag.verbose("XML generation: Root group OK")
 
@@ -1123,7 +1120,6 @@ public class Database2: Database {
         )
     }
 
-
     override public func delete(group: Group) {
         guard let group = group as? Group2 else { fatalError() }
         guard let parentGroup = group.parent else {
@@ -1136,7 +1132,7 @@ public class Database2: Database {
            let backupGroup = getBackupGroup(createIfMissing: meta.isRecycleBinEnabled)
         {
             Diag.debug("Moving group to RecycleBin")
-            group.move(to: backupGroup) 
+            group.move(to: backupGroup)
             group.touch(.accessed, updateParents: false)
 
             group.isDeleted = true
@@ -1173,7 +1169,7 @@ public class Database2: Database {
         if meta.isRecycleBinEnabled,
            let backupGroup = getBackupGroup(createIfMissing: meta.isRecycleBinEnabled)
         {
-            entry.move(to: backupGroup) 
+            entry.move(to: backupGroup)
             entry.touch(.accessed)
         } else {
             Diag.debug("Backup disabled, removing permanently.")
@@ -1197,7 +1193,6 @@ public class Database2: Database {
 
         return Attachment2(name: name, isCompressed: false, data: data)
     }
-
 
     public func setCustomIcon(_ icon: CustomIcon2, for entry: Entry2) {
         entry.backupState()

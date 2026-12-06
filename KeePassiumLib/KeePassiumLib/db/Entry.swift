@@ -153,7 +153,7 @@ public class Entry: DatabaseItem, Eraseable {
             name: name,
             value: value,
             isProtected: isProtected,
-            resolvedValue: value, 
+            resolvedValue: value,
             resolveStatus: .noReferences)
     }
 
@@ -252,7 +252,7 @@ public class Entry: DatabaseItem, Eraseable {
         var groupNames = [String]()
         var parentGroup = self.parent
         while parentGroup != nil {
-            let parentGroupUnwrapped = parentGroup! 
+            let parentGroupUnwrapped = parentGroup!
             groupNames.append(parentGroupUnwrapped.name)
             parentGroup = parentGroupUnwrapped.parent
         }

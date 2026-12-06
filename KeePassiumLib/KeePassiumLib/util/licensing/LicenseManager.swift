@@ -75,7 +75,7 @@ extension LicenseManager {
     private static let expiredIndices = Set<Int>([0,1,2,5,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22])
 
     private enum LicenseV1 {
-        static let keyLength = 32 
+        static let keyLength = 32
         static let proofSize = SHA256_SIZE
     }
 

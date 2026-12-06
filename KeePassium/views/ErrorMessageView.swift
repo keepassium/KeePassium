@@ -138,7 +138,7 @@ final class ErrorMessageView: UIView {
         if let action {
             self.addSubview(actionButton)
             actionButton.topAnchor
-                .constraint(equalTo: messageLabel.bottomAnchor, constant: 0) 
+                .constraint(equalTo: messageLabel.bottomAnchor, constant: 0)
                 .activate()
             actionButton.leadingAnchor
                 .constraint(equalTo: imageView.trailingAnchor, constant: 8)
@@ -147,7 +147,7 @@ final class ErrorMessageView: UIView {
                 .constraint(lessThanOrEqualTo: layoutMarginsGuide.trailingAnchor, constant: 0)
                 .activate()
             actionButton.bottomAnchor
-                .constraint(equalTo: layoutMarginsGuide.bottomAnchor, constant: 8) 
+                .constraint(equalTo: layoutMarginsGuide.bottomAnchor, constant: 8)
                 .activate()
             actionButton.setTitle(action.title, for: .normal)
 
@@ -167,7 +167,7 @@ final class ErrorMessageView: UIView {
                 .constraint(equalTo: layoutMarginsGuide.bottomAnchor, constant: 0)
                 .activate()
         }
-        self.isAccessibilityElement = false 
+        self.isAccessibilityElement = false
     }
 
     private func didPressActionButton() {

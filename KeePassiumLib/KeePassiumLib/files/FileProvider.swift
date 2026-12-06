@@ -362,7 +362,7 @@ public enum FileProvider: Hashable {
         }
 
         if ProcessInfo.isRunningOnMac {
-            return "macOS" 
+            return "macOS"
         } else {
             return NSLocalizedString(
                 "[FileProvider/On My iPad/name]",

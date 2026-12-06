@@ -64,9 +64,9 @@ public extension KeyHelper {
 
         do {
             let staticComponents = try self.combineComponents(
-                passwordData: passwordData, 
-                keyFileData: keyFileData    
-            ) 
+                passwordData: passwordData,
+                keyFileData: keyFileData
+            )
             let compositeKey = CompositeKey(
                 staticComponents: staticComponents,
                 challengeHandler: challengeHandler)
@@ -80,7 +80,7 @@ public extension KeyHelper {
                 completion(.failure(error.localizedDescription))
             }
         } catch {
-            let message = "Caught unrecognized exception" 
+            let message = "Caught unrecognized exception"
             assertionFailure(message)
             Diag.error(message)
             completionQueue.async {

@@ -11,5 +11,5 @@ import UIKit
 _ = UIApplicationMain(
     CommandLine.argc,
     CommandLine.unsafeArgv,
-    NSStringFromClass(KPApplication.self), 
-    NSStringFromClass(AppDelegate.self))   
+    NSStringFromClass(KPApplication.self),
+    NSStringFromClass(AppDelegate.self))

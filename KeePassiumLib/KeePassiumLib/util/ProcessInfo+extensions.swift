@@ -44,7 +44,7 @@ extension ProcessInfo {
         var requirement: SecRequirement?
         status = SecRequirementCreateWithString(
             "anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.25.1]" as CFString,
-            [], 
+            [],
             &requirement
         )
 

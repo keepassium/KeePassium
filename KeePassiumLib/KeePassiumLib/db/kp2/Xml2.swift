@@ -64,7 +64,7 @@ internal struct Xml2 {
                 }
             }
         }
-    } 
+    }
 
     public enum ThirdParty {
         static let browserHideEntry = "BrowserHideEntry"
@@ -130,7 +130,7 @@ internal struct Xml2 {
     static let qualityCheck = "QualityCheck"
 
     static let isExpanded = "IsExpanded"
-    static let defaultAutoTypeSequence = "DefaultAutoTypeSequence" 
+    static let defaultAutoTypeSequence = "DefaultAutoTypeSequence"
     static let enableAutoType = "EnableAutoType"
     static let enableSearching = "EnableSearching"
     static let lastTopVisibleEntry = "LastTopVisibleEntry"
@@ -145,7 +145,7 @@ internal struct Xml2 {
     static let autoType = "AutoType"
     static let enabled = "Enabled"
     static let dataTransferObfuscation = "DataTransferObfuscation"
-    static let defaultSequence = "DefaultSequence" 
+    static let defaultSequence = "DefaultSequence"
     static let association = "Association"
     static let window = "Window"
     static let keystrokeSequence = "KeystrokeSequence"
@@ -167,5 +167,5 @@ internal struct Xml2 {
 
     static let _true = "True"
     static let _false = "False"
-    static let null = "null" 
+    static let null = "null"
 }

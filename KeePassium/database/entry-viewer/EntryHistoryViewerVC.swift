@@ -35,7 +35,7 @@ final class EntryHistoryTimestampCell: UITableViewCell {
 final class EntryHistoryItemCell: UITableViewCell {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
-    var restoreButton: UIButton! 
+    var restoreButton: UIButton!
 
     var buttonHandler: (() -> Void)?
 
@@ -56,12 +56,12 @@ final class EntryHistoryItemCell: UITableViewCell {
 }
 
 final class EntryHistoryViewerVC: TableViewControllerWithContextActions, Refreshable {
-    private enum Section: Int { 
+    private enum Section: Int {
         case timestamps = 0
         case historyEntries = 1
     }
 
-    private enum CellID { 
+    private enum CellID {
         static let fixedTimestamp = "TimestampCell"
         static let emptyHistory = "EmptyHistoryCell"
         static let historyItem = "HistoryItemCell"
@@ -100,7 +100,7 @@ final class EntryHistoryViewerVC: TableViewControllerWithContextActions, Refresh
     private var historyEntries: [Entry2]?
     private let dateFormatter = DateFormatter()
 
-    private var deleteBarButton: UIBarButtonItem! 
+    private var deleteBarButton: UIBarButtonItem!
 
     public func setContents(
         from entry: Entry,
@@ -140,10 +140,10 @@ final class EntryHistoryViewerVC: TableViewControllerWithContextActions, Refresh
         }
 
         deleteBarButton = UIBarButtonItem(
-            title: "", 
+            title: "",
             image: nil,
             primaryAction: nil,
-            menu: nil 
+            menu: nil
         )
         toolbarItems = [
             UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
@@ -249,7 +249,7 @@ final class EntryHistoryViewerVC: TableViewControllerWithContextActions, Refresh
             as! EntryHistoryTimestampCell
         cell.accessoryType = .none
 
-        let timestampType = TimestampType(rawValue: indexPath.row)! 
+        let timestampType = TimestampType(rawValue: indexPath.row)!
         cell.titleLabel.text = timestampType.title
         let timestamp: Date?
         switch timestampType {
@@ -331,7 +331,6 @@ final class EntryHistoryViewerVC: TableViewControllerWithContextActions, Refresh
         }
     }
 
-
     override func setEditing(_ editing: Bool, animated: Bool) {
         assert(canEditEntry || !editing)
         super.setEditing(editing, animated: animated)
@@ -408,7 +407,6 @@ final class EntryHistoryViewerVC: TableViewControllerWithContextActions, Refresh
             }
         }
     }
-
 
     private func didPressEditExpiryDate(at indexPath: IndexPath) {
         let popoverAnchor = tableView.popoverAnchor(at: indexPath)

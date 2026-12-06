@@ -15,9 +15,9 @@ import KeePassiumLib
 final class USBHardwareKey {
 
     public enum ConfigSlot: UInt8 {
-        case deviceSerial = 0x10 
-        case chalHMAC1 = 0x30  
-        case chalHMAC2 = 0x38  
+        case deviceSerial = 0x10
+        case chalHMAC1 = 0x30
+        case chalHMAC2 = 0x38
     }
 
     public typealias YubiKeyStateObserver = (YubiKeyState) -> Void
@@ -81,9 +81,9 @@ final class USBHardwareKey {
 
         static let slotDataSize = 64
         enum StatusFlags {
-            static let timeoutWait = UInt8(0x20) 
-            static let pending = UInt8(0x40)  
-            static let slotWrite = UInt8(0x80)  
+            static let timeoutWait = UInt8(0x20)
+            static let pending = UInt8(0x40)
+            static let slotWrite = UInt8(0x80)
 
             static let sequenceMask = UInt8(0x1F)
         }
@@ -165,7 +165,6 @@ final class USBHardwareKey {
         return result
     }
 
-
     public func open() throws {
         guard !isDeviceOpen else {
             assertionFailure("Device is already opened, ignoring")
@@ -230,7 +229,6 @@ final class USBHardwareKey {
         return buffer
     }
 
-
     private func resetState() throws {
         var resetPacket = Data(repeating: 0, count: HIDLayer.featureReportSize)
         resetPacket[resetPacket.count - 1] = 0xFF
@@ -280,7 +278,7 @@ final class USBHardwareKey {
         while true {
             let packet = try receivePacket()
             let statusByte = packet[HIDLayer.featureReportDataSize]
-            if (statusByte & YubiKeyLayer.StatusFlags.pending) != 0 { 
+            if (statusByte & YubiKeyLayer.StatusFlags.pending) != 0 {
                 let receivedSeq: UInt8 = statusByte & YubiKeyLayer.StatusFlags.sequenceMask
                 if receivedSeq == seq {
                     response.append(contentsOf: packet[0..<HIDLayer.featureReportDataSize])
@@ -291,7 +289,7 @@ final class USBHardwareKey {
                 } else {
                     assertionFailure("Unexpected sequence number received")
                 }
-            } else if statusByte == 0 { 
+            } else if statusByte == 0 {
                 let nextConfigSeq = packet[YubiKeyLayer.configSequenceOffset]
                 guard response.isEmpty else {
                     Diag.error("YubiKey response is empty")
@@ -311,7 +309,7 @@ final class USBHardwareKey {
                     Diag.error("YubiKey slot is not configured")
                     throw Error.slotNotConfigured
                 }
-            } else { 
+            } else {
                 let timeout: TimeInterval
                 if statusByte & YubiKeyLayer.StatusFlags.timeoutWait != 0 {
                     observer?(.waitingForTouch)
@@ -366,10 +364,9 @@ final class USBHardwareKey {
             Diag.warning("USB HID response has invalid CRC")
             throw Error.communicationFailure
         }
-        let response = rawResponse.prefix(expectedCount) 
+        let response = rawResponse.prefix(expectedCount)
         return response
     }
-
 
     public func readSerialNumber() throws -> Int {
         let bytes = try sendAndReceive(

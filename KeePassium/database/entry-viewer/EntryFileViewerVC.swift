@@ -54,10 +54,9 @@ final class EntryFileViewerVC: TableViewControllerWithContextActions, Refreshabl
 
     private var canEditFiles = false
 
-    private var previewFilesBarButton: UIBarButtonItem! 
-    private var addFileBarButton: UIBarButtonItem! 
-    private var deleteFilesBarButton: UIBarButtonItem! 
-
+    private var previewFilesBarButton: UIBarButtonItem!
+    private var addFileBarButton: UIBarButtonItem!
+    private var deleteFilesBarButton: UIBarButtonItem!
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -80,10 +79,10 @@ final class EntryFileViewerVC: TableViewControllerWithContextActions, Refreshabl
         addFileBarButton.menu = makeAddAttachmentMenu()
 
         deleteFilesBarButton = UIBarButtonItem(
-            title: LString.actionDelete, 
+            title: LString.actionDelete,
             image: nil,
             primaryAction: nil,
-            menu: nil 
+            menu: nil
         )
         toolbarItems = [
             previewFilesBarButton,
@@ -118,7 +117,7 @@ final class EntryFileViewerVC: TableViewControllerWithContextActions, Refreshabl
     func refresh(animated: Bool) {
         editButtonItem.isEnabled = canEditFiles
         if animated {
-            tableView.reloadSections([0], with: .automatic) 
+            tableView.reloadSections([0], with: .automatic)
         } else {
             tableView.reloadData()
         }
@@ -155,7 +154,6 @@ final class EntryFileViewerVC: TableViewControllerWithContextActions, Refreshabl
         )
         return menu
     }
-
 
     override func numberOfSections(in tableView: UITableView) -> Int {
         return 1
@@ -242,7 +240,6 @@ final class EntryFileViewerVC: TableViewControllerWithContextActions, Refreshabl
         let isFileRow = !attachments.isEmpty && (indexPath.row < attachments.count)
         return isFileRow
     }
-
 
     override func getContextActionsForRow(
         at indexPath: IndexPath,

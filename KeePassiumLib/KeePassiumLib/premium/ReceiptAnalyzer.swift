@@ -10,7 +10,7 @@ import TPInAppReceipt
 
 private let dateFormatter: DateFormatter = {
     let dateFormatter = DateFormatter()
-    dateFormatter.locale = Locale(identifier: "en_US_POSIX") 
+    dateFormatter.locale = Locale(identifier: "en_US_POSIX")
     dateFormatter.dateFormat = "yyyy-MM-dd"
     return dateFormatter
 }()
@@ -120,7 +120,6 @@ public struct PurchaseHistory: Codable, Equatable {
 class ReceiptAnalyzer {
     private let adjacentIntervalsTolerance = 7 * TimeInterval.day
 
-
     struct DateInterval: CustomDebugStringConvertible {
         var from: Date
         var to: Date
@@ -154,7 +153,6 @@ class ReceiptAnalyzer {
             return "{ \(dateFormatter.string(from: from)) to \(dateFormatter.string(from: to)) }"
         }
     }
-
 
     static func logPurchaseHistory() {
         do {
@@ -221,7 +219,6 @@ class ReceiptAnalyzer {
         }
     }
 
-
     private func processLifetimePurchases(
         _ receipt: InAppReceipt,
         _ purchaseHistory: inout PurchaseHistory
@@ -243,7 +240,6 @@ class ReceiptAnalyzer {
             }
         }
     }
-
 
     private func processVersionPurchases(
         _ receipt: InAppReceipt,
@@ -308,7 +304,6 @@ class ReceiptAnalyzer {
         return latestPurchasedVersion
     }
 
-
     private func processSubscriptionPurchases(
         _ receipt: InAppReceipt,
         _ purchaseHistory: inout PurchaseHistory
@@ -338,14 +333,14 @@ class ReceiptAnalyzer {
 
     private func getLatestExpiringSubscription(_ validSubscriptions: [InAppPurchase]) -> InAppPurchase? {
         let subscriptionsRecentToOld = validSubscriptions
-            .filter { $0.subscriptionExpirationDate != nil } 
+            .filter { $0.subscriptionExpirationDate != nil }
             .sorted { $0.subscriptionExpirationDate! > $1.subscriptionExpirationDate! }
         return subscriptionsRecentToOld.first
     }
 
     private func getSubscriptionFallbackDate(_ validSubscriptions: [InAppPurchase]) -> Date? {
         let sortedSubscriptions = validSubscriptions
-            .sorted { $0.purchaseDate > $1.purchaseDate } 
+            .sorted { $0.purchaseDate > $1.purchaseDate }
         var subscriptionIterator = sortedSubscriptions.makeIterator()
         guard let latestSubscription = subscriptionIterator.next() else {
             return nil
@@ -353,7 +348,7 @@ class ReceiptAnalyzer {
 
         guard var continuousInterval = DateInterval(fromSubscription: latestSubscription) else {
             assertionFailure()
-            return nil 
+            return nil
         }
 
         var fallbackDate: Date?
@@ -369,7 +364,7 @@ class ReceiptAnalyzer {
             }
             guard let interval = DateInterval(fromSubscription: nextSubscription) else {
                 assertionFailure()
-                break 
+                break
             }
 
             let canExtend = continuousInterval.canExtendLeft(with: interval, tolerance: adjacentIntervalsTolerance)

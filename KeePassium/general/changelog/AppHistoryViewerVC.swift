@@ -77,7 +77,6 @@ final class AppHistoryViewerVC: UITableViewController {
     }
 }
 
-
 extension AppHistoryViewerVC {
     private func registerCellClasses(_ tableView: UITableView) {
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: CellID.itemCell)

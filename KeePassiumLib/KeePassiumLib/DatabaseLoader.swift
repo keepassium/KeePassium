@@ -174,14 +174,14 @@ public class DatabaseLoader: ProgressObserver {
     }
 
     fileprivate enum ProgressSteps {
-        static let all: Int64 = 100 
-        static let willStart: Int64 = -1 
-        static let didReadDatabaseFile: Int64 = -1 
-        static let didReadKeyFile: Int64 = -1 
+        static let all: Int64 = 100
+        static let willStart: Int64 = -1
+        static let didReadDatabaseFile: Int64 = -1
+        static let didReadKeyFile: Int64 = -1
         static let willDecryptDatabase: Int64 = 0
         static let didDecryptDatabase: Int64 = 100
 
-        static let willMakeBackup: Int64 = -1 
+        static let willMakeBackup: Int64 = -1
     }
 
     public weak var delegate: DatabaseLoaderDelegate?
@@ -255,7 +255,6 @@ public class DatabaseLoader: ProgressObserver {
         }
     }
 
-
     private var backgroundTask: UIBackgroundTaskIdentifier?
     private func startBackgroundTask() {
         guard let appShared = AppGroup.applicationShared else { return }
@@ -282,7 +281,6 @@ public class DatabaseLoader: ProgressObserver {
         appShared.endBackgroundTask(bgTask)
     }
 
-
     public func cancel(reason: ProgressEx.CancellationReason) {
         progress.cancel(reason: reason)
     }
@@ -290,7 +288,6 @@ public class DatabaseLoader: ProgressObserver {
     override func progressDidChange(progress: ProgressEx) {
         notifyDidChangeProgress(progress)
     }
-
 
     public func load() {
         operationQueue.addOperation { [self] in
@@ -305,7 +302,7 @@ public class DatabaseLoader: ProgressObserver {
         startObservingProgress()
         notifyWillLoadDatabase()
         progress.status = LString.Progress.contactingStorageProvider
-        dbRef.resolveAsync(timeout: timeout, callbackQueue: operationQueue) { result in 
+        dbRef.resolveAsync(timeout: timeout, callbackQueue: operationQueue) { result in
             switch result {
             case .success(let dbURL):
                 self.onDatabaseURLResolved(url: dbURL, fileProvider: self.dbRef.fileProvider)
@@ -394,7 +391,7 @@ public class DatabaseLoader: ProgressObserver {
 
         Diag.debug("Loading key file")
         progress.localizedDescription = LString.Progress.loadingKeyFile
-        keyFileRef.resolveAsync(timeout: timeout, callbackQueue: operationQueue) { result in 
+        keyFileRef.resolveAsync(timeout: timeout, callbackQueue: operationQueue) { result in
             switch result {
             case .success(let keyFileURL):
                 self.onKeyFileURLResolved(

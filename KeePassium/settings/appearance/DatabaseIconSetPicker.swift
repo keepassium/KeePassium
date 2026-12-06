@@ -48,7 +48,6 @@ class DatabaseIconSetPicker: UITableViewController {
         }
     }
 
-
     override func numberOfSections(in tableView: UITableView) -> Int {
         return 1
     }
@@ -85,7 +84,6 @@ class DatabaseIconSetPicker: UITableViewController {
         cell.accessoryType = isCurrent ? .checkmark : .none
         return cell
     }
-
 
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let iconSet = DatabaseIconSet.allCases[indexPath.row]

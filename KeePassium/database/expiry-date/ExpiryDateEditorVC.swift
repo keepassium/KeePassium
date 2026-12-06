@@ -87,7 +87,6 @@ final class ExpiryDateEditorVC: UIViewController, Refreshable {
         self.remainingTimeLabel.isHidden = isRelativeTimeHidden
     }
 
-
     private func makePresetMenuAction(_ delta: DateComponents) -> UIAction {
         let targetDate = Calendar.autoupdatingCurrent.date(byAdding: delta, to: .now) ?? .now
 
@@ -129,7 +128,6 @@ final class ExpiryDateEditorVC: UIViewController, Refreshable {
             reverse: true,
             children: [todayMenu, weeksMenu, monthsMenu, yearsMenu])
     }
-
 
     @IBAction private func didToggleNeverExpiresSwitch(_ sender: UISwitch) {
         refresh()

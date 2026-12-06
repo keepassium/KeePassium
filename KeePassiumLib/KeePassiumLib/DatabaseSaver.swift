@@ -55,7 +55,7 @@ public class DatabaseSaver: ProgressObserver {
     }
 
     fileprivate enum ProgressSteps {
-        static let all: Int64 = 100 
+        static let all: Int64 = 100
 
         static let willStart: Int64 = -1
         static let willMakeBackup: Int64 = -1
@@ -99,7 +99,6 @@ public class DatabaseSaver: ProgressObserver {
         super.init(progress: progress)
     }
 
-
     private var backgroundTask: UIBackgroundTaskIdentifier?
     private func startBackgroundTask() {
         guard let appShared = AppGroup.applicationShared else { return }
@@ -119,11 +118,9 @@ public class DatabaseSaver: ProgressObserver {
         appShared.endBackgroundTask(bgTask)
     }
 
-
     override func progressDidChange(progress: ProgressEx) {
         notifyDidChangeProgress(progress: progress)
     }
-
 
     public func save() {
         operationQueue.addOperation { [self] in
@@ -161,7 +158,7 @@ public class DatabaseSaver: ProgressObserver {
             progress.addChild(
                 database.initProgress(),
                 withPendingUnitCount: encryptionUnitCount)
-            outData = try database.save() 
+            outData = try database.save()
             databaseFile.setData(outData, updateHash: false)
             progress.completedUnitCount = ProgressSteps.didEncryptDatabase
         } catch {
@@ -262,7 +259,6 @@ public class DatabaseSaver: ProgressObserver {
             }
         )
     }
-
 
     private func maybeBackupOriginal(originalData: ByteArray) {
         assert(self.operationQueue.isCurrent)
@@ -365,7 +361,7 @@ public class DatabaseSaver: ProgressObserver {
             case .lowMemoryWarning:
                 notifyDidFailSaving(with: error)
             }
-            return 
+            return
         case let dbError as DatabaseError:
             Diag.error("""
                 Database saving error. [
@@ -375,7 +371,7 @@ public class DatabaseSaver: ProgressObserver {
                 """)
         case let fileAccessError as FileAccessError:
             Diag.error("Failed to open remote file [message: \(fileAccessError.localizedDescription)]")
-        default: 
+        default:
             Diag.error("Database saving error. [isCancelled: \(progress.isCancelled), message: \(error.localizedDescription)]")
         }
 

@@ -12,7 +12,7 @@ import OSLog
 class CredentialProviderViewController: ASCredentialProviderViewController {
     let log = Logger(subsystem: "com.keepassium.autofill", category: "CredentialProviderVC")
 
-    var autoFillCoordinator: AutoFillCoordinator! 
+    var autoFillCoordinator: AutoFillCoordinator!
 
     override func viewDidLoad() {
         log.trace("I live again /6")

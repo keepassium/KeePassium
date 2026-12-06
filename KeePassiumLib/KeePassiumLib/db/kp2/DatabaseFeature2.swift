@@ -38,6 +38,6 @@ extension Database2.FormatVersion {
 
     static func minimumRequired(for feature: DatabaseFeature2) -> Self {
         let possibleFormats = feature.formatVersionRequired.sorted()
-        return possibleFormats.first! 
+        return possibleFormats.first!
     }
 }

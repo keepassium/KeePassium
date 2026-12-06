@@ -12,12 +12,10 @@ import UIKit
 
 final class PasswordAuditResultCell: UITableViewCell {
 
-
     @IBOutlet private weak var iconView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var subtitleLabel: UILabel!
     @IBOutlet private weak var exposuresLabel: UILabel!
-
 
     var model: PasswordAuditService.PasswordAudit? {
         didSet {

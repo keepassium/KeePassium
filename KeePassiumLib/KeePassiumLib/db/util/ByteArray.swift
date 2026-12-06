@@ -106,7 +106,7 @@ public class ByteArray: Eraseable, Cloneable, Codable, CustomDebugStringConverti
         }
         @discardableResult
         func write(data: ByteArray) -> Int {
-            guard data.count > 0 else { return 0 } 
+            guard data.count > 0 else { return 0 }
 
             let writtenCount = data.withBytes { bytes in
                 return base.write(bytes, maxLength: bytes.count)
@@ -131,14 +131,14 @@ public class ByteArray: Eraseable, Cloneable, Codable, CustomDebugStringConverti
         if sha256cache == nil {
             sha256cache = ByteArray(bytes: CryptoManager.sha256(of: bytes))
         }
-        return sha256cache! 
+        return sha256cache!
     }
 
     public var sha512: ByteArray {
         if sha512cache == nil {
             sha512cache = ByteArray(bytes: CryptoManager.sha512(of: bytes))
         }
-        return sha512cache! 
+        return sha512cache!
     }
 
     public var asData: Data { return Data(self.bytes) }
@@ -180,7 +180,7 @@ public class ByteArray: Eraseable, Cloneable, Codable, CustomDebugStringConverti
         self.init(data: data)
     }
     convenience public init(utf8String: String) {
-        self.init(data: utf8String.data(using: .utf8)!) 
+        self.init(data: utf8String.data(using: .utf8)!)
     }
     convenience public init?(base64Encoded: String?) {
         if let base64Encoded {
@@ -360,7 +360,6 @@ extension ByteArray: Hashable {
     }
 }
 
-
 public final class SecureBytes: Eraseable, Cloneable, Codable {
 
     fileprivate var bytes: [UInt8]
@@ -399,7 +398,7 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
 
     private init(_ bytes: [UInt8], key: SecKey?) {
         self.key = key
-        self.bytes = bytes.withUnsafeBufferPointer { [UInt8]($0) } 
+        self.bytes = bytes.withUnsafeBufferPointer { [UInt8]($0) }
         _ = self.bytes.withUnsafeBufferPointer { ptr in
             mlock(ptr.baseAddress, ptr.count)
         }
@@ -416,7 +415,6 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
         key = nil
         bytes.erase()
     }
-
 
     private enum CodingKeys: String, CodingKey {
         case format
@@ -459,7 +457,6 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
         }
     }
 
-
     public static func empty() -> SecureBytes {
         return SecureBytes([], key: nil)
     }
@@ -488,7 +485,6 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
     public static func from(_ data: Data, encrypt: Bool = true) -> SecureBytes {
         return from(Array(data), encrypt: encrypt)
     }
-
 
     public func decrypted() -> SecureBytes {
         return withDecryptedBytes {
@@ -553,7 +549,7 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
                 let data = Data(
                     bytesNoCopy: mutablePtr, // "no copy" is just a hint, not a guarantee
                     count: count,
-                    deallocator: .none 
+                    deallocator: .none
                 )
                 return try handler(data)
             }
@@ -597,7 +593,6 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
         }
         return SecureBytes.from(byteArray)
     }
-
 
     private static let algorithm = SecKeyAlgorithm.eciesEncryptionCofactorVariableIVX963SHA256AESGCM
 
@@ -662,7 +657,7 @@ public final class SecureBytes: Eraseable, Cloneable, Codable {
             } else {
                 __decryption_failed(code: nsError.code, message: message)
             }
-            fatalError() 
+            fatalError()
         }
         return Array(plainTextData)
     }
@@ -717,7 +712,7 @@ extension SecureBytes {
 
     @inline(never)
     private static func __decryption_failed_error_code_negative(code: Int) {
-        let code = abs(code) 
+        let code = abs(code)
         if code % 2 == 0 {
             __decryption_failed_error_code_bit_0(code >> 1)
         } else {

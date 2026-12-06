@@ -25,12 +25,12 @@ public class Group1: Group {
         case end              = 0xFFFF
     }
 
-    public static let backupGroupName = "Backup" 
+    public static let backupGroupName = "Backup"
     public static let backupGroupIconID = IconID.trashBin
 
     private(set)  var id: Group1ID
     internal var level: Int16
-    private(set)  var flags: Int32 
+    private(set)  var flags: Int32
 
     override public var canExpire: Bool {
         get { return expiryTime != Date.kp1Never }
@@ -177,7 +177,7 @@ public class Group1: Group {
 
             switch fieldID {
             case .reserved:
-                _ = stream.read(count: fieldSize) 
+                _ = stream.read(count: fieldSize)
             case .groupID:
                 guard let _groupID: Group1ID = stream.readInt32() else {
                     throw Database1.FormatError.prematureDataEnd
@@ -187,7 +187,7 @@ public class Group1: Group {
                 guard let data = stream.read(count: fieldSize) else {
                     throw Database1.FormatError.prematureDataEnd
                 }
-                data.trim(toCount: data.count - 1) 
+                data.trim(toCount: data.count - 1)
                 guard let string = data.toString() else {
                     throw Database1.FormatError.corruptedField(fieldName: "Group/Name")
                 }
@@ -248,8 +248,8 @@ public class Group1: Group {
                     self.isDeleted = true
                 }
                 return
-            } 
-        } 
+            }
+        }
 
         Diag.warning("Group data missing the .end field")
         throw Database1.FormatError.prematureDataEnd

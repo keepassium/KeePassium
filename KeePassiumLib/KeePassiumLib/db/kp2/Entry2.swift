@@ -103,7 +103,6 @@ public class Entry2: Entry {
         let newEntry = Entry2(database: self.database)
         self.apply(to: newEntry, makeNewUUID: makeNewUUID)
 
-
         return newEntry
     }
 
@@ -331,7 +330,7 @@ extension Entry2 {
             case Xml2.qualityCheck:
                 assert(formatVersion.supports(.qualityCheckFlag))
                 qualityCheck = Bool(optString: tag.value) ?? true
-            case Xml2.customData: 
+            case Xml2.customData:
                 assert(formatVersion.supports(.customData))
                 try customData.load(
                     xml: tag,
@@ -346,7 +345,7 @@ extension Entry2 {
                     streamCipher: streamCipher,
                     timeParser: timeParser,
                     warnings: warnings
-                ) 
+                )
                 Diag.verbose("Entry history loaded OK")
             default:
                 Diag.error("Unexpected XML tag in Entry: \(tag.name)")
@@ -389,7 +388,7 @@ extension Entry2 {
             case Xml2.expiryTime:
                 guard let tagValue = tag.value else {
                     Diag.warning("Entry/Times/ExpiryTime is nil")
-                    optionalExpiryTime = nil 
+                    optionalExpiryTime = nil
                     continue
                 }
                 guard let time = timeParser(tagValue) else {
@@ -450,7 +449,7 @@ extension Entry2 {
                     streamCipher: streamCipher,
                     timeParser: timeParser,
                     warnings: warnings
-                ) 
+                )
                 history.append(histEntry)
                 Diag.verbose("Entry history item loaded OK")
             default:

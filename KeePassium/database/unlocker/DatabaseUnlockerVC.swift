@@ -128,7 +128,7 @@ final class DatabaseUnlockerVC: UIViewController, Refreshable {
     ) {
         guard isViewLoaded else { return }
         let text = [text, reason]
-            .compactMap { $0 } 
+            .compactMap { $0 }
             .joined(separator: "\n")
         Diag.error(text)
 
@@ -193,7 +193,7 @@ final class DatabaseUnlockerVC: UIViewController, Refreshable {
         }
         shouldAutofocus = false
         guard progressOverlay == nil else {
-            return 
+            return
         }
         if !inputPanel.isHidden {
             passwordField.becomeFirstResponderWhenSafe()
@@ -257,7 +257,6 @@ final class DatabaseUnlockerVC: UIViewController, Refreshable {
             Diag.debug("No key file selected")
         }
     }
-
 
     private func didPressErrorDetails() {
         Watchdog.shared.restart()
@@ -349,7 +348,7 @@ extension DatabaseUnlockerVC: UITextFieldDelegate {
             didPressUnlock(textField)
             return false
         }
-        return true 
+        return true
     }
 }
 

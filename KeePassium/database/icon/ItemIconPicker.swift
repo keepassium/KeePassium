@@ -184,11 +184,9 @@ final class ItemIconPicker: CollectionViewControllerWithContextActions, Refresha
         collectionView.reloadData()
     }
 
-
     @IBAction private func didPressCancel(_ sender: UIBarButtonItem) {
         delegate?.didPressCancel(in: self)
     }
-    
 
     @objc private func didPressImportIcon(_ sender: UIBarButtonItem) {
         delegate?.didPressImportIcon(in: self, at: sender.asPopoverAnchor)

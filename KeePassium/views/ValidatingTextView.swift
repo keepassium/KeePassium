@@ -75,7 +75,7 @@ class ValidatingTextView: WatchdogAwareTextView {
         let isValid = validityDelegate?.validatingTextViewShouldValidate(self) ?? true
         if isValid {
             backgroundColor = validBackgroundColor
-        } else if wasValid ?? true { 
+        } else if wasValid ?? true {
             backgroundColor = invalidBackgroundColor
         }
         if isValid != wasValid {
@@ -84,7 +84,6 @@ class ValidatingTextView: WatchdogAwareTextView {
         wasValid = isValid
     }
 }
-
 
 extension ValidatingTextView {
     #if targetEnvironment(macCatalyst)
@@ -101,7 +100,7 @@ extension ValidatingTextView {
 
     @objc(_focusRingType)
     var focusRingType: UInt {
-        return 1 
+        return 1
     }
 
     #endif

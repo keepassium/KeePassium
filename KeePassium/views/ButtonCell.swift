@@ -9,7 +9,7 @@
 import UIKit
 
 final class ButtonCell: UITableViewCell {
-    var button: UIButton! 
+    var button: UIButton!
     var buttonPressHandler: ((UIButton) -> Void)?
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {

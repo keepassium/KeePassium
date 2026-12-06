@@ -10,8 +10,8 @@ import KeePassiumLib
 import LocalAuthentication.LAContext
 
 enum ImageAsset: String {
-    case appCoverPattern = "app-cover-pattern" 
-    case backgroundPattern = "background-pattern" 
+    case appCoverPattern = "app-cover-pattern"
+    case backgroundPattern = "background-pattern"
 
     case yubikeyMFIPhoneNew = "yubikey-mfi-phone-new"
     case yubikeyMFIPhone = "yubikey-mfi-phone"
@@ -99,7 +99,7 @@ public enum SymbolName: String, Equatable {
     case entryLeverKeypad = "entry.lever.keypad"
     case externalLink = "external-link"
     case exclamationMarkOctagonFill = "exclamationmark.octagon.fill"
-    case exclamationMarkTriangle = "exclamationmark.triangle" 
+    case exclamationMarkTriangle = "exclamationmark.triangle"
     case exclamationMarkTriangleFill = "exclamationmark.triangle.fill"
     case externalDriveTriangleBadgeExclamationMark = "externaldrive.trianglebadge.exclamationmark"
     case eye = "eye"
@@ -236,7 +236,7 @@ extension UIImage {
     }
 
     convenience init(asset: ImageAsset) {
-        self.init(named: asset.rawValue)! 
+        self.init(named: asset.rawValue)!
     }
 
     public static let kpIconMaxSize: CGFloat = 32

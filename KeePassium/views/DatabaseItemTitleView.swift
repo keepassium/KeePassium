@@ -85,7 +85,7 @@ final class DatabaseItemTitleView: UIView {
             .activate()
         verticalStack.centerXAnchor
             .anchorWithOffset(to: self.centerXAnchor)
-            .constraint(equalToConstant: -imageSide / 2) 
+            .constraint(equalToConstant: -imageSide / 2)
             .activate()
         verticalStack.trailingAnchor
             .constraint(lessThanOrEqualTo: self.trailingAnchor, constant: 0)

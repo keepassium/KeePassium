@@ -62,7 +62,7 @@ public struct CustomPasswordGeneratorParams: Codable, Equatable {
         }
     }
 
-    public static let lengthRange = 4...128  
+    public static let lengthRange = 4...128
     public var length: Int = 32
     public var fixedSets: [FixedSet: InclusionCondition] = [
         .upperCase: .allowed,

@@ -28,7 +28,7 @@ public class DatabaseManager {
         let databaseFile = DatabaseFile(
             database: db2,
             fileURL: databaseURL,
-            fileProvider: nil, 
+            fileProvider: nil,
             status: []
         )
         db2.keyHelper.createCompositeKey(

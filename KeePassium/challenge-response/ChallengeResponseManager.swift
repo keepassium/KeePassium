@@ -26,7 +26,7 @@ class ChallengeResponseManager {
     public private(set) var supportsMFIoverUSB = false
     public private(set) var supportsUSB = false
 
-    private var mfiKeyActionSheetView: MFIKeyActionSheetView? 
+    private var mfiKeyActionSheetView: MFIKeyActionSheetView?
 
     private var challenge: SecureBytes?
     private var responseHandler: ResponseHandler?
@@ -67,7 +67,6 @@ class ChallengeResponseManager {
         }
         return challengeHandler
     }
-
 
     private func initSessionObservers() {
         #if targetEnvironment(macCatalyst)
@@ -112,7 +111,6 @@ class ChallengeResponseManager {
         )
         #endif
     }
-
 
 #if !targetEnvironment(macCatalyst)
     private func accessorySessionStateDidChange() {
@@ -171,7 +169,6 @@ class ChallengeResponseManager {
     }
 #endif
 
-
     private func perform(
         with hardwareKey: HardwareKey,
         challenge: SecureBytes,
@@ -210,7 +207,6 @@ class ChallengeResponseManager {
             self.cancel()
         }
     }
-
 
     private func startMFISession(
         with hardwareKey: HardwareKey,
@@ -382,7 +378,6 @@ class ChallengeResponseManager {
         #endif
     }
 
-
     private class RawResponseParser {
         private var response: Data
 
@@ -544,7 +539,6 @@ class ChallengeResponseManager {
             return 0x38
         }
     }
-
 
     enum MFIKeyInteractionViewState {
         case insertKey

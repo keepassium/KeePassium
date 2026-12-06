@@ -42,7 +42,7 @@ final class StreamCipherFactory {
             Diag.verbose("Creating Salsa20 stream cipher")
             let salsa20InitialVector = SecureBytes.from(
                 [0xE8, 0x30, 0x09, 0x4B, 0x97, 0x20, 0x5D, 0x2A],
-                encrypt: false 
+                encrypt: false
             )
             return Salsa20(key: key.sha256, iv: salsa20InitialVector)
         case .ChaCha20:

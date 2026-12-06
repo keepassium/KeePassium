@@ -87,7 +87,6 @@ extension ViewableFieldCellDelegate {
     }
 }
 
-
 protocol ViewableFieldCellBase: AnyObject {
     var nameLabel: UILabel! { get }
     var valueText: UITextView! { get }
@@ -181,7 +180,6 @@ class ViewableFieldCell: UITableViewCell, ViewableFieldCellBase {
     }
 }
 
-
 class OpenURLAccessoryButton: UIButton {
     required init() {
         super.init(frame: .zero)
@@ -254,7 +252,6 @@ class URLFieldCell: ViewableFieldCell {
         UIApplication.shared.open(url, options: [:], completionHandler: nil)
     }
 }
-
 
 class ToggleVisibilityAccessoryButton: UIButton {
 
@@ -428,7 +425,7 @@ class ExpandableFieldCell: ViewableFieldCell {
 
     let heightLimit: CGFloat = 150.0
 
-    private var heightConstraint: NSLayoutConstraint! 
+    private var heightConstraint: NSLayoutConstraint!
     var canBeTruncated: Bool {
         let textHeight = valueScrollView.contentSize.height
         return textHeight > heightLimit
@@ -492,13 +489,11 @@ class ExpandableFieldCell: ViewableFieldCell {
     }
 }
 
-
 protocol DynamicFieldCell: ViewableFieldCell, Refreshable {
     func startRefreshing()
     func stopRefreshing()
 
 }
-
 
 class TOTPFieldCell: ViewableFieldCell, DynamicFieldCell {
     private let refreshInterval = 1.0

@@ -81,7 +81,6 @@ public class EntryFieldReference {
         self.status = .parsed
     }
 
-
     public static func resolveReferences<T>(
         in value: String,
         referrer: Entry,
@@ -95,7 +94,7 @@ public class EntryFieldReference {
         }
 
         let refs = EntryFieldReference.parseAll(value, referrerUUID: referrer.uuid)
-        if refs.isEmpty { 
+        if refs.isEmpty {
             resolvedValue = value
             return .noReferences
         }
@@ -122,7 +121,6 @@ public class EntryFieldReference {
         resolvedValue = outputValue
         return status
     }
-
 
     private static func parseAll(_ string: String, referrerUUID: UUID) -> [EntryFieldReference] {
         let placeholders = parsePlaceholders(string, referrerUUID: referrerUUID)
@@ -210,7 +208,6 @@ public class EntryFieldReference {
         return references
     }
 
-
     private func getResolvedValue<T>(
         referrer: Entry,
         entries: T,
@@ -286,7 +283,7 @@ public class EntryFieldReference {
             if let uuidBytes = ByteArray(hexString: value) {
                 _uuid = UUID(data: uuidBytes)
             } else {
-                _uuid = UUID(uuidString: String(value)) 
+                _uuid = UUID(uuidString: String(value))
             }
             guard let uuid = _uuid else {
                 Diag.debug("Malformed UUID: \(value)")

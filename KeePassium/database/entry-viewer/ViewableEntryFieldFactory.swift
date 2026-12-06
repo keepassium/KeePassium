@@ -147,7 +147,7 @@ class TOTPViewableField: DynamicViewableField {
 
     override func refresh() {
         let _fields = Weak.unwrapped(self.fields)
-        self.totpGenerator = TOTPGeneratorFactory.makeGenerator(from: _fields) 
+        self.totpGenerator = TOTPGeneratorFactory.makeGenerator(from: _fields)
     }
 }
 

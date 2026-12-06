@@ -14,68 +14,64 @@
 
 import UIKit
 
-
 class MFIKeyActionSheetViewConfiguration {
-    
+
     let presentAnimationDuration = 0.3
     let dismissAnimationDuration = 0.2
-    
+
     let presentAnimationDurationSlow = 0.5
     let dismissAnimationDurationSlow = 0.4
-    
+
     var currentPresentAnimationDuration: TimeInterval {
         get {
             let cores = ProcessInfo.processInfo.processorCount
             return cores >= 4 ? presentAnimationDuration : presentAnimationDurationSlow
         }
     }
-    
+
     var currentDismissAnimationDuration: TimeInterval {
         get {
             let cores = ProcessInfo.processInfo.processorCount
             return cores >= 4 ? dismissAnimationDuration : dismissAnimationDurationSlow
         }
     }
-    
+
     let actionSheetViewFadeViewAlpha: CGFloat = 0.6
-    
+
     let actionSheetViewBottomConstraintConstant: CGFloat = 5.0
     let keyImageViewTopConstraintDisconnectedConstant: CGFloat = 8
     let keyImageViewTopConstraintConnectedConstant: CGFloat = -19
 }
-
 
 protocol MFIKeyActionSheetViewDelegate: AnyObject {
     func mfiKeyActionSheetDidDismiss(_ actionSheet: MFIKeyActionSheetView)
 }
 
 class MFIKeyActionSheetView: UIView {
-    
+
     weak var delegate: MFIKeyActionSheetViewDelegate?
 
-    private let configuration = MFIKeyActionSheetViewConfiguration()    
+    private let configuration = MFIKeyActionSheetViewConfiguration()
     private static let viewNibName = String(describing: MFIKeyActionSheetView.self)
-    
+
     private var isPresenting = false
     private var isDismissing = false
-    
-    
+
     @IBOutlet var actionSheetBottomConstraint: NSLayoutConstraint!
     @IBOutlet var actionSheetView: UIView!
-    
+
     @IBOutlet var keyImageView: UIImageView!
     @IBOutlet var keyImageViewTopConstraint: NSLayoutConstraint!
-    
+
     @IBOutlet var deviceImageView: UIImageView!
-    
+
     @IBOutlet var keyActionContainerView: UIView!
     @IBOutlet var backgroundFadeView: UIView!
     @IBOutlet var borderView: UIView!
-    
+
     @IBOutlet var cancelButton: UIButton!
     @IBOutlet var messageLabel: UILabel!
-    
-    
+
     class func loadViewFromNib() -> MFIKeyActionSheetView? {
         guard let nibs = Bundle.main.loadNibNamed(viewNibName, owner: nil, options: nil) else {
             return nil
@@ -85,96 +81,94 @@ class MFIKeyActionSheetView: UIView {
         }
         return view
     }
-    
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
     }
-    
+
     required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
     }
-    
+
     override func awakeFromNib() {
         super.awakeFromNib()
         setupView()
     }
-    
+
     private func setupView() {
         if UIDevice.current.hasHomeButton() {
             deviceImageView.image = UIImage(asset: .yubikeyMFIPhone)
         } else {
             deviceImageView.image = UIImage(asset: .yubikeyMFIPhoneNew)
-        }        
+        }
         resetState()
     }
-    
-    
+
     private func resetState() {
         borderView.backgroundColor = UIColor.mfiKeyActionSheetIdleColor
         messageLabel.text = nil
-        
+
         layer.removeAllAnimations()
         keyImageView.layer.removeAllAnimations()
         cancelButton.isHidden = false
     }
-    
+
     func animateProcessing(message: String) {
         resetState()
-        
+
         borderView.backgroundColor = UIColor.mfiKeyActionSheetProcessingColor
         messageLabel.text = message
-        
+
         animateKeyConnected()
         pulsateBorderView(duration: 1.5)
     }
-    
+
     func animateInsertKey(message: String) {
         resetState()
-        
+
         borderView.backgroundColor = UIColor.mfiKeyActionSheetIdleColor
         messageLabel.text = message
-        
+
         animateConnectKey()
     }
-    
+
     func animateKeyInserted(message: String) {
         resetState()
-        
+
         borderView.backgroundColor = UIColor.mfiKeyActionSheetIdleColor
         messageLabel.text = message
-        
+
         animateConnectKey()
     }
-    
+
     func animateTouchKey(message: String) {
         resetState()
 
         cancelButton.isHidden = true
-        
+
         borderView.backgroundColor = UIColor.mfiKeyActionSheetTouchColor
         messageLabel.text = message
-        
+
         animateKeyConnected()
         pulsateBorderView(duration: 1)
     }
-    
-    
+
     func present(animated: Bool, delay: TimeInterval = 0.0, completion: @escaping ()->Void) {
         guard !isPresenting else {
             return
         }
         isPresenting = true
-        
+
         actionSheetBottomConstraint.constant = -(actionSheetBottomConstraint.constant + actionSheetView.frame.size.height)
         backgroundFadeView.alpha = 0
-        
+
         layoutIfNeeded()
-        
+
         actionSheetBottomConstraint.constant = configuration.actionSheetViewBottomConstraintConstant
 
         let options: UIView.AnimationOptions = [.beginFromCurrentState, .curveEaseOut]
-        
+
         UIView.animate(withDuration: configuration.currentPresentAnimationDuration, delay: delay, options:options, animations: { [weak self] in
             guard let self = self else {
                 return
@@ -186,21 +180,21 @@ class MFIKeyActionSheetView: UIView {
             self?.isPresenting = false
         }
     }
-    
+
     func dismiss(animated: Bool, delayed: Bool = true, completion: @escaping ()->Void) {
         guard !isDismissing else {
             return
         }
         isDismissing = true
-        
+
         actionSheetBottomConstraint.constant = configuration.actionSheetViewBottomConstraintConstant
         layoutIfNeeded()
-        
+
         actionSheetBottomConstraint.constant = -(actionSheetBottomConstraint.constant + actionSheetView.frame.size.height)
-        
+
         let delay = delayed ? 1.0 : 0
         let options: UIView.AnimationOptions = [.beginFromCurrentState, .curveEaseIn]
-        
+
         UIView.animate(withDuration: configuration.currentDismissAnimationDuration, delay: delay, options:options, animations: { [weak self] in
             guard let self = self else {
                 return
@@ -212,11 +206,10 @@ class MFIKeyActionSheetView: UIView {
             self?.isDismissing = false
         }
     }
-    
-    
+
     private func animateConnectKey() {
         layoutIfNeeded()
-        
+
         UIView.animateKeyframes(withDuration: 3, delay: 0, options: .repeat, animations: { [weak self] in
             guard let self = self else {
                 return
@@ -235,7 +228,7 @@ class MFIKeyActionSheetView: UIView {
             })
         }, completion: nil)
     }
-    
+
     private func animateKeyConnected() {
         UIView.animateKeyframes(withDuration: 0.5, delay: 0, options: .beginFromCurrentState, animations: { [weak self] in
             guard let self = self else {
@@ -247,10 +240,10 @@ class MFIKeyActionSheetView: UIView {
             })
         }, completion: nil)
     }
-    
+
     private func pulsateBorderView(duration: TimeInterval) {
         borderView.alpha = 0
-        
+
         UIView.animateKeyframes(withDuration: duration, delay: 0, options: .repeat, animations: { [weak self] in
             guard let self = self else {
                 return
@@ -265,8 +258,7 @@ class MFIKeyActionSheetView: UIView {
             })
         }, completion: nil)
     }
-    
-    
+
     func updateInterfaceOrientation(orientation: UIInterfaceOrientation) {
         var rotationAngle: CGFloat = 0
         switch orientation {
@@ -285,8 +277,7 @@ class MFIKeyActionSheetView: UIView {
         }
         keyActionContainerView.transform = CGAffineTransform(rotationAngle: rotationAngle)
     }
-    
-    
+
     @IBAction func cancelButtonPressed(_ sender: Any) {
         guard let delegate = delegate else {
             return

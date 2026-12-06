@@ -6,7 +6,6 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
-
 import KeePassiumLib
 import UIKit
 
@@ -235,7 +234,7 @@ final class PasswordEntryFieldCell:
     }
 
     @IBAction private func didPressRandomizeButton(_ sender: Any) {
-        textField.selectAll(self) 
+        textField.selectAll(self)
         delegate?.didPressRandomize(for: textField, viaMenu: false, in: self)
     }
 
@@ -439,7 +438,7 @@ class EntryFieldEditorCustomFieldCell:
 
     func validatingTextViewShouldValidate(_ sender: ValidatingTextView) -> Bool {
         guard sender == valueTextView else { assertionFailure(); return false }
-        return true 
+        return true
     }
 
     func textField(

@@ -47,7 +47,7 @@ extension DatabaseSettingsCoordinator: DatabaseSettingsDelegate {
 
     func canChangeReadOnly(in viewController: DatabaseSettingsVC) -> Bool {
         switch dbRef.location {
-        case .internalBackup: 
+        case .internalBackup:
             return false
         case .external,
              .remote,

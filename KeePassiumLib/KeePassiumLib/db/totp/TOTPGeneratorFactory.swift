@@ -69,7 +69,6 @@ public class TOTPGeneratorFactory {
     }
 }
 
-
 public extension EntryField {
     static let otpConfig1 = EntryField.otp
     static let otpConfig2Seed = SplitFieldFormat.seedFieldName
@@ -93,7 +92,7 @@ private class GAuthFormat: SingleFieldFormat {
     static let lengthParam = "digits"
     static let algorithmParam = "algorithm"
     static let issuerParam = "issuer"
-    static let encoderParam = "encoder" 
+    static let encoderParam = "encoder"
 
     static let defaultTimeStep = 30
     static let defaultLength = 6

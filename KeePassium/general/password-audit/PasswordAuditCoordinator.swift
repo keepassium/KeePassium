@@ -21,7 +21,6 @@ protocol PasswordAuditCoordinatorDelegate: AnyObject {
 
 final class PasswordAuditCoordinator: BaseCoordinator {
 
-
     var databaseSaver: DatabaseSaver?
     var fileExportHelper: FileExportHelper?
     var savingProgressHost: ProgressViewHost? { return _router }
@@ -33,7 +32,6 @@ final class PasswordAuditCoordinator: BaseCoordinator {
     private let passwordAuditIntroVC: PasswordAuditVC
     private let passwordAuditService: PasswordAuditService
     private var passwordAuditResultsVC: PasswordAuditResultsVC?
-
 
     init(databaseFile: DatabaseFile, router: NavigationRouter) {
         self.databaseFile = databaseFile
@@ -59,7 +57,6 @@ final class PasswordAuditCoordinator: BaseCoordinator {
         super.refresh()
         passwordAuditIntroVC.refresh()
     }
-
 
     private func showResults(results: [PasswordAuditService.PasswordAudit]) {
         let passwordAuditResultsVC = PasswordAuditResultsVC.instantiateFromStoryboard()
@@ -121,7 +118,6 @@ final class PasswordAuditCoordinator: BaseCoordinator {
     }
 }
 
-
 extension PasswordAuditCoordinator: PasswordAuditVCDelegate {
     func didPressDismiss(in viewController: PasswordAuditVC) {
         dismiss()
@@ -144,7 +140,6 @@ extension PasswordAuditCoordinator: PasswordAuditVCDelegate {
         _router.push(passwordAuditResultsVC, animated: true, onPop: nil)
     }
 }
-
 
 extension PasswordAuditCoordinator: PasswordAuditResultsVCDelegate {
     func didPressDismiss(in viewController: PasswordAuditResultsVC) {
@@ -188,7 +183,6 @@ extension PasswordAuditCoordinator: PasswordAuditResultsVCDelegate {
     }
 }
 
-
 extension PasswordAuditCoordinator: DatabaseSaving {
     func didRelocate(databaseFile: DatabaseFile, to newURL: URL) {
         delegate?.didRelocateDatabase(databaseFile, to: newURL)
@@ -198,7 +192,6 @@ extension PasswordAuditCoordinator: DatabaseSaving {
         return passwordAuditResultsVC!
     }
 }
-
 
 extension PasswordAuditCoordinator: PasswordAuditServiceDelegate {
     func progressDidUpdate(progress: ProgressEx) {

@@ -82,7 +82,7 @@ final class PasscodeInputVC: UIViewController {
         case .verification:
             instructionsLabel.text = LString.titleUnlockTheApp
             mainButton.setTitle(LString.actionUnlock, for: .normal)
-            passcodeTextField.isWatchdogAware = false 
+            passcodeTextField.isWatchdogAware = false
         }
         cancelButton.isHidden = !isCancelAllowed
         instructionsToCancelButtonConstraint.isActive = isCancelAllowed
@@ -191,7 +191,6 @@ final class PasscodeInputVC: UIViewController {
         passcodeTextField.selectAll(nil)
     }
 
-
     @IBAction private func didPressCancelButton(_ sender: Any) {
         guard cancelButton.isEnabled && !cancelButton.isHidden else {
             return
@@ -296,7 +295,6 @@ extension PasscodeInputVC: UITextFieldDelegate, ValidatingTextFieldDelegate {
         }
     }
 }
-
 
 extension PasscodeInputVC: UIAdaptivePresentationControllerDelegate {
     func presentationControllerShouldDismiss(_ presentationController: UIPresentationController) -> Bool {

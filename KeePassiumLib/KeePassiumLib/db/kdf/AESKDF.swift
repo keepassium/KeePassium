@@ -30,7 +30,7 @@ class AESKDF: KeyDerivationFunction {
         let params = KDFParams()
         params.setValue(key: KDFParams.uuidParam, value: VarDict.TypedValue(value: uuid.data))
 
-        let transformSeed = ByteArray(count: SHA256_SIZE) 
+        let transformSeed = ByteArray(count: SHA256_SIZE)
         params.setValue(
             key: AESKDF.transformSeedParam,
             value: VarDict.TypedValue(value: transformSeed))
@@ -100,7 +100,6 @@ class AESKDF: KeyDerivationFunction {
         var transformedKey = SecureBytes.empty()
         let status = transformSeed.withBytes { trSeedBytes  in
             return compositeKey.withDecryptedMutableBytes { (trKeyBytes: inout [UInt8]) -> Int32 in
-
 
                 let progressPtr = UnsafeRawPointer(Unmanaged.passUnretained(progress).toOpaque())
                 // swiftlint:disable opening_brace closure_parameter_position

@@ -14,7 +14,7 @@ final class ChaCha20DataCipher: DataCipher {
     var uuid: UUID { return _uuid }
     var name: String { return "ChaCha20" }
 
-    var initialVectorSize: Int { return 12 } 
+    var initialVectorSize: Int { return 12 }
     var keySize: Int { return 32 }
     internal var progress = ProgressEx()
 
@@ -29,7 +29,7 @@ final class ChaCha20DataCipher: DataCipher {
             comment: "Progress status")
 
         let chacha20 = ChaCha20(key: key, iv: iv)
-        return try chacha20.encrypt(data: plainText, progress: progress) 
+        return try chacha20.encrypt(data: plainText, progress: progress)
     }
 
     func decrypt(cipherText: ByteArray, key: SecureBytes, iv: SecureBytes) throws -> ByteArray {
@@ -40,6 +40,6 @@ final class ChaCha20DataCipher: DataCipher {
             comment: "Progress status")
 
         let chacha20 = ChaCha20(key: key, iv: iv)
-        return try chacha20.decrypt(data: cipherText, progress: progress) 
+        return try chacha20.decrypt(data: cipherText, progress: progress)
     }
 }

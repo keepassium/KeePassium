@@ -16,7 +16,7 @@ public class CustomData2: Eraseable {
 
     public class Item: Eraseable {
         public var value: String
-        public var lastModificationTime: Date? 
+        public var lastModificationTime: Date?
 
         init(value: String, lastModificationTime: Date?) {
             self.value = value
@@ -46,7 +46,7 @@ public class CustomData2: Eraseable {
     }
 
     public func erase() {
-        dict.removeAll() 
+        dict.removeAll()
     }
 
     internal func clone() -> CustomData2 {
@@ -97,7 +97,7 @@ extension CustomData2 {
         assert(xml.name == Xml2.item)
         var key: String?
         var value: String?
-        var optionalTimestamp: Date? 
+        var optionalTimestamp: Date?
         for tag in xml.children {
             switch tag.name {
             case Xml2.key:

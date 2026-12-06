@@ -17,11 +17,11 @@ public enum DatabaseIconSet: Int, CaseIterable {
         case .sfSymbols:
             return LString.titleDatabaseIconSetSystem
         case .keepassium:
-            return "KeePassium" 
+            return "KeePassium"
         case .keepass:
-            return "KeePass" 
+            return "KeePass"
         case .keepassxc:
-            return "KeePassXC" 
+            return "KeePassXC"
         }
     }
 }

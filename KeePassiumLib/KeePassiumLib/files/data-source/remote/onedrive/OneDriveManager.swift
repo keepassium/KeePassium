@@ -162,7 +162,7 @@ extension OneDriveManager {
         {
             let ownerEmailString = userDict[OneDriveAPI.Keys.email] as? String
             let ownerDisplayName = userDict[OneDriveAPI.Keys.displayName] as? String
-            ownerName = ownerEmailString ?? ownerDisplayName 
+            ownerName = ownerEmailString ?? ownerDisplayName
         }
 
         let result = OneDriveDriveInfo(
@@ -314,7 +314,7 @@ extension OneDriveManager {
         fileItem: inout OneDriveItem
     ) {
         guard let remoteItemDict = infoDict[OneDriveAPI.Keys.remoteItem] as? [String: Any] else {
-            return 
+            return
         }
 
         guard let remoteItemID = remoteItemDict[OneDriveAPI.Keys.id] as? String else {
@@ -519,7 +519,7 @@ extension OneDriveManager {
             return
         }
 
-        var parentPath = parentReference[OneDriveAPI.Keys.path] as? String 
+        var parentPath = parentReference[OneDriveAPI.Keys.path] as? String
         if parentPath != nil,
            let separatorIndex = parentPath!.firstIndex(of: ":")
         {
@@ -696,10 +696,10 @@ extension OneDriveManager {
         let range = 0..<data.count
         urlRequest.setValue(
             String(range.count),
-            forHTTPHeaderField: OneDriveAPI.Keys.contentLength) 
+            forHTTPHeaderField: OneDriveAPI.Keys.contentLength)
         urlRequest.setValue(
             "bytes \(range.first!)-\(range.last!)/\(fileSize)",
-            forHTTPHeaderField: OneDriveAPI.Keys.contentRange) 
+            forHTTPHeaderField: OneDriveAPI.Keys.contentRange)
         urlRequest.httpBody = data.asData[range]
 
         let dataTask = urlSession.dataTask(with: urlRequest) { data, response, error in

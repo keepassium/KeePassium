@@ -21,7 +21,7 @@ public enum RemoteError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .cancelledByUser:
-            return "Cancelled by user." 
+            return "Cancelled by user."
         case .emptyResponse:
             return "Server response is empty."
         case .misformattedResponse:

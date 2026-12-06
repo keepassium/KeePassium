@@ -16,7 +16,7 @@ class SupportEmailComposer: NSObject {
     private static let premiumSupportEmail = "premium-support@keepassium.com"
     private static let orgSupportEmail = "org-support@keepassium.com"
 
-    enum Subject: String { 
+    enum Subject: String {
         case problem = "Problem"
         case supportRequest = "Support Request"
         case proUpgrade = "Pro Upgradе"
@@ -49,8 +49,8 @@ class SupportEmailComposer: NSObject {
         popoverAnchor: PopoverAnchor?,
         completion: CompletionHandler? = nil
     ) {
-        let subjectText = "\(AppInfo.name) - \(subject.rawValue)" 
-            .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)! 
+        let subjectText = "\(AppInfo.name) - \(subject.rawValue)"
+            .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!
 
         let includeDiagnostics = (subject == .problem)
         let contentText: String
@@ -102,7 +102,7 @@ class SupportEmailComposer: NSObject {
     }
 
     private func openSystemEmailComposer() {
-        let body = content.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)! 
+        let body = content.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!
         let email = SupportEmailComposer.getSupportEmail()
         let mailtoUrl = "mailto:\(email)?subject=\(subject)&body=\(body)"
         guard let url = URL(string: mailtoUrl) else {
@@ -121,7 +121,7 @@ class SupportEmailComposer: NSObject {
             showExportSheet(for: url, completion: self.completionHandler)
             return
         }
-        urlOpener.open(url: url) { success in 
+        urlOpener.open(url: url) { success in
             if success {
                 self.completionHandler?(success)
             } else {

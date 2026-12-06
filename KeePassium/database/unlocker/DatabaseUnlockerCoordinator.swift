@@ -553,7 +553,7 @@ extension DatabaseUnlockerCoordinator: DatabaseLoaderDelegate {
         case .databaseUnreachable:
             databaseUnlockerVC.refresh()
 
-            let currentDatabaseRef = dbRef 
+            let currentDatabaseRef = dbRef
             let fallbackStrategy: UnreachableFileFallbackStrategy =
                 delegate?.shouldChooseFallbackStrategy(for: currentDatabaseRef, in: self)
                 ?? .showError

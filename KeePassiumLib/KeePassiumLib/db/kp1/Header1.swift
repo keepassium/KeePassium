@@ -71,14 +71,14 @@ class Header1 {
     }
 
     private weak var database: Database1?
-    private(set) var flags: UInt32 
+    private(set) var flags: UInt32
     private(set) var masterSeed: ByteArray
     private(set) var initialVector: SecureBytes
     internal var contentHash: ByteArray
     private(set) var transformSeed: ByteArray
     private(set) var transformRounds: UInt32
-    internal var groupCount: Int 
-    internal var entryCount: Int 
+    internal var groupCount: Int
+    internal var entryCount: Int
     private(set) var algorithm: CipherAlgorithm
 
     init(database: Database1) {
@@ -115,7 +115,7 @@ class Header1 {
 
         guard let sign1 = stream.readUInt32(),
             let sign2 = stream.readUInt32(),
-            let _ = stream.readUInt32(), 
+            let _ = stream.readUInt32(),
             let fileVer = stream.readUInt32()
         else {
             Diag.warning("Signature bytes missing")

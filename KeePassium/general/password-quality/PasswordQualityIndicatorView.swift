@@ -51,7 +51,7 @@ final class PasswordQualityIndicatorView: UIView {
         label.font = UIFont.preferredFont(forTextStyle: .footnote)
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .right
-        label.text = " " 
+        label.text = " "
         label.textColor = .secondaryLabel
         label.setContentCompressionResistancePriority(.required, for: .vertical)
         return label

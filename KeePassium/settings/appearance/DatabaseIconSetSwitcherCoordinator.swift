@@ -24,7 +24,6 @@ class DatabaseIconSetSwitcherCoordinator: BaseCoordinator {
     }
 }
 
-
 extension DatabaseIconSetSwitcherCoordinator: DatabaseIconSetPickerDelegate {
     func didSelect(iconSet: DatabaseIconSet, in picker: DatabaseIconSetPicker) {
         Settings.current.databaseIconSet = iconSet

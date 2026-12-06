@@ -72,7 +72,7 @@ extension FileAccessError {
             }
         case .noInfoAvailable:
             assertionFailure("Should not be shown to the user")
-            return "noInfoAvailable" 
+            return "noInfoAvailable"
         case .internalError:
             return NSLocalizedString(
                 "[FileAccessError/internalError]",
@@ -199,11 +199,11 @@ extension FileAccessError {
             [fileProvider: \(fileProvider?.id ?? "nil"), systemError: \(nsError.debugDescription)]
             """)
         switch (nsError.domain, nsError.code) {
-        case (NSCocoaErrorDomain, CocoaError.Code.xpcConnectionReplyInvalid.rawValue): 
+        case (NSCocoaErrorDomain, CocoaError.Code.xpcConnectionReplyInvalid.rawValue):
             return .fileProviderDoesNotRespond(fileProvider: fileProvider)
 
-        case (NSCocoaErrorDomain, CocoaError.Code.xpcConnectionInterrupted.rawValue), 
-             (NSCocoaErrorDomain, CocoaError.Code.xpcConnectionInvalid.rawValue): 
+        case (NSCocoaErrorDomain, CocoaError.Code.xpcConnectionInterrupted.rawValue),
+             (NSCocoaErrorDomain, CocoaError.Code.xpcConnectionInvalid.rawValue):
             return .fileProviderDoesNotRespond(fileProvider: fileProvider)
 
         case (NSCocoaErrorDomain, CocoaError.Code.fileWriteNoPermission.rawValue):

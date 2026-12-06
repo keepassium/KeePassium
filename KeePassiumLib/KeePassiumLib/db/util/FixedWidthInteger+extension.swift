@@ -17,7 +17,6 @@ extension FixedWidthInteger {
         guard let data else { return nil }
         guard data.count == MemoryLayout<Self>.size else { return nil }
 
-
         self = data.withBytes { bytes in
             return bytes.withUnsafeBytes { ptr in
                 return ptr.load(as: Self.self)

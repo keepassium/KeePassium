@@ -10,9 +10,9 @@ import StoreKit
 
 final public class StoreReviewSuggester {
     private static let defaultsKey = "storeReviewSuggester"
-    private static let reviewFrequency = 0.015 
+    private static let reviewFrequency = 0.015
 
-    private static let minDaysSinceReview = 365.0 / 3 
+    private static let minDaysSinceReview = 365.0 / 3
     private static let minSessionsSinceReview = 10
     private static let minDaysSinceTrouble = 7.0
     private static let minSessionsSinceTrouble = 10
@@ -51,7 +51,6 @@ final public class StoreReviewSuggester {
                 """
         }
     }
-
 
     private static func withParams(_ handler: (inout Parameters) -> Void) {
         var params = getParams()
@@ -92,7 +91,6 @@ final public class StoreReviewSuggester {
         UserDefaults.appGroupShared.set(encodedData, forKey: defaultsKey)
     }
 
-
     public static func registerEvent(_ event: EventType) {
         switch event {
         case .sessionStart:
@@ -123,11 +121,11 @@ final public class StoreReviewSuggester {
 
         let weekNumberBase4 = Date.now.iso8601WeekOfYear % 4
         switch (occasion, weekNumberBase4) {
-        case (.didOpenDatabase, 0),    
-             (.didPurchasePremium, 1), 
-             (.didEditItem, 2):        
+        case (.didOpenDatabase, 0),
+             (.didPurchasePremium, 1),
+             (.didEditItem, 2):
             break
-        case (_, 3):  
+        case (_, 3):
             return
         default:
             return

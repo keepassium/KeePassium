@@ -36,7 +36,6 @@ public class Entry1: Entry {
         public static let attName  = "bin-stream"
     }
 
-
     override public var isSupportsMultipleAttachments: Bool { return false }
 
     override public var canExpire: Bool {
@@ -46,7 +45,7 @@ public class Entry1: Entry {
             if newValue {
                 if expiryTime == never {
                     expiryTime = never - 1.0
-                } 
+                }
             } else {
                 expiryTime = never
             }
@@ -93,7 +92,7 @@ public class Entry1: Entry {
     }
 
     override public func apply(to target: Entry, makeNewUUID: Bool) {
-        super.apply(to: target, makeNewUUID: makeNewUUID) 
+        super.apply(to: target, makeNewUUID: makeNewUUID)
         guard target is Entry1 else {
             Diag.warning("Tried to apply entry state to unexpected entry class")
             assertionFailure()
@@ -151,7 +150,7 @@ public class Entry1: Entry {
                 guard let data = stream.read(count: fieldSize) else {
                     throw Database1.FormatError.prematureDataEnd
                 }
-                data.trim(toCount: data.count - 1) 
+                data.trim(toCount: data.count - 1)
                 guard let string = data.toString() else {
                     throw Database1.FormatError.corruptedField(fieldName: "Entry/Title")
                 }
@@ -160,7 +159,7 @@ public class Entry1: Entry {
                 guard let data = stream.read(count: fieldSize) else {
                     throw Database1.FormatError.prematureDataEnd
                 }
-                data.trim(toCount: data.count - 1) 
+                data.trim(toCount: data.count - 1)
                 guard let string = data.toString() else {
                     throw Database1.FormatError.corruptedField(fieldName: "Entry/URL")
                 }
@@ -169,7 +168,7 @@ public class Entry1: Entry {
                 guard let data = stream.read(count: fieldSize) else {
                     throw Database1.FormatError.prematureDataEnd
                 }
-                data.trim(toCount: data.count - 1) 
+                data.trim(toCount: data.count - 1)
                 guard let string = data.toString() else {
                     throw Database1.FormatError.corruptedField(fieldName: "Entry/UserName")
                 }
@@ -178,7 +177,7 @@ public class Entry1: Entry {
                 guard let data = stream.read(count: fieldSize) else {
                     throw Database1.FormatError.prematureDataEnd
                 }
-                data.trim(toCount: data.count - 1) 
+                data.trim(toCount: data.count - 1)
                 guard let string = data.toString() else {
                     throw Database1.FormatError.corruptedField(fieldName: "Entry/Password")
                 }
@@ -187,7 +186,7 @@ public class Entry1: Entry {
                 guard let data = stream.read(count: fieldSize) else {
                     throw Database1.FormatError.prematureDataEnd
                 }
-                data.trim(toCount: data.count - 1) 
+                data.trim(toCount: data.count - 1)
                 guard let string = data.toString() else {
                     throw Database1.FormatError.corruptedField(fieldName: "Entry/Notes")
                 }
@@ -228,7 +227,7 @@ public class Entry1: Entry {
                 guard let data = stream.read(count: fieldSize) else {
                     throw Database1.FormatError.prematureDataEnd
                 }
-                data.trim(toCount: data.count - 1) 
+                data.trim(toCount: data.count - 1)
                 guard let string = data.toString() else {
                     throw Database1.FormatError.corruptedField(fieldName: "Entry/BinaryDesc")
                 }
@@ -250,8 +249,8 @@ public class Entry1: Entry {
                     attachments.append(att)
                 }
                 return
-            } 
-        } 
+            }
+        }
 
         Diag.warning("Entry data missing the .end field")
         throw Database1.FormatError.prematureDataEnd
@@ -297,7 +296,7 @@ public class Entry1: Entry {
     override public func backupState() {
         let copy = self.clone(makeNewUUID: true)
 
-        database?.delete(entry: copy) 
+        database?.delete(entry: copy)
     }
 
     internal func getAttachment() -> Attachment? {

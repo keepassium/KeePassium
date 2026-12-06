@@ -187,7 +187,7 @@ final class EntryExtraViewerVC: UITableViewController, Refreshable {
         }
 
         if properties.isEmpty {
-            return 1 
+            return 1
         }
         return Section.allCases.count
     }
@@ -203,7 +203,7 @@ final class EntryExtraViewerVC: UITableViewController, Refreshable {
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         switch getSection(rawIndex: section) {
         case .info:
-            return 1 
+            return 1
         case .properties:
             return properties.count
         }

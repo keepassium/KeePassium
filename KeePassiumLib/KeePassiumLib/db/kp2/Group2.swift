@@ -12,8 +12,8 @@ public class Group2: Group {
     public var isExpanded: Bool
     public var customIconUUID: UUID
     public var defaultAutoTypeSequence: String
-    public var isAutoTypeEnabled: Bool? 
-    public var isSearchingEnabled: Bool? 
+    public var isAutoTypeEnabled: Bool?
+    public var isSearchingEnabled: Bool?
     public var lastTopVisibleEntryUUID: UUID
     public var usageCount: UInt32
     public var locationChangedTime: Date
@@ -228,7 +228,7 @@ extension Group2 {
                     streamCipher: streamCipher,
                     timeParser: timeParser,
                     warnings: warnings
-                ) 
+                )
                 self.add(group: subGroup)
                 Diag.verbose("Subgroup loaded OK")
             case Xml2.entry:
@@ -239,7 +239,7 @@ extension Group2 {
                     streamCipher: streamCipher,
                     timeParser: timeParser,
                     warnings: warnings
-                ) 
+                )
                 self.add(entry: entry)
                 Diag.verbose("Entry loaded OK")
             default:
@@ -409,7 +409,7 @@ extension Group2 {
                 formatVersion: formatVersion,
                 streamCipher: streamCipher,
                 timeFormatter: timeFormatter
-            ) 
+            )
             xmlGroup.addChild(entryXML)
         }
 

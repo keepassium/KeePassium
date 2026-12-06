@@ -10,7 +10,7 @@ import Foundation
 
 public final class ChaCha20: StreamCipher {
 
-    public static let nonceSize = 12 
+    public static let nonceSize = 12
     private let blockSize = 64
     private var key: SecureBytes
     private var iv: SecureBytes
@@ -37,7 +37,7 @@ public final class ChaCha20: StreamCipher {
         key.erase()
         iv.erase()
         block.erase()
-        block = [UInt8](repeating: 0, count: blockSize) 
+        block = [UInt8](repeating: 0, count: blockSize)
         counter = 0
     }
 
@@ -76,11 +76,11 @@ public final class ChaCha20: StreamCipher {
 
     func encrypt(data: ByteArray, progress: ProgressEx? = nil) throws -> ByteArray {
         var outBytes = data.bytesCopy()
-        try xor(bytes: &outBytes, progress: progress) 
+        try xor(bytes: &outBytes, progress: progress)
         return ByteArray(bytes: outBytes)
     }
 
     func decrypt(data: ByteArray, progress: ProgressEx? = nil) throws -> ByteArray {
-        return try encrypt(data: data, progress: progress) 
+        return try encrypt(data: data, progress: progress)
     }
 }

@@ -160,7 +160,6 @@ public extension URL {
     }
 }
 
-
 internal let urlSchemePrefixSeparator: Character = "+"
 
 public extension URL {

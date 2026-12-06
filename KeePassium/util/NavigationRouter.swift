@@ -135,7 +135,7 @@ final public class NavigationRouter: NSObject {
     }
 
     deinit {
-        popAll() 
+        popAll()
         navigationController.delegate = oldDelegate
     }
 
@@ -145,7 +145,7 @@ final public class NavigationRouter: NSObject {
         #endif
         navigationController.dismiss(animated: animated, completion: {
             // swiftlint:disable:next closure_parameter_position
-            [self] in 
+            [self] in
             self.popAll(completion: completion)
         })
     }
@@ -219,7 +219,7 @@ final public class NavigationRouter: NSObject {
         }
 
         navigationController.dismiss(animated: animated, completion: { [self, completion] in
-            self.firePopHandler(for: navigationController.topViewController!) 
+            self.firePopHandler(for: navigationController.topViewController!)
             if let collapsedSplitNavVC = navigationController.parent as? UINavigationController,
                isCollapsedSplitVC(collapsedSplitNavVC)
             {
@@ -332,7 +332,7 @@ extension NavigationRouter: UINavigationControllerDelegate {
     ) {
         guard let fromVC = navigationController.transitionCoordinator?.viewController(forKey: .from),
               !navigationController.viewControllers.contains(fromVC),
-              !(fromVC is UISplitViewController) 
+              !(fromVC is UISplitViewController)
         else {
             oldDelegate?.navigationController?(
                 navigationController,
@@ -381,7 +381,6 @@ extension NavigationRouter: UIAdaptivePresentationControllerDelegate {
         popAll()
     }
 }
-
 
 extension NavigationRouter: ProgressViewHost {
     public func showProgressView(title: String, allowCancelling: Bool) {

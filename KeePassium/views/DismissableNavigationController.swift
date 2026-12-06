@@ -45,7 +45,7 @@ class DismissableNavigationController: UINavigationController {
     }
 
     @objc func didPressButton() {
-        self.dismiss(animated: true) { 
+        self.dismiss(animated: true) {
             self.dismissHandler?()
         }
     }

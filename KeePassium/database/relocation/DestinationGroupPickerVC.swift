@@ -78,7 +78,7 @@ class DestinationGroupPickerVC: UITableViewController, Refreshable {
         weak var group: Group?
         var level: Int
         var isExpanded: Bool
-        var children = [Node]() 
+        var children = [Node]()
 
         init(group: Group, level: Int, isExpanded: Bool = false) {
             self.group = group
@@ -184,7 +184,6 @@ class DestinationGroupPickerVC: UITableViewController, Refreshable {
         }
     }
 
-
     private func buildNodeTree(parent: Node) {
         guard let group = parent.group else { return }
         parent.children.removeAll()
@@ -230,7 +229,6 @@ class DestinationGroupPickerVC: UITableViewController, Refreshable {
         }
         return nil
     }
-
 
     override func numberOfSections(in tableView: UITableView) -> Int {
         return 1
@@ -293,7 +291,6 @@ class DestinationGroupPickerVC: UITableViewController, Refreshable {
         }
     }
 
-
     func collapseNode(at index: Int) {
         let oldRowCount = flatNodes.count
         setSubtree(node: flatNodes[index], expanded: false)
@@ -329,7 +326,6 @@ class DestinationGroupPickerVC: UITableViewController, Refreshable {
         tableView.reloadRows(at: [IndexPath(row: index, section: 0)], with: .fade)
         tableView.endUpdates()
     }
-
 
     @IBAction private func didPressCancelButton(_ sender: Any) {
         delegate?.didPressCancel(in: self)

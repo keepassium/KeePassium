@@ -55,7 +55,7 @@ extension FileExportHelper: UIDocumentPickerDelegate {
             handler?(nil)
             return
         }
-        let fileProvider = FileProvider.find(for: url) 
+        let fileProvider = FileProvider.find(for: url)
         FileDataProvider.write(
             data,
             to: url,

@@ -33,8 +33,8 @@ final class FileInfoVC: UITableViewController, Refreshable {
     public var fileRef: URLReference!
     public var fileType: FileType!
 
-    private var exportBarButton: UIBarButtonItem! 
-    private var eliminateBarButton: UIBarButtonItem! 
+    private var exportBarButton: UIBarButtonItem!
+    private var eliminateBarButton: UIBarButtonItem!
     private var fields = [FileInfoField]()
     private var attributes = FileInfo.Attributes()
     private var sections = [Section]()

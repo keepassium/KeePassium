@@ -37,7 +37,7 @@ final class MSALOneDriveAuthProvider: OneDriveAuthProvider {
     init() {
         do {
             var authority: MSALAuthority?
-            if let authorityURLString = IntuneMAMSettings.aadAuthorityUriOverride, 
+            if let authorityURLString = IntuneMAMSettings.aadAuthorityUriOverride,
                let authorityURL = URL(string: authorityURLString)
             {
                 authority = try MSALAADAuthority(url: authorityURL)
@@ -49,7 +49,7 @@ final class MSALOneDriveAuthProvider: OneDriveAuthProvider {
                 redirectUri: authConfig.redirectURI,
                 authority: authority
             )
-            msalConfiguration.clientApplicationCapabilities = ["ProtApp"] 
+            msalConfiguration.clientApplicationCapabilities = ["ProtApp"]
 
             msalApplication = try MSALPublicClientApplication(configuration: msalConfiguration)
             msalInitializationError = nil
@@ -105,7 +105,7 @@ final class MSALOneDriveAuthProvider: OneDriveAuthProvider {
         }
 
         guard let accountIdentifier = token.accountIdentifier else {
-            let message = "Internal error: accountIdentifier is missing" 
+            let message = "Internal error: accountIdentifier is missing"
             completionQueue.addOperation { completion(.failure(.appInternalError(message: message))) }
             return
         }
@@ -150,7 +150,7 @@ final class MSALOneDriveAuthProvider: OneDriveAuthProvider {
 
         var oauthToken = OAuthToken(
             accessToken: authResult.accessToken,
-            refreshToken: "", 
+            refreshToken: "",
             acquired: .now,
             lifespan: expiresOn.timeIntervalSinceNow
         )

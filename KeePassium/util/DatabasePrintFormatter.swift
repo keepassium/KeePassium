@@ -33,7 +33,6 @@ final class DatabasePrintFormatter {
         }()
     }
 
-
     private var groupParagraphStyles = [Level: NSParagraphStyle]()
     private var entryParagraphStyles = [Level: NSParagraphStyle]()
     private var fieldParagraphStyles = [Level: NSParagraphStyle]()
@@ -154,10 +153,10 @@ extension DatabasePrintFormatter {
         var image: UIImage?
         if icon.isSymbolImage {
             image = icon
-                .withRenderingMode(.alwaysOriginal) 
-                .applyingSymbolConfiguration( 
+                .withRenderingMode(.alwaysOriginal)
+                .applyingSymbolConfiguration(
                     .init(pointSize: font.pointSize * 5, weight: .semibold))?
-                .stretchableImage(withLeftCapWidth: 0, topCapHeight: 0) 
+                .stretchableImage(withLeftCapWidth: 0, topCapHeight: 0)
         }
         guard image != nil else {
             return nil
@@ -183,7 +182,7 @@ extension DatabasePrintFormatter {
             NSAttributedString.Key.foregroundColor: UIColor.darkText
         ]
         let result = NSMutableAttributedString(
-            string: "\u{200B}\u{2002}", 
+            string: "\u{200B}\u{2002}",
             attributes: attributes
         )
         if let icon = renderIcon(.kpIcon(forGroup: group), forFont: titleFont) {
@@ -204,7 +203,7 @@ extension DatabasePrintFormatter {
             .foregroundColor: UIColor.darkText
         ]
         result.append(NSAttributedString(
-            string: "\u{200B}\u{2002}", 
+            string: "\u{200B}\u{2002}",
             attributes: attributes
         ))
         if let icon = renderIcon(.kpIcon(forEntry: entry), forFont: titleFont) {
@@ -222,7 +221,7 @@ extension DatabasePrintFormatter {
 
         entry.fields.forEach { field in
             if field.value.isNotEmpty,
-               field.name != EntryField.title 
+               field.name != EntryField.title
             {
                 result.append(format(field: field, level: level))
             }
@@ -253,7 +252,7 @@ extension DatabasePrintFormatter {
     private func format(field: EntryField, level: Level) -> NSAttributedString {
         let result = formatFieldName(field, level: level)
         result.append(NSAttributedString(
-            string: "\u{00a0}\u{00a0}\(field.resolvedValue)\n", 
+            string: "\u{00a0}\u{00a0}\(field.resolvedValue)\n",
             attributes: [
                 NSAttributedString.Key.font: Predefined.fieldValueFont,
                 NSAttributedString.Key.paragraphStyle: getFieldParagraphStyle(level: level),

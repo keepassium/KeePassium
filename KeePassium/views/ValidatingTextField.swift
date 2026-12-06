@@ -38,7 +38,6 @@ class ValidatingTextField: UITextField {
 
     weak var validityDelegate: ValidatingTextFieldDelegate?
 
-
     @IBInspectable var invalidBackgroundColor: UIColor? = UIColor.red.withAlphaComponent(0.2)
 
     @IBInspectable var validBackgroundColor: UIColor? = UIColor.clear
@@ -122,7 +121,7 @@ class ValidatingTextField: UITextField {
         let isValid = validityDelegate?.validatingTextFieldShouldValidate(self) ?? true
         if isValid {
             backgroundColor = validBackgroundColor
-        } else if wasValid ?? true { 
+        } else if wasValid ?? true {
             backgroundColor = invalidBackgroundColor
         }
         if (wasValid == nil) || (isValid != wasValid) {
@@ -157,7 +156,7 @@ extension ValidatingTextField {
 
     @objc(_focusRingType)
     var focusRingType: UInt {
-        return 1 
+        return 1
     }
     #endif
 }

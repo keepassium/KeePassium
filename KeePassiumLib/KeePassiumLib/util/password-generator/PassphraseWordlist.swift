@@ -60,7 +60,6 @@ public enum PassphraseWordlist: Codable, CustomStringConvertible, Equatable {
     }
 }
 
-
 extension LString.PasswordGenerator {
     public enum Wordlist {
         public static let effLargeWordlistTitle = NSLocalizedString(

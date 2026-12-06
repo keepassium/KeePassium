@@ -75,7 +75,7 @@ final class SyncConflictAlert: UIViewController, Refreshable {
         infoRefreshQueue.async { [self] in
             FileDataProvider.readFileInfo(
                 at: remote,
-                fileProvider: FileProvider.find(for: remote), 
+                fileProvider: FileProvider.find(for: remote),
                 canUseCache: false,
                 timeout: Timeout(duration: FileDataProvider.defaultTimeoutDuration),
                 completionQueue: .main,

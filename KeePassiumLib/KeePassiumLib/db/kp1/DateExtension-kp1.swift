@@ -15,7 +15,7 @@ extension Date {
         calendar: Calendar(identifier: .iso8601),
         year: 2999, month: 12, day: 28,
         hour: 23, minute: 59, second: 59, nanosecond: 0)
-        .date! 
+        .date!
 
     init?(kp1Bytes dw: ByteArray) {
         guard dw.count == Date.kp1TimestampSize else {

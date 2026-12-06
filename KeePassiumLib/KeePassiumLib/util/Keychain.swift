@@ -84,7 +84,6 @@ public class Keychain {
         Diag.debug("Keychain data reset")
     }
 
-
     private func makeQuery(service: Service, account: String?) -> [String: AnyObject] {
         var result = [String: AnyObject]()
         result[kSecClass as String] = kSecClassGenericPassword
@@ -150,7 +149,7 @@ public class Keychain {
     }
 
     private func set(service: Service, account: String, data: Data) throws {
-        if let _ = try get(service: service, account: account) { 
+        if let _ = try get(service: service, account: account) {
             let query = makeQuery(service: service, account: account)
             let attrsToUpdate: [String: Any] = [
                 kSecValueData as String: data,
@@ -210,12 +209,12 @@ public class Keychain {
 extension Keychain {
     public func setAppPasscode(_ passcode: String) throws {
         let dataHash = ByteArray(utf8String: passcode).sha256.asData
-        try set(service: .general, account: appPasscodeAccount, data: dataHash) 
+        try set(service: .general, account: appPasscodeAccount, data: dataHash)
         Settings.current.notifyAppLockEnabledChanged()
     }
 
     public func isAppPasscodeSet() throws -> Bool {
-        let storedHash = try get(service: .general, account: appPasscodeAccount) 
+        let storedHash = try get(service: .general, account: appPasscodeAccount)
         return storedHash != nil
     }
 
@@ -230,7 +229,7 @@ extension Keychain {
     }
 
     public func removeAppPasscode() throws {
-        try remove(service: .general, account: appPasscodeAccount) 
+        try remove(service: .general, account: appPasscodeAccount)
         Settings.current.notifyAppLockEnabledChanged()
     }
 }
@@ -239,7 +238,7 @@ extension Keychain {
     internal func getDatabaseSettings(
         for descriptor: URLReference.Descriptor
     ) throws -> DatabaseSettings? {
-        if let data = try get(service: .databaseSettings, account: descriptor) { 
+        if let data = try get(service: .databaseSettings, account: descriptor) {
             return DatabaseSettings.deserialize(from: data)
         }
         return nil
@@ -254,7 +253,7 @@ extension Keychain {
     }
 
     internal func removeDatabaseSettings(for descriptor: URLReference.Descriptor) throws {
-        try remove(service: .databaseSettings, account: descriptor) 
+        try remove(service: .databaseSettings, account: descriptor)
     }
 
     internal func updateAllDatabaseSettings(updater: (DatabaseSettings) -> Void) throws {
@@ -383,7 +382,7 @@ extension Keychain {
         do {
             let encoder = JSONEncoder()
             encoder.dateEncodingStrategy = .iso8601
-            encodedHistoryData = try encoder.encode(purchaseHistory) 
+            encodedHistoryData = try encoder.encode(purchaseHistory)
         } catch {
             Diag.error("Failed to encode, aborting [message: \(error.localizedDescription)]")
             throw KeychainError.unexpectedFormat
@@ -517,7 +516,7 @@ internal extension Keychain {
     }
 
     func removeAllNetworkCredentials() throws {
-        try remove(service: .networkCredentials, account: nil) 
+        try remove(service: .networkCredentials, account: nil)
     }
 }
 
@@ -652,7 +651,7 @@ public extension Keychain {
 
     private func removeBiometricAuthItem() -> Bool {
         do {
-            try remove(service: .general, account: biometricControlAccount) 
+            try remove(service: .general, account: biometricControlAccount)
             return true
         } catch {
             return false
@@ -662,7 +661,7 @@ public extension Keychain {
     private func addBiometricAuthItem() -> Bool {
         var cfError: Unmanaged<CFError>?
         guard let accessControl = SecAccessControlCreateWithFlags(
-            nil, 
+            nil,
             kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
             .biometryCurrentSet,
             &cfError

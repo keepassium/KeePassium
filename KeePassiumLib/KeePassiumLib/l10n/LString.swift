@@ -89,7 +89,6 @@ public enum LString {
         )
     }
 
-
     public enum Warning {
         public static let iconWithMessageTemplate = NSLocalizedString(
             "[Generic/WarningWithIcon/template]",
@@ -116,7 +115,6 @@ public enum LString {
             comment: "Notification when user tries to copy data from KDBX to older KDB database."
         )
     }
-
 
     enum Progress {
         static let contactingStorageProvider = NSLocalizedString(

@@ -40,7 +40,6 @@ class DatabaseCreatorCoordinator: BaseCoordinator {
         _pushInitialViewController(databaseCreatorVC, dismissButtonStyle: .cancel, animated: true)
     }
 
-
     private func createEmptyLocalFile(fileName: String) throws -> URL {
         let fileManager = FileManager()
         let docDir = try fileManager.url(
@@ -61,7 +60,7 @@ class DatabaseCreatorCoordinator: BaseCoordinator {
 
         do {
             try? fileManager.removeItem(at: tmpFileURL)
-            try Data().write(to: tmpFileURL, options: []) 
+            try Data().write(to: tmpFileURL, options: [])
         } catch {
             Diag.error("Failed to create temporary file [message: \(error.localizedDescription)]")
             throw error
@@ -161,7 +160,7 @@ class DatabaseCreatorCoordinator: BaseCoordinator {
             "[Database/Create/TemplateEntry/password] pa$$word",
             value: "pa$$word",
             comment: "Password for a sample entry. Translation is optional.")
-        sampleEntry.rawURL = "https://keepassium.com" 
+        sampleEntry.rawURL = "https://keepassium.com"
         sampleEntry.rawNotes = NSLocalizedString(
             "[Database/Create/TemplateEntry/notes] You can also store some notes, if you like.",
             value: "You can also store some notes, if you like.",
@@ -173,9 +172,9 @@ class DatabaseCreatorCoordinator: BaseCoordinator {
         databaseSaver = DatabaseSaver(
             databaseFile: databaseFile,
             skipTasks: [
-                .backupOriginal,      
-                .updateLatestBackup,  
-                .updateQuickAutoFill, 
+                .backupOriginal,
+                .updateLatestBackup,
+                .updateQuickAutoFill,
             ],
             timeoutDuration: FileDataProvider.defaultTimeoutDuration,
             delegate: self
@@ -227,7 +226,6 @@ class DatabaseCreatorCoordinator: BaseCoordinator {
         addChildCoordinator(diagnosticsViewerCoordinator, onDismiss: nil)
         diagnosticsViewerCoordinator.start()
     }
-
 
     private func hideProgress() {
         databaseCreatorVC.indicateState(isBusy: false)

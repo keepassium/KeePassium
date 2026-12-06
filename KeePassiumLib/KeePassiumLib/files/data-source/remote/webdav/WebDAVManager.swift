@@ -259,14 +259,13 @@ extension WebDAVManager: URLSessionDataDelegate, URLSessionTaskDelegate {
         }
     }
 
-
     private func validateServer(_ serverTrust: SecTrust, allowUntrusted: Bool) throws {
         assert(!Thread.isMainThread, "Must run in background")
         if allowUntrusted {
             return
         }
         var cfError: CFError?
-        _ = SecTrustEvaluateWithError(serverTrust, &cfError) 
+        _ = SecTrustEvaluateWithError(serverTrust, &cfError)
         if let err = cfError as Error? {
             let nsError = err as NSError
             Diag.warning("Server certificate is not valid [details: \(nsError.description)]")

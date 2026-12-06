@@ -30,7 +30,7 @@ internal enum OneDriveAPI {
     static let appFolderRootPath = defaultDrivePath + "/special/approot"
     static let sharedWithMeRootPath = defaultDrivePath + "/sharedWithMe"
 
-    static let maxUploadSize = 60 * 1024 * 1024 
+    static let maxUploadSize = 60 * 1024 * 1024
 
     internal enum Keys {
         static let accessToken = "access_token"

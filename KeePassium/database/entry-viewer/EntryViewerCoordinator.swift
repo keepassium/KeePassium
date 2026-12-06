@@ -41,7 +41,7 @@ final class EntryViewerCoordinator: BaseCoordinator {
     private let specialEntryParser = SpecialEntryParser()
     private var previewController: QLPreviewController?
     private var temporaryAttachmentURLs = [TemporaryFileURL]()
-    private var photoPicker: PhotoPicker? 
+    private var photoPicker: PhotoPicker?
 
     private weak var progressHost: ProgressViewHost?
     private var toastHost: UIViewController {
@@ -239,7 +239,7 @@ extension EntryViewerCoordinator {
         assert(canEditEntry)
         let picker = UIDocumentPickerViewController(
             forOpeningContentTypes: FileType.attachmentUTIs,
-            asCopy: true 
+            asCopy: true
         )
         picker.modalPresentationStyle = .formSheet
         picker.delegate = self
@@ -351,7 +351,7 @@ extension EntryViewerCoordinator {
         let uncompressedBytes: ByteArray
         do {
             if attachment.isCompressed {
-                uncompressedBytes = try attachment.data.gunzipped() 
+                uncompressedBytes = try attachment.data.gunzipped()
             } else {
                 uncompressedBytes = attachment.data
             }
@@ -362,7 +362,7 @@ extension EntryViewerCoordinator {
 
         fileExportHelper = FileExportHelper(data: uncompressedBytes, fileName: attachment.name)
         fileExportHelper!.handler = { finalURL in
-            self.fileExportHelper = nil 
+            self.fileExportHelper = nil
             guard finalURL != nil else { return }
 
             Diag.info("Attachment saved OK")
@@ -382,7 +382,7 @@ extension EntryViewerCoordinator {
         Diag.debug("Will present file preview")
         let urls = attachments.compactMap { attachment -> TemporaryFileURL? in
             do {
-                let temporaryURL = try saveToTemporaryURL(attachment) 
+                let temporaryURL = try saveToTemporaryURL(attachment)
                 return temporaryURL
             } catch {
                 Diag.error("Failed to export attachment [reason: \(error.localizedDescription)]")
@@ -395,7 +395,7 @@ extension EntryViewerCoordinator {
         let previewController = QLPreviewController()
         previewController.dataSource = self
         previewController.delegate = self
-        self.previewController = previewController 
+        self.previewController = previewController
         if ProcessInfo.isRunningOnMac {
             viewController.present(previewController, animated: true, completion: nil)
         } else {
@@ -426,7 +426,7 @@ extension EntryViewerCoordinator {
         do {
             let uncompressedBytes: ByteArray
             if attachment.isCompressed {
-                uncompressedBytes = try attachment.data.gunzipped() 
+                uncompressedBytes = try attachment.data.gunzipped()
             } else {
                 uncompressedBytes = attachment.data
             }

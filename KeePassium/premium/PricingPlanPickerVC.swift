@@ -44,7 +44,6 @@ class PricingPlanPickerVC: UIViewController {
         return vc
     }
 
-
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -82,7 +81,6 @@ class PricingPlanPickerVC: UIViewController {
         collectionView.reloadData()
     }
 
-
     public func showMessage(_ message: String) {
         statusLabel.text = message
         activityIndcator.isHidden = true
@@ -97,7 +95,6 @@ class PricingPlanPickerVC: UIViewController {
             self.statusLabel.isHidden = true
         }
     }
-
 
     public func setPurchasing(_ isPurchasing: Bool) {
         isPurchaseEnabled = !isPurchasing
@@ -151,8 +148,8 @@ extension PricingPlanPickerVC: UICollectionViewDelegateFlowLayout {
         let desiredAspectRatio = CGFloat(1.69)
         let frameWidth = collectionView.frame.width
         let width = min(
-            max(350, frameWidth * 0.6), 
-            frameWidth - 32) 
+            max(350, frameWidth * 0.6),
+            frameWidth - 32)
 
         let height = min(
             max(width * desiredAspectRatio, collectionView.frame.height * 0.6),

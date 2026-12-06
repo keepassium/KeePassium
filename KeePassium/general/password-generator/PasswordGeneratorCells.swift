@@ -26,7 +26,7 @@ final class PasswordGeneratorFixedSetCell: UITableViewCell {
                 detailTextLabel?.textColor = .auxiliaryText
             }
             detailTextLabel?.text = value.description
-            detailTextLabel?.accessibilityLabel = "" 
+            detailTextLabel?.accessibilityLabel = ""
             selectorView.value = value
             imageView?.image = value.image
         }
@@ -125,7 +125,7 @@ extension PasswordGeneratorFixedSetCell {
             distribution = .fillEqually
             setButtons(for: [.excluded, .allowed, .required])
             value = .allowed
-            isAccessibilityElement = false 
+            isAccessibilityElement = false
         }
 
         deinit {
@@ -154,7 +154,7 @@ extension PasswordGeneratorFixedSetCell {
                 button.setTitleColor(.actionText, for: .selected)
                 button.setTitle(condition.glyphSymbol, for: .normal)
                 button.titleLabel?.font = UIFont.preferredFont(forTextStyle: .callout)
-                button.isAccessibilityElement = false 
+                button.isAccessibilityElement = false
                 button.borderWidth = 1
                 button.cornerRadius = CGFloat(PasswordGeneratorFixedSetCell.buttonSize / 2)
                 button.borderColor = .actionTint
@@ -181,7 +181,6 @@ extension PasswordGeneratorFixedSetCell {
         }
     }
 }
-
 
 final class PasswordGeneratorStepperCell: UITableViewCell {
     private let maxValue = 6
@@ -218,7 +217,7 @@ final class PasswordGeneratorStepperCell: UITableViewCell {
         stepper.addTarget(self, action: #selector(stepperDidChangeValue(_:)), for: .valueChanged)
         accessoryView = stepper
 
-        isAccessibilityElement = false 
+        isAccessibilityElement = false
         accessibilityElements = [stepper as Any]
     }
 

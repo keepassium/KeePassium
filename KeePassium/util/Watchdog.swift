@@ -161,7 +161,6 @@ class Watchdog {
         databaseLockTimer = nil
     }
 
-
     @objc private func maybeLockSomething() {
         maybeLockApp()
         maybeLockDatabase()
@@ -197,7 +196,7 @@ class Watchdog {
 
         let timeout = Settings.current.appLockTimeout
         switch timeout {
-        case .never: 
+        case .never:
             return false
         case .immediately:
             return true

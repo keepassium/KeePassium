@@ -26,7 +26,7 @@ public class PassphraseGeneratorParams: Codable, Equatable {
         }
     }
 
-    private var loadedStringSet: StringSet? 
+    private var loadedStringSet: StringSet?
 
     public static func == (lhs: PassphraseGeneratorParams, rhs: PassphraseGeneratorParams) -> Bool {
         return (lhs.wordCount == rhs.wordCount) &&
@@ -51,7 +51,7 @@ extension PassphraseGeneratorParams: PasswordGeneratorRequirementsConvertible {
         return PasswordGeneratorRequirements(
             length: wordCount,
             sets: [conditionalSet],
-            maxConsecutive: nil, 
+            maxConsecutive: nil,
             elementPreprocessor: preprocessor,
             elementMerger: merger
         )

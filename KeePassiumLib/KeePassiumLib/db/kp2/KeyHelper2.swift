@@ -34,13 +34,13 @@ final class KeyHelper2: KeyHelper {
             Diag.info("Using key file")
             preKey = SecureBytes.concat(
                 preKey,
-                try processKeyFile(keyFileData: keyFileData) 
+                try processKeyFile(keyFileData: keyFileData)
             )
         }
         if preKey.isEmpty {
             Diag.warning("All key components are empty after being checked.")
         }
-        return preKey 
+        return preKey
     }
 
     override func getKey(fromCombinedComponents combinedComponents: SecureBytes) -> SecureBytes {
@@ -51,7 +51,7 @@ final class KeyHelper2: KeyHelper {
         let xml: AEXMLDocument
         do {
             xml = try keyFileData.withDecryptedData {
-                try AEXMLDocument(xml: $0) 
+                try AEXMLDocument(xml: $0)
             }
         } catch {
             return nil
@@ -73,10 +73,10 @@ final class KeyHelper2: KeyHelper {
 
         switch majorVersion {
         case 2:
-            let result = try processXMLFileVersion2(xml) 
+            let result = try processXMLFileVersion2(xml)
             return result
         case 1:
-            let result = try processXMLFileVersion1(xml) 
+            let result = try processXMLFileVersion1(xml)
             return result
         default:
             Diag.error("Unsupported XML key file format [version: \(version)]")

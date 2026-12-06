@@ -26,7 +26,7 @@ public final class SettingsMigrator {
     private static func upgrade(_ settings: Settings) {
         let fromVersion = settings.settingsVersion
         switch fromVersion {
-        case 0: 
+        case 0:
             assert(settings.isFirstLaunch)
             settings.settingsVersion = Settings.latestVersion
         case 3:

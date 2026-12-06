@@ -97,7 +97,7 @@ public class Settings {
 
     internal enum Notifications {
         static let settingsChanged = Notification.Name("com.keepassium.SettingsChanged")
-        static let userInfoKey = "changedKey" 
+        static let userInfoKey = "changedKey"
     }
 
     public private(set) var isTestEnvironment: Bool
@@ -173,7 +173,6 @@ public class Settings {
         return false
         #endif
 
-
         guard let bundleAttributes = try? FileManager.default
                 .attributesOfItem(atPath: Bundle.mainAppURL.path),
               let bundleCreationDate = bundleAttributes[.creationDate] as? Date,
@@ -210,19 +209,18 @@ public class Settings {
         switch (hasStoredDate, isCreationDateChanged, isModificationDateChanged) {
         case (false, _, _):
             Diag.debug("First launch ever")
-        case (true, true, _): 
+        case (true, true, _):
             Diag.debug("App version updated")
             return false
-        case (true, false, true): 
+        case (true, false, true):
             Diag.debug("App reinstall detected, handling as first launch")
-        case (true, false, false): 
+        case (true, false, false):
             return false
         }
 
         UserDefaults.eraseAppGroupShared()
         return true
     }
-
 
     internal func _updateAndNotify(oldValue: Bool, newValue: Bool, key: Keys) {
         UserDefaults.appGroupShared.set(newValue, forKey: key.rawValue)

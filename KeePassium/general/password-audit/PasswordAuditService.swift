@@ -16,9 +16,7 @@ protocol PasswordAuditServiceDelegate: AnyObject {
 
 final class PasswordAuditService {
 
-
     typealias PasswordAuditResult = Result<[PasswordAudit], PasswordAuditError>
-
 
     enum PasswordAuditError: LocalizedError {
         case canceled
@@ -33,24 +31,20 @@ final class PasswordAuditService {
         }
     }
 
-
     struct PasswordAudit {
         let entry: Entry
         let count: Int
     }
-
 
     private let hibpService: HIBPService
     private var entries: [Entry]
 
     weak var delegate: PasswordAuditServiceDelegate?
 
-
     init(hibpService: HIBPService, entries: [Entry]) {
         self.hibpService = hibpService
         self.entries = entries
     }
-
 
     func performAudit(completionHandler: @escaping (PasswordAuditResult) -> Void) {
         Diag.info("Starting password audit")
@@ -149,7 +143,6 @@ final class PasswordAuditService {
             completionHandler(.success(results.sorted(by: { $0.count > $1.count })))
         }
     }
-
 
     private func getHashDictionary(entries: [Entry]) -> [String: Entry] {
         var result = [String: Entry]()

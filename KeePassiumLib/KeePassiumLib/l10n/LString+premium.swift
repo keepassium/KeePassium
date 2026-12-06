@@ -33,7 +33,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         value: "Manage subscriptions",
         comment: "Action: open AppStore subscription management page")
 
-
     public static let premiumFreePlanTitle = NSLocalizedString(
         "[Premium/Price Plan/Free/title]",
         bundle: Bundle.framework,
@@ -86,7 +85,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         bundle: Bundle.framework,
         value: "What you are missing",
         comment: "List of premium benefits/advantages")
-
 
     public static let planConditionUpdatesAndFixes = NSLocalizedString(
         "[Premium/Price Plan/Conditions/updates and bug fixes]",
@@ -149,7 +147,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         value: "Premium features added in the future would require a new purchase at full price.",
         comment: "Upgrade conditions for current-version premium purchase.")
 
-
     public static let premiumCallToActionFree = NSLocalizedString(
         "[Premium/CallToAction/free]",
         bundle: Bundle.framework,
@@ -171,7 +168,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         value: "Buy Now",
         comment: "Call to action")
 
-
     public static let statusContactingAppStore = NSLocalizedString(
         "[Premium/Upgrade/Progress] Contacting AppStore...",
         bundle: Bundle.framework,
@@ -188,7 +184,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         value: "Thank you! You can use KeePassium while purchase is awaiting approval.",
         comment: "Message shown when in-app purchase is deferred until approval (parental or corporate).")
 
-
     public static let titlePurchaseSuccess = NSLocalizedString(
         "[Premium/Upgrade/Success/thankYou]",
         bundle: Bundle.framework,
@@ -199,7 +194,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         bundle: Bundle.framework,
         value: "Please check if you need to cancel your old subscription.",
         comment: "Message shown after buying a lifetime version.")
-
 
     public static let titlePurchaseRestored = NSLocalizedString(
         "[Premium/Upgrade/Restored/title] Purchase Restored",
@@ -223,7 +217,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         value: "No previous purchase could be restored.",
         comment: "Text of an error message: there were no in-app purchases that can be restored")
 
-
     public static let perpetualLicense = NSLocalizedString(
         "[Premium/perpetualLicense]",
         bundle: Bundle.framework,
@@ -235,7 +228,6 @@ You can manage and cancel your subscriptions by going to your account settings o
         bundle: Bundle.framework,
         value: "You have a perpetual license for all the versions before %@.",
         comment: "[formattedDate: String]")
-
 
     public static let premiumManualUpgradeTitle = NSLocalizedString(
         "[AutoFill/Premium/Upgrade/Manual/title] Premium Upgrade",

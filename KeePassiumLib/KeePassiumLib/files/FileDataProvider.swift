@@ -41,7 +41,7 @@ extension FileDataProvider {
         coordinateFileOperation(
             accessCoordinator: dataSource.getAccessCoordinator(),
             intent: .readingIntent(with: fileURL, options: [.withoutChanges]),
-            fileProvider: FileProvider.find(for: fileURL), 
+            fileProvider: FileProvider.find(for: fileURL),
             timeout: Timeout(duration: FileDataProvider.defaultTimeoutDuration),
             queue: operationQueue,
             fileOperation: { url in
@@ -283,7 +283,6 @@ extension FileDataProvider {
         )
     }
 }
-
 
 extension FileDataProvider {
     private static func coordinateFileOperation<T>(

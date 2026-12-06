@@ -26,8 +26,8 @@ final class EntryFieldEditorCoordinator: BaseCoordinator {
 
     private let databaseFile: DatabaseFile
     private let database: Database
-    private let parent: Group 
-    private let originalEntry: Entry? 
+    private let parent: Group
+    private let originalEntry: Entry?
 
     private var entry: Entry
     private var fields = [EditableField]()
@@ -274,7 +274,7 @@ final class EntryFieldEditorCoordinator: BaseCoordinator {
             UIAction(title: userName, image: nil, handler: applyUserName)
         }
         let frequentNamesMenu = UIMenu.make(
-            reverse: false, 
+            reverse: false,
             options: .displayInline,
             children: frequentNamesMenuItems
         )
@@ -495,7 +495,7 @@ extension EntryFieldEditorCoordinator: EntryFieldEditorDelegate {
         }
 
         viewController.isDownloadingFavicon = true
-        refresh() 
+        refresh()
         downloadFavicon(for: url, in: viewController) { [weak self, weak viewController] image in
             guard let self, let viewController else { return }
             viewController.isDownloadingFavicon = false
@@ -648,7 +648,6 @@ extension EntryFieldEditorCoordinator: DatabaseSaving {
         return showDiagnostics
     }
 }
-
 
 extension Entry {
     public func applyPreservingHistory(to target: Entry, makeNewUUID: Bool) {

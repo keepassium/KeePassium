@@ -35,7 +35,6 @@ extension LString {
         value: "Key file error: %@",
         comment: "Error message related to key file. [errorDetails: String]")
 
-
     public static let titleSyncConflict = NSLocalizedString(
         "[Database/SyncConflict/title]",
         bundle: Bundle.framework,
@@ -94,7 +93,6 @@ extension LString {
         value: "Cancel saving, leave target file intact.",
         comment: "Explanation of the database sync conflict `Cancel` option.")
 
-
     public static let titleHardwareKeys = NSLocalizedString(
         "[HardwareKey/Picker/title]",
         bundle: Bundle.framework,
@@ -143,7 +141,6 @@ extension LString {
         bundle: Bundle.framework,
         value: "Slot",
         comment: "Title for hardware key slot selection menu.")
-
 
     public static let titleDatabaseSettings = NSLocalizedString(
         "[Database/Settings/title]",
@@ -280,7 +277,6 @@ extension LString {
         comment: "Warning for too high value of the `Memory usage` parameter in database encryption settings."
     )
 
-
     public static let callToActionChooseDestinationGroup = NSLocalizedString(
         "[General/DestinationGroup/title] Choose a Destination",
         bundle: Bundle.framework,
@@ -292,7 +288,6 @@ extension LString {
         value: "Switch Database",
         comment: "Action/button to switch from current to some other database."
     )
-
 
     public static let titleSortItemsBy = NSLocalizedString(
         "[Menu/Sort] Sort Items By",
@@ -331,14 +326,12 @@ extension LString {
         value: "List Settings",
         comment: "Title of list view configuration screen")
 
-
     public static let titleGroupName = NSLocalizedString(
         "[GroupEditor/Name/placeholder]",
         bundle: Bundle.framework,
         value: "Group Name",
         comment: "Title of an input field for group name"
     )
-
 
     public static let actionChangeIcon = NSLocalizedString(
         "[EditEntry/Icon/change]",
@@ -353,7 +346,6 @@ extension LString {
         value: "Choose",
         comment: "Action: choose a username from a list"
     )
-
 
     public static let statusLoadingAttachmentFile = NSLocalizedString(
         "[Entry/Files/Add] Loading attachment file",
@@ -387,7 +379,6 @@ extension LString {
         value: "Previous Versions",
         comment: "Title of a list with previous versions/revisions of an entry.")
 
-
     public static let titleDatabases = NSLocalizedString(
         "[Database/List/title]",
         bundle: Bundle.framework,
@@ -413,7 +404,6 @@ extension LString {
         bundle: Bundle.framework,
         value: "Sort Files By",
         comment: "Title of a menu: sort order of files in a list")
-
 
     public static let databaseLastEditedByTemplate = NSLocalizedString(
         "[Database/Opened/Warning/lastEdited] Database was last edited by: %@",

@@ -37,11 +37,11 @@ final public class PasswordGeneratorVC: UIViewController, Refreshable {
         static let modeSelector = IndexPath(row: 0, section: 0)
 
         static let basicModeSectionCount = 1
-        static let basicModeSectionSizes = [0, 1] 
+        static let basicModeSectionSizes = [0, 1]
         static let basicModeLength = IndexPath(row: 0, section: 1)
 
         static let customModeSectionCount = 3
-        static let customModeSectionSizes = [0, 1, 8, 1] 
+        static let customModeSectionSizes = [0, 1, 8, 1]
         static let customModeLength = IndexPath(row: 0, section: 1)
 
         static let customModeIncludeUpperCase = IndexPath(row: 0, section: 2)
@@ -56,7 +56,7 @@ final public class PasswordGeneratorVC: UIViewController, Refreshable {
         static let customModeMaxConsecutive = IndexPath(row: 0, section: 3)
 
         static let passphraseModeSectionCount = 2
-        static let passphraseModeSectionSizes = [0, 2, 2] 
+        static let passphraseModeSectionSizes = [0, 2, 2]
         static let passphraseModeLength = IndexPath(row: 0, section: 1)
         static let passphraseModeWordList = IndexPath(row: 1, section: 1)
         static let passphraseModeSeparator = IndexPath(row: 0, section: 2)
@@ -293,7 +293,6 @@ extension PasswordGeneratorVC {
 
 extension PasswordGeneratorVC: UITableViewDataSource {
 
-
     public func numberOfSections(in tableView: UITableView) -> Int {
         switch mode {
         case .basic:
@@ -307,7 +306,7 @@ extension PasswordGeneratorVC: UITableViewDataSource {
 
     public func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         switch (mode, section) {
-        case (_, CellIndex.modeSelector.section): 
+        case (_, CellIndex.modeSelector.section):
             return 1
         case (.basic, _):
             return CellIndex.basicModeSectionSizes[section]
@@ -339,7 +338,6 @@ extension PasswordGeneratorVC: UITableViewDataSource {
             return nil
         }
     }
-
 
     public func tableView(
         _ tableView: UITableView,
@@ -510,7 +508,6 @@ extension PasswordGeneratorVC: UITableViewDelegate {
     }
 }
 
-
 extension PasswordGeneratorVC {
     private func configureBasicModeCell(_ cell: UITableViewCell, at indexPath: IndexPath) {
         switch indexPath {
@@ -534,7 +531,6 @@ extension PasswordGeneratorVC {
         }
     }
 }
-
 
 extension PasswordGeneratorVC {
 

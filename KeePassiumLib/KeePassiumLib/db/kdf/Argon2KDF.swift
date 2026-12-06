@@ -9,20 +9,20 @@
 import Foundation
 
 class AbstractArgon2KDF {
-    public static let saltParam        = "S" 
-    public static let parallelismParam = "P" 
-    public static let memoryParam      = "M" 
-    public static let iterationsParam  = "I" 
-    public static let versionParam     = "V" 
-    public static let secretKeyParam   = "K" 
-    public static let assocDataParam   = "A" 
+    public static let saltParam        = "S"
+    public static let parallelismParam = "P"
+    public static let memoryParam      = "M"
+    public static let iterationsParam  = "I"
+    public static let versionParam     = "V"
+    public static let secretKeyParam   = "K"
+    public static let assocDataParam   = "A"
 
     fileprivate let minVersion: UInt32 = 0x10
     fileprivate let maxVersion: UInt32 = 0x13
     fileprivate let minSalt    = 8
     fileprivate let maxSalt    = Int.max
     fileprivate let minIterations: UInt64 = 1
-    fileprivate let maxIterations: UInt64 = UInt64(UInt32.max) 
+    fileprivate let maxIterations: UInt64 = UInt64(UInt32.max)
     fileprivate let minMemory: UInt64 = 1024 * 8
     fileprivate let maxMemory: UInt64 = UInt64.max
     fileprivate let minParallelism: UInt32 = 1
@@ -155,8 +155,8 @@ class AbstractArgon2KDF {
         return Argon2.Params(
             salt: salt,
             parallelism: parallelism,
-            memoryKiB: UInt32(memory / UInt64(1024)), 
-            iterations: UInt32(iterations64), 
+            memoryKiB: UInt32(memory / UInt64(1024)),
+            iterations: UInt32(iterations64),
             version: version
         )
     }
@@ -164,7 +164,7 @@ class AbstractArgon2KDF {
     func transform(key: SecureBytes, params: KDFParams) throws -> SecureBytes {
         assert(key.count > 0)
 
-        let hashingParams = try getParams(params) 
+        let hashingParams = try getParams(params)
 
         let outHash = try Argon2.hash(
             data: key,

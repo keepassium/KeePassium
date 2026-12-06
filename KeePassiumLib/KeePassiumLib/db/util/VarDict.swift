@@ -13,7 +13,7 @@ public class VarDict: Eraseable {
     private static let versionMask: UInt16 = 0xFF00
 
     internal enum TypeID: UInt8 {
-        case End     = 0x00 
+        case End     = 0x00
         case Bool    = 0x08
         case UInt32  = 0x04
         case UInt64  = 0x05
@@ -25,7 +25,7 @@ public class VarDict: Eraseable {
 
     internal struct TypedValue: CustomStringConvertible, Eraseable {
         var type: TypeID
-        var data: ByteArray 
+        var data: ByteArray
         var count: Int { return data.count }
 
         public var description: String {
@@ -46,7 +46,7 @@ public class VarDict: Eraseable {
         init?(type: TypeID, rawData: ByteArray) {
             self.type = type
             switch type {
-            case .End: return nil 
+            case .End: return nil
             case .Bool:
                 guard rawData.count == 1 else { return nil }
                 self.data = rawData
@@ -141,7 +141,7 @@ public class VarDict: Eraseable {
     }
 
     private var dict = [String: TypedValue]()
-    private var orderedKeys = [String]() 
+    private var orderedKeys = [String]()
 
     public var isEmpty: Bool { return dict.isEmpty }
 
@@ -201,7 +201,7 @@ public class VarDict: Eraseable {
     func write(to stream: ByteArray.OutputStream) -> Bool {
         stream.write(value: VarDict.version)
         for key in orderedKeys {
-            let typedValue = dict[key]! 
+            let typedValue = dict[key]!
             stream.write(value: typedValue.type.rawValue)
             let keyData = ByteArray(utf8String: key)
             stream.write(value: Int32(keyData.count))
@@ -209,7 +209,7 @@ public class VarDict: Eraseable {
             stream.write(value: Int32(typedValue.count))
             stream.write(data: typedValue.data)
         }
-        stream.write(value: UInt8(0)) 
+        stream.write(value: UInt8(0))
         return true
     }
 

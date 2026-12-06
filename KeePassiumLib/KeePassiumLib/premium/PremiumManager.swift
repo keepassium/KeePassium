@@ -157,7 +157,6 @@ public enum InAppProduct: String, Codable {
     }
 }
 
-
 public protocol PremiumManagerDelegate: AnyObject {
     func purchaseStarted(in premiumManager: PremiumManager)
 
@@ -181,7 +180,6 @@ public class PremiumManager: NSObject {
         }
     }
 
-
 #if DEBUG
     private let gracePeriod: TimeInterval = 1 * .minute
 
@@ -191,9 +189,8 @@ public class PremiumManager: NSObject {
 #else
     private let gracePeriod: TimeInterval = 2 * .day
     private let lapsePeriod: TimeInterval = 2 * .day
-    private let heavyUseThreshold: TimeInterval = 8 * .hour / 12 
+    private let heavyUseThreshold: TimeInterval = 8 * .hour / 12
 #endif
-
 
     private var purchaseHistory = PurchaseHistory.empty
 
@@ -255,7 +252,7 @@ public class PremiumManager: NSObject {
                 wasStatusSet = true
             }
         }
-        if !wasStatusSet { 
+        if !wasStatusSet {
             let appUsage = usageMonitor.getAppUsageDuration(.perMonth)
             if appUsage < heavyUseThreshold {
                 status = .freeLightUse
@@ -274,20 +271,19 @@ public class PremiumManager: NSObject {
         return purchaseHistory
     }
 
-
     public func reloadReceipt() {
         let oldPurchaseHistory = purchaseHistory
         if AppGroup.isMainApp {
             let receiptAnalyzer = ReceiptAnalyzer()
             purchaseHistory = receiptAnalyzer.loadReceipt()
             do {
-                try Keychain.shared.setPurchaseHistory(purchaseHistory) 
+                try Keychain.shared.setPurchaseHistory(purchaseHistory)
             } catch {
                 Diag.error("Failed to save purchase history [message: \(error.localizedDescription)]")
             }
         } else {
             do {
-                let savedHistory = try Keychain.shared.getPurchaseHistory() 
+                let savedHistory = try Keychain.shared.getPurchaseHistory()
                 purchaseHistory = savedHistory ?? PurchaseHistory.empty
             } catch {
                 Diag.error("Failed to load purchase history [message: \(error.localizedDescription)]")
@@ -308,11 +304,9 @@ public class PremiumManager: NSObject {
         return timeLeft > 0
     }
 
-
     public func isAvailable(feature: PremiumFeature) -> Bool {
         return feature.isAvailable(in: status, fallbackDate: fallbackDate)
     }
-
 
     public var gracePeriodRemaining: TimeInterval {
         let firstLaunchTimestamp = Settings.current.firstLaunchTimestamp
@@ -324,7 +318,6 @@ public class PremiumManager: NSObject {
         let timeLeft = gracePeriod - timeSinceFirstLaunch
         return timeLeft
     }
-
 
     public fileprivate(set) var availableProducts: [SKProduct]?
     private let purchaseableProducts: [InAppProduct.Kind: [InAppProduct]] = [
@@ -360,7 +353,6 @@ public class PremiumManager: NSObject {
         productsRequest!.delegate = self
         productsRequest!.start()
     }
-
 
     public func startObservingTransactions() {
         reloadReceipt()
@@ -456,7 +448,7 @@ extension PremiumManager: SKPaymentTransactionObserver {
         shouldAddStorePayment payment: SKPayment,
         for product: SKProduct
     ) -> Bool {
-        return true 
+        return true
     }
 
     private func didPurchase(with transaction: SKPaymentTransaction, in queue: SKPaymentQueue) {

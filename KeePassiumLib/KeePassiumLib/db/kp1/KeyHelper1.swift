@@ -31,14 +31,14 @@ class KeyHelper1: KeyHelper {
             Diag.info("Using password and key file")
             let preKey = SecureBytes.concat(
                 passwordData.sha256,
-                try processKeyFile(keyFileData: keyFileData)) 
+                try processKeyFile(keyFileData: keyFileData))
             return preKey.sha256
         } else if hasPassword {
             Diag.info("Using password")
             return passwordData.sha256
         } else if hasKeyFile {
             Diag.info("Using key file")
-            return try processKeyFile(keyFileData: keyFileData) 
+            return try processKeyFile(keyFileData: keyFileData)
         } else {
             Diag.warning("Both password and key file are empty after being checked.")
             return SecureBytes.empty().sha256
@@ -46,7 +46,7 @@ class KeyHelper1: KeyHelper {
     }
 
     override func getKey(fromCombinedComponents combinedComponents: SecureBytes) -> SecureBytes {
-        return combinedComponents 
+        return combinedComponents
     }
 
     override func processXmlKeyFile(keyFileData: SecureBytes) throws -> SecureBytes? {

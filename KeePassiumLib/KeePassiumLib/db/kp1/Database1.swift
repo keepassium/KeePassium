@@ -115,7 +115,7 @@ public class Database1: Database {
 
         var newID = maxID + 1
         while takenIDs.contains(newID) {
-            newID = newID &+ 1 
+            newID = newID &+ 1
         }
         return newID
     }
@@ -156,7 +156,7 @@ public class Database1: Database {
         progress.completedUnitCount = 0
         progress.totalUnitCount = ProgressSteps.all
         do {
-            try header.read(data: dbFileData) 
+            try header.read(data: dbFileData)
             Diag.debug("Header read OK")
 
             try deriveMasterKey(compositeKey: compositeKey, canUseFinalKey: true)
@@ -193,7 +193,7 @@ public class Database1: Database {
             throw DatabaseError.loadError(
                 reason: .formatError(reason: error.localizedDescription)
             )
-        } 
+        }
     }
 
     func deriveMasterKey(compositeKey: CompositeKey, canUseFinalKey: Bool) throws {
@@ -225,12 +225,12 @@ public class Database1: Database {
         let combinedComponents: SecureBytes
         if compositeKey.state == .processedComponents {
             combinedComponents = try keyHelper.combineComponents(
-                passwordData: compositeKey.passwordData!, 
-                keyFileData: compositeKey.keyFileData!    
-            ) 
+                passwordData: compositeKey.passwordData!,
+                keyFileData: compositeKey.keyFileData!
+            )
             compositeKey.setCombinedStaticComponents(combinedComponents)
         } else if compositeKey.state >= .combinedComponents {
-            combinedComponents = compositeKey.combinedStaticComponents! 
+            combinedComponents = compositeKey.combinedStaticComponents!
         } else {
             preconditionFailure("Unexpected key state")
         }
@@ -254,12 +254,12 @@ public class Database1: Database {
 
         Diag.debug("Loading groups")
         var groups = ContiguousArray<Group1>()
-        var groupByID = [Group1ID: Group1]() 
-        var maxLevel = 0                      
+        var groupByID = [Group1ID: Group1]()
+        var maxLevel = 0
         for _ in 0..<header.groupCount {
             loadProgress.completedUnitCount += 1
             let group = Group1(database: self)
-            try group.load(from: stream) 
+            try group.load(from: stream)
             if group.isDeleted {
                 backupGroup = group
             }
@@ -274,7 +274,7 @@ public class Database1: Database {
         var entries = ContiguousArray<Entry1>()
         for _ in 0..<header.entryCount {
             let entry = Entry1(database: self)
-            try entry.load(from: stream) 
+            try entry.load(from: stream)
             entries.append(entry)
             loadProgress.completedUnitCount += 1
             if loadProgress.isCancelled {
@@ -284,8 +284,8 @@ public class Database1: Database {
         Diag.info("Loaded \(groups.count) groups and \(entries.count) entries")
 
         let _root = Group1(database: self)
-        _root.level = -1 
-        _root.iconID = Group.defaultIconID 
+        _root.level = -1
+        _root.iconID = Group.defaultIconID
         _root.name = dbFileName
         self.root = _root
 
@@ -341,7 +341,7 @@ public class Database1: Database {
                 cipherText: data,
                 key: masterKey,
                 iv: header.initialVector
-            ) 
+            )
             return decrypted
         case .twofish:
             Diag.debug("Decrypting Twofish cipher")
@@ -351,7 +351,7 @@ public class Database1: Database {
                 cipherText: data,
                 key: masterKey,
                 iv: header.initialVector
-            ) 
+            )
             return decrypted
         }
     }
@@ -409,7 +409,7 @@ public class Database1: Database {
             header.entryCount = entries.count + metaStreamEntries.count
             header.contentHash = contentData.sha256
 
-            try header.randomizeSeeds() 
+            try header.randomizeSeeds()
             try deriveMasterKey(compositeKey: self.compositeKey, canUseFinalKey: false)
             Diag.debug("Key derivation OK")
 
@@ -431,7 +431,7 @@ public class Database1: Database {
         } catch let error as ChallengeResponseError {
             Diag.error("Challenge-response error [reason: \(error.localizedDescription)]")
             throw DatabaseError.saveError(reason: error.localizedDescription)
-        } 
+        }
     }
 
     func encrypt(data: ByteArray) throws -> ByteArray {
@@ -443,7 +443,7 @@ public class Database1: Database {
             return try cipher.encrypt(
                 plainText: data,
                 key: masterKey,
-                iv: header.initialVector) 
+                iv: header.initialVector)
         case .twofish:
             Diag.debug("Encrypting Twofish")
             let cipher = TwofishDataCipher(isPaddingLikelyMessedUp: false)
@@ -451,10 +451,9 @@ public class Database1: Database {
             return try cipher.encrypt(
                 plainText: data,
                 key: masterKey,
-                iv: header.initialVector) 
+                iv: header.initialVector)
         }
     }
-
 
     override public func delete(group: Group) {
         guard let group = group as? Group1 else { fatalError() }

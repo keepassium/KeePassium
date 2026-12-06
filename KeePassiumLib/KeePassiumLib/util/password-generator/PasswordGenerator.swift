@@ -111,7 +111,7 @@ public class PasswordGenerator {
             maxRepeats = max(maxRepeats, repeats)
             repeats = 1
         }
-        maxRepeats = max(maxRepeats, repeats) 
+        maxRepeats = max(maxRepeats, repeats)
         return maxRepeats <= maxConsecutive
     }
 }

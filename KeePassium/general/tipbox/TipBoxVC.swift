@@ -25,7 +25,7 @@ final class TipBoxVC: UIViewController {
     public weak var delegate: TipBoxDelegate?
 
     private var products = [SKProduct]()
-    private var purchaseButtons = [UIButton]() 
+    private var purchaseButtons = [UIButton]()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -69,7 +69,7 @@ final class TipBoxVC: UIViewController {
 
     public func setThankYou(visible: Bool) {
         let shouldHide = !visible
-        guard thankYouLabel.isHidden != shouldHide else { 
+        guard thankYouLabel.isHidden != shouldHide else {
             return
         }
         if visible {
@@ -77,7 +77,7 @@ final class TipBoxVC: UIViewController {
         }
         UIView.animate(
             withDuration: 0.3,
-            delay: shouldHide ? 0 : 0.5, 
+            delay: shouldHide ? 0 : 0.5,
             options: [.curveEaseInOut],
             animations: { [weak self] in
                 guard let self else { return }

@@ -9,7 +9,7 @@
 import Foundation
 
 public protocol Cloneable {
-    associatedtype T 
+    associatedtype T
     func clone() -> T
 }
 

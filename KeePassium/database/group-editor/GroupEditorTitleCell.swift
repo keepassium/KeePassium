@@ -20,7 +20,6 @@ protocol GroupEditorTitleCellDelegate: AnyObject {
 
 final class GroupEditorTitleCell: UITableViewCell {
 
-
     private lazy var iconButton: UIButton = {
         let button = UIButton(configuration: .tinted(), primaryAction: UIAction { [weak self] action in
             guard let self else { return }
@@ -50,7 +49,6 @@ final class GroupEditorTitleCell: UITableViewCell {
         return textField
     }()
 
-
     weak var delegate: GroupEditorTitleCellDelegate? {
         didSet {
             delegate?.didChangeValidity(isValid: nameTextField.isValid, in: self)
@@ -65,7 +63,6 @@ final class GroupEditorTitleCell: UITableViewCell {
             delegate?.didChangeValidity(isValid: nameTextField.isValid, in: self)
         }
     }
-
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -100,10 +97,9 @@ final class GroupEditorTitleCell: UITableViewCell {
     }
 
     override func layoutSubviews() {
-        separatorInset.left = bounds.width 
+        separatorInset.left = bounds.width
         super.layoutSubviews()
     }
-
 
     public func focus() {
         nameTextField.becomeFirstResponder()

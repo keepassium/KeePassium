@@ -92,7 +92,6 @@ final class DatabaseKeyChangerVC: UIViewController {
         navigationItem.rightBarButtonItem?.isEnabled = areAllFieldsValid()
     }
 
-
     func setKeyFile(_ urlRef: URLReference?) {
         self.keyFileRef = urlRef
 
@@ -122,7 +121,6 @@ final class DatabaseKeyChangerVC: UIViewController {
         }
         refresh()
     }
-
 
     private func isFieldValid(_ textField: UITextField) -> Bool {
         switch textField {
@@ -191,15 +189,14 @@ final class DatabaseKeyChangerVC: UIViewController {
             return
         }
 
-        if !repeatPasswordField.isValid { 
+        if !repeatPasswordField.isValid {
             repeatPasswordField.shake()
             passwordMismatchImage.shake()
-        } else { 
+        } else {
             inputPanel.shake()
             passwordMismatchImage.shake()
         }
     }
-
 
     @IBAction private func didPressSaveChanges(_ sender: Any) {
         verifyEnteredKey(success: { [weak self] in
@@ -234,10 +231,10 @@ extension DatabaseKeyChangerVC: UITextFieldDelegate {
         switch textField {
         case keyFileField:
             delegate?.didPressSelectKeyFile(at: popoverAnchor, in: self)
-            return false 
+            return false
         case hardwareKeyField:
             delegate?.didPressSelectHardwareKey(at: popoverAnchor, in: self)
-            return false 
+            return false
         default:
             break
         }

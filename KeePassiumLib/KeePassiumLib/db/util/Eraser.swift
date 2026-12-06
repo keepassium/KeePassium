@@ -15,7 +15,7 @@ final class Eraser {
             _ = memset(pointer.baseAddress, 0, count)
         }
     }
-    
+
     public static func erase<T: Eraseable>(_ array: inout [T]) {
         for item in array {
             item.erase()
@@ -23,7 +23,4 @@ final class Eraser {
         array.removeAll()
     }
 }
-
-
-
 

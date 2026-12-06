@@ -16,7 +16,7 @@ public enum CommonFileFormat: CustomStringConvertible {
     case pdf
     case svg
     case jpeg
-    case msOffice 
+    case msOffice
 
     public var description: String {
         switch self {
@@ -54,11 +54,11 @@ public final class FileFormatRecognizer {
         KnownSignature(0x004d534d414d4152, 0xffffffffffffffff, .intuneProtectedFile),
         KnownSignature(0x7b226572726f7222, 0xffffffffffffffff, .synologyBug),
         KnownSignature(0x504b030400000000, 0xffffffff00000000, .zip),
-        KnownSignature(0x3c3f786d6c207665, 0xffffffffffffffff, .xml),  
-        KnownSignature(0x3c21444f43545950, 0xffffffffffffffff, .html), 
-        KnownSignature(0x3c68746d6c3e0000, 0xffffffffffff0000, .html), 
-        KnownSignature(0x255044462d312e00, 0xffffffffffffff00, .pdf),  
-        KnownSignature(0x3c73766720786d6c, 0xffffffffffffffff, .svg),  
+        KnownSignature(0x3c3f786d6c207665, 0xffffffffffffffff, .xml),
+        KnownSignature(0x3c21444f43545950, 0xffffffffffffffff, .html),
+        KnownSignature(0x3c68746d6c3e0000, 0xffffffffffff0000, .html),
+        KnownSignature(0x255044462d312e00, 0xffffffffffffff00, .pdf),
+        KnownSignature(0x3c73766720786d6c, 0xffffffffffffffff, .svg),
         KnownSignature(0xffd8ff0000000000, 0xffffff0000000000, .jpeg),
         KnownSignature(0xd0cf11e0a1b11ae1, 0xffffffffffffffff, .msOffice),
     ]

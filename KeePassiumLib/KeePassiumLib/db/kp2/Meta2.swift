@@ -9,14 +9,14 @@
 import Foundation
 
 final class Meta2: Eraseable {
-    public static let generatorName = "KeePassium" 
+    public static let generatorName = "KeePassium"
     public static let defaultMaintenanceHistoryDays: UInt32 = 365
-    public static let defaultHistoryMaxItems: Int32 = 10 
-    public static let defaultHistoryMaxSize: Int64 = 6 * 1024 * 1024 
+    public static let defaultHistoryMaxItems: Int32 = 10
+    public static let defaultHistoryMaxSize: Int64 = 6 * 1024 * 1024
 
     private unowned let database: Database2
     private(set) var generator: String
-    internal var headerHash: ByteArray? 
+    internal var headerHash: ByteArray?
     private(set) var settingsChangedTime: Date
     private(set) var databaseName: String
     private(set) var databaseNameChangedTime: Date
@@ -26,10 +26,10 @@ final class Meta2: Eraseable {
     private(set) var defaultUserNameChangedTime: Date
     private(set) var maintenanceHistoryDays: UInt32
     private(set) var colorString: String
-    internal var masterKeyChangedTime: Date 
-    private(set) var masterKeyChangeRec: Int64 
-    private(set) var masterKeyChangeForce: Int64 
-    internal var masterKeyChangeForceOnce: Bool 
+    internal var masterKeyChangedTime: Date
+    private(set) var masterKeyChangeRec: Int64
+    private(set) var masterKeyChangeForce: Int64
+    internal var masterKeyChangeForceOnce: Bool
     private(set) var memoryProtection: MemoryProtection
     private(set) var isRecycleBinEnabled: Bool
     private(set) var recycleBinGroupUUID: UUID
@@ -310,9 +310,9 @@ extension Meta2 {
             switch tag.name {
             case Xml2.generator:
                 self.generator = tag.value ?? ""
-                warnings.databaseGenerator = tag.value 
+                warnings.databaseGenerator = tag.value
                 Diag.info("Database was last edited by: \(generator)")
-            case Xml2.settingsChanged: 
+            case Xml2.settingsChanged:
                 guard formatVersion >= .v4 else {
                     Diag.error("Found \(tag.name) tag in non-V4 database")
                     throw Xml2.ParsingError.unexpectedTag(actual: tag.name, expected: nil)
@@ -323,7 +323,7 @@ extension Meta2 {
                     Diag.warning("Found \(tag.name) tag in non-V3 database. Ignoring")
                     continue
                 }
-                self.headerHash = ByteArray(base64Encoded: tag.value) 
+                self.headerHash = ByteArray(base64Encoded: tag.value)
             case Xml2.databaseName:
                 self.databaseName = tag.value ?? ""
             case Xml2.databaseNameChanged:
@@ -384,7 +384,7 @@ extension Meta2 {
                     streamCipher: streamCipher,
                     timeParser: timeParser,
                     xmlParentName: "Meta"
-                ) 
+                )
                 Diag.verbose("Custom data loaded OK [count: \(customData.count)]")
             default:
                 Diag.error("Unexpected XML tag in Meta: \(tag.name)")
@@ -400,7 +400,7 @@ extension Meta2 {
             switch tag.name {
             case Xml2.icon:
                 let icon = CustomIcon2()
-                try icon.load(xml: tag, timeParser: timeParser) 
+                try icon.load(xml: tag, timeParser: timeParser)
                 customIcons.append(icon)
                 Diag.verbose("Custom icon loaded OK")
             default:

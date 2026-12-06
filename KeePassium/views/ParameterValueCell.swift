@@ -23,7 +23,7 @@ final class ParameterValueCell: UITableViewCell {
         super.awakeFromNib()
         theButton = UIButton(frame: self.bounds)
         contentView.addSubview(theButton)
-        theButton.isAccessibilityElement = false 
+        theButton.isAccessibilityElement = false
         theButton.backgroundColor = .clear
         theButton.showsMenuAsPrimaryAction = true
         theButton.menu = menu

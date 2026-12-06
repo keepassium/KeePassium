@@ -32,7 +32,6 @@ public enum FileType: CaseIterable {
         public static let kdbx = "kdbx"
     }
 
-
     case database
     case keyFile
 

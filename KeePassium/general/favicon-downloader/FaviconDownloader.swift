@@ -15,16 +15,13 @@ import UIKit
 final class FaviconDownloader {
     static let connectionTimeout: TimeInterval = 3
 
-
     struct DownloadedFavicon {
         let entry: Entry
         let image: UIImage
     }
 
-
     typealias DownloadFaviconResult = Result<UIImage?, DownloadFaviconError>
     typealias DownloadFaviconsResult = Result<[DownloadedFavicon], DownloadFaviconError>
-
 
     enum DownloadFaviconError: LocalizedError {
         case invalidURL
@@ -46,7 +43,6 @@ final class FaviconDownloader {
         }
     }
 
-
     private static let linkRegexp = try! NSRegularExpression(pattern: "<link.*?>")
 
     private lazy var urlSession: URLSession = {
@@ -58,7 +54,6 @@ final class FaviconDownloader {
         config.timeoutIntervalForResource = Self.connectionTimeout
         return URLSession(configuration: config)
     }()
-
 
     func downloadFavicon(
         for url: URL,
@@ -185,7 +180,6 @@ final class FaviconDownloader {
             completionHandler(.success(results))
         }
     }
-
 
     private func checkForStandardFavicon(
         url: URL,

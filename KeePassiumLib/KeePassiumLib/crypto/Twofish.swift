@@ -36,7 +36,7 @@ public final class Twofish {
     func encrypt(data: ByteArray, progress: ProgressEx?) throws {
         let nBlocks: Int = data.count / Twofish.blockSize
 
-        progress?.totalUnitCount = Int64(nBlocks / 100) + 1 
+        progress?.totalUnitCount = Int64(nBlocks / 100) + 1
         progress?.completedUnitCount = 0
 
         let initStatus = Twofish_initialise()

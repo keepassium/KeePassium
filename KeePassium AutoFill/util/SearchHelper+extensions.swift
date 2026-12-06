@@ -51,7 +51,7 @@ extension SearchHelper {
 
     private func performSearch(in database: Database, url: String) -> [ScoredItem] {
         guard let url = URL.from(malformedString: url) else { return [] }
-        let parsedHost = DomainNameHelper.shared.parse(url: url) 
+        let parsedHost = DomainNameHelper.shared.parse(url: url)
 
         var allEntries = [Entry]()
         guard let rootGroup = database.root else { return [] }
@@ -184,14 +184,14 @@ extension SearchHelper {
                let port2 = url2.port,
                port1 != port2
             {
-                portMismatchPenalty = -0.2 
+                portMismatchPenalty = -0.2
             }
             guard url2.path.isNotEmpty else { return 0.7 }
             let lowercasePath1 = url1.path.localizedLowercase
             let lowercasePath2 = url2.path.localizedLowercase
             let commonPrefixCount = Double(lowercasePath1.commonPrefix(with: lowercasePath2).count)
             let maxPathCount = Double(max(lowercasePath1.count, lowercasePath2.count))
-            let pathSimilarity = commonPrefixCount / maxPathCount 
+            let pathSimilarity = commonPrefixCount / maxPathCount
 
             return 0.7 + portMismatchPenalty + 0.3 * pathSimilarity
         } else {

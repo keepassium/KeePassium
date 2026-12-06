@@ -14,7 +14,6 @@ class TableViewControllerWithContextActions: UITableViewController {
         return []
     }
 
-
     override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
         let rowActions = getContextActionsForRow(at: indexPath, forSwipe: true)
         return rowActions.count > 0

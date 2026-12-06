@@ -105,7 +105,6 @@ public final class NetworkCredential: Codable {
         self.oauthToken = oauthToken
     }
 
-
     internal func serialize() -> Data {
         return try! JSONEncoder().encode(self)
     }
@@ -205,7 +204,7 @@ public final class CredentialManager {
 
     public func removeAll() {
         do {
-            try Keychain.shared.removeAllNetworkCredentials() 
+            try Keychain.shared.removeAllNetworkCredentials()
         } catch {
             Diag.error("Failed to remove network credentials [message: \(error.localizedDescription)]")
         }

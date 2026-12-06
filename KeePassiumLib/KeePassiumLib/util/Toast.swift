@@ -30,13 +30,13 @@ import UIKit
 
 /**
  Toast is a Swift extension that adds toast notifications to the `UIView` object class.
- It is intended to be simple, lightweight, and easy to use. Most toast notifications 
+ It is intended to be simple, lightweight, and easy to use. Most toast notifications
  can be triggered with a single line of code.
- 
+
  The `makeToast` methods create a new view and then display it as toast.
- 
+
  The `showToast` methods display any view as toast.
- 
+
  */
 public extension UIView {
 
@@ -109,10 +109,9 @@ public extension UIView {
       }
     }
 
-
     /**
      Creates and presents a new toast view.
-     
+
      @param message The message to be displayed
      @param duration The toast duration
      @param position The toast's position
@@ -138,7 +137,7 @@ public extension UIView {
 
     /**
      Creates a new toast view and presents it at a given center point.
-     
+
      @param message The message to be displayed
      @param duration The toast duration
      @param point The toast's center point
@@ -163,12 +162,11 @@ public extension UIView {
         showToast(toast, duration: duration, point: point, action: action, completion: completion)
     }
 
-
     /**
      Displays any view as toast at a provided position and duration. The completion closure
      executes when the toast view completes. `didTap` will be `true` if the toast view was
      dismissed from a tap.
-     
+
      @param toast The view to be displayed as toast
      @param duration The notification duration
      @param position The toast's position
@@ -190,7 +188,7 @@ public extension UIView {
      Displays any view as toast at a provided center point and duration. The completion closure
      executes when the toast view completes. `didTap` will be `true` if the toast view was
      dismissed from a tap.
-     
+
      @param toast The view to be displayed as toast
      @param duration The notification duration
      @param point The toast's center point
@@ -232,16 +230,15 @@ public extension UIView {
         }
     }
 
-
     /**
      Hides the active toast. If there are multiple toasts active in a view, this method
      hides the oldest toast (the first of the toasts to have been presented).
-     
+
      @see `hideAllToasts()` to remove all active toasts from a view.
-     
+
      @warning This method has no effect on activity toasts. Use `hideToastActivity` to
      hide activity toasts.
-     
+
     */
     func hideToast() {
         guard let activeToast = activeToasts.firstObject as? UIView else { return }
@@ -250,10 +247,10 @@ public extension UIView {
 
     /**
      Hides an active toast.
-     
+
      @param toast The active toast view to dismiss. Any toast that is currently being displayed
      on the screen is considered active.
-     
+
      @warning this does not clear a toast view that is currently waiting in the queue.
      */
     func hideToast(_ toast: UIView) {
@@ -263,7 +260,7 @@ public extension UIView {
 
     /**
      Hides all toast views.
-     
+
      @param includeActivity If `true`, toast activity will also be hidden. Default is `false`.
      @param clearQueue If `true`, removes all toast views from the queue. Default is `true`.
     */
@@ -290,17 +287,16 @@ public extension UIView {
         queue.removeAllObjects()
     }
 
-
     /**
      Creates and displays a new toast activity indicator view at a specified position.
-    
+
      @warning Only one toast activity indicator view can be presented per superview. Subsequent
      calls to `makeToastActivity(position:)` will be ignored until `hideToastActivity()` is called.
-    
+
      @warning `makeToastActivity(position:)` works independently of the `showToast` methods. Toast
      activity views can be presented and dismissed while toast views are being displayed.
      `makeToastActivity(position:)` has no effect on the queueing behavior of the `showToast` methods.
-    
+
      @param position The toast's position
      */
     func makeToastActivity(_ position: ToastPosition) {
@@ -315,14 +311,14 @@ public extension UIView {
 
     /**
      Creates and displays a new toast activity indicator view at a specified position.
-     
+
      @warning Only one toast activity indicator view can be presented per superview. Subsequent
      calls to `makeToastActivity(position:)` will be ignored until `hideToastActivity()` is called.
-     
+
      @warning `makeToastActivity(position:)` works independently of the `showToast` methods. Toast
      activity views can be presented and dismissed while toast views are being displayed.
      `makeToastActivity(position:)` has no effect on the queueing behavior of the `showToast` methods.
-     
+
      @param point The toast's center point
      */
     func makeToastActivity(_ point: CGPoint) {
@@ -359,7 +355,6 @@ public extension UIView {
             }
         )
     }
-
 
     private func makeToastActivity(_ toast: UIView, point: CGPoint) {
         toast.alpha = 0.0
@@ -418,7 +413,6 @@ public extension UIView {
 
         return activityView
     }
-
 
     private func showToast(_ toast: UIView, duration: TimeInterval, point: CGPoint) {
         toast.center = point
@@ -497,7 +491,6 @@ public extension UIView {
         )
     }
 
-
     @objc
     private func handleToastActionTapped(_ button: UIButton) {
         guard let toast = button.superview else { return }
@@ -520,16 +513,15 @@ public extension UIView {
         hideToast(toast)
     }
 
-
     /**
      Creates a new toast view with any combination of message, title, and image.
      The look and feel is configured via the style. Unlike the `makeToast` methods,
      this method does not present the toast view automatically. One of the `showToast`
      methods must be used to present the resulting view.
-    
+
      @warning if message, title, and image are all nil, this method will throw
      `ToastError.missingParameters`
-    
+
      @param message The message to be displayed
      @param title The title
      @param image The image
@@ -752,7 +744,6 @@ public extension UIView {
     }
 }
 
-
 /**
  `ToastStyle` instances define the look and feel for toast views created via the
  `makeToast` methods as well for toast views created directly with
@@ -810,7 +801,7 @@ public struct ToastStyle {
      The spacing from the horizontal edge of the toast view to the content. When an image
      is present, this is also used as the padding between the image and the text.
      Default is 10.0.
-     
+
     */
     public var horizontalPadding: CGFloat = 10.0
 
@@ -907,7 +898,6 @@ public struct ToastStyle {
 
 }
 
-
 /**
  `ToastManager` provides general configuration options for all toast
  notifications. Backed by a singleton instance.
@@ -916,20 +906,20 @@ public class ToastManager {
 
     /**
      The `ToastManager` singleton instance.
-     
+
      */
     public static let shared = ToastManager()
 
     /**
      The shared style. Used whenever toastViewForMessage(message:title:image:style:) is called
      with with a nil style.
-     
+
      */
     public var style = ToastStyle()
 
     /**
      Enables or disables tap to dismiss on toast views. Default is `true`.
-     
+
      */
     public var isTapToDismissEnabled = true
 
@@ -939,7 +929,7 @@ public class ToastManager {
      views will appear at the same time (potentially overlapping depending
      on their positions). This has no effect on the toast activity view,
      which operates independently of normal toast views. Default is `false`.
-     
+
      */
     public var isQueueEnabled = false
 
@@ -947,7 +937,7 @@ public class ToastManager {
      The default duration. Used for the `makeToast` and
      `showToast` methods that don't require an explicit duration.
      Default is 3.0.
-     
+
      */
     public var duration: TimeInterval = 3.0
 
@@ -955,12 +945,11 @@ public class ToastManager {
      Sets the default position. Used for the `makeToast` and
      `showToast` methods that don't require an explicit position.
      Default is `ToastPosition.Bottom`.
-     
+
      */
     public var position: ToastPosition = .bottom
 
 }
-
 
 public enum ToastPosition {
     case top
@@ -991,7 +980,6 @@ public enum ToastPosition {
     }
 }
 
-
 public struct ToastAction {
     public typealias Handler = (() -> Void)
     var title: String
@@ -1011,7 +999,6 @@ public struct ToastAction {
         self.handler = handler
     }
 }
-
 
 private extension UIView {
     var csSafeAreaInsets: UIEdgeInsets {

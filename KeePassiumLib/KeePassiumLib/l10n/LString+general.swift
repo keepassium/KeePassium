@@ -436,7 +436,6 @@ extension LString {
         comment: "Message shown when trying to copy into an existing file."
     )
 
-
     public static let actionUnlock = NSLocalizedString(
         "[AppLock] Unlock",
         bundle: Bundle.framework,
@@ -1046,7 +1045,6 @@ extension LString {
         comment: "Default value of an item property. For example: 'Password Audit: Inherit from parent group (Allowed)'. [inheritedValue: String]"
     )
 
-
     public static let expiryDateNever = NSLocalizedString(
         "[Entry/History/ExpiryDate] Never",
         bundle: Bundle.framework,
@@ -1077,8 +1075,6 @@ extension LString {
         bundle: Bundle.framework,
         value: "Last Access Date",
         comment: "Title of a field with date and time when the entry was last accessed/viewed")
-
-
 
     public static let trashDirectoryName = NSLocalizedString(
         "[Generic/Directory/Recently Deleted/name]",
@@ -1122,7 +1118,6 @@ extension LString {
         value: "Failed to update file attributes.",
         comment: "Error message shown when the user tries to change file attributes (such as creation/modification date, backup flag, etc)"
     )
-
 
     public static let titleHelpViewer = NSLocalizedString(
         "[Help Viewer/title]",
@@ -1242,7 +1237,6 @@ extension LString {
         value: "Touch the key",
         comment: "Call for action: touch the sides of YubiKey 5Ci to continue")
 
-
     public static let otpSetUpOTPAction = NSLocalizedString(
         "[OTP/Setup]",
         bundle: Bundle.framework,
@@ -1300,7 +1294,7 @@ extension LString {
         comment: "Message to confirm user intentions"
     )
 
-    public static let otpSecretCodePlaceholder = "abcd1234…" 
+    public static let otpSecretCodePlaceholder = "abcd1234…"
     public static let otpEnterSecretCodeTitle = NSLocalizedString(
         "[OTP/Setup/EnterSecretCode/callToAction]",
         bundle: Bundle.framework,
@@ -1415,7 +1409,6 @@ extension LString {
         comment: "Status message: multiple website favicons are being downloaded"
     )
 
-
     public static let biometricsTypeTouchID = NSLocalizedString(
         "[BiometricAuthType] Touch ID",
         bundle: Bundle.framework,
@@ -1427,8 +1420,7 @@ extension LString {
         value: "Face ID",
         comment: "Name of biometric authentication method. Trademarked, do not translate unless Apple traslated it to your language.")
 
-
-    public static let copyrightNotice = "©KeePassium Labs" 
+    public static let copyrightNotice = "©KeePassium Labs"
     public static let previousCopyrightNotice = NSLocalizedString(
         "[About/CopyrightAuthor]",
         bundle: Bundle.framework,

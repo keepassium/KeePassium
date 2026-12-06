@@ -82,7 +82,7 @@ extension PasswordGeneratorCoordinator {
         }
 
         do {
-            let password = try generator.generate(with: requirements) 
+            let password = try generator.generate(with: requirements)
             generatedPassword = password
             if isPassphrase {
                 viewController.showPassphrase(password, animated: animated)

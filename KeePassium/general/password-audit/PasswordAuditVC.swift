@@ -19,14 +19,12 @@ final class PasswordAuditVC: UIViewController, Refreshable {
     @IBOutlet private weak var introTextView: UITextView!
     @IBOutlet private weak var startButton: UIButton!
 
-
     private lazy var closeButton = UIBarButtonItem(
         barButtonSystemItem: .close,
         target: self,
         action: #selector(didPressDismiss))
 
     weak var delegate: PasswordAuditVCDelegate?
-
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -67,7 +65,6 @@ final class PasswordAuditVC: UIViewController, Refreshable {
         }
         startButton.configuration = buttonConfig
     }
-
 
     @objc
     private func didPressDismiss(_ sender: UIBarButtonItem) {

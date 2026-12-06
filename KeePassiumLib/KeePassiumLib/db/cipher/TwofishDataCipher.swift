@@ -36,7 +36,7 @@ final class TwofishDataCipher: DataCipher {
             comment: "Progress status")
 
         let twofish = Twofish(key: key, iv: iv)
-        let dataClone = data.clone() 
+        let dataClone = data.clone()
         CryptoManager.addPadding(data: dataClone, blockSize: Twofish.blockSize)
         try twofish.encrypt(data: dataClone, progress: progress)
         return dataClone
@@ -52,13 +52,13 @@ final class TwofishDataCipher: DataCipher {
             comment: "Progress status")
 
         let twofish = Twofish(key: key, iv: iv)
-        let dataClone = encData.clone() 
+        let dataClone = encData.clone()
         try twofish.decrypt(data: dataClone, progress: progress)
 
         if isPaddingLikelyMessedUp {
-            try? CryptoManager.removePadding(data: dataClone) 
+            try? CryptoManager.removePadding(data: dataClone)
         } else {
-            try CryptoManager.removePadding(data: dataClone) 
+            try CryptoManager.removePadding(data: dataClone)
         }
         return dataClone
     }

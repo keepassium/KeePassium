@@ -15,7 +15,6 @@ protocol EncryptionSettingsCoordinatorDelegate: AnyObject {
 
 final class EncryptionSettingsCoordinator: BaseCoordinator {
 
-
     var databaseSaver: DatabaseSaver?
     var fileExportHelper: FileExportHelper?
     var savingProgressHost: ProgressViewHost? { return _router }
@@ -48,7 +47,6 @@ final class EncryptionSettingsCoordinator: BaseCoordinator {
     }
 }
 
-
 extension EncryptionSettingsCoordinator: EncryptionSettingsVCDelegate {
     func didPressDismiss(in viewController: EncryptionSettingsVC) {
         dismiss()
@@ -74,7 +72,6 @@ extension EncryptionSettingsCoordinator: EncryptionSettingsVCDelegate {
         }
     }
 }
-
 
 extension EncryptionSettingsCoordinator: DatabaseSaving {
     func didRelocate(databaseFile: DatabaseFile, to newURL: URL) {

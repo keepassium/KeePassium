@@ -14,7 +14,7 @@ extension UIFont {
         let traits = [UIFontDescriptor.TraitKey.weight: weight]
         let attributes = [UIFontDescriptor.AttributeName.traits: traits]
         let newDescriptor = fontDescriptor.addingAttributes(attributes)
-        return UIFont(descriptor: newDescriptor, size: 0) 
+        return UIFont(descriptor: newDescriptor, size: 0)
     }
 
     public func withRelativeSize(_ scale: CGFloat) -> UIFont {
@@ -53,6 +53,6 @@ extension UIFont {
         guard let newDescriptor = fontDescriptor.withSymbolicTraits(currentTraits) else {
             return self
         }
-        return UIFont(descriptor: newDescriptor, size: 0) 
+        return UIFont(descriptor: newDescriptor, size: 0)
     }
 }

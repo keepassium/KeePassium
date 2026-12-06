@@ -49,7 +49,7 @@ final class EntryViewerPagesVC: UIViewController, Refreshable {
 
     private var titleView = DatabaseItemTitleView()
 
-    private var pagesViewController: UIPageViewController! 
+    private var pagesViewController: UIPageViewController!
     private var currentPageIndex = 0 {
         didSet {
             if !isHistoryEntry {

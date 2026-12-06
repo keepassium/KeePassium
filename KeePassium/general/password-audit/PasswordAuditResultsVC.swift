@@ -36,10 +36,8 @@ final class PasswordAuditResultsVC: UIViewController {
         static let announcement = "AnnouncementCell"
     }
 
-
     @IBOutlet private weak var tableView: UITableView!
     @IBOutlet private weak var toolBar: UIToolbar!
-
 
     private lazy var closeButton = UIBarButtonItem(
         barButtonSystemItem: .done,
@@ -112,7 +110,6 @@ final class PasswordAuditResultsVC: UIViewController {
         return wrapper
     }()
 
-
     private let passwordAuditFinishTime = Date.now
 
     private var selectedEntries: [Entry] {
@@ -135,7 +132,6 @@ final class PasswordAuditResultsVC: UIViewController {
 
     weak var delegate: PasswordAuditResultsVCDelegate?
 
-
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -157,7 +153,6 @@ final class PasswordAuditResultsVC: UIViewController {
         tableView.dataSource = self
         tableView.delegate = self
     }
-
 
     @objc
     private func didPressDismiss(_ sender: UIBarButtonItem) {
@@ -184,7 +179,6 @@ final class PasswordAuditResultsVC: UIViewController {
     private func didPressExcludeEntries(_ action: UIAction) {
         exclude(entries: selectedEntries)
     }
-
 
     private func exclude(entries: [Entry]) {
         let title = (entries.count == 1)
@@ -214,7 +208,6 @@ final class PasswordAuditResultsVC: UIViewController {
         sheet.addAction(title: LString.actionCancel, style: .cancel, handler: nil)
         present(sheet, animated: true)
     }
-
 
     private func updateState(animated: Bool) {
         noResultsView.isHidden = !items.isEmpty
@@ -274,7 +267,6 @@ final class PasswordAuditResultsVC: UIViewController {
     }
 }
 
-
 extension PasswordAuditResultsVC: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         if items.isEmpty {
@@ -313,7 +305,6 @@ extension PasswordAuditResultsVC: UITableViewDataSource {
         return cell
     }
 }
-
 
 extension PasswordAuditResultsVC: UITableViewDelegate {
     func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {

@@ -100,7 +100,6 @@ public class DatabaseSettingsManager {
         }
     }
 
-
     public func updateUserActivityTimestamp(for databaseRef: URLReference) {
         updateSettings(for: databaseRef) { dbSettings in
             dbSettings.recentUserActivityTimestamp = .now
@@ -236,7 +235,7 @@ public class DatabaseSettingsManager {
             return nil
         }
         do {
-            if let dbSettings = try Keychain.shared.getDatabaseSettings(for: descriptor) { 
+            if let dbSettings = try Keychain.shared.getDatabaseSettings(for: descriptor) {
                 return dbSettings
             }
             return nil
@@ -267,7 +266,7 @@ public class DatabaseSettingsManager {
         }
 
         do {
-            try Keychain.shared.setDatabaseSettings(dbSettings, for: descriptor) 
+            try Keychain.shared.setDatabaseSettings(dbSettings, for: descriptor)
         } catch {
             Diag.error(error.localizedDescription)
         }

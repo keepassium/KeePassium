@@ -42,12 +42,12 @@ extension SKProduct {
             timeFormatter.allowedUnits = [.year]
         @unknown default:
             assertionFailure()
-            return nil 
+            return nil
         }
 
         timeFormatter.unitsStyle = .full
         timeFormatter.maximumUnitCount = 1
-        timeFormatter.formattingContext = .beginningOfSentence 
+        timeFormatter.formattingContext = .beginningOfSentence
         timeFormatter.zeroFormattingBehavior = .dropAll
         return timeFormatter.string(from: dateComponents)
     }
