@@ -166,6 +166,12 @@
                     "edition": "pro,free"
                 },
                 {
+                    "title": "Fixed: AutoFill was clearing the password field after selecting a key file",
+                    "credits": "kegomimu",
+                    "github": "#489",
+                    "edition": "free,pro"
+                },
+                {
                     "title": "Fixed: Searchable groups nested in non-searchable ones were ignored",
                     "credits": "John"
                 },

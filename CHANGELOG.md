@@ -16,6 +16,7 @@
 
 - Crash on DB reload on iOS 27.2 (#552, regression in 2.6.176) [thanks, everyone]
 - False-positive detection of external DB changes [thanks, everyone]
+- AutoFill was clearing the password field after selecting a key file (#489) [thanks, kegomimu] 
 - macOS: included S3 to the internet access policy
 - macOS: manual app reset was unreachable on macOS 27
 - macOS: adding a custom field scrolled the entry editor (#517) [thanks, freppair, everyone]
