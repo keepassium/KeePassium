@@ -97,7 +97,6 @@ final class GroupViewerVC: UIViewController {
         self._emptySpaceDecorator = emptySpaceDecorator
         super.init(nibName: nil, bundle: nil)
 
-        view.backgroundColor = .systemBackground
         let appearance: GroupViewerAppearance = .plain
         _setupCollectionView(appearance: appearance)
         _setupDataSource(appearance: appearance)

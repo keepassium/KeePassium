@@ -73,7 +73,6 @@ extension GroupViewerVC {
         }
 
         _collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
-        _collectionView.backgroundColor = .clear
         _collectionView.allowsSelection = true
         _collectionView.allowsFocus = true
         _collectionView.selectionFollowsFocus = true
