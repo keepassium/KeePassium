@@ -12,7 +12,7 @@ extension DatabaseViewerCoordinator {
     internal func _maybeActivateInitialSearch() {
         if Settings.current.isStartWithSearch {
             DispatchQueue.main.async { [weak self] in
-                self?._groupViewers.last?.activateManualSearch()
+                self?._groupViewers.last?.activateManualSearch(selectAll: false)
             }
         }
     }

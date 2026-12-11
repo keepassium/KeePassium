@@ -20,7 +20,7 @@ extension GroupViewerVC {
     }
 
     @objc private func didPressSearch() {
-        activateManualSearch()
+        activateManualSearch(selectAll: true)
     }
 
     @objc internal func _didPressEnter() {

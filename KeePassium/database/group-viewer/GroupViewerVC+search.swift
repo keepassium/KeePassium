@@ -10,11 +10,15 @@ import KeePassiumLib
 import UIKit
 
 extension GroupViewerVC {
-    func activateManualSearch() {
+    func activateManualSearch(selectAll: Bool) {
         DispatchQueue.main.async { [self] in
             _searchController.isActive = true
-            _searchController.searchBar.becomeFirstResponderWhenSafe()
-
+            _searchController.searchBar.becomeFirstResponderWhenSafe {
+                [weak textField = _searchController.searchBar.searchTextField] in
+                if selectAll {
+                    textField?.selectAll(nil)
+                }
+            }
             updateSearchResults(for: _searchController)
         }
     }

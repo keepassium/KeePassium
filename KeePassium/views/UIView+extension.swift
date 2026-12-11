@@ -58,10 +58,11 @@ extension UIView {
         layer.add(animation, forKey: "shake")
     }
 
-    func becomeFirstResponderWhenSafe() {
+    func becomeFirstResponderWhenSafe(_ completion: (() -> Void)? = nil) {
         guard AppGroup.isAppExtension else {
             DispatchQueue.main.async { [weak self] in
                 self?.becomeFirstResponder()
+                completion?()
             }
             return
         }
@@ -69,6 +70,7 @@ extension UIView {
         let delay = BiometricsHelper.delayBeforeKeyboardAvailable
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.becomeFirstResponder()
+            completion?()
         }
     }
 
