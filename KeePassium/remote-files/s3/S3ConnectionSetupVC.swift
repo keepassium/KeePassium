@@ -159,7 +159,7 @@ final class S3ConnectionSetupVC: BaseListViewController<S3ConnectionSetupVC.Sect
             snapshot.appendItems(items(for: section), toSection: section)
         }
         _dataSource.apply(snapshot, animatingDifferences: false)
-        refreshEndpointFooter()
+        sections.forEach { refreshFooter(for: $0) }
         refreshDoneButton()
     }
 
@@ -230,7 +230,7 @@ final class S3ConnectionSetupVC: BaseListViewController<S3ConnectionSetupVC.Sect
             keyboardType: .URL,
             onChange: { [weak self] text in
                 self?.profile.endpointText = text
-                self?.refreshEndpointFooter()
+                self?.refreshFooter(for: .endpoint)
             }
         ))
     }
@@ -272,7 +272,7 @@ final class S3ConnectionSetupVC: BaseListViewController<S3ConnectionSetupVC.Sect
             onChange: { [weak self] text in
                 guard let self else { return }
                 self.profile.bucket = text
-                self.refreshEndpointFooter()
+                self.refreshFooter(for: .endpoint)
             }
         ))
     }
@@ -451,9 +451,9 @@ final class S3ConnectionSetupVC: BaseListViewController<S3ConnectionSetupVC.Sect
         }
     }
 
-    private func refreshEndpointFooter() {
+    private func refreshFooter(for section: Section) {
         guard isViewLoaded else { return }
-        guard let sectionIndex = _dataSource.snapshot().indexOfSection(.endpoint),
+        guard let sectionIndex = _dataSource.snapshot().indexOfSection(section),
               let footer = _collectionView.supplementaryView(
                   forElementKind: UICollectionView.elementKindSectionFooter,
                   at: IndexPath(item: 0, section: sectionIndex)
@@ -461,7 +461,7 @@ final class S3ConnectionSetupVC: BaseListViewController<S3ConnectionSetupVC.Sect
         else { return }
 
         var content = footer.defaultContentConfiguration()
-        content.text = _footerText(for: .endpoint)
+        content.text = _footerText(for: section)
         footer.contentConfiguration = content
     }
 
