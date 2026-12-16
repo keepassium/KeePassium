@@ -541,7 +541,7 @@ public extension UIView {
         var actionButton: UIButton?
 
         let wrapperView = UIView()
-        wrapperView.backgroundColor = style.backgroundColor
+        wrapperView.layer.backgroundColor = style.backgroundColor.resolvedColor(with: traitCollection).cgColor
         wrapperView.autoresizingMask =
             [.flexibleLeftMargin, .flexibleRightMargin, .flexibleTopMargin, .flexibleBottomMargin]
         wrapperView.layer.cornerRadius = style.cornerRadius
