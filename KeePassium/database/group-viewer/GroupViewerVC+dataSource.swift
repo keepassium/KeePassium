@@ -26,29 +26,9 @@ extension GroupViewerVC {
 
     enum Section: Hashable {
         case announcements
-        case groups(footer: String?)
-        case entries(footer: String?)
-        case foundCluster(uuid: UUID, header: String?, footer: String?)
-
-        public var headerTitle: String? {
-            switch self {
-            case .announcements, .groups, .entries:
-                return nil
-            case let .foundCluster(_, header, _):
-                return header
-            }
-        }
-        public var footerText: String? {
-            switch self {
-            case .announcements:
-                return nil
-            case let .groups(footer),
-                 let .entries(footer):
-                return footer
-            case let .foundCluster(_, _, footer):
-                return footer
-            }
-        }
+        case groups
+        case entries
+        case foundCluster(uuid: UUID)
     }
 
     struct FoundCluster {
@@ -116,6 +96,11 @@ extension GroupViewerVC {
 extension GroupViewerVC {
     internal func _applySnapshot(animated: Bool) {
         assert(Thread.isMainThread)
+        let oldSectionHeaders = _sectionHeaders
+        let oldSectionFooters = _sectionFooters
+        _sectionHeaders.removeAll()
+        _sectionFooters.removeAll()
+
         var snapshot = NSDiffableDataSourceSnapshot<Section, Item>()
         if _announcements.count > 0 {
             snapshot.appendSection(.announcements)
@@ -131,8 +116,31 @@ extension GroupViewerVC {
         case .foundManually(let foundClusters):
             populateSearchResultSnapshot(&snapshot, with: foundClusters)
         }
+
+        let headersFootersChanged = _sectionHeaders != oldSectionHeaders || _sectionFooters != oldSectionFooters
         _collectionView.performBatchUpdates(nil) { _ in
             self._dataSource.apply(snapshot, animatingDifferences: animated)
+            if headersFootersChanged {
+                self.refreshSectionHeadersFooters()
+            }
+        }
+    }
+
+    private func refreshSectionHeadersFooters() {
+        _collectionView.collectionViewLayout.invalidateLayout()
+        let headerKind = UICollectionView.elementKindSectionHeader
+        for indexPath in _collectionView.indexPathsForVisibleSupplementaryElements(ofKind: headerKind) {
+            let view = _collectionView.supplementaryView(forElementKind: headerKind, at: indexPath)
+            if let headerView = view as? UICollectionViewListCell {
+                _configureSectionHeader(headerView, at: indexPath)
+            }
+        }
+        let footerKind = UICollectionView.elementKindSectionFooter
+        for indexPath in _collectionView.indexPathsForVisibleSupplementaryElements(ofKind: footerKind) {
+            let view = _collectionView.supplementaryView(forElementKind: footerKind, at: indexPath)
+            if let footerView = view as? UICollectionViewListCell {
+                _configureSectionFooter(footerView, at: indexPath)
+            }
         }
     }
 
@@ -153,12 +161,16 @@ extension GroupViewerVC {
         }
 
         if groupItems.count > 0 {
-            snapshot.appendSection(.groups(footer: entryItems.isEmpty ? itemCountText : nil))
+            snapshot.appendSection(.groups)
+            if entryItems.isEmpty {
+                _sectionFooters[.groups] = itemCountText
+            }
             snapshot.appendItems(groupItems)
             snapshot.reconfigureItems(groupItems)
         }
         if entryItems.count > 0 {
-            snapshot.appendSection(.entries(footer: itemCountText))
+            snapshot.appendSection(.entries)
+            _sectionFooters[.entries] = itemCountText
             snapshot.appendItems(entryItems)
             snapshot.reconfigureItems(entryItems)
         }
@@ -173,7 +185,7 @@ extension GroupViewerVC {
         } else {
             contentUnavailableConfiguration = nil
             let placeholderItem = Item.emptyStatePlaceholder(LString.titleThisGroupIsEmpty)
-            snapshot.appendSection(.groups(footer: nil))
+            snapshot.appendSection(.groups)
             snapshot.appendItems([placeholderItem])
         }
     }
@@ -195,14 +207,11 @@ extension GroupViewerVC {
 
         let lastIndex = foundClusters.count - 1
         foundClusters.enumerated().forEach { index, cluster in
-            if index < lastIndex {
-                snapshot.appendSection(.foundCluster(
-                    uuid: cluster.uuid, header: cluster.groupName, footer: nil
-                ))
-            } else {
-                snapshot.appendSection(.foundCluster(
-                    uuid: cluster.uuid, header: cluster.groupName, footer: itemCountText
-                ))
+            let section = Section.foundCluster(uuid: cluster.uuid)
+            snapshot.appendSection(section)
+            _sectionHeaders[section] = cluster.groupName
+            if index == lastIndex {
+                _sectionFooters[section] = itemCountText
             }
             assert(!cluster.items.isEmpty, "Unexpectedly found an empty cluster")
             snapshot.appendItems(cluster.items)
@@ -219,7 +228,7 @@ extension GroupViewerVC {
         } else {
             contentUnavailableConfiguration = nil
             let placeholderItem = Item.emptyStatePlaceholder(LString.titleNothingSuitableFound)
-            snapshot.appendSection(.groups(footer: nil))
+            snapshot.appendSection(.groups)
             snapshot.appendItems([placeholderItem])
         }
     }

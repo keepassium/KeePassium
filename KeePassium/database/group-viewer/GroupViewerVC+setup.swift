@@ -50,24 +50,26 @@ extension GroupViewerVC {
 
         let layout = UICollectionViewCompositionalLayout { [unowned self]  sectionIndex, layoutEnvironment in
             var config = UICollectionLayoutListConfiguration(appearance: appearance)
-            switch _dataSource.sectionIdentifier(for: sectionIndex) {
+            guard let section = _dataSource.sectionIdentifier(for: sectionIndex) else {
+                assertionFailure()
+                return nil
+            }
+            let hasHeader = _sectionHeaders[section] != nil
+            let hasFooter = _sectionFooters[section] != nil
+            switch section {
             case .announcements:
                 config.headerMode = .none
                 config.footerMode = .none
-            case let .groups(footer),
-                 let .entries(footer):
+            case .groups, .entries:
                 config.headerMode = .none
-                config.footerMode = footer != nil ? .supplementary : .none
+                config.footerMode = hasFooter ? .supplementary : .none
                 config.leadingSwipeActionsConfigurationProvider = leadingActionsProvider
                 config.trailingSwipeActionsConfigurationProvider = trailingActionsProvider
-            case let .foundCluster(_, header, footer):
-                config.headerMode = header != nil ? .supplementary : .none
-                config.footerMode = footer != nil ? .supplementary : .none
+            case .foundCluster:
+                config.headerMode = hasHeader ? .supplementary : .none
+                config.footerMode = hasFooter ? .supplementary : .none
                 config.leadingSwipeActionsConfigurationProvider = leadingActionsProvider
                 config.trailingSwipeActionsConfigurationProvider = trailingActionsProvider
-            case .none:
-                assertionFailure()
-                return nil
             }
             return NSCollectionLayoutSection.list(using: config, layoutEnvironment: layoutEnvironment)
         }
@@ -202,13 +204,7 @@ extension GroupViewerVC {
             elementKind: UICollectionView.elementKindSectionHeader
         ) {
             [weak self] supplementaryView, elementKind, indexPath in
-            var content = supplementaryView.defaultContentConfiguration()
-            guard let section = self?._dataSource.sectionIdentifier(for: indexPath.section) else {
-                assertionFailure()
-                return
-            }
-            content.text = section.headerTitle
-            supplementaryView.contentConfiguration = content
+            self?._configureSectionHeader(supplementaryView, at: indexPath)
         }
     }
 
@@ -219,15 +215,29 @@ extension GroupViewerVC {
             elementKind: UICollectionView.elementKindSectionFooter
         ) {
             [weak self] supplementaryView, elementKind, indexPath in
-            var content = supplementaryView.defaultContentConfiguration()
-            guard let section = self?._dataSource.sectionIdentifier(for: indexPath.section) else {
-                assertionFailure()
-                return
-            }
-            content.text = section.footerText
-            content.textProperties.alignment = .center
-            content.textProperties.font = .preferredFont(forTextStyle: .footnote)
-            supplementaryView.contentConfiguration = content
+            self?._configureSectionFooter(supplementaryView, at: indexPath)
         }
+    }
+
+    internal func _configureSectionHeader(_ headerView: UICollectionViewListCell, at indexPath: IndexPath) {
+        guard let section = _dataSource.sectionIdentifier(for: indexPath.section) else {
+            assertionFailure()
+            return
+        }
+        var content = headerView.defaultContentConfiguration()
+        content.text = _sectionHeaders[section]
+        headerView.contentConfiguration = content
+    }
+
+    internal func _configureSectionFooter(_ footerView: UICollectionViewListCell, at indexPath: IndexPath) {
+        guard let section = _dataSource.sectionIdentifier(for: indexPath.section) else {
+            assertionFailure()
+            return
+        }
+        var content = footerView.defaultContentConfiguration()
+        content.text = _sectionFooters[section]
+        content.textProperties.alignment = .center
+        content.textProperties.font = .preferredFont(forTextStyle: .footnote)
+        footerView.contentConfiguration = content
     }
 }

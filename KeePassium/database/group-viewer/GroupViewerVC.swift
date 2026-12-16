@@ -69,6 +69,8 @@ final class GroupViewerVC: UIViewController {
 
     internal var _announcements = [Item]()
     internal var _items: DataViewModel = .empty
+    internal var _sectionHeaders = [Section: String]()
+    internal var _sectionFooters = [Section: String]()
 
     internal var _otpDisplayMode: OTPDisplayMode = .protected
     internal var _otpDisplayModeForItem: [UUID: OTPDisplayMode] = [:]
