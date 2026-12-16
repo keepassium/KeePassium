@@ -163,11 +163,11 @@ final class PasswordEntryFieldCell:
     weak var delegate: EditableFieldCellDelegate?
     weak var field: EditableField? {
         didSet {
-            titleLabel.text = field?.visibleName
+            titleLabel.text = field?.nameForEditor
             textField.text = field?.value
             textField.isSecureTextEntry =
                 (field?.isProtected ?? false) && Settings.current.isHideProtectedFields
-            textField.accessibilityLabel = field?.visibleName
+            textField.accessibilityLabel = field?.nameForEditor
             randomizeButton.accessibilityLabel = LString.PasswordGenerator.titleRandomGenerator
             updateQualityIndicator(password: field?.value)
         }
@@ -258,12 +258,12 @@ final class TagsFieldEditorCell: UITableViewCell, EditableFieldCell, UITextField
 
     weak var field: EditableField? {
         didSet {
-            titleLabel.text = field?.visibleName
+            titleLabel.text = field?.nameForEditor
             let attributedText = TagFormatter.format(field?.value)
             valueTextField.attributedText = attributedText
             valueTextField.isHidden = attributedText == nil
 
-            valueTextField.accessibilityLabel = field?.visibleName
+            valueTextField.accessibilityLabel = field?.nameForEditor
             valueTextField.accessibilityValue = field?.value
         }
     }
@@ -296,11 +296,11 @@ class EntryFieldEditorMultiLineCell:
     weak var delegate: EditableFieldCellDelegate?
     weak var field: EditableField? {
         didSet {
-            titleLabel.text = field?.visibleName
+            titleLabel.text = field?.nameForEditor
             textView.text = field?.value
             textView.isSecureTextEntry =
                 (field?.isProtected ?? false) && Settings.current.isHideProtectedFields
-            textView.accessibilityLabel = field?.visibleName
+            textView.accessibilityLabel = field?.nameForEditor
         }
     }
 
@@ -368,7 +368,7 @@ class EntryFieldEditorCustomFieldCell:
     weak var delegate: EditableFieldCellDelegate?
     weak var field: EditableField? {
         didSet {
-            nameTextField.text = field?.visibleName
+            nameTextField.text = field?.nameForEditor
             valueTextView.text = field?.value
             protectionSwitch.isOn = field?.isProtected ?? false
         }

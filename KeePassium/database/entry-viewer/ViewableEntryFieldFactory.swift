@@ -16,7 +16,7 @@ protocol ViewableField: AnyObject {
     var field: EntryField? { get set }
 
     var internalName: String { get }
-    var visibleName: String { get }
+    var nameForViewer: String { get }
 
     var value: String? { get }
     var resolvedValue: String? { get }
@@ -53,7 +53,7 @@ class BasicViewableField: ViewableField {
     weak var field: EntryField?
 
     var internalName: String { return field?.name ?? "" }
-    var visibleName: String { return field?.visibleName ?? "" }
+    var nameForViewer: String { return field?.nameForViewer ?? "" }
     var value: String? { return field?.value }
     var resolvedValue: String? { return field?.resolvedValue }
     var decoratedResolvedValue: String? { return field?.decoratedResolvedValue }
@@ -89,7 +89,7 @@ class PasskeyViewableField: BasicViewableField {
     public var username: String { passkey.username }
 
     override var internalName: String { EntryField.passkey }
-    override var visibleName: String { LString.fieldPasskey }
+    override var nameForViewer: String { LString.fieldPasskey }
     override var value: String? {
         [relyingParty, username].joined(separator: "\n")
     }
@@ -122,7 +122,7 @@ class TOTPViewableField: DynamicViewableField {
     var totpGenerator: TOTPGenerator?
 
     override var internalName: String { return EntryField.totp }
-    override var visibleName: String { return LString.fieldOTP }
+    override var nameForViewer: String { return LString.fieldOTP }
 
     override var isEditable: Bool { return false }
 

@@ -352,7 +352,7 @@ extension DatabaseViewerCoordinator.ItemDecorator {
         copyableFields.forEach { field in
             let actionName = String.localizedStringWithFormat(
                 LString.actionCopyToClipboardTemplate,
-                field.visibleName)
+                field.nameForViewer)
             let action = UIAccessibilityCustomAction(name: actionName) { [weak field] _ -> Bool in
                 if let fieldValue = field?.resolvedValue {
                     Clipboard.general.copyWithTimeout(fieldValue)

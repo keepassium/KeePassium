@@ -146,10 +146,10 @@ final class EntryFieldEditorSingleLineCell: UITableViewCell, EditableFieldCell {
     private func refreshContent() {
         guard let field else { return }
 
-        titleLabel.text = field.visibleName
+        titleLabel.text = field.nameForEditor
         textField.text = field.value
         textField.isSecureTextEntry = field.isProtected && Settings.current.isHideProtectedFields
-        textField.accessibilityLabel = field.visibleName
+        textField.accessibilityLabel = field.nameForEditor
         textField.textContentType = field.textContentType
     }
 

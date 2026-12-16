@@ -71,7 +71,7 @@ extension EntryFinderCoordinator.ItemDecorator {
         var fieldCopyActions = fields.map { field in
             let title = String.localizedStringWithFormat(
                 LString.actionCopyToClipboardTemplate,
-                field.visibleName
+                field.nameForViewer
             )
             return UIAction(title: title) { [weak coordinator, weak field] _ in
                 guard let field else { return }

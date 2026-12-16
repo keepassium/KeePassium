@@ -57,7 +57,7 @@ public class EntryField: Eraseable, SizeEstimating, Codable {
     public var estimatedByteCount: Int {
         return name.utf8.count + value.utf8.count + MemoryLayout<Bool>.size
     }
-    public var visibleName: String {
+    public var nameForViewer: String {
         return Self.getVisibleName(for: name)
     }
 

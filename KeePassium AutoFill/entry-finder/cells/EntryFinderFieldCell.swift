@@ -23,7 +23,7 @@ final class EntryFinderFieldCell: SelectableCollectionViewListCell {
 
     func configure(field: EntryField, of entry: Entry) {
         var config = UIListContentConfiguration.valueCell()
-        config.text = field.visibleName
+        config.text = field.nameForViewer
         if field.isProtected {
             config.secondaryText = EntryField.protectedValueMask
         } else {

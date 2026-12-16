@@ -30,6 +30,14 @@ class EditableField: BasicViewableField {
         }
     }
 
+    var nameForEditor: String {
+        guard let field else { return "" }
+        if field.name == EntryField.otp {
+            return field.name
+        }
+        return field.nameForViewer
+    }
+
     override var value: String? {
         get { return field?.value }
         set {

@@ -121,7 +121,7 @@ class ViewableFieldCell: UITableViewCell, ViewableFieldCellBase {
 
         setupValueScroll(valueText: valueText, scrollView: valueScrollView)
 
-        nameLabel.text = field?.visibleName
+        nameLabel.text = field?.nameForViewer
         valueText.text = getUserVisibleValue()
         accessibilityHint = LString.hintDoubleTapToCopyToClipboard
 
