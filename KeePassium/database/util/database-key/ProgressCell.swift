@@ -15,11 +15,20 @@ final class ProgressCell: UICollectionViewListCell {
 
         let minimumHeight: CGFloat
 
+        let isSuccess: Bool
+
         let successSymbol: SymbolName?
 
-        init(title: String, minimumHeight: CGFloat, progress: ProgressEx?, successSymbol: SymbolName? = nil) {
+        init(
+            title: String,
+            minimumHeight: CGFloat,
+            progress: ProgressEx?,
+            isSuccess: Bool = false,
+            successSymbol: SymbolName? = nil
+        ) {
             self.minimumHeight = minimumHeight
             self.progress = progress
+            self.isSuccess = isSuccess
             self.successSymbol = successSymbol
             super.init(title: title, isEnabled: true)
         }
@@ -99,8 +108,8 @@ final class ProgressCell: UICollectionViewListCell {
 
     private func configure(with config: Config) {
         minimumHeightConstraint.constant = config.minimumHeight
-        if let successSymbol = config.successSymbol {
-            showSuccess(title: config.title, symbol: successSymbol)
+        if config.isSuccess {
+            showSuccess(title: config.title, symbol: config.successSymbol)
             return
         }
 
@@ -114,10 +123,11 @@ final class ProgressCell: UICollectionViewListCell {
         }
     }
 
-    private func showSuccess(title: String, symbol: SymbolName) {
+    private func showSuccess(title: String, symbol: SymbolName?) {
         let image = UIImage.symbol(symbol)?.applyingSymbolConfiguration(Self.successSymbolConfiguration)
-        let isNewImage = successSymbolView.image != image
+        let isNewImage = image != nil && successSymbolView.image != image
         successSymbolView.image = image
+        successSymbolView.isHidden = (image == nil)
         successTitleLabel.text = title
         successView.accessibilityLabel = title
 

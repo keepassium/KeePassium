@@ -123,7 +123,7 @@ class DatabaseKeyInputVC<Section: ListSection, Item: DatabaseKeyFormListItem>:
         fatalError("Subclass must override _progressDefaultTitle")
     }
 
-    internal var _successSymbol: SymbolName {
+    internal var _successSymbol: SymbolName? {
         fatalError("Subclass must override _successSymbol")
     }
 

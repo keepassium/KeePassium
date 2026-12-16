@@ -132,6 +132,7 @@ extension DatabaseKeyInputVC {
                 title: _successTitle,
                 minimumHeight: _progressPresentation.minimumHeight,
                 progress: _progressPresentation.progress,
+                isSuccess: true,
                 successSymbol: _successSymbol
             )
         }

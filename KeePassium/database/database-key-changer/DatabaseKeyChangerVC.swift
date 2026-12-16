@@ -176,7 +176,7 @@ final class DatabaseKeyChangerVC:
     override var _progressContentSection: Section { .masterKey }
     override var _progressStatusText: String { LString.databaseStatusSaving }
     override var _progressDefaultTitle: String { LString.databaseStatusSaving }
-    override var _successSymbol: SymbolName { .checkmarkCircle }
+    override var _successSymbol: SymbolName? { .checkmarkCircle }
 
     override func _didPressCancel(progress: ProgressEx) {
         progress.cancel(reason: .userRequest)
