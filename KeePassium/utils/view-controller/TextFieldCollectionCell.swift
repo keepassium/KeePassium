@@ -78,6 +78,7 @@ class TextFieldCollectionCell: UICollectionViewListCell, TextFieldCollectionCell
         field.delegate = self
         field.validityDelegate = self
         field.adjustsFontForContentSizeCategory = true
+        field.focusEffect = nil
         stack.addArrangedSubview(field)
         textField = field
         updateVerticalMargins()
@@ -117,6 +118,19 @@ class TextFieldCollectionCell: UICollectionViewListCell, TextFieldCollectionCell
 }
 
 extension TextFieldCollectionCell {
+    override func didUpdateFocus(
+        in context: UIFocusUpdateContext,
+        with coordinator: UIFocusAnimationCoordinator
+    ) {
+        super.didUpdateFocus(in: context, with: coordinator)
+        if textField.isFocused {
+            layer.borderWidth = 3
+            layer.borderColor = UIColor.focusTint.cgColor
+        } else {
+            layer.borderWidth = 0
+        }
+    }
+
 }
 
 extension TextFieldCollectionCell: InteractiveCell {

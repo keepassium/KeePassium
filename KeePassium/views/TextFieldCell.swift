@@ -51,8 +51,22 @@ class TextFieldCell: UITableViewCell {
         textField.leftTextInset = 16
         textField.rightTextInset = 16
         textField.cornerRadius = 10
+        textField.focusEffect = nil
 
         selectionStyle = .none
+    }
+
+    override func didUpdateFocus(
+        in context: UIFocusUpdateContext,
+        with coordinator: UIFocusAnimationCoordinator
+    ) {
+        super.didUpdateFocus(in: context, with: coordinator)
+        if textField.isFocused {
+            layer.borderWidth = 3
+            layer.borderColor = UIColor.focusTint.cgColor
+        } else {
+            layer.borderWidth = 0
+        }
     }
 
     fileprivate func makeTextField() -> ValidatingTextField {
