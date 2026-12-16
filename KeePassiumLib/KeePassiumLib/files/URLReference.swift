@@ -88,13 +88,17 @@ final public class URLReference:
     public static let defaultTimeoutDuration: TimeInterval = 10.0
 
     public var visibleFileName: String {
-        guard let strongURL = url else { return "?" }
-        return strongURL.lastPathComponent
+        return url?.lastPathComponent ?? "?"
     }
 
     public let runtimeUUID = UUID()
 
-    public private(set) var error: FileAccessError?
+    public private(set) var error: FileAccessError? {
+        get { synchronized { _error } }
+        set { synchronized { _error = newValue } }
+    }
+    private var _error: FileAccessError?
+
     public var hasError: Bool { return error != nil}
 
     public var needsReinstatement: Bool {
@@ -131,7 +135,12 @@ final public class URLReference:
 
     internal var bookmarkedURL: URL?
     internal var cachedURL: URL?
-    internal var resolvedURL: URL?
+
+    internal var resolvedURL: URL? {
+        get { synchronized { _resolvedURL } }
+        set { synchronized { _resolvedURL = newValue } }
+    }
+    private var _resolvedURL: URL?
 
     internal var originalURL: URL? {
         return bookmarkedURL ?? cachedURL
