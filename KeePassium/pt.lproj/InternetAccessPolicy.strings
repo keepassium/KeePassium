@@ -8,7 +8,7 @@
 "HIBPPurpose" = "Verifique se as suas palavras-passe aparecem em violações de dados conhecidas (Have I Been Pwned). Apenas um hash parcial de cada palavra-passe é enviado, para manter a sua privacidade.";
 
 /* (No Comment) */
-"StorageDenyConsequences" = "Sem estas ligações, terá de usar aplicações de terceiros para sincronizar ficheiros de base de dados.";
+"StorageDenyConsequences" = "Sem estas ligações, terá de utilizar aplicações de terceiros para sincronizar os ficheiros da base de dados.";
 
 /* (No Comment) */
 "StoragePurpose" = "Sincronize as suas bases de dados com armazenamento online.";

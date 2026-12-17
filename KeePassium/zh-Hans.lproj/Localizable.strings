@@ -25,6 +25,12 @@
 /* Short name of the default/system font. For example: `Font: Default` */
 "[Appearance/DefaultFont/shortTitle]" = "默认";
 
+/* Description of the 'Copy Field on Click' setting: holding the key does the opposite of the setting. 'Option' is the macOS keyboard key (⌥); use its localized name as on Mac keyboards. */
+"[Appearance/EntryViewer/CopyFieldOnClick/hint]" = "按住 Option 键可暂时反转此设置。";
+
+/* Title of a setting: whether clicking an entry field copies its value to clipboard. */
+"[Appearance/EntryViewer/CopyFieldOnClick/title]" = "点按复制字段";
+
 /* Title of a setting: whether the Entry Viewer should open on the same tab/page when switching between entries, or switch to the first tab instead. */
 "[Appearance/EntryViewer/OpenLastUsedTab/title]" = "打开上次使用的标签页";
 

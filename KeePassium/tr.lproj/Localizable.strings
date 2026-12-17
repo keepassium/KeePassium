@@ -25,6 +25,12 @@
 /* Short name of the default/system font. For example: `Font: Default` */
 "[Appearance/DefaultFont/shortTitle]" = "Varsayılan";
 
+/* Description of the 'Copy Field on Click' setting: holding the key does the opposite of the setting. 'Option' is the macOS keyboard key (⌥); use its localized name as on Mac keyboards. */
+"[Appearance/EntryViewer/CopyFieldOnClick/hint]" = "Bu ayarı geçici olarak tersine çevirmek için Option tuşunu basılı tutun.";
+
+/* Title of a setting: whether clicking an entry field copies its value to clipboard. */
+"[Appearance/EntryViewer/CopyFieldOnClick/title]" = "Tıklayarak alanı kopyala";
+
 /* Title of a setting: whether the Entry Viewer should open on the same tab/page when switching between entries, or switch to the first tab instead. */
 "[Appearance/EntryViewer/OpenLastUsedTab/title]" = "Son Kullanılan Sekmesini aç";
 
@@ -305,7 +311,7 @@
 "[Database/Create/TemplateEntry/title] Sample Entry" = "Örnek Girdi";
 
 /* User name for a sample entry. Set it to a typical person name for your language ( https://en.wikipedia.org/wiki/List_of_placeholder_names_by_language). */
-"[Database/Create/TemplateEntry/userName] john.smith" = "john.smith";
+"[Database/Create/TemplateEntry/userName] john.smith" = "mehmet.yildiz";
 
 /* Predefined group in a new database */
 "[Database/Create/TemplateGroup/title] Email" = "E-posta";

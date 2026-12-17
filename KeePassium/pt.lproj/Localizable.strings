@@ -25,6 +25,12 @@
 /* Short name of the default/system font. For example: `Font: Default` */
 "[Appearance/DefaultFont/shortTitle]" = "Predefinição";
 
+/* Description of the 'Copy Field on Click' setting: holding the key does the opposite of the setting. 'Option' is the macOS keyboard key (⌥); use its localized name as on Mac keyboards. */
+"[Appearance/EntryViewer/CopyFieldOnClick/hint]" = "Mantenha premida a tecla Option para inverter temporariamente esta definição.";
+
+/* Title of a setting: whether clicking an entry field copies its value to clipboard. */
+"[Appearance/EntryViewer/CopyFieldOnClick/title]" = "Copiar campo ao clicar";
+
 /* Title of a setting: whether the Entry Viewer should open on the same tab/page when switching between entries, or switch to the first tab instead. */
 "[Appearance/EntryViewer/OpenLastUsedTab/title]" = "Abrir último separador utilizado";
 
@@ -863,7 +869,7 @@
 "[RemoteConnection/S3/Addressing/VirtualHosted/title]" = "Virtual-alojado";
 
 /* Title of an S3 connection parameter. 'Bucket' is S3 terminology. */
-"[RemoteConnection/S3/Bucket/title]" = "Balde";
+"[RemoteConnection/S3/Bucket/title]" = "Contentor";
 
 /* Title of S3 connection parameter. https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#accesskeyID */
 "[RemoteConnection/S3/Credentials/AccessKeyID/title]" = "ID da chave de acesso";
@@ -890,7 +896,7 @@
 "[RemoteConnection/S3/Section/File/title]" = "Ficheiro";
 
 /* Validation warning under the bucket name field. Match `path-style` to the Addressing picker value. */
-"[RemoteConnection/S3/Validation/DottedBucket]" = "Nomes de baldes com pontos requerem um endereçamento de estilo caminho.";
+"[RemoteConnection/S3/Validation/DottedBucket]" = "Nomes de contentores com pontos requerem um endereçamento de estilo caminho.";
 
 /* Validation error under the S3 endpoint URL field. Keep `http[s]://host[:port]` as-is. */
 "[RemoteConnection/S3/Validation/EndpointInvalidURL]" = "O URL do endpoint é inválido. Use http[s]://host[:port]";
@@ -899,7 +905,7 @@
 "[RemoteConnection/S3/Validation/EndpointRootURL]" = "O URL do endpoint tem de conter apenas um esquema, host e porta opcional.";
 
 /* Validation error under the S3 bucket name field. */
-"[RemoteConnection/S3/Validation/InvalidBucket]" = "O nome do balde está incorreto. Consulte o registo de diagnóstico para obter detalhes.";
+"[RemoteConnection/S3/Validation/InvalidBucket]" = "O nome do contentor está incorreto. Consulte o registo de diagnóstico para obter detalhes.";
 
 /* Placeholder text for empty search results */
 "[Search/EmptyResult/title]" = "Nada adequado encontrado";
