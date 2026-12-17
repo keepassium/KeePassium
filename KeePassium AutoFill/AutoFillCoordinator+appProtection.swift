@@ -71,27 +71,35 @@ extension AutoFillCoordinator: WatchdogDelegate {
     }
 
     private func dismissPasscodeAndContinue() {
+        hidePasscodeInput(completion: { [weak self] in
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                if !_isStartTasksCompleted {
+                    _runAfterStartTasks()
+                }
+            }
+        })
+        watchdog.restart()
+    }
+
+    internal func _hidePasscodeInputForAutoFillConfig() {
+        guard _isInDeviceAutoFillSettings else { assertionFailure(); return }
+        hidePasscodeInput(completion: nil)
+    }
+
+    private func hidePasscodeInput(completion: (() -> Void)?) {
         if let passcodeNavVC = _passcodeInputController?.navigationController {
             rootController.swapChildViewControllers(
                 from: passcodeNavVC,
                 to: _router.navigationController,
                 options: .transitionCrossDissolve,
-                completion: { [weak self] _ in
-                    DispatchQueue.main.async { [weak self] in
-                        guard let self else { return }
-                        if !_isStartTasksCompleted {
-                            _runAfterStartTasks()
-                        }
-                    }
-                }
+                completion: { _ in completion?() }
             )
             self._passcodeInputController = nil
         } else {
             assertionFailure()
         }
-
         _isPasscodeInputShown = false
-        watchdog.restart()
     }
 
     private func canUseBiometrics() -> Bool {

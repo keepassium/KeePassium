@@ -179,7 +179,11 @@ class AutoFillCoordinator: BaseCoordinator {
 
         log.trace("Coordinator is starting the UI")
         if _isInDeviceAutoFillSettings {
-            rootController.showChildViewController(_router.navigationController)
+            if isAppLockVisible {
+                _hidePasscodeInputForAutoFillConfig()
+            } else {
+                rootController.showChildViewController(_router.navigationController)
+            }
             DispatchQueue.main.async { [weak self] in
                 self?._showUncheckKeychainMessage()
             }
