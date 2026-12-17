@@ -91,7 +91,10 @@ final class MainCoordinator: UIResponder, Coordinator {
 
     deinit {
         NotificationCenter.default.removeObserver(self)
-        assert(childCoordinators.isEmpty)
+        assert(childCoordinators
+            .filter { $0 !== _databasePickerCoordinator }
+            .filter { $0 !== _databaseViewerCoordinator }
+            .isEmpty)
         removeAllChildCoordinators()
     }
 
