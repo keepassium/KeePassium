@@ -118,12 +118,11 @@ extension GroupViewerVC {
         }
 
         let headersFootersChanged = _sectionHeaders != oldSectionHeaders || _sectionFooters != oldSectionFooters
-        _collectionView.performBatchUpdates(nil) { _ in
-            self._dataSource.apply(snapshot, animatingDifferences: animated)
-            if headersFootersChanged {
-                self.refreshSectionHeadersFooters()
-            }
+        _dataSource.apply(snapshot, animatingDifferences: animated)
+        if headersFootersChanged {
+            refreshSectionHeadersFooters()
         }
+        _collectionView.performBatchUpdates(nil)
     }
 
     private func refreshSectionHeadersFooters() {
