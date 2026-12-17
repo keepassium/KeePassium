@@ -6,6 +6,7 @@
 //  by the Free Software Foundation: https://www.gnu.org/licenses/).
 //  For commercial licensing, please contact the author.
 
+import GameController /* for GCKeyboard */
 import KeePassiumLib
 
 protocol EntryFieldViewerDelegate: AnyObject {
@@ -54,8 +55,10 @@ final class EntryFieldViewerVC: UITableViewController, Refreshable {
     private var tags: [String] = []
     private var announcements: [AnnouncementItem] = []
 
-    private var optionKeyRevealedFields: [ViewableField] = []
+    private var modifierKeysTimer: Timer?
+    private static let modifierKeyPollingInterval: TimeInterval = 0.1
     private var isOptionKeyHeld = false
+    private var optionKeyRevealedFields: [ViewableField] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -88,7 +91,7 @@ final class EntryFieldViewerVC: UITableViewController, Refreshable {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         refresh()
-        startObservingOptionKey()
+        startObservingModifierKeys()
     }
 
     override var canBecomeFirstResponder: Bool {
@@ -97,7 +100,7 @@ final class EntryFieldViewerVC: UITableViewController, Refreshable {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        stopObservingOptionKey()
+        stopObservingModifierKeys()
         setProtectedFieldsRevealedByOptionKey(false)
     }
 
@@ -105,20 +108,29 @@ final class EntryFieldViewerVC: UITableViewController, Refreshable {
         NotificationCenter.default.removeObserver(self)
     }
 
-    private func startObservingOptionKey() {
-        #if targetEnvironment(macCatalyst)
-        let macUtils = (UIApplication.shared.delegate as? AppDelegate)?.appServices.macUtils
-        macUtils?.startObservingOptionKey { [weak self] pressed in
-            self?.setProtectedFieldsRevealedByOptionKey(pressed)
+    private func startObservingModifierKeys() {
+        modifierKeysTimer?.invalidate()
+        modifierKeysTimer = Timer.scheduledTimer(
+            withTimeInterval: Self.modifierKeyPollingInterval,
+            repeats: true
+        ) { [weak self] _ in
+            guard let self else { return }
+            setProtectedFieldsRevealedByOptionKey(isOptionKeyPressed())
         }
-        #endif
     }
 
-    private func stopObservingOptionKey() {
-        #if targetEnvironment(macCatalyst)
-        let macUtils = (UIApplication.shared.delegate as? AppDelegate)?.appServices.macUtils
-        macUtils?.stopObservingOptionKey()
-        #endif
+    private func isOptionKeyPressed() -> Bool {
+        guard let keyboardInput = GCKeyboard.coalesced?.keyboardInput else {
+            return false
+        }
+        let isLeftPressed = keyboardInput.button(forKeyCode: .leftAlt)?.isPressed ?? false
+        let isRightPressed = keyboardInput.button(forKeyCode: .rightAlt)?.isPressed ?? false
+        return isLeftPressed || isRightPressed
+    }
+
+    private func stopObservingModifierKeys() {
+        modifierKeysTimer?.invalidate()
+        modifierKeysTimer = nil
     }
 
     private func setProtectedFieldsRevealedByOptionKey(_ revealed: Bool) {
@@ -208,27 +220,39 @@ final class EntryFieldViewerVC: UITableViewController, Refreshable {
         case .announcements:
             return
         case .fields:
-            guard !ProcessInfo.isRunningOnMac else { return }
-
-            guard let field = getField(at: indexPath),
-                  let text = field.resolvedValue,
-                  let cell = tableView.cellForRow(at: indexPath)
-            else { return }
-
-            let supportsFieldReferencing = getField(at: indexPath)?.field?.isStandardField ?? false
-            let actions: [ViewableFieldAction] = [
-                .export,
-                .showLargeType,
-                .showQRCode,
-                supportsFieldReferencing ? .copyReference : nil
-            ].compactMap { $0 }
-
-            delegate?.didPressCopyField(text: text, in: self)
-
-            animateCopyingToClipboard(in: cell, at: indexPath, actions: actions)
+            didTapEntryField(at: indexPath)
         default:
             fatalError("Unexpected section")
         }
+    }
+
+    private func didTapEntryField(at indexPath: IndexPath) {
+        guard let field = getField(at: indexPath),
+              let text = field.resolvedValue,
+              let cell = tableView.cellForRow(at: indexPath) as? ViewableFieldCell
+        else {
+            assertionFailure()
+            return
+        }
+
+        var shouldCopy = Settings.current.copyEntryFieldOnClick
+        if isOptionKeyHeld {
+            shouldCopy = !shouldCopy
+        }
+        guard shouldCopy else {
+            return
+        }
+
+        cell.resetSelection()
+        let supportsFieldReferencing = getField(at: indexPath)?.field?.isStandardField ?? false
+        let actions: [ViewableFieldAction] = [
+            .export,
+            .showLargeType,
+            .showQRCode,
+            supportsFieldReferencing ? .copyReference : nil
+        ].compactMap { $0 }
+        delegate?.didPressCopyField(text: text, in: self)
+        animateCopyingToClipboard(in: cell, at: indexPath, actions: actions)
     }
 
     @available(iOS 17.4, *)
@@ -382,7 +406,7 @@ extension EntryFieldViewerVC: ViewableFieldCellDelegate {
 
     func didTapCellValue(_ cell: ViewableFieldCell) {
         guard let indexPath = tableView.indexPath(for: cell) else { return }
-        tableView(tableView, didSelectRowAt: indexPath)
+        didTapRow(at: indexPath)
     }
 
     func didLongTapAccessoryButton(_ cell: ViewableFieldCell) {

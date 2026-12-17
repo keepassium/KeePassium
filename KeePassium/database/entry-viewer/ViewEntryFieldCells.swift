@@ -145,17 +145,11 @@ class ViewableFieldCell: UITableViewCell, ViewableFieldCellBase {
         valueText.font = UIFont.entryTextFont().withRelativeSize(textScale)
         valueText.adjustsFontForContentSizeCategory = true
 
-        if ProcessInfo.isRunningOnMac {
-            valueText.interactions
-                .compactMap { $0 as? UIContextMenuInteraction }
-                .forEach { valueText.removeInteraction($0) }
-        } else {
-            let textTapGestureRecognizer = UITapGestureRecognizer(
-                target: self,
-                action: #selector(didTapValueTextView))
-            textTapGestureRecognizer.numberOfTapsRequired = 1
-            valueText.addGestureRecognizer(textTapGestureRecognizer)
-        }
+        let textTapGestureRecognizer = UITapGestureRecognizer(
+            target: self,
+            action: #selector(didTapValueTextView))
+        textTapGestureRecognizer.numberOfTapsRequired = 1
+        valueText.addGestureRecognizer(textTapGestureRecognizer)
 
         scrollView.alwaysBounceVertical = false
         scrollView.alwaysBounceHorizontal = false
@@ -170,13 +164,11 @@ class ViewableFieldCell: UITableViewCell, ViewableFieldCellBase {
     }
 
     @objc func didTapValueTextView(_ sender: UITextView) {
-        if let selRange = valueText.selectedTextRange,
-            !selRange.isEmpty
-        {
-            valueText.selectedTextRange = nil
-        } else {
-            delegate?.didTapCellValue(self)
-        }
+        delegate?.didTapCellValue(self)
+    }
+
+    func resetSelection() {
+        valueText.selectedTextRange = nil
     }
 }
 
@@ -559,42 +551,37 @@ extension ViewableFieldCell: UIContextMenuInteractionDelegate {
         _ interaction: UIContextMenuInteraction,
         configurationForMenuAtLocation location: CGPoint
     ) -> UIContextMenuConfiguration? {
-        let locationInTextView = contentView.convert(location, to: valueText)
-        if isLocationOverText(locationInTextView, in: valueText) {
-            return makeTextEditingMenu()
-        }
         return delegate?.contextMenuConfiguration(for: self)
     }
 
-    private func makeTextEditingMenu() -> UIContextMenuConfiguration? {
-        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
-            guard let self else { return nil }
-
-            let actions = [
-                UIAction(
-                    title: LString.actionCopy,
-                    image: UIImage(systemName: "doc.on.doc")
-                ) { [weak self] _ in
-                    guard let self else { return }
-                    if let selectedRange = self.valueText.selectedTextRange,
-                        !selectedRange.isEmpty,
-                        let selectedText = self.valueText.text(in: selectedRange)
-                    {
-                        UIPasteboard.general.string = selectedText
-                    } else {
-                        UIPasteboard.general.string = self.valueText.text
-                    }
-                },
-                UIAction(
-                    title: LString.actionSelectAll,
-                    image: UIImage(systemName: "selection.pin.in.out")
-                ) { [weak self] _ in
-                    self?.valueText.selectAll(nil)
-                },
-            ]
-
-            return UIMenu(title: "", children: actions)
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hitView = super.hitTest(point, with: event)
+        guard ProcessInfo.isRunningOnMac,
+              let event,
+              event.buttonMask.contains(.secondary),
+              let textView = getParentTextView(of: hitView)
+        else {
+            return hitView
         }
+
+        let hasSelection = textView.selectedRange.length > 0
+        let locationInTextView = convert(point, to: textView)
+        if hasSelection && isLocationOverText(locationInTextView, in: textView) {
+            return hitView
+        }
+        return contentView
+    }
+
+    private func getParentTextView(of view: UIView?) -> UITextView? {
+        var current = view
+        while let candidate = current {
+            if candidate === contentView { return nil }
+            if let textView = candidate as? UITextView {
+                return textView
+            }
+            current = candidate.superview
+        }
+        return nil
     }
 
     private func isLocationOverText(_ location: CGPoint, in textView: UITextView) -> Bool {

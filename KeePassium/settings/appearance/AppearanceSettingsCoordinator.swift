@@ -46,6 +46,7 @@ final class AppearanceSettingsCoordinator: BaseCoordinator {
         appearanceSettingsVC.isSupportsAlternateIcons = UIApplication.shared.supportsAlternateIcons
         appearanceSettingsVC.databaseIconSet = settings.databaseIconSet
         appearanceSettingsVC.isOpenLastUsedTab = settings.isRememberEntryViewerPage
+        appearanceSettingsVC.isCopyFieldOnClick = settings.copyEntryFieldOnClick
         appearanceSettingsVC.textScale = Float(settings.textScale)
 
         appearanceSettingsVC.entryTextFontDescriptor = settings.entryTextFontDescriptor
@@ -92,6 +93,12 @@ extension AppearanceSettingsCoordinator: AppearanceSettingsVC.Delegate {
     func didToggleOpenLastUsedTab(_ isOn: Bool, in viewController: AppearanceSettingsVC) {
         Settings.current.isRememberEntryViewerPage = isOn
         viewController.showNotificationIfManaged(setting: .rememberEntryViewerPage)
+        refresh()
+    }
+
+    func didToggleCopyFieldOnClick(_ isOn: Bool, in viewController: AppearanceSettingsVC) {
+        Settings.current.copyEntryFieldOnClick = isOn
+        viewController.showNotificationIfManaged(setting: .copyEntryFieldOnClick)
         refresh()
     }
 

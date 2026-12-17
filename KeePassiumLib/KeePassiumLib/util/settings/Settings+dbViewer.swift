@@ -241,4 +241,17 @@ extension Settings {
         }
     }
 
+    public var copyEntryFieldOnClick: Bool {
+        get {
+            let stored = UserDefaults.appGroupShared
+                .object(forKey: Keys.copyEntryFieldOnClick.rawValue) as? Bool
+            return stored ?? true
+        }
+        set {
+            _updateAndNotify(
+                oldValue: copyEntryFieldOnClick,
+                newValue: newValue,
+                key: Keys.copyEntryFieldOnClick)
+        }
+    }
 }

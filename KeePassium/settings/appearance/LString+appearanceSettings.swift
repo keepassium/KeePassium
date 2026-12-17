@@ -32,6 +32,14 @@ extension LString {
         "[Appearance/EntryViewer/OpenLastUsedTab/title]",
         value: "Open Last Used Tab",
         comment: "Title of a setting: whether the Entry Viewer should open on the same tab/page when switching between entries, or switch to the first tab instead.")
+    public static let appearanceCopyFieldOnClickTitle = NSLocalizedString(
+        "[Appearance/EntryViewer/CopyFieldOnClick/title]",
+        value: "Copy Field on Click",
+        comment: "Title of a setting: whether clicking an entry field copies its value to clipboard.")
+    public static let appearanceCopyFieldOnClickHint = NSLocalizedString(
+        "[Appearance/EntryViewer/CopyFieldOnClick/hint]",
+        value: "Hold Option key to invert this setting temporarily.",
+        comment: "Description of the 'Copy Field on Click' setting: holding the key does the opposite of the setting. 'Option' is the macOS keyboard key (⌥); use its localized name as on Mac keyboards.")
     public static let appearanceTextSizeTitle = NSLocalizedString(
         "[Appearance/TextSize/title]",
         value: "Text Size",

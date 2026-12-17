@@ -57,6 +57,7 @@ public class Settings {
         case rememberEntryViewerPage
         case hideProtectedFields
         case collapseNotesField
+        case copyEntryFieldOnClick
 
         case startWithSearch
         case searchFieldNames

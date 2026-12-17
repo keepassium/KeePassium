@@ -13,6 +13,7 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
         func didPressChangeAppIcon(in viewController: AppearanceSettingsVC)
         func didPressChangeDatabaseIcons(in viewController: AppearanceSettingsVC)
         func didToggleOpenLastUsedTab(_ isOn: Bool, in viewController: AppearanceSettingsVC)
+        func didToggleCopyFieldOnClick(_ isOn: Bool, in viewController: AppearanceSettingsVC)
         func didChangeTextScale(_ textScale: Float, in viewController: AppearanceSettingsVC)
         func didPressFontPicker(in viewController: AppearanceSettingsVC)
         func didPressRestoreDefaults(in viewController: AppearanceSettingsVC)
@@ -23,6 +24,7 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
     var isSupportsAlternateIcons = false
     var databaseIconSet: DatabaseIconSet = .keepassium
     var isOpenLastUsedTab = false
+    var isCopyFieldOnClick = true
     var textScale: Float = 1.0
     var entryTextFontDescriptor: UIFontDescriptor?
     var isHidePasswords = false
@@ -40,26 +42,19 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
     enum Section: ListSection {
         case icons
         case entryViewer
-        case protectedFields
+        case entryFields
 
         var header: String? {
             switch self {
             case .entryViewer:
                 return LString.appearanceEntryViewerTitle
-            case .protectedFields:
-                return LString.protectedFieldsTitle
             default:
                 return nil
             }
         }
 
         var footer: String? {
-            switch self {
-            case .protectedFields:
-                return LString.hidePasswordsDescription
-            default:
-                return nil
-            }
+            return nil
         }
     }
 
@@ -114,6 +109,8 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
                     delegate?.didToggleOpenLastUsedTab(itemConfig.isOn, in: self)
                 }
             )),
+        ])
+        snapshot.appendItems([
             textScaleItem,
             .basic(.init(
                 title: LString.appearanceFontTitle,
@@ -134,10 +131,25 @@ final class AppearanceSettingsVC: BaseSettingsViewController<AppearanceSettingsV
             )),
         ])
 
-        snapshot.appendSections([.protectedFields])
+        snapshot.appendSections([.entryFields])
+        if ProcessInfo.isRunningOnMac {
+            snapshot.appendItems([
+                .toggle(.init(
+                    title: LString.appearanceCopyFieldOnClickTitle,
+                    subtitle: LString.appearanceCopyFieldOnClickHint,
+                    isOn: isCopyFieldOnClick,
+                    handler: { [unowned self] itemConfig in
+                        self.isCopyFieldOnClick = itemConfig.isOn
+                        refresh()
+                        delegate?.didToggleCopyFieldOnClick(itemConfig.isOn, in: self)
+                    }
+                )),
+            ])
+        }
         snapshot.appendItems([
             .toggle(.init(
                 title: LString.hidePasswordsTitle,
+                subtitle: LString.hidePasswordsDescription,
                 isOn: isHidePasswords,
                 handler: { [unowned self] itemConfig in
                     self.isHidePasswords = itemConfig.isOn
