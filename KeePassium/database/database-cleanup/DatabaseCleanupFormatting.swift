@@ -63,24 +63,12 @@ enum DatabaseCleanupFormatter {
         return formatter
     }()
 
-    private static let relativeDateFormatter = RelativeDateTimeFormatter()
-
     static func size(byteCount: Int) -> String {
         return byteCountFormatter.string(fromByteCount: Int64(byteCount))
     }
 
     static func sizeKB(byteCount: Int) -> String {
         return kbCountFormatter.string(fromByteCount: Int64(byteCount))
-    }
-
-    static func relativeDuration(months: Int) -> String {
-        let components: DateComponents
-        if months.isMultiple(of: 12) {
-            components = DateComponents(year: months / 12)
-        } else {
-            components = DateComponents(month: months)
-        }
-        return relativeDateFormatter.localizedString(from: components)
     }
 
     static func duration(months: Int) -> String {
@@ -107,7 +95,7 @@ enum DatabaseCleanupFormatter {
         assert(months > 0)
         return String.localizedStringWithFormat(
             LString.databaseCleanupExpiredEntriesDescriptionTemplate,
-            relativeDuration(months: months)
+            duration(months: months)
         )
     }
 
@@ -115,7 +103,7 @@ enum DatabaseCleanupFormatter {
         assert(months > 0)
         return String.localizedStringWithFormat(
             LString.databaseCleanupEntriesOlderThanTemplate,
-            relativeDuration(months: months)
+            duration(months: months)
         )
     }
 }
