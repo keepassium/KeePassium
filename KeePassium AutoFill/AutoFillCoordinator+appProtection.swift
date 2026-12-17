@@ -53,9 +53,7 @@ extension AutoFillCoordinator: WatchdogDelegate {
             to: passcodeNavVC,
             options: .transitionCrossDissolve)
         _router.dismissModals(animated: false, completion: nil)
-        passcodeInputVC.shouldActivateKeyboard = false
         maybeShowBiometricAuth()
-        passcodeInputVC.shouldActivateKeyboard = !_isBiometricAuthShown
         self._passcodeInputController = passcodeInputVC
         _isPasscodeInputShown = true
     }
@@ -109,9 +107,30 @@ extension AutoFillCoordinator: WatchdogDelegate {
         }
     }
 
+    internal func _showPostponedBiometricAuth() {
+        guard _isPasscodeInputShown else { return }
+
+        if let passcodeInputVC = _passcodeInputController {
+            let shouldUseBiometrics = canUseBiometrics()
+            passcodeInputVC.isBiometricsAllowed = shouldUseBiometrics
+            passcodeInputVC.shouldActivateKeyboard = !shouldUseBiometrics
+        }
+        maybeShowBiometricAuth()
+    }
+
     private func _maybeShowBiometricAuth() {
+        if _isBiometricAuthShown {
+            return
+        }
         guard canUseBiometrics() else {
             _isBiometricAuthShown = false
+            return
+        }
+        switch uiState {
+        case .visible:
+            break
+        case .headless, .preparing:
+            Diag.debug("Postponing biometric prompt until UI appears")
             return
         }
 

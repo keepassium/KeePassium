@@ -28,7 +28,24 @@ class AutoFillCoordinator: BaseCoordinator {
         }
     }
 
-    internal private(set) var hasUI = false
+    enum UIState {
+        case headless
+        case preparing
+        case visible
+    }
+
+    internal private(set) var uiState: UIState = .headless {
+        didSet { Diag.debug("UI state: \(uiState)") }
+    }
+
+    internal var hasUI: Bool {
+        switch uiState {
+        case .headless:
+            return false
+        case .preparing, .visible:
+            return true
+        }
+    }
 
     internal var _isInDeviceAutoFillSettings = false
 
@@ -146,12 +163,19 @@ class AutoFillCoordinator: BaseCoordinator {
         super.start()
         if isStarted {
             return
-        } else {
-            if !isServicesInitialized {
-                initServices()
-            }
-            isStarted = true
         }
+
+        switch uiState {
+        case .headless:
+            uiState = .preparing
+        case .preparing, .visible:
+            break
+        }
+
+        if !isServicesInitialized {
+            initServices()
+        }
+        isStarted = true
 
         log.trace("Coordinator is starting the UI")
         if _isInDeviceAutoFillSettings {
@@ -167,7 +191,7 @@ class AutoFillCoordinator: BaseCoordinator {
         }
 
         _showDatabasePicker()
-        hasUI = true
+        _showPostponedBiometricAuth()
         StoreReviewSuggester.registerEvent(.sessionStart)
 
         #if INTUNE
@@ -230,10 +254,16 @@ class AutoFillCoordinator: BaseCoordinator {
         }
     }
 
+    public func didAppear() {
+        uiState = .visible
+        _showPostponedBiometricAuth()
+    }
+
     public func cleanup() {
         PremiumManager.shared.usageMonitor.stopInterval()
         Watchdog.shared.willResignActive()
         _router.popToRoot(animated: false)
+        uiState = .headless
         removeAllChildCoordinators()
     }
 

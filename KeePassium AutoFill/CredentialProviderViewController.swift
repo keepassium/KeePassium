@@ -15,7 +15,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
     var autoFillCoordinator: AutoFillCoordinator!
 
     override func viewDidLoad() {
-        log.trace("I live again /6")
+        log.trace("I live again /8")
         super.viewDidLoad()
         autoFillCoordinator = AutoFillCoordinator(rootController: self, context: extensionContext)
     }
@@ -23,6 +23,11 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         cacheKeyboard()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        autoFillCoordinator?.didAppear()
     }
 
     override func viewDidDisappear(_ animated: Bool) {
