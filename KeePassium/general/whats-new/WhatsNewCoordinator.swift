@@ -10,7 +10,7 @@ import KeePassiumLib
 import UIKit
 
 final class WhatsNewCoordinator: BaseCoordinator {
-    private static let version = "2.6"
+    private static let version = "2.7"
 
     private let whatsNewVC: WhatsNewVC
 
@@ -31,6 +31,8 @@ final class WhatsNewCoordinator: BaseCoordinator {
         onDidPressShow: @escaping () -> Void,
         completion: @escaping () -> Void
     ) -> AnnouncementItem? {
+        return nil
+
         if hasBeenShown() {
             return nil
         }
