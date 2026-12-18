@@ -1,6 +1,68 @@
 {
     "sections": [
         {
+            "version": "2.7",
+            "releaseDate": "2026-12-17T00:00:00Z",
+            "items": [
+                {
+                    "title": "Improved: macOS: Restored copy-on-click for entry fields, is now a setting",
+                    "github": "#567",
+                    "credits": "everyone",
+                    "os": "macos"
+                },
+                {
+                    "title": "Fixed: Occasional crashes on launch",
+                    "credits": "everyone"
+                },
+                {
+                    "title": "Fixed: macOS: Excessive Touch ID prompts from invisible AutoFill",
+                    "github": "#532",
+                    "credits": "everyone",
+                    "os": "macos",
+                    "edition": "free,pro"
+                },
+                {
+                    "title": "Fixed: macOS: Right-click behavior for entry fields",
+                    "github": "#567",
+                    "credits": "everyone",
+                    "os": "macos"
+                },
+                {
+                    "title": "Fixed: Occasional blurred areas in database viewer",
+                    "credits": "everyone"
+                },
+                {
+                    "title": "Fixed: OTP field could be renamed/broken after editing",
+                    "credits": "Massimiliano"
+                },
+                {
+                    "title": "Fixed: Sidebar background color with light system theme",
+                    "credits": "Boris"
+                },
+                {
+                    "title": "Fixed: Select previous search query on Cmd+F",
+                    "credits": "Marco"
+                },
+                {
+                    "title": "Fixed: macOS: Better focus rings around text fields",
+                    "credits": "Peter",
+                    "os": "macos"
+                },
+                {
+                    "title": "Fixed: Laggy search results refresh on iOS 27.3",
+                    "github": "#570",
+                    "credits": "Nazar1ky"
+                },
+                {
+                    "title": "Fixed: AutoFill: Redundant app protection when activating AutoFill in system settings",
+                    "edition": "free,pro"
+                },
+                {
+                    "title": "Fixed: Minor UI fixes here and there"
+                }
+            ]
+        },
+        {
             "version": "2.6",
             "releaseDate": "2026-11-16T00:00:00Z",
             "items": [

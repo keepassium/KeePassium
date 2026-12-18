@@ -1,5 +1,26 @@
 #CHANGELOG
 
+## [2.7.178] - 2026-12-17
+
+### Improved
+
+- macOS: Restored copy-on-click for entry fields, is now a setting (#567) [thanks, everyone]
+
+### Fixed
+
+- Occasional crashes on launch [thanks, everyone]
+- macOS: excessive Touch ID prompts from invisible AutoFill (#532) [thanks, everyone]
+- macOS: right-click behavior for entry fields (#567) [thanks, everyone]
+- Occasional blurred areas in database viewer [thanks, everyone]
+- OTP field could be renamed/broken after editing [thanks, Massimiliano]
+- Sidebar background color with light system theme [thanks, Boris]
+- Select previous search query on Cmd+F [thanks, Marco]
+- macOS: better focus rings around text fields [thanks, Peter]
+- Laggy search results refresh on iOS 27.3 (#570) [thanks, Nazar1ky]
+- Redundant app protection when activating AutoFill in system settings 
+- Minor UI fixes here and there
+
+
 ## [2.6.177] - 2026-11-27
 
 ### Improved
